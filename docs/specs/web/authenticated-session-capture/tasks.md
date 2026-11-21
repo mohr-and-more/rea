@@ -6,7 +6,7 @@
 - [ ] Add exact-origin validation for storage cookies and storage origins in the scenario contract.
 - [ ] Add canonical, bounded origin-allowlist validation and enforce every top-level page, popup and redirect hop; fix capture scope to `target_origin`.
 - [ ] Add the Studio `SessionHandoff` contract, session state machine and start/confirm/cancel/status routes.
-- [ ] Add CSRF, framing denial and exact-origin checks for every mutating Studio route and disable the session API on non-loopback binds.
+- [ ] Add CSRF, framing denial and exact-origin checks for every mutating Studio route; keep `/api/csrf` available on non-loopback binds for existing protected routes and disable only `/api/web/session/*` there.
 - [ ] Implement the one-run secret admission channel with random references only in `scenario.json`, values only in memory and the channel outside the disposable browser profile, and a close-on-exec pipe; the profile is the only on-disk copy.
 - [ ] Implement strict storage-state file admission with one open, no-follow, descriptor checks and exact-origin filtering.
 - [ ] Implement the Studio-owned headed login window, one-time confirmation endpoint and timeout.

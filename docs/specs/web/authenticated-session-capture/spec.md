@@ -266,6 +266,13 @@ launch path cannot provide this lifecycle.
 | `POST` | `/api/web/session/confirm` | yes  | One-time confirmation from `awaiting_user`; starts the preflight. The body carries no credentials, final URL or storage values.        |
 | `POST` | `/api/web/session/cancel`  | yes  | Aborts the session and cleans up. It is accepted from any active state and never starts a capture.                                     |
 
+`GET /api/csrf` is not part of the session API. It remains available on the
+configured Studio bind, including a non-loopback bind, so the existing protected
+Studio routes can obtain their CSRF token. All `/api/web/session/*` routes are
+loopback-only: on any other bind they return `404` and do not start, confirm or
+cancel a session. The CSRF token endpoint never enables or exposes a session
+route.
+
 The start request carries the handoff object and the existing capture request.
 It returns `{ "session_handle", "state", "login_timeout_ms" }`; the CDP
 endpoint and target ID stay inside Studio. The handle is a 256-bit random,
@@ -316,10 +323,13 @@ session `start`/`confirm`/`cancel` routes, requires all of the following:
 A failed check returns `403` without revealing whether a handle exists, and
 makes no state change. Session routes report `session.csrf.invalid`; the other
 protected Studio routes report `studio.csrf.invalid`. If Studio is bound to
-anything other than a literal loopback address, the session API is unavailable
-(404); the capture API must not expose a headed login over a network interface.
-The CSRF token does not replace `REA_UI_TOKEN` when that token is configured;
-both checks apply independently. The Studio page response MUST send
+anything other than a literal loopback address, only `/api/web/session/*` is
+unavailable (404); the capture API must not expose a headed login over a network
+interface. `GET /api/csrf` remains available on that bind for the existing
+protected Studio routes, uses the configured served origin for `Host`/`Origin`,
+and stays same-origin, non-CORS and `no-store`. It does not make the session
+API reachable. The CSRF token does not replace `REA_UI_TOKEN` when that token is
+configured; both checks apply independently. The Studio page response MUST send
 `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`;
 the protected-app flow MUST not be embeddable in another page, and the
 confirmation control requires an explicit user gesture. A framed Studio page
@@ -823,8 +833,11 @@ remains or authentication cannot be verified.
 - **R18.** Every mutating Studio request MUST be CSRF-protected and bound to
   the exact Studio origin; session mutations MUST also be `POST` and bound to
   the session handle, while existing non-GET routes keep their method. GET
-  mutations, cross-origin requests and the session API on a non-loopback bind
-  MUST be rejected without a state change.
+  mutations, cross-origin requests and `/api/web/session/*` on a non-loopback
+  bind MUST be rejected without a state change. `GET /api/csrf` MUST remain
+  available on the configured bind, including a non-loopback bind, for the
+  existing protected Studio routes; it MUST NOT enable or expose a session
+  route.
 - **R19.** Secret admission MUST be a distinct, bounded step for both sources.
   Headed admission MUST read only target-effective cookies and top-level
   target-origin localStorage/sessionStorage; identity-provider cookies and other
@@ -940,7 +953,9 @@ The implementation MUST enforce all of the following:
 
 - Local-only operation; no network exposure of the session handoff, no MCP tool,
   no cloud upload and no telemetry. The session API is disabled unless Studio is
-  bound to a literal loopback address.
+  bound to a literal loopback address. `GET /api/csrf` remains available on the
+  configured bind for the existing protected Studio routes and does not expose a
+  session route.
 - CSRF and origin binding on every mutating Studio request: exact Studio
   origin, per-process token in `X-REA-CSRF`, session handle in `X-REA-Session`,
   no state change before the check passes, and no state-changing GET. Session
@@ -1129,6 +1144,7 @@ credentials are used.
 | CSRF-4   | Valid same-origin request to an existing mutating route without a token                                                                                                                                                                                  | `403 studio.csrf.invalid`; the route performs no write, capture or run.                                                                                                                                                                                                                                                                                                |
 | CSRF-5   | Cross-origin page frames the Studio protected-app flow                                                                                                                                                                                                   | Framing is refused by CSP/X-Frame-Options; no start, confirm or cancel control is actionable.                                                                                                                                                                                                                                                                          |
 | CSRF-6   | `Origin: null`, missing Origin, `Sec-Fetch-Site: cross-site`, `text/plain` simple POST, or GET/HEAD to confirm                                                                                                                                           | `403`/`405` before state lookup; no browser, preflight, capture or state change.                                                                                                                                                                                                                                                                                       |
+| CSRF-7   | Studio is bound to a non-loopback interface; same-origin `GET /api/csrf`, then an existing protected Studio route with and without the token, then every `/api/web/session/*` route                                                                      | `/api/csrf` responds with `no-store` and no CORS; the existing route still enforces its normal Host/Origin and CSRF checks and is not disabled by the bind; every session route returns `404`; no browser starts, no session state is disclosed and `/api/csrf` does not expose a session.                                                                             |
 | PRE-1    | Confirm before login, or land on a same-origin login page                                                                                                                                                                                                | Preflight fails with `session.auth.wall`; headed admission does not run, no capture, browser closed.                                                                                                                                                                                                                                                                   |
 | CDP-1    | Headed capture after a successful preflight                                                                                                                                                                                                              | Capture uses `browser.mode: "connect"` with the Studio endpoint/target; it starts no browser and detaches without closing the Studio browser.                                                                                                                                                                                                                          |
 | CDP-2    | Target page or another web origin probes the CDP discovery/WebSocket endpoint                                                                                                                                                                            | Endpoint is unreachable from web content or requires the session capability; status/logs/package contain no endpoint/target; local same-user access remains a documented residual.                                                                                                                                                                                     |

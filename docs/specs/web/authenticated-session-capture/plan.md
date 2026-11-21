@@ -39,11 +39,14 @@ successful preflight.
    every mutating Studio route: the session start/confirm/cancel routes and the
    existing `/api/web/analyze`, `/api/blueprint/build`, `/api/upload`,
    `/api/run` and `/api/mcp/action` routes. Require matching exact `Host` and
-   `Origin` headers for the served origin (the session API additionally requires
-   a literal loopback bind); reject missing, `null`, opaque, cross-origin and
-   rebinding values before reading the body, reject `Sec-Fetch-Site: cross-site`,
-   accept no state-changing GET, and emit no CORS headers. Session mutations are
-   POST-only; existing non-GET routes keep their method. Keep `REA_UI_TOKEN`,
+   `Origin` headers for the served origin. `GET /api/csrf` stays available on the
+   configured bind, including a non-loopback bind, for those existing protected
+   routes; only `/api/web/session/*` additionally requires a literal loopback
+   bind and returns `404` otherwise. Reject missing, `null`, opaque, cross-origin
+   and rebinding values before reading the body, reject
+   `Sec-Fetch-Site: cross-site`, accept no state-changing GET, and emit no CORS
+   headers. Session mutations are POST-only; existing non-GET routes keep their
+   method. Keep `REA_UI_TOKEN`,
    when configured, as an independent check. Send `frame-ancestors 'none'` and
    `X-Frame-Options: DENY` on the Studio page; test that a cross-origin frame
    cannot start, confirm or cancel. Test that a cross-origin, tokenless or
