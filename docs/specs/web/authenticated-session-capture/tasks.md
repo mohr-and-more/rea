@@ -1,0 +1,21 @@
+# Tasks
+
+- [x] Record the ADR, specification, plan and this task list.
+- [ ] Accept the ADR.
+- [x] Link the feature from the specification index.
+- [ ] Add exact-origin validation for storage cookies and storage origins in the scenario contract.
+- [ ] Add the Studio `SessionHandoff` contract and validation limits.
+- [ ] Implement the one-run secret handoff with references only in `scenario.json`.
+- [ ] Implement strict storage-state file admission and exact-origin filtering.
+- [ ] Implement the headed login window, explicit confirmation, timeout and same-context capture.
+- [ ] Extend authentication verification to same-origin login paths, OAuth queries, login forms and 401/403 responses.
+- [ ] Enforce no screenshots for authenticated runs and record the limitation.
+- [ ] Add the protected-app Studio UI with target-origin warning, authorization acknowledgement and path-only file input.
+- [ ] Add the session block and limitations to blueprint/package output with no session material.
+- [ ] Mark session-dependent acceptance checks `requires: session` and prevent `complete`.
+- [ ] Implement the local-fixture tests for SSO, IndexedDB, sessionStorage, screenshot policy and origin binding.
+- [ ] Implement the security tests for file admission, auth walls, secret leakage, mutation, cleanup and concurrency.
+- [ ] Verify no storage-state file, token, cookie value, profile path or account identity reaches the ZIP.
+- [ ] Run the public-capture regression suite and confirm unchanged behavior.
+- [ ] Run documentation checks and the route build.
+- [ ] Conduct the security review and decide the rollout gate.
