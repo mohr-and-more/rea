@@ -11,6 +11,7 @@
 
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { captureSections } from "./evidence.mjs";
 
 function normalise(url) {
   if (typeof url !== "string" || url === "") return "";
@@ -28,8 +29,9 @@ function normalise(url) {
  * `{method, url, status}` with the response status joined by transaction id.
  */
 export function transcriptOf(capture) {
+  const sections = captureSections(capture);
   const transactions = [];
-  for (const step of Array.isArray(capture?.steps) ? capture.steps : []) {
+  for (const step of sections.steps) {
     if (!step?.after_url) continue;
     transactions.push({
       method: "GET",
@@ -39,9 +41,7 @@ export function transcriptOf(capture) {
     });
   }
   const pending = new Map();
-  for (const item of Array.isArray(capture?.events?.items)
-    ? capture.events.items
-    : []) {
+  for (const item of sections.items) {
     const url = normalise(item?.url?.url ?? item?.url);
     const id = item?.transaction_id ?? item?.sequence;
     if (item?.kind === "request") {

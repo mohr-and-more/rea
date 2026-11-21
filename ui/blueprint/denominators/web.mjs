@@ -39,47 +39,69 @@ function asArray(value) {
 }
 
 /**
+ * Two captured items can share a display subject: a polled URL, two buttons
+ * with the same label, the same asset referenced twice. The subject is also the
+ * claim and ledger identity, so a repeat gets an occurrence suffix instead of
+ * silently colliding with its sibling.
+ */
+function uniqueSubjects(items) {
+  const seen = new Map();
+  return items.map((item) => {
+    const occurrence = (seen.get(item.subject) || 0) + 1;
+    seen.set(item.subject, occurrence);
+    return occurrence === 1
+      ? item
+      : { ...item, subject: `${item.subject} #${occurrence}` };
+  });
+}
+
+/**
  * Routes the run can name: statically found routes plus the targets the capture
  * actually visited. Without the second source a capture-only run would declare a
  * route denominator of zero although its steps name every page it loaded.
  */
 function routeItems(facts) {
   const staticRoutes = asArray(facts?.internals?.routes).map(
-    (route, index) => ({
-      subject: `${route.method || "GET"} ${route.path || route.pattern || route.route || index}`,
-      pointer: `/routes/${index}`,
-      source: {
-        path: ROUTE_SOURCE,
-        selector: { type: "pointer", pointer: `/routes/${index}` },
-      },
-    }),
+    (route, index) => {
+      // The producer records where the route really sits in the packaged
+      // analysis. A bare `/routes/N` points at no file in an evidence envelope.
+      const pointer = route.pointer || `/routes/${index}`;
+      return {
+        subject: `${route.method || "GET"} ${route.path || route.pattern || route.route || index}`,
+        pointer,
+        source: {
+          path: ROUTE_SOURCE,
+          selector: { type: "pointer", pointer },
+        },
+      };
+    },
   );
   // Every route selector has to resolve in a file the package really ships, so
   // each item cites the capture entry that records the URL: `/url`,
   // `/final_url` and `/steps/<i>/after_url` are the capture's own keys. A
   // separately recorded history is not enumerated; the blind spot says why.
   const steps = asArray(facts?.behavior?.steps)
-    .map((step, index) =>
-      step?.after_url
-        ? {
-            subject: `GET ${step.after_url}`,
-            pointer: `/steps/${index}/after_url`,
-            source: {
-              path: CAPTURE_SOURCE,
-              selector: {
-                type: "pointer",
-                pointer: `/steps/${index}/after_url`,
-              },
-            },
-          }
-        : null,
-    )
+    .map((step, index) => {
+      if (!step?.after_url) return null;
+      const pointer = step.after_url_pointer || `/steps/${index}/after_url`;
+      return {
+        subject: `GET ${step.after_url}`,
+        pointer,
+        source: {
+          path: CAPTURE_SOURCE,
+          selector: { type: "pointer", pointer },
+        },
+      };
+    })
     .filter(Boolean);
   // The captured start and landing URL are routes the run really loaded, so a
   // capture without steps still names at least the page it was taken on.
   const pages = [
-    ["/url", facts?.surface?.url],
-    ["/final_url", facts?.surface?.final_url],
+    [facts?.surface?.url_pointer || "/url", facts?.surface?.url],
+    [
+      facts?.surface?.final_url_pointer || "/final_url",
+      facts?.surface?.final_url,
+    ],
   ]
     .filter(([, url]) => url)
     .map(([pointer, url]) => ({
@@ -91,7 +113,10 @@ function routeItems(facts) {
       },
     }));
   const seen = new Set();
-  return [...staticRoutes, ...pages, ...steps].filter((item) => {
+  // Steps name the same URLs as the page fields but cite the navigation that
+  // really recorded them. They come first so the dedupe keeps the stronger
+  // pointer; pages only fill a capture without steps.
+  return [...staticRoutes, ...steps, ...pages].filter((item) => {
     if (seen.has(item.subject)) return false;
     seen.add(item.subject);
     return true;
@@ -108,15 +133,16 @@ function domItem(subject, selector, pointer) {
 }
 
 function buttonItems(surface) {
-  return asArray(surface.buttons).map((button, index) =>
-    domItem(
+  return asArray(surface.buttons).map((button, index) => {
+    const label = button.label || button.text || "";
+    return domItem(
       button.id
         ? `button#${button.id}`
-        : `button:${button.label || button.text || "ohne Text"}`,
-      button.id ? `#${button.id}` : `button:${button.label || ""}`,
+        : `button:${label || "ohne Text"}`,
+      button.id ? `#${button.id}` : label ? `button:${label}` : "button",
       `/surface/buttons/${index}`,
-    ),
-  );
+    );
+  });
 }
 
 function inputItems(surface) {
@@ -152,23 +178,25 @@ function linkItems(surface) {
 
 function domItems(facts) {
   const surface = facts?.surface ?? {};
-  return [
+  return uniqueSubjects([
     ...buttonItems(surface),
     ...inputItems(surface),
     ...formItems(surface),
     ...linkItems(surface),
-  ];
+  ]);
 }
 
 function requestItems(facts) {
-  return asArray(facts?.behavior?.network?.requests).map((request, index) => ({
-    subject: `${request.method || "GET"} ${request.url || request.path || index}`,
-    pointer: `/behavior/network/requests/${index}`,
-    source: {
-      path: CAPTURE_SOURCE,
-      selector: { type: "request", index },
-    },
-  }));
+  return uniqueSubjects(
+    asArray(facts?.behavior?.network?.requests).map((request, index) => ({
+      subject: `${request.method || "GET"} ${request.url || request.path || index}`,
+      pointer: `/behavior/network/requests/${index}`,
+      source: {
+        path: CAPTURE_SOURCE,
+        selector: { type: "request", index },
+      },
+    })),
+  );
 }
 
 function assetItems(facts) {
@@ -204,7 +232,7 @@ function assetItems(facts) {
       },
     });
   }
-  return items;
+  return uniqueSubjects(items);
 }
 
 const BLIND_SPOTS = {

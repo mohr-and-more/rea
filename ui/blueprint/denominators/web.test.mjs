@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
-import { makeClaim } from "../claims.mjs";
-import { webDenominators, webEntries } from "./web.mjs";
+import { claimId, makeClaim } from "../claims.mjs";
+import {
+  webDenominators,
+  webEntries,
+  webRequestItems,
+} from "./web.mjs";
 
 const facts = () => ({
   surface: {
@@ -134,6 +138,31 @@ test("every enumerated item becomes one ledger entry that is a gap by default", 
     assert.equal(entry.gap.blocking, false);
     assert.equal(entry.claims.length, 0);
   }
+});
+
+test("a repeated request keeps its own subject, claim and ledger identity", () => {
+  const repeated = facts();
+  repeated.behavior.network.requests.push({
+    method: "GET",
+    url: "https://shop.test/api/health",
+    status: 200,
+  });
+
+  const items = webRequestItems(repeated).filter((item) =>
+    item.subject.startsWith("GET https://shop.test/api/health"),
+  );
+  assert.equal(items.length, 2);
+  assert.notEqual(items[0].subject, items[1].subject);
+  assert.equal(items[0].source.selector.index, 5);
+  assert.equal(items[1].source.selector.index, 6);
+
+  // The subject is the claim and ledger identity: a duplicate URL must not
+  // collapse two captured transactions into one id.
+  const claimIds = items.map((item) => claimId("web.request", item.subject));
+  assert.equal(new Set(claimIds).size, 2);
+
+  const entries = webEntries(analysis({ facts: repeated }), []);
+  assert.equal(new Set(entries.map((entry) => entry.id)).size, entries.length);
 });
 
 test("a claim whose evidence pointer names an item covers exactly that item", () => {

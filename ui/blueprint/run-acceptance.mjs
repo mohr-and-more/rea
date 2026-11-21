@@ -19,7 +19,43 @@ function escapePattern(value) {
   return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-/** Minimal DOM matcher over the rendered HTML: id, class, attribute or tag. */
+/** Visible text of a small HTML fragment, without tags or entities. */
+function textOf(fragment) {
+  return String(fragment ?? "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * `button:<label>` names a button by its accessible name. The DOM denominator
+ * emits that form for buttons without an id, using the accessibility label the
+ * capture recorded; some of those labels live in `aria-label`, others are the
+ * visible text next to an icon. Matching only the tag text missed both.
+ */
+function buttonLabelMatches(source, label) {
+  const wanted = textOf(label);
+  if (!wanted) return false;
+  for (const match of source.matchAll(
+    /<button\b([^>]*)>([\s\S]*?)<\/button>/gi,
+  )) {
+    const attributes = match[1];
+    const aria = /\baria-label\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(
+      attributes,
+    );
+    const accessible = textOf(aria?.[1] ?? aria?.[2] ?? aria?.[3] ?? "");
+    if (accessible === wanted || textOf(match[2]) === wanted) return true;
+  }
+  return false;
+}
+
+/** Minimal DOM matcher over the rendered HTML: id, class, label, attribute or tag. */
 export function matchesSelector(html, selector) {
   const path = selector?.path;
   if (typeof path !== "string" || path === "") return false;
@@ -33,6 +69,9 @@ export function matchesSelector(html, selector) {
     return new RegExp(
       `class=["'][^"']*\\b${escapePattern(path.slice(1))}\\b`,
     ).test(source);
+  }
+  if (path.startsWith("button:")) {
+    return buttonLabelMatches(source, path.slice("button:".length));
   }
   // `tag[attr="value"]` is what the DOM denominator emits for links, inputs and
   // forms; without the tag form those checks failed on a node that is present.

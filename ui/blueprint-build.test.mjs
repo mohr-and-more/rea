@@ -101,6 +101,18 @@ test("buildBlueprint writes a version 2 package with a manifest", async () => {
     manifest.produced_at,
     /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/,
   );
+  for (const claim of blueprint.claims) {
+    for (const ref of claim.evidence ?? []) {
+      const file = manifest.files.find((entry) => entry.path === ref.path);
+      assert.ok(file, `${claim.id} cites the packaged ${ref.path}`);
+      assert.equal(
+        ref.sha256,
+        file.sha256,
+        `${claim.id} must record the packaged digest of ${ref.path}`,
+      );
+    }
+  }
+
   const paths = manifest.files.map((file) => file.path);
   for (const expected of [
     "BLUEPRINT.md",
@@ -112,6 +124,24 @@ test("buildBlueprint writes a version 2 package with a manifest", async () => {
   }
   assert.equal(paths.includes("MANIFEST.json"), false);
   await readFile(join(result.dir, "schemas/claims.schema.json"), "utf8");
+
+  const prompt = await readFile(join(result.dir, "AGENT-PROMPT.md"), "utf8");
+  assert.match(
+    prompt,
+    new RegExp(`${blueprint.evidence.length} Belegdatei`),
+  );
+  assert.match(prompt, /blueprint-verify\.mjs/);
+  assert.doesNotMatch(prompt, /Dateien, davon/);
+
+  const plan = blueprint.completeness.checks.find(
+    (check) => check.id === "plan",
+  );
+  assert.equal(plan.ok, true, plan.detail);
+  assert.equal(plan.limit, undefined);
+  assert.equal(
+    plan.evidence.some((entry) => entry.path === "BLUEPRINT.md"),
+    true,
+  );
 });
 
 test("two runs over the same capture produce identical documents", async () => {

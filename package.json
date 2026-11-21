@@ -365,6 +365,7 @@
     "lint:typed": "node scripts/ci/static-check-report.mjs typed-lint",
     "knip:production": "node scripts/ci/production-reachability-report.mjs",
     "blueprint:build": "node scripts/blueprint-build.mjs",
+    "blueprint:check": "node scripts/blueprint-build.mjs --check",
     "blueprint:fidelity": "node scripts/blueprint-fidelity.mjs",
     "blueprint:verify": "node scripts/blueprint-verify.mjs"
   },

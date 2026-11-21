@@ -19,6 +19,13 @@ function compareStrings(left, right) {
   return 0;
 }
 
+/** Stable selector for a recorded button; unnamed buttons fall back to the tag. */
+function buttonSelector(button) {
+  if (button.id) return `#${button.id}`;
+  const label = button.label || button.text || "";
+  return label ? `button:${label}` : "button";
+}
+
 function asArray(value) {
   return Array.isArray(value) ? value : [];
 }
@@ -46,9 +53,7 @@ function surfaceSelectors(facts) {
     if (Number.isInteger(heading.level)) selectors.push(`h${heading.level}`);
   }
   for (const button of asArray(surface.buttons)) {
-    selectors.push(
-      button.id ? `#${button.id}` : `button:${button.label || ""}`,
-    );
+    selectors.push(buttonSelector(button));
   }
   for (const link of asArray(surface.links)) {
     if (link.href) selectors.push(`a[href="${link.href}"]`);
@@ -142,9 +147,7 @@ function formCheck(criterion, facts) {
     ...asArray(surface.forms).map(
       (form) => `form[action="${form.action || ""}"]`,
     ),
-    ...asArray(surface.buttons).map((button) =>
-      button.id ? `#${button.id}` : `button:${button.label || ""}`,
-    ),
+    ...asArray(surface.buttons).map(buttonSelector),
   ]).sort(compareStrings);
   if (selectors.length === 0) return null;
   return {

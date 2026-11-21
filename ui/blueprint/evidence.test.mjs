@@ -38,6 +38,28 @@ test("whole resolves only a non-empty file", () => {
   assert.equal(empty.ok, false);
 });
 
+test("request resolves the evidence envelope's normalized capture", () => {
+  const envelope = json({
+    normalized_result: {
+      steps: [{ after_url: "https://shop.test/" }],
+      events: {
+        items: [
+          { kind: "request", url: { url: "https://shop.test/" }, method: "GET" },
+          { kind: "response", url: { url: "https://shop.test/" }, status: 200 },
+        ],
+      },
+    },
+  });
+  assert.deepEqual(
+    resolveSelector(envelope, { type: "request", index: 0 }),
+    { ok: true },
+  );
+  assert.equal(
+    resolveSelector(envelope, { type: "request", index: 1 }).ok,
+    false,
+  );
+});
+
 test("request indexes the recorded requests", () => {
   assert.deepEqual(resolveSelector(capture, { type: "request", index: 1 }), {
     ok: true,
@@ -74,6 +96,27 @@ test("dom uses the acceptance matcher and does not match loosely", () => {
   );
   assert.equal(
     resolveSelector(html, { type: "dom", path: 'a[href="/orders-old"]' }).ok,
+    false,
+  );
+});
+
+test("dom matches a button by accessible label or visible text", () => {
+  const buttons =
+    '<button type="button" aria-label="Farbschema: Dunkel. Wechseln."><svg aria-hidden="true"></svg></button>' +
+    '<button type="button"><svg aria-hidden="true"></svg>Menü</button>';
+  assert.equal(
+    resolveSelector(buttons, {
+      type: "dom",
+      path: "button:Farbschema: Dunkel. Wechseln.",
+    }).ok,
+    true,
+  );
+  assert.equal(
+    resolveSelector(buttons, { type: "dom", path: "button:Menü" }).ok,
+    true,
+  );
+  assert.equal(
+    resolveSelector(buttons, { type: "dom", path: "button:Hilfe" }).ok,
     false,
   );
 });

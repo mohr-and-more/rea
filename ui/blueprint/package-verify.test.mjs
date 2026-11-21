@@ -87,7 +87,13 @@ async function withDomSelector(selector) {
     ...structuredClone(template),
     id: "web.dom.selector-check",
     subject: "/facts/behavior/dom/selector-check",
-    evidence: [{ path: "surface/dom.html", selector }],
+    evidence: [
+      {
+        path: "surface/dom.html",
+        sha256: sha256(await readFile(join(root, "surface/dom.html"))),
+        selector,
+      },
+    ],
   });
   await writeFile(
     blueprintPath,
@@ -346,6 +352,7 @@ test("a package verifies outside the repository", async () => {
   assert.equal(report.references.unresolved.length, 0);
   assert.equal(report.references.resolved > 0, true);
   assert.equal(report.claims.hashed > 0, true);
+  assert.equal(report.claims.missing, 0);
   assert.equal(report.claims.mismatched, 0);
   for (const part of [
     "BLUEPRINT.md",
@@ -384,6 +391,29 @@ test("a missing package part is a violation, not a silent gap", async () => {
     true,
     JSON.stringify(report.violations),
   );
+});
+
+test("a claim without an evidence digest is a violation", async () => {
+  const result = await buildPackage();
+  const root = await unpack(result);
+  const blueprintPath = join(root, "blueprint.json");
+  const blueprint = JSON.parse(await readFile(blueprintPath, "utf8"));
+  const claim = blueprint.claims.find((item) => item.evidence?.length);
+  delete claim.evidence[0].sha256;
+  await writeFile(
+    blueprintPath,
+    `${JSON.stringify(blueprint, null, 2)}\n`,
+    "utf8",
+  );
+  await rehashManifest(root);
+  const report = await verifyPackageDir(root);
+  assert.equal(report.ok, false);
+  assert.equal(report.claims.missing, 1);
+  const found = report.violations.filter(
+    (item) => item.code === "claim.evidence.hash_missing",
+  );
+  assert.equal(found.length, 1, JSON.stringify(report.violations));
+  assert.equal(found[0].subject, claim.id);
 });
 
 test("a changed evidence file breaks the claim digest", async () => {

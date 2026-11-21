@@ -18,6 +18,8 @@ import { verifyManifest } from "./manifest.mjs";
 export const VIOLATION_CODES = [
   "claim.evidence.unresolved",
   "claim.evidence.selector_unresolved",
+  "claim.evidence.hash_missing",
+  "claim.evidence.hash_mismatch",
   "claim.observed.without_evidence",
   "claim.derived.without_derivation",
   "claim.derived.forward_reference",
@@ -36,6 +38,7 @@ export const VIOLATION_CODES = [
   "manifest.hash_mismatch",
 ];
 
+const SHA256_HEX = /^[0-9a-f]{64}$/;
 const RUNTIME_CHECK_KINDS = ["http", "dom", "function", "process", "state"];
 const HARNESS_CHECK_KINDS = ["function", "process", "state"];
 
@@ -94,7 +97,27 @@ function reachesItself(start, byId) {
   return false;
 }
 
-function checkEvidence(claim, files, violations, readFile) {
+function evidenceDigestMap(ctx) {
+  const digests = new Map();
+  for (const entry of asArray(ctx?.manifest?.files)) {
+    if (entry?.path && typeof entry.sha256 === "string") {
+      digests.set(entry.path, entry.sha256);
+    }
+  }
+  const provided = ctx?.digests;
+  if (provided instanceof Map) {
+    for (const [path, digest] of provided) {
+      if (!digests.has(path)) digests.set(path, digest);
+    }
+  } else if (provided && typeof provided === "object") {
+    for (const [path, digest] of Object.entries(provided)) {
+      if (!digests.has(path)) digests.set(path, digest);
+    }
+  }
+  return digests;
+}
+
+function checkEvidence(claim, files, violations, readFile, digests) {
   const evidence = asArray(claim.evidence);
   if (claim.kind === "observed" && evidence.length === 0) {
     violations.push(
@@ -115,6 +138,29 @@ function checkEvidence(claim, files, violations, readFile) {
         ),
       );
       continue;
+    }
+    // A claim must name the bytes it rests on, even when the same file backs
+    // many claims. A copied digest cannot drift: when a manifest is present the
+    // gate compares the recorded hash with the packaged bytes.
+    if (typeof ref.sha256 !== "string" || !SHA256_HEX.test(ref.sha256)) {
+      violations.push(
+        violation(
+          "claim.evidence.hash_missing",
+          claim.id,
+          `evidence ${ref.path} records no sha256`,
+        ),
+      );
+    } else {
+      const expected = digests.get(ref.path);
+      if (expected && expected !== ref.sha256) {
+        violations.push(
+          violation(
+            "claim.evidence.hash_mismatch",
+            claim.id,
+            `evidence ${ref.path} has ${expected}, the claim records ${ref.sha256}`,
+          ),
+        );
+      }
     }
     // A packaged path is not a proof of the claim: the selector has to resolve
     // inside those bytes, otherwise the package cites a node it does not carry.
@@ -254,9 +300,10 @@ function checkClaims({
     asArray(acceptance?.checks).map((check) => [check.id, check]),
   );
   const entries = new Set(asArray(ledger?.entries).map((entry) => entry.id));
+  const digests = evidenceDigestMap(ctx);
   const runCeiling = blueprint?.ceiling?.ceiling;
   for (const claim of claims) {
-    checkEvidence(claim, files, violations, ctx?.readFile);
+    checkEvidence(claim, files, violations, ctx?.readFile, digests);
     checkDerivation(claim, byId, violations);
     checkAssumption(claim, violations);
     checkCeiling(claim, runCeiling, violations);

@@ -68,6 +68,29 @@ function blueprintFrom(analysis, digest, claims) {
 }
 
 /**
+ * Every claim that cites packaged evidence names the digest of those bytes.
+ *
+ * The analysis already carries the digest per evidence file; repeating it on
+ * every observation would let the two drift. Filling it here keeps each claim
+ * self-contained without turning a derived claim into a direct observation.
+ */
+function attachEvidenceDigests(claims, evidence) {
+  const digests = new Map();
+  for (const entry of Array.isArray(evidence) ? evidence : []) {
+    if (entry?.path && /^[0-9a-f]{64}$/.test(entry.sha256 ?? "")) {
+      digests.set(entry.path, entry.sha256);
+    }
+  }
+  for (const claim of claims) {
+    for (const ref of Array.isArray(claim.evidence) ? claim.evidence : []) {
+      if (ref.sha256) continue;
+      const digest = digests.get(ref.path);
+      if (digest) ref.sha256 = digest;
+    }
+  }
+}
+
+/**
  * Compiles an analysis into the package body.
  *
  * Returns `{ blueprint, claims, ledger, acceptance, manifest, markdown, prompt,
@@ -94,6 +117,7 @@ export function compile(analysis) {
   });
   const claims = sortClaims(emitted.claims);
   assertUniqueClaimIds(claims);
+  attachEvidenceDigests(claims, analysis.evidence);
 
   const blueprint = blueprintFrom(analysis, digest, claims);
   // A declared criterion stays an acceptance criterion only when it got a check;

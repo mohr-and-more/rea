@@ -111,7 +111,8 @@ that replays the page.
 
 `kind` and its companion field:
 
-- `observed` — a probe recorded it. Requires ≥ 1 resolving `evidence` entry.
+- `observed` — a probe recorded it. Requires ≥ 1 resolving `evidence` entry whose
+  `path` and `sha256` name the packaged bytes.
 - `derived` — reconstructed by a named rule from other claims or evidence.
   Requires `derivation: { rule, inputs: [claim-id | evidence-ref] }`; every input
   must already exist and at least one must be `observed` or `derived`.
@@ -127,7 +128,10 @@ that replays the page.
 Selectors extend the existing resolver (`resolveEvidenceRef`) with
 `{ type: "whole" }`, `{ type: "pointer", pointer }`,
 `{ type: "lines", from, to }`, `{ type: "dom", path }`,
-`{ type: "request", index }` and `{ type: "byte-range", from, to }`. The legacy
+`{ type: "request", index }` and `{ type: "byte-range", from, to }`. A DOM path
+for a button without an id is `button:<accessible name>`; the matcher accepts
+the accessible name from `aria-label` or the button's visible text, so icon-only
+buttons resolve without inventing an id. The legacy
 shorthand (`pointer`, `contains`, `line`, `offset`) stays valid so existing
 evidence and `blueprint-evidence.test.mjs` keep working. `whole` names the file
 itself and is the most common selector in a real package; an unknown `type` is
@@ -251,7 +255,9 @@ export function gate(
 
 Violation codes: `claim.evidence.unresolved`,
 `claim.evidence.selector_unresolved` (the path is packaged but its selector
-resolves nowhere), `claim.observed.without_evidence`, `claim.derived.without_derivation`,
+resolves nowhere), `claim.evidence.hash_missing` (the reference names no
+SHA-256), `claim.evidence.hash_mismatch` (the recorded digest differs from the
+packaged bytes), `claim.observed.without_evidence`, `claim.derived.without_derivation`,
 `claim.derived.forward_reference`, `claim.assumed.without_resolution`,
 `claim.ceiling.exceeds_run`, `claim.falsifier.missing`,
 `claim.falsifier.not_executable`, `ledger.denominator.mismatch`,
@@ -308,7 +314,9 @@ inside the unpacked download therefore runs the same check with `node` alone —
 repository module, no installed package, no network. Each defect keeps one code: a
 missing evidence file is `claim.evidence.unresolved` (from the gate), while
 `claim.evidence.selector_unresolved` is reserved for a selector that fails inside
-bytes the package does contain. The denominator comparison distinguishes a
+bytes the package does contain. A reference without a digest is
+`claim.evidence.hash_missing`; a digest that differs from the packaged file is
+`claim.evidence.hash_mismatch`. The denominator comparison distinguishes a
 removed unit (`ledger.unit.missing`), an added one
 (`ledger.unit.unexpected`) and a reclassified one with the same total
 (`ledger.unit.reclassified`); a manifest that declares neither denominator nor
@@ -320,8 +328,8 @@ that also exceeds the blueprint's run ceiling keeps the gate's
 
 Both documents carry the same declarations and are checked against them, so the
 readable ceiling cannot drift from the declared one. `BLUEPRINT.md` prints
-`**Evidenz-Decke:**`, `**Herabstufungen:**` and `**Behauptungen:** <n> gesamt ·
-<n> observed · <n> derived · <n> assumed`; `AGENT-PROMPT.md` prints the three as
+`**Evidenz-Decke:**`, `**Herabstufungen:**` and `**Behauptungen:** n gesamt ·
+n observed · n derived · n assumed`; `AGENT-PROMPT.md` prints the three as
 plain lines plus a `## Evidenzlage (verbindlich)` block naming all four
 categories. A differing ceiling or downgrade list is `docs.ceiling.mismatch` /
 `docs.downgrade.mismatch`, differing counts are `docs.claim_count.mismatch`, a
@@ -354,11 +362,16 @@ The archive itself is reproducible and committed. `npm run blueprint:build`
 `ui/blueprint/corpus/web-fixture/blueprint/capture.json` at the pinned
 `produced_at` `2026-11-21T00:30:00.000Z`. The build imports only
 `ui/blueprint*` and `node:` modules, so a fresh clone without `node_modules`
-and without network access yields the same bytes; `--check` rebuilds into a
-temporary directory and compares the SHA-256 with the committed archive. Entry
+and without network access yields the same bytes. Identity is a check, not a
+digest pinned in prose: `--check` (`npm run blueprint:check`) rebuilds into a
+temporary directory and compares the SHA-256 with the committed archive, and
+`ui/blueprint/reproducibility.test.mjs` — part of `test:blueprint-evidence` and
+therefore `check:fast` — holds the committed archive to a fresh build and keeps
+the comparison fail-closed: a differing archive is `Abweichung` and a missing one
+is `Fehlt:`, each with exit 1. `--archive <path>` points the same comparison at
+another copy. Entry
 order comes from a code-unit comparison, never from locale collation, so the ICU
-locale of the build host cannot change the archive. The committed artifact is
-`sha256 4fa79580e2e73c5e8e5600c1306174960ce36ca418e4f06103637ecbb5f8f533`.
+locale of the build host cannot change the archive.
 
 The harness never builds the rebuild itself and never executes the original
 target.
@@ -368,7 +381,7 @@ target.
 | ID  | Requirement                                                                                                                |
 | --- | -------------------------------------------------------------------------------------------------------------------------- |
 | R1  | `claims.schema.json`, `ledger.schema.json`, `manifest.schema.json` and `flows.schema.json` validate every produced package |
-| R2  | Every claim has `id`, `statement`, `kind`, `ceiling`, `evidence`, `falsifier`                                              |
+| R2  | Every claim has `id`, `statement`, `kind`, `ceiling`, `evidence`, `falsifier`; every evidence reference names `path` and `sha256` |
 | R3  | `observed` has evidence, `derived` has derivation, `assumed` has resolution + `inferred-only`                              |
 | R4  | The run ceiling follows the class matrix and is recorded with its forcing probe                                            |
 | R5  | The ledger denominator comes from named probes; set equality is enforced                                                   |
@@ -385,8 +398,10 @@ target.
 - A package produced from the web fixture contains ≥ 1 claim of each kind,
   a ledger whose entries equal the denominator, and a gate report with zero
   violations.
-- Removing one evidence file, one `falsifier` and one ledger entry each produces
-  exactly one named violation and `status !== "complete"`.
+- Removing one evidence file, one evidence digest, one `falsifier` and one ledger
+  entry each produces exactly one named violation and `status !== "complete"`.
+- Every claim evidence reference in a produced package carries the SHA-256 of the
+  packaged file it cites, and the gate rejects a missing or wrong digest.
 - `compile` on the same `Analysis` twice is byte-identical, including the ZIP
   when `produced_at` is excluded.
 - `NodeSeaArtifactReader` and its tests are unchanged.

@@ -109,6 +109,23 @@ test("toAnalysis keeps every fact reachable at its original path", () => {
   assert.equal(analysis.produced_at, ctxFixture().producedAt);
 });
 
+test("repeated captured requests produce distinct observed claims", () => {
+  const built = builtFixture();
+  built.behavior.network.requests.push({
+    method: "POST",
+    path: "/api/orders",
+    status: 201,
+  });
+  const analysis = toAnalysis(built, ctxFixture());
+  const ids = analysis.claims.map((claim) => claim.id);
+  assert.equal(new Set(ids).size, ids.length);
+  const requests = analysis.claims.filter((claim) =>
+    claim.id.startsWith("web.request."),
+  );
+  assert.equal(requests.length, 2);
+  assert.notEqual(requests[0].id, requests[1].id);
+});
+
 test("toAnalysis records the run ceiling and the probe that supported it", () => {
   const supported = toAnalysis(builtFixture(), ctxFixture());
   assert.deepEqual(supported.ceiling, {

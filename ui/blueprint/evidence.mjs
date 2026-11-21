@@ -62,12 +62,30 @@ function parseJson(buffer, label) {
   }
 }
 
+/**
+ * The steps and events of a capture, whichever shape carries them.
+ *
+ * The evidence envelope stores the capture under `normalized_result`; older
+ * fixtures and the transcript tests pass it directly. Resolving a selector and
+ * replaying an acceptance check must read the same sections, so both callers
+ * use this one normalizer instead of guessing separately.
+ */
+export function captureSections(capture) {
+  const record =
+    capture && typeof capture === "object" && capture.normalized_result
+      ? capture.normalized_result
+      : capture;
+  return {
+    steps: Array.isArray(record?.steps) ? record.steps : [],
+    items: Array.isArray(record?.events?.items) ? record.events.items : [],
+  };
+}
+
 /** The recorded requests of a capture, in recording order. */
 function recordedRequests(capture) {
-  const items = Array.isArray(capture?.events?.items)
-    ? capture.events.items
-    : [];
-  return items.filter((item) => item?.kind === "request");
+  return captureSections(capture).items.filter(
+    (item) => item?.kind === "request",
+  );
 }
 
 function resolvePointer(buffer, pointer, label) {

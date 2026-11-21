@@ -935,7 +935,7 @@ export function renderMarkdown(compiled) {
       `- **Belegauflösung:** ${completeness.evidence_audit?.resolved || 0} von ${completeness.evidence_audit?.total || 0} Prüfpunkten mit auflösbarem Beleg`,
     );
     add(`- **Lücken und offene Punkte:** ${completeness.gaps?.length || 0}`);
-    add(`- **Punktzahl:** ${completeness.score ?? 0} %`);
+    add(`- **Belegabdeckung:** ${completeness.score ?? 0} %`);
     add("");
     add("### Prüfpunkte");
     add("");
@@ -1206,7 +1206,10 @@ export function renderPrompt(compiled) {
   } = claimDeclaration(compiled, bp);
   const kind = blueprintKind(bp);
   const guide = agentKindGuide(kind, bp.source_included !== false);
-  const counted = `${bp.bundle.files} Dateien, davon ${bp.evidence.length} Beweise`;
+  // `bundle.files` counts the collected bundle, not the archive. Naming it as
+  // the package's file count was false once specs, schemas and the audit copy
+  // were added, so the prompt states only the evidence records it can verify.
+  const counted = `${bp.evidence.length} Belegdatei${bp.evidence.length === 1 ? "" : "en"}`;
   const paths = bp.source_included
     ? guide.paths
     : "`BLUEPRINT.md`, `blueprint.json`, `surface/` und `evidence/`";
@@ -1221,6 +1224,8 @@ export function renderPrompt(compiled) {
     `Du bist ein Coding-Agent und sollst „${bp.target.name}“ anhand einer REA-Blaupause von Anfang bis Ende neu bauen.`,
     "",
     `Lies zuerst \`BLUEPRINT.md\` vollständig und danach \`blueprint.json\` für die maschinenlesbaren Details. Das Paket enthält ${counted} und ${compiled.claims.length} typisierte Behauptungen.`,
+    "Jede Behauptung nennt in `blueprint.json` Pfad, SHA-256 und Selektor ihres Belegs.",
+    "Prüfe das Paket vor dem Bau mit `node audit/scripts/blueprint-verify.mjs .`; die ausführbaren Abnahmeprüfungen stehen in `acceptance.json`.",
     `Arbeite in der Reihenfolge aus Abschnitt 1: ${cliTarget ? "Gerüst, CLI-Einstieg, Funktionen, Datenverträge, Fehlerfälle, Abgleich" : guide.order}.`,
     `Öffne die Dateien unter ${paths}, wenn du eine Aussage prüfen willst.`,
     `Quellcode im Paket: ${bp.source_included ? "ja" : "nein"}.`,
@@ -1241,7 +1246,7 @@ export function renderPrompt(compiled) {
     ].map((rule, index) => `${index + 2}. ${rule}`),
     "",
     "## Vollständigkeitsprüfung und Lücken",
-    `Status: ${bp.completeness?.status || "nicht geprüft"} (${bp.completeness?.score ?? 0} %; ${bp.completeness?.passed ?? 0} von ${bp.completeness?.checks?.length ?? 0} Pflichtprüfungen erfüllt).`,
+    `Status: ${bp.completeness?.status || "nicht geprüft"} (Belegabdeckung ${bp.completeness?.score ?? 0} %; ${bp.completeness?.passed ?? 0} von ${bp.completeness?.checks?.length ?? 0} Pflichtprüfungen erfüllt).`,
     "Jede Lücke ist eine auszuführende Aufgabe, keine Rückfrage. Schließe sie mit einem Test, einer Beobachtung oder einer ausdrücklich dokumentierten Annahme und lege den Beleg im Ergebnis ab.",
     ...(bp.completeness?.gaps?.length
       ? bp.completeness.gaps.map(

@@ -49,6 +49,24 @@ function normalizeRecord(value) {
   return object;
 }
 
+/**
+ * The JSON-pointer prefix at which `normalizeRecord` finds the record.
+ *
+ * Evidence claims must cite the packaged file, not the shape the builder happens
+ * to read: the same capture arrives directly or wrapped in an evidence envelope.
+ * `""` means the file itself is the record.
+ */
+function normalizedRecordPointer(value) {
+  const object = asObject(value);
+  if (!object) return "";
+  if (object.normalized_result) return "/normalized_result";
+  if (Array.isArray(object.records) && object.records[0]?.normalized_result) {
+    return "/records/0/normalized_result";
+  }
+  if (object.summary?.normalized_result) return "/summary/normalized_result";
+  return "";
+}
+
 function parseJson(text) {
   try {
     return JSON.parse(String(text || "").trim());
@@ -1840,7 +1858,11 @@ function checkEvidenceRefs(id, bp, ctx, sourceFiles) {
   const ref = evidenceRef;
   if (id === "auftrag") return [ref("BLUEPRINT.md", { contains: "**Ziel:**" })];
   if (id === "plan")
-    return [ref("BLUEPRINT.md", { contains: "## 7. Rekonstruktionsplan" })];
+    return [
+      ref("BLUEPRINT.md", {
+        contains: "### Reihenfolge des Aufbaus (verbindlich)",
+      }),
+    ];
   if (id === "abnahme")
     return [ref("BLUEPRINT.md", { contains: "## 8. Abnahmekriterien" })];
   if (id === "agent")
@@ -2128,7 +2150,11 @@ function evaluateCompleteness(bp, promptDraft, ctx, virtualFiles = {}) {
     (name) =>
       name.startsWith("source/") || name.startsWith("internals/pseudocode/"),
   );
-  const shipped = new Set(bundleNames);
+  // The rendered documents are package parts too, but they are not bundle
+  // entries when the completeness probe runs. Treating them as unshipped made
+  // every check that proves the Bauauftrag report its own document as
+  // "not producible in this run", even though that document is in the archive.
+  const shipped = new Set([...bundleNames, ...Object.keys(virtualFiles)]);
   const add = (...args) => {
     const check = completenessCheck(...args);
     const refs = checkEvidenceRefs(check.id, bp, ctx, sourceFiles);
@@ -2671,6 +2697,7 @@ async function buildWeb(ctx) {
     );
   }
   const capture = normalizeRecord(capturePayload) || {};
+  const captureBase = normalizedRecordPointer(capturePayload);
   await addJson(
     ctx,
     "Web-Aufnahme (vollständige Evidenz)",
@@ -2679,6 +2706,7 @@ async function buildWeb(ctx) {
   );
 
   let analysis = null;
+  let analysisBase = "";
   if (analysisPath && existsSync(analysisPath)) {
     const stored = await addJson(
       ctx,
@@ -2687,6 +2715,7 @@ async function buildWeb(ctx) {
       "web-analysis.json",
     );
     analysis = stored ? normalizeRecord(stored.payload) : null;
+    analysisBase = stored ? normalizedRecordPointer(stored.payload) : "";
   }
 
   const events = Array.isArray(capture.events?.items)
@@ -2934,11 +2963,12 @@ async function buildWeb(ctx) {
     .filter(Boolean)
     .slice(0, 80);
   const steps = (Array.isArray(capture.steps) ? capture.steps : []).map(
-    (step) => ({
+    (step, index) => ({
       action: step.action || "?",
       status: step.status || null,
       before_url: step.before_url?.url || step.before_url || null,
       after_url: step.after_url?.url || step.after_url || null,
+      after_url_pointer: `${captureBase}/steps/${index}/after_url`,
       elapsed_ms: step.elapsed_ms ?? null,
     }),
   );
@@ -2984,17 +3014,25 @@ async function buildWeb(ctx) {
       }))
       .filter((item) => item.name)
       .slice(0, 200);
-  const routes = (analysis?.route_inventory?.routes || []).map((route) => ({
-    path: route.path || route.pattern || route.route || route.value || null,
-    kind: route.kind || route.classification || null,
-    source: route.source || route.source_id || null,
-  }));
+  const routes = (analysis?.route_inventory?.routes || []).map(
+    (route, index) => ({
+      path: route.path || route.pattern || route.route || route.value || null,
+      kind: route.kind || route.classification || null,
+      source: route.source || route.source_id || null,
+      pointer: `${analysisBase}/route_inventory/routes/${index}`,
+    }),
+  );
   const statistics = analysis?.statistics || null;
 
   const surface = {
     title: html?.title || input.url || ctx.target,
     url: input.url || ctx.target,
     final_url: steps.at(-1)?.after_url || input.url || ctx.target,
+    url_pointer: capturePayload?.parameters?.start_url
+      ? "/parameters/start_url"
+      : `${captureBase}/url`,
+    final_url_pointer:
+      steps.at(-1)?.after_url_pointer || `${captureBase}/final_url`,
     lang: html?.lang || null,
     description: html?.description || null,
     headings: html?.headings || [],
@@ -3425,7 +3463,7 @@ export function coverageStatus(result) {
  * `status` and `gaps` come from the violations; the probe rows stay as
  * informational checks so a reader still sees what was looked at.
  */
-function projectCompleteness(probe, result, files = null) {
+function projectCompleteness(probe, result, files = null, ledger = null) {
   const status =
     result.ok && result.coverage === 1
       ? "complete"
@@ -3445,19 +3483,40 @@ function projectCompleteness(probe, result, files = null) {
         : entry,
     ),
   }));
+  // The gate can accept a package that still has uncovered denominators. Those
+  // ledger gaps are the real open points; without them the document says
+  // "teilweise" while listing zero gaps.
+  const gaps = new Map();
+  for (const violation of result.violations ?? []) {
+    gaps.set(`${violation.code}:${violation.subject}`, {
+      id: violation.code,
+      label: violation.subject,
+      why: violation.detail,
+      action:
+        "Beleg oder ausführbare Abnahmeprüfung ergänzen und die Blaupause neu erzeugen.",
+      source: "gate",
+    });
+  }
+  for (const entry of ledger?.entries ?? []) {
+    if (entry.status !== "gap" || !entry.gap) continue;
+    const id = entry.gap.id || entry.id;
+    if (!id || gaps.has(id)) continue;
+    gaps.set(id, {
+      id,
+      label: entry.subject || id,
+      why: entry.gap.why,
+      action: entry.gap.action,
+      source: entry.class || "ledger",
+      blocking: entry.gap.blocking === true,
+    });
+  }
   return {
     ...probe,
     checks,
     status,
     score: Math.round((result.coverage ?? 0) * 100),
     passed: (probe.checks ?? []).filter((check) => check.ok).length,
-    gaps: result.violations.map((violation) => ({
-      id: violation.code,
-      label: violation.subject,
-      why: violation.detail,
-      action:
-        "Beleg oder ausführbare Abnahmeprüfung ergänzen und die Blaupause neu erzeugen.",
-    })),
+    gaps: [...gaps.values()],
   };
 }
 
@@ -3509,8 +3568,11 @@ export async function buildBlueprint(config) {
   analysis.target = target;
   analysis.omitted = [...(ctx.bundle.omitted ?? [])];
   analysis.evidence_limits = [...(ctx.evidenceLimits ?? [])];
+  // The bundle is what the analysis collected. Generated documents, schemas,
+  // specs and the audit copy are package parts, not bundle entries; counting
+  // them here made the package advertise a file count the archive did not have.
   analysis.bundle = {
-    files: ctx.bundle.entries.length + 8,
+    files: ctx.bundle.entries.length,
     bytes_raw: ctx.bundle.rawBytes,
     bytes_compressed: ctx.bundle.compressedBytes,
   };
@@ -3543,6 +3605,13 @@ export async function buildBlueprint(config) {
       "README.txt",
     ],
     omitted: [...(ctx.bundle.omitted ?? [])],
+    // The first pass has no manifest yet; the evidence records already carry
+    // the digests the second pass will read from the packaged manifest.
+    digests: new Map(
+      ctx.evidence
+        .filter((entry) => entry.path && entry.sha256)
+        .map((entry) => [entry.path, entry.sha256]),
+    ),
     // The rendered documents are not bundle entries yet. Both passes must still
     // resolve the same evidence, otherwise a selector that only one pass can read
     // would surface as "the gate did not converge" instead of the violation.
@@ -3566,12 +3635,15 @@ export async function buildBlueprint(config) {
     firstGate,
     new Set([
       ...ctx.bundle.entries.map((entry) => entry.name),
+      "BLUEPRINT.md",
+      "AGENT-PROMPT.md",
       "MANIFEST.json",
     ]),
+    ledger,
   );
   bp.coverage.status = coverageStatus(firstGate);
   bp.coverage.ratio = ledger.closure.ratio;
-  bp.coverage.open_points = firstGate.violations.length;
+  bp.coverage.open_points = ledger.closure.gap;
 
   progress(
     ctx,

@@ -24,7 +24,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["path"],
+        "required": ["path", "sha256"],
         "properties": {
           "path": {
             "type": "string",

@@ -116,7 +116,10 @@ test("the claim schema requires every field of R2 and closes the record", () => 
     variants(CEILINGS),
   );
   assert.equal(schema.additionalProperties, false);
-  assert.deepEqual(schema.properties.evidence.items.required, ["path"]);
+  assert.deepEqual(schema.properties.evidence.items.required, [
+    "path",
+    "sha256",
+  ]);
   assert.deepEqual(schema.properties.derivation.required, ["rule", "inputs"]);
   assert.deepEqual(schema.properties.assumption.required, [
     "statement",
@@ -202,6 +205,11 @@ test("a claim from makeClaim validates and closed records reject extras", () => 
   assert.equal(validate(claim), true, JSON.stringify(validate.errors));
   assert.equal(validate({ ...claim, surprise: true }), false);
   assert.equal(validate({ ...claim, kind: "guess" }), false);
+  assert.equal(
+    validate({ ...claim, evidence: [{ path: "evidence/network.json" }] }),
+    false,
+    "an evidence reference without a sha256 is not a complete claim",
+  );
 });
 
 test("a manifest records the ceiling downgrade and refuses a loose value", () => {

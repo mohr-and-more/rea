@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { test } from "vitest";
 import { makeClaim } from "./claims.mjs";
 import { BlueprintGateError, VIOLATION_CODES, gate } from "./gate.mjs";
@@ -9,6 +10,8 @@ const CAPTURE = JSON.stringify({
     items: [{ kind: "request", method: "GET", url: "/api/orders" }],
   },
 });
+const sha256 = (value) => createHash("sha256").update(value).digest("hex");
+
 const DOCS = {
   "BLUEPRINT.md": "# x",
   "blueprint.json": "{}",
@@ -27,7 +30,7 @@ const observedClaim = () =>
     evidence: [
       {
         path: "evidence/web-capture.json",
-        sha256: "a".repeat(64),
+        sha256: sha256(CAPTURE),
         selector: { type: "request", index: 0 },
       },
     ],
@@ -116,7 +119,7 @@ function base() {
         role: "network",
         path: "evidence/web-capture.json",
         bytes: 12,
-        sha256: "a".repeat(64),
+        sha256: sha256(CAPTURE),
       },
     ],
   };
@@ -254,6 +257,41 @@ const ROWS = [
     },
   },
   {
+    code: "claim.evidence.hash_missing",
+    mutate: (pkg) =>
+      addClaim(
+        pkg,
+        rawClaim({
+          id: "web.request.nohash",
+          evidence: [
+            {
+              path: "evidence/web-capture.json",
+              selector: { type: "request", index: 0 },
+            },
+          ],
+          falsifier: "acceptance.http.orders.list",
+        }),
+      ),
+  },
+  {
+    code: "claim.evidence.hash_mismatch",
+    mutate: (pkg) =>
+      addClaim(
+        pkg,
+        rawClaim({
+          id: "web.request.badhash",
+          evidence: [
+            {
+              path: "evidence/web-capture.json",
+              sha256: "b".repeat(64),
+              selector: { type: "request", index: 0 },
+            },
+          ],
+          falsifier: "acceptance.http.orders.list",
+        }),
+      ),
+  },
+  {
     code: "ledger.denominator.mismatch",
     mutate: (pkg) => {
       pkg.ledger.denominators[0].items = 2;
@@ -357,7 +395,7 @@ test("a closed package passes the gate", () => {
 });
 
 test("every violation code is declared", () => {
-  assert.equal(VIOLATION_CODES.length, 18);
+  assert.equal(VIOLATION_CODES.length, 20);
   for (const row of ROWS) {
     assert.equal(VIOLATION_CODES.includes(row.code), true, row.code);
   }
@@ -408,7 +446,13 @@ function withDomClaim(pkg, selector) {
     rawClaim({
       id: "web.dom.buy",
       subject: "/facts/behavior/dom/0",
-      evidence: [{ path: "surface/dom.html", selector }],
+      evidence: [
+        {
+          path: "surface/dom.html",
+          sha256: sha256(DOM),
+          selector,
+        },
+      ],
     }),
   );
 }

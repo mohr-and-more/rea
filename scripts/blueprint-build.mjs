@@ -10,6 +10,7 @@
  *
  *   node scripts/blueprint-build.mjs            # writes dist/blueprint-1.0.0-corpus.zip
  *   node scripts/blueprint-build.mjs --check    # rebuilds and compares the committed archive
+ *   node scripts/blueprint-build.mjs --check --archive FILE  # compares another copy
  *   node scripts/blueprint-build.mjs --out DIR  # writes the archive somewhere else
  */
 
@@ -59,7 +60,7 @@ try {
   const digest = sha256(built);
 
   if (flag("--check")) {
-    const committedPath = join(ROOT, "dist", ARCHIVE_NAME);
+    const committedPath = option("--archive", join(ROOT, "dist", ARCHIVE_NAME));
     let committed;
     try {
       committed = await readFile(committedPath);

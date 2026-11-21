@@ -305,6 +305,7 @@ export async function verifyPackageDir(root) {
       claims: {
         total: 0,
         hashed: 0,
+        missing: 0,
         mismatched: 0,
         selectors: { checked: 0, unresolved: 0 },
       },
@@ -378,6 +379,7 @@ export async function verifyPackageDir(root) {
 
   const claims = Array.isArray(blueprint?.claims) ? blueprint.claims : [];
   let hashed = 0;
+  let missing = 0;
   let mismatched = 0;
   const selectors = { checked: 0, unresolved: 0 };
   for (const claim of claims) {
@@ -385,21 +387,6 @@ export async function verifyPackageDir(root) {
       const target = normaliseReference(ref?.path);
       const path = target?.path;
       const present = Boolean(path && fileSet.has(path));
-      if (typeof ref?.sha256 === "string" && ref.sha256 !== "") {
-        hashed += 1;
-        const actual = present ? digest(read(path)) : null;
-        if (actual !== ref.sha256) {
-          mismatched += 1;
-          add(
-            "claim.evidence.hash_mismatch",
-            claim.id,
-            `evidence ${ref.path} has ${actual ?? "no bytes"}, the claim records ${ref.sha256}`,
-          );
-        }
-      }
-      // The digest proves the bytes; the selector proves the claim points at
-      // something inside them. A package that hashes correctly can still cite a
-      // node, request or pointer it does not contain.
       selectors.checked += 1;
       if (!target || target.directory || !present) {
         // A missing file is `claim.evidence.unresolved`, which the gate reports:
@@ -407,6 +394,28 @@ export async function verifyPackageDir(root) {
         selectors.unresolved += 1;
         continue;
       }
+      if (typeof ref?.sha256 !== "string" || ref.sha256 === "") {
+        missing += 1;
+        add(
+          "claim.evidence.hash_missing",
+          claim.id,
+          `evidence ${ref.path} records no sha256`,
+        );
+        continue;
+      }
+      hashed += 1;
+      const actual = digest(read(path));
+      if (actual !== ref.sha256) {
+        mismatched += 1;
+        add(
+          "claim.evidence.hash_mismatch",
+          claim.id,
+          `evidence ${ref.path} has ${actual}, the claim records ${ref.sha256}`,
+        );
+      }
+      // The digest proves the bytes; the selector proves the claim points at
+      // something inside them. A package that hashes correctly can still cite a
+      // node, request or pointer it does not contain.
       const resolved = resolveEvidence(ref, read);
       if (!resolved.ok) {
         selectors.unresolved += 1;
@@ -536,11 +545,17 @@ export async function verifyPackageDir(root) {
       renderMarkdown: () =>
         renderMarkdown({ blueprint, claims: blueprint.claims ?? [] }),
     });
-    // Selector findings were already collected above from the same bytes; the
-    // gate would repeat them. Merge only its other verdicts so each defect has
-    // exactly one report.
+    // Selector and digest findings were already collected above from the same
+    // bytes; the gate would repeat them. Merge only its other verdicts so each
+    // defect has exactly one report.
     for (const item of gateResult.violations) {
-      if (item.code === "claim.evidence.selector_unresolved") continue;
+      if (
+        item.code === "claim.evidence.selector_unresolved" ||
+        item.code === "claim.evidence.hash_missing" ||
+        item.code === "claim.evidence.hash_mismatch"
+      ) {
+        continue;
+      }
       violations.push(item);
     }
   }
@@ -554,7 +569,7 @@ export async function verifyPackageDir(root) {
       resolved: references.length - unresolved.length,
       unresolved,
     },
-    claims: { total: claims.length, hashed, mismatched, selectors },
+    claims: { total: claims.length, hashed, missing, mismatched, selectors },
     gate: gateResult
       ? {
           ok: gateResult.ok,
