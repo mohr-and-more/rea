@@ -92,41 +92,57 @@ fixture, and an explicit redaction story. It is not part of v1.
 ## Decision
 
 1. **Two session sources, one default.** The supported handoff is a visible,
-   isolated login window that captures in the same browser context. A local
-   Playwright storage-state file is the second source, limited to exact-origin,
-   non-SSO apps that do not need sessionStorage, IndexedDB, CacheStorage or
-   service workers. The normal browser profile, arbitrary CDP attachment, raw
-   `Cookie` header paste and a persistent REA profile are not session sources.
+   isolated login window owned by Studio. Studio launches the browser, holds a
+   local CDP endpoint and target, and the capture stage attaches to that same
+   browser; it does not launch a replacement or attach to an arbitrary endpoint.
+   The endpoint is local-only and capability-gated where web content could reach
+   it.
+   A local Playwright storage-state file is the second source, limited to
+   exact-origin, non-SSO apps that do not need sessionStorage, IndexedDB,
+   CacheStorage or service workers. The normal browser profile, arbitrary CDP
+   attachment, raw `Cookie` header paste and a persistent REA profile are not
+   session sources.
 2. **One run, no persistence.** Session material exists only for the run. The
    browser uses an owned temporary profile with owner-only permissions; that
-   profile is the only on-disk copy REA creates. The user-supplied storage-state
+   profile is the only permitted on-disk copy. The user-supplied storage-state
    file, when present, remains the user's read-only input and is never copied.
    The profile, child processes, secret channel and session handle are destroyed
    after success, failure or cancellation. No session value is written to the
-   scenario file, `.env`, logs, evidence or the package.
+   scenario file, `.env`, logs, evidence, the package or any other file outside
+   that profile.
 3. **Exact origin authority.** The handoff names a `target_origin` that must
-   equal the scenario start URL's origin. Allowed origins are an explicit,
-   bounded list of exact `scheme://host:port` values with no wildcards.
-   Credentials are installed only for admitted values; every other cookie or
-   origin in a storage-state file is dropped and counted, never installed. For
-   headed login, the allowlist covers the target and identity-provider origins
-   used to sign in; capture remains on the target origin.
+   equal the scenario start URL's origin. Allowed origins are a canonical,
+   explicit, bounded list of exact `scheme://host:port` values with no wildcards.
+   Every top-level page, popup and redirect hop is checked; non-loopback origins
+   require HTTPS. Credentials are installed only for admitted values; every
+   other cookie or origin in a storage-state file is dropped and counted, never
+   installed. For headed login, the allowlist covers the target and
+   identity-provider origins used to sign in; capture and evidence remain on the
+   target origin.
 4. **The scenario file carries references, not secrets.** Converted cookie and
-   localStorage values become secret references. The existing env-only resolver
-   may be used only with a per-run child environment, never by mutating the
-   Studio process environment; a future in-memory resolver is acceptable if it
-   keeps the same no-durable-write, no-log contract.
-5. **Authentication is verified before capture.** The final URL must be the
-   target origin, not a login or OAuth path, and the page must not
-   be a login wall. The existing cross-origin-only auth-wall detection is
-   extended to same-origin login pages and explicit HTTP authentication
-   failures. An unverifiable session fails closed rather than capturing the
-   login screen.
+   Web Storage values undergo explicit admission and become secret references.
+   Outside the disposable browser profile, admission values are held only in
+   memory and passed to the capture stage over a single-use inherited channel (or
+   an equivalent in-process resolver); the profile is the only permitted on-disk
+   copy. They must not enter an environment variable, argv, another temporary or
+   project file, log, status, evidence, package or `.env`; the existing env-only
+   resolver is not the admission channel. The channel is destroyed after one run
+   and never logged.
+5. **Authentication is verified before capture.** After the one-time headed
+   confirmation, or after file seeding, a read-only preflight checks the final
+   origin and redirect chain. The final URL must be on the target origin, not a
+   login or OAuth path, and the page must not be a login wall. The existing
+   cross-origin-only auth-wall detection is extended to same-origin login pages
+   and explicit HTTP authentication failures. An unverifiable session fails
+   closed rather than capturing the login screen.
 6. **The package is session-free.** It may record the source kind, target
-   origin, verification result and limitations. It never records cookies,
-   storage values, storage fingerprints that reveal raw values, account
-   identity, or a session handle. Acceptance checks that need the session are
-   `requires: session`, are skipped, and cannot make the package `complete`.
+   origin, verification result, aggregate storage counts and limitations. It
+   never records cookies, storage values, cookie/storage names, domains, paths or
+   keys, storage fingerprints that reveal raw values, account identity,
+   identity-provider origins or URLs, OAuth/SAML material, the login allowlist or
+   a session handle. Evidence is target-origin-only and body/source text is
+   withheld. Acceptance checks that need the session are `requires: session`, are
+   skipped, and cannot make the package `complete`.
 7. **Authenticated acceptance uses a fixture or test account.** A production
    session is not a reproducible acceptance dependency. Rebuild and acceptance
    guidance uses a local test fixture or a dedicated test account supplied
@@ -141,11 +157,13 @@ fixture, and an explicit redaction story. It is not part of v1.
   unattended runs cannot use it. Storage-state import remains available only
   where its narrower state model is sufficient.
 - Authenticated packages will often be `partial`: the screenshot is withheld,
-  and acceptance checks that require a session are skipped. That is the intended
-  proof ceiling, not a bug to hide.
-- The Studio needs a new session orchestrator and UI flow. The capture engine
-  needs strict origin validation for storage, a same-origin auth-wall check, and
-  a secret handoff that does not write values into the scenario file.
+  storage evidence is counts-only, and acceptance checks that require a session
+  are skipped. That is the intended proof ceiling, not a bug to hide.
+- The Studio needs a new session orchestrator, a confirmation endpoint, CSRF
+  and origin protection, and a UI flow. The capture engine needs strict origin
+  validation for storage, a same-origin auth-wall check, and a capture-connect
+  path that attaches to the Studio-owned browser without launching or closing
+  it. Admission must use the one-run channel rather than the env-only resolver.
 - Apps that rely on SSO, sessionStorage, IndexedDB, CacheStorage or service
   workers are explicitly headed-only. A storage-state import cannot be
   presented as equivalent.

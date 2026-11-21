@@ -4,18 +4,24 @@
 - [ ] Accept the ADR.
 - [x] Link the feature from the specification index.
 - [ ] Add exact-origin validation for storage cookies and storage origins in the scenario contract.
-- [ ] Add the Studio `SessionHandoff` contract and validation limits.
-- [ ] Implement the one-run secret handoff with references only in `scenario.json`.
-- [ ] Implement strict storage-state file admission and exact-origin filtering.
-- [ ] Implement the headed login window, explicit confirmation, timeout and same-context capture.
-- [ ] Extend authentication verification to same-origin login paths, OAuth queries, login forms and 401/403 responses.
+- [ ] Add canonical, bounded origin-allowlist validation and enforce every top-level page, popup and redirect hop; fix capture scope to `target_origin`.
+- [ ] Add the Studio `SessionHandoff` contract, session state machine and start/confirm/cancel/status routes.
+- [ ] Add CSRF, framing denial and exact-origin checks for every mutating Studio route and disable the session API on non-loopback binds.
+- [ ] Implement the one-run secret admission channel with random references only in `scenario.json`, values only in memory and the channel outside the disposable browser profile, and a close-on-exec pipe; the profile is the only on-disk copy.
+- [ ] Implement strict storage-state file admission with one open, no-follow, descriptor checks and exact-origin filtering.
+- [ ] Implement the Studio-owned headed login window, one-time confirmation endpoint and timeout.
+- [ ] Implement the required read-only authentication preflight before capture; headed admission starts only after a successful preflight.
+- [ ] Extend authentication verification to same-origin login paths, redirect hops, popups, OAuth/SAML queries or fragments, login forms, IdP pages and 401/403 responses.
+- [ ] Implement the capture connect path with the Studio-issued local CDP endpoint and target, without launching a second browser; keep the endpoint capability-gated where web content could reach it.
+- [ ] Deny downloads, file chooser and external protocol launches in authenticated runs.
 - [ ] Enforce no screenshots for authenticated runs and record the limitation.
-- [ ] Add the protected-app Studio UI with target-origin warning, authorization acknowledgement and path-only file input.
-- [ ] Add the session block and limitations to blueprint/package output with no session material.
+- [ ] Add the protected-app Studio UI with target/allowed-origin warning, authorization acknowledgement, framing denial and path-only file input.
+- [ ] Add the target-only evidence filter and package verifier; strip IdP/OAuth evidence and record target-only, IdP-withheld, OAuth-stripped, body-withheld and counts-only storage markers.
+- [ ] Add the session block and limitations to blueprint/package output with no session material, cookie/storage names, keys or allowlist.
 - [ ] Mark session-dependent acceptance checks `requires: session` and prevent `complete`.
 - [ ] Implement the local-fixture tests for SSO, IndexedDB, sessionStorage, screenshot policy and origin binding.
-- [ ] Implement the security tests for file admission, auth walls, secret leakage, mutation, cleanup and concurrency.
-- [ ] Verify no storage-state file, token, cookie value, profile path or account identity reaches the ZIP.
+- [ ] Implement the security tests for file admission, auth walls, origin enforcement, evidence filtering, cookie/storage metadata, secret leakage and the only-on-disk-profile boundary, mutation, cleanup, concurrency, CSRF, framing, downloads, confirmation replay, preflight and admission bounds.
+- [ ] Verify no storage-state file, token, cookie value, cookie/storage name or key, profile path, IdP origin, OAuth/SAML material or account identity reaches the ZIP.
 - [ ] Run the public-capture regression suite and confirm unchanged behavior.
 - [ ] Run documentation checks and the route build.
 - [ ] Conduct the security review and decide the rollout gate.
