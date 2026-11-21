@@ -25,6 +25,7 @@ const state = {
   webProgressFinished: false,
   blueprintSource: "",
   blueprintResult: null,
+  webRuns: [],
   blueprintTimer: null,
   blueprintBusy: false,
   toastTimer: null,
@@ -130,8 +131,14 @@ function showTab(name) {
   window.scrollTo({ top: 0, behavior: "smooth" });
   if (name === "mcp") refreshMcp();
   if (name === "apk") refreshApkActions();
-  if (name === "web") refreshWebPreflight(false);
-  if (name === "blueprint") refreshBlueprintPanel();
+  if (name === "web") {
+    refreshWebPreflight(false);
+    void loadWebRuns();
+  }
+  if (name === "blueprint") {
+    refreshBlueprintPanel();
+    void loadBlueprintPackages();
+  }
 }
 
 function setActionState(button, disabled, reason = "") {
@@ -150,6 +157,8 @@ function renderStatus(data) {
   const web = state.webPreflight?.browser;
   const webOk = Boolean(web?.ok);
   const node = byName("node");
+  const jadx = byName("jadx");
+  const ghidra = byName("ghidra");
   const missingRequired = [
     !node?.ok ? "Node.js" : "",
     !webOk ? "Chromium" : "",
@@ -157,10 +166,10 @@ function renderStatus(data) {
 
   const summary = [
     `<span class="pill ${data.version && data.version !== "unbekannt" ? "good" : "warn"}">REA ${escapeHtml(data.version)}</span>`,
-    `<span class="pill good">Basis bereit</span>`,
+    `<span class="pill ${node?.ok ? "good" : "warn"}">${node?.ok ? "Basis bereit" : "Basis unvollständig"}</span>`,
     data.termux
-      ? `<span class="pill good">Termux erkannt</span>`
-      : `<span class="pill">Desktop</span>`,
+      ? `<span class="pill good">Termux</span>`
+      : `<span class="pill good">PC</span>`,
   ].join("");
 
   const readiness = `
@@ -182,26 +191,31 @@ function renderStatus(data) {
           Zur Web-Aufnahme
         </button>
       </div>
-      <div class="readiness-item good">
+      <div class="readiness-item ${jadx?.ok ? "good" : "warn"}">
         <div>
           <strong>APK-Analyse</strong>
           <span>
-            Überblick und Signatur brauchen keine Zusatzwerkzeuge. Manifest,
-            Klassen und Methoden liest JADX; Ressourcen und Strings apktool.
+            Überblick und Signatur brauchen keine Zusatzwerkzeuge. ${
+              jadx?.ok
+                ? "Manifest, Klassen und Methoden liest JADX; Ressourcen und Strings apktool."
+                : "JADX ist nicht eingerichtet: Manifest, Klassen und Methoden fehlen noch. Überblick und Signatur funktionieren trotzdem."
+            }
           </span>
         </div>
         <button class="btn small ghost" type="button" data-go="apk" title="Zum Bereich APK prüfen wechseln.">
           Zu APK
         </button>
       </div>
-      <div class="readiness-item ${node?.ok ? "good" : "warn"}">
+      <div class="readiness-item ${ghidra?.ok ? "good" : "warn"}">
         <div>
           <strong>Apps &amp; Dateien</strong>
           <span>
             JavaScript/Electron und die Härtungsprüfung brauchen keine
-            Zusatzwerkzeuge. Native Binärdateien analysiert Ghidra headless;
-            Symbole, Abschnitte, Strings und Einstiegspunkte erscheinen direkt
-            in der Oberfläche.
+            Zusatzwerkzeuge. ${
+              ghidra?.ok
+                ? "Native Binärdateien analysiert Ghidra headless; Symbole, Abschnitte, Strings und Einstiegspunkte erscheinen direkt in der Oberfläche."
+                : "Ghidra ist nicht eingerichtet: native Binärdateien lassen sich noch nicht analysieren. JavaScript, Archive und die Härtungsprüfung funktionieren trotzdem."
+            }
           </span>
         </div>
         <button class="btn small ghost" type="button" data-go="code" title="Zum Bereich Apps & Dateien wechseln.">
@@ -212,8 +226,8 @@ function renderStatus(data) {
     <p class="hint readiness-note">
       Für Web-Aufnahmen sind JADX, apktool und Ghidra nicht nötig. JADX und
       apktool werden für die APK-Analyse verwendet; Ghidra für native Dateien.
-      Die Werkzeuge liegen im Projekt und werden beim Start automatisch
-      gefunden.
+      Beim Start sucht REA die Projektwerkzeuge; was fehlt, steht oben mit
+      nächstem Schritt.
     </p>`;
 
   const lines = checks
@@ -1119,12 +1133,247 @@ function renderWebOverview(result) {
   $("#overviewCompletenessCard").classList.toggle("warn", completeness.warn);
   $("#overviewAnalysisCard").classList.toggle("warn", !analysisDone);
 
-  $("#overviewNote").textContent = completeness.warn
+  const landing = web.landing || {};
+  const landingNote = landing.authWall
+    ? `Die Aufnahme ist auf einer Anmeldeseite gelandet (${landing.finalUrl}). REA meldet sich nicht an: Für den Nachbau der eigentlichen App brauchst du eine Seite, die ohne Anmeldung lädt, oder einen lokalen Quellordner.`
+    : landing.redirected
+      ? `Die Seite hat auf ${landing.finalUrl} weitergeleitet. Prüfe, ob dort noch die erwartete Oberfläche zu sehen ist.`
+      : "";
+  const completenessNote = completeness.warn
     ? "Ein fehlender Berichtsabschnitt ist ein Hinweis, kein Abbruch: Requests, Beweise und die übrigen Daten bleiben nutzbar. Details stehen im vollständigen Bericht."
     : analysisDone
       ? "Die Aufnahme ist vollständig. Beweise und Skripte stehen unten zum Ansehen und Herunterladen bereit."
       : "Die Aufnahme ist vollständig; JavaScript-Dateien wurden nicht gefunden oder nicht analysiert.";
+  $("#overviewNote").textContent = [landingNote, completenessNote]
+    .filter(Boolean)
+    .join(" ");
+  $("#overviewNote").classList.toggle(
+    "warn",
+    Boolean(landingNote) || completeness.warn,
+  );
   $("#resultOverview").classList.remove("hidden");
+}
+
+function formatRunTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value || "");
+  return date.toLocaleString("de-DE", {
+    dateStyle: "short",
+    timeStyle: "medium",
+  });
+}
+
+function renderWebRuns(runs) {
+  const list = $("#webRunsList");
+  if (!list) return;
+  state.webRuns = Array.isArray(runs) ? runs : [];
+  if (state.webRuns.length === 0) {
+    list.innerHTML = `<p class="muted">Noch keine eigene Aufnahme – ein Lauf erzeugt hier seinen Beleg. <button class="btn small ghost" type="button" data-focus-url>URL oben eintragen</button></p>`;
+    return;
+  }
+  list.textContent = "";
+  for (const webRun of state.webRuns) {
+    const item = document.createElement("article");
+    item.className = "web-run";
+
+    const shot = document.createElement("div");
+    shot.className = "web-run-shot";
+    if (webRun.screenshot?.url) {
+      const open = document.createElement("button");
+      open.type = "button";
+      open.className = "web-run-shot-button";
+      open.title = "Screenshot in voller Größe öffnen.";
+      open.dataset.imageView = webRun.screenshot.url;
+      open.dataset.imageLabel = `Screenshot ${webRun.url || webRun.id}`;
+      const image = document.createElement("img");
+      image.src = webRun.screenshot.url;
+      image.alt = `Screenshot der Aufnahme ${webRun.url || webRun.id}`;
+      open.append(image);
+      shot.append(open);
+      const badge = document.createElement("span");
+      badge.className = "web-run-badge";
+      badge.textContent = "Beleg des Laufs";
+      badge.title =
+        "Das Bild ist der Beweis, dass die Seite beim Aufnehmen geladen war. Es ist nicht das Ergebnis des Laufs – Ergebnisse stehen im Bericht und in der Evidenz.";
+      shot.append(badge);
+    } else {
+      const missing = document.createElement("p");
+      missing.className = "hint";
+      missing.textContent = "Kein Screenshot in dieser Aufnahme.";
+      shot.append(missing);
+    }
+
+    const body = document.createElement("div");
+    body.className = "web-run-body";
+    const title = document.createElement("strong");
+    title.textContent = webRun.url || webRun.id;
+    const meta = document.createElement("small");
+    meta.textContent = [
+      formatRunTime(webRun.startedAt),
+      webRun.durationMs !== null ? formatDuration(webRun.durationMs) : null,
+      webRun.browser,
+      webRun.screenshot?.bytes
+        ? `PNG ${formatBytes(webRun.screenshot.bytes)}`
+        : null,
+      webRun.screenshot?.sha256
+        ? `sha256 ${String(webRun.screenshot.sha256).slice(0, 8)}…`
+        : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+
+    const steps = document.createElement("div");
+    steps.className = "web-run-steps";
+    for (const step of webRun.steps || []) {
+      const badge = document.createElement("span");
+      badge.className = `web-run-step ${
+        step.status === "completed" ? "done" : "bad"
+      }`;
+      badge.textContent = `${step.step_id || step.action || "Schritt"}: ${
+        step.status
+      }`;
+      steps.append(badge);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "web-run-actions";
+    if (webRun.screenshot?.url) {
+      const openShot = document.createElement("button");
+      openShot.type = "button";
+      openShot.className = "btn small ghost";
+      openShot.dataset.imageView = webRun.screenshot.url;
+      openShot.dataset.imageLabel = `Screenshot ${webRun.url || webRun.id}`;
+      openShot.textContent = "Screenshot öffnen";
+      actions.append(openShot);
+    }
+    const evidence = document.createElement("button");
+    evidence.type = "button";
+    evidence.className = "btn small ghost";
+    evidence.textContent = "Evidenz ansehen";
+    evidence.dataset.artifactView = webRun.evidence;
+    evidence.dataset.artifactLabel = "Aufnahme-Evidenz";
+    actions.append(evidence);
+
+    if (webRun.evidence) {
+      const blueprint = document.createElement("button");
+      blueprint.type = "button";
+      blueprint.className = "btn small";
+      blueprint.dataset.useWebRun = webRun.id;
+      blueprint.textContent = "Für Blaupause nutzen";
+      blueprint.title =
+        "Diese gespeicherte Aufnahme als Blaupausen-Quelle übernehmen, ohne sie erneut aufzunehmen.";
+      actions.append(blueprint);
+    }
+
+    body.append(title, meta, steps, actions);
+    item.append(shot, body);
+    list.append(item);
+  }
+}
+
+function useSavedWebRun(run) {
+  if (!run?.evidence) {
+    toast("Diese Aufnahme hat keine Evidenz und kann nicht als Quelle dienen.", true);
+    return;
+  }
+  state.lastWeb = {
+    url: run.url || "",
+    finalUrl: run.finalUrl || run.url || "",
+    landing: run.landing || {},
+    network: { transactions: run.networkTransactions ?? 0 },
+    scripts: {
+      fileCount: run.scriptCount ?? 0,
+      directory: run.scripts || null,
+      analysisInput: run.analysisInput || null,
+    },
+    analysis: {
+      completed: Boolean(run.analysis),
+      evidence: run.analysis || null,
+    },
+    evidence: {
+      capture: run.evidence,
+      analysis: run.analysis || null,
+      scripts: run.scripts || null,
+      scenario: run.scenario || null,
+    },
+  };
+  state.blueprintSource = "web";
+  showTab("blueprint");
+  toast("Gespeicherte Aufnahme als Blaupausen-Quelle übernommen.");
+}
+
+function renderBlueprintPackages(packages) {
+  const list = $("#blueprintPackagesList");
+  if (!list) return;
+  const entries = Array.isArray(packages) ? packages : [];
+  if (entries.length === 0) {
+    list.innerHTML = `<p class="muted">Noch kein fertiges Paket. Erstelle oben eine Blaupause; sie erscheint danach hier und bleibt auch nach einem Neuladen der Seite verfügbar.</p>`;
+    return;
+  }
+  const kindLabel = { web: "Web-App", apk: "Android-App", code: "Programm" };
+  list.textContent = "";
+  for (const blueprintPackage of entries) {
+    const item = document.createElement("article");
+    item.className = "blueprint-package";
+
+    const body = document.createElement("div");
+    body.className = "blueprint-package-body";
+    const title = document.createElement("strong");
+    title.textContent = blueprintPackage.target || blueprintPackage.id;
+    title.title = blueprintPackage.url || blueprintPackage.id;
+    const coverage = blueprintPackage.coverage || {};
+    const meta = document.createElement("small");
+    meta.textContent = [
+      kindLabel[blueprintPackage.kind] || null,
+      formatRunTime(blueprintPackage.createdAt),
+      formatBytes(blueprintPackage.zipBytes),
+      Number.isFinite(coverage.ratio)
+        ? `${Math.round(coverage.ratio * 100)} % Belegabdeckung`
+        : null,
+      coverage.status || null,
+      Number.isFinite(coverage.openPoints)
+        ? `${coverage.openPoints} offene Punkte`
+        : null,
+      blueprintPackage.ceiling
+        ? `Beweisgrenze: ${blueprintPackage.ceiling}`
+        : null,
+    ]
+      .filter(Boolean)
+      .join(" · ");
+
+    const actions = document.createElement("div");
+    actions.className = "blueprint-package-actions";
+    const download = document.createElement("a");
+    download.className = "btn small primary";
+    download.href = blueprintPackage.downloadUrl || "#";
+    download.download = "";
+    download.textContent = "ZIP herunterladen";
+    actions.append(download);
+
+    body.append(title, meta, actions);
+    item.append(body);
+    list.append(item);
+  }
+}
+
+async function loadBlueprintPackages() {
+  const list = $("#blueprintPackagesList");
+  if (!list) return;
+  try {
+    renderBlueprintPackages((await api("/api/blueprint/packages")).packages);
+  } catch (error) {
+    list.innerHTML = `<p class="empty">${escapeHtml(error.message)}</p>`;
+  }
+}
+
+async function loadWebRuns() {
+  const list = $("#webRunsList");
+  if (!list) return;
+  try {
+    renderWebRuns((await api("/api/web/runs")).runs);
+  } catch (error) {
+    list.innerHTML = `<p class="empty">${escapeHtml(error.message)}</p>`;
+  }
 }
 
 function artifactUrl(path, download = false) {
@@ -1284,13 +1533,48 @@ async function loadEvidenceTree(path) {
   }
 }
 
+/**
+ * Kurzfassung einer Evidenz-Datei: wo sie liegt und welchen Screenshot sie
+ * als Beleg referenziert. So steht der Beleg sichtbar im Fenster, ohne dass
+ * man das JSON durchsuchen muss.
+ */
+function evidenceFacts(raw, path) {
+  const lines = [`Pfad: ${path}`];
+  try {
+    const parsed = JSON.parse(raw);
+    const capture = parsed?.normalized_result ?? parsed?.capture ?? parsed;
+    const steps = Array.isArray(capture?.steps) ? capture.steps : [];
+    for (let index = steps.length - 1; index >= 0; index -= 1) {
+      const artifact = steps[index]?.artifacts?.screenshot;
+      const value = artifact?.state === "captured" ? artifact.value : null;
+      if (!value) continue;
+      lines.push(
+        [
+          `Screenshot: Schritt ${steps[index].step_id || index + 1}`,
+          value.media_type,
+          Number.isInteger(value.bytes) ? `${value.bytes} Bytes` : null,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      );
+      if (value.sha256) lines.push(`sha256: ${value.sha256}`);
+      break;
+    }
+  } catch {
+    // Keine JSON-Evidenz: der Pfad allein ist die Aussage.
+  }
+  return lines.join("\n");
+}
+
 async function openArtifact(path, label) {
   const viewer = $("#artifactViewer");
   const text = $("#artifactViewerText");
   const meta = $("#artifactViewerMeta");
+  const facts = $("#artifactViewerFacts");
   const download = $("#artifactDownload");
   $("#artifactViewerTitle").textContent = label || "Datei ansehen";
   meta.textContent = "Lade Datei …";
+  if (facts) facts.textContent = "";
   text.textContent = "";
   download.href = artifactUrl(path, true);
   download.setAttribute("download", "");
@@ -1319,6 +1603,7 @@ async function openArtifact(path, label) {
     meta.textContent = `${label || "Datei"} · ${formatBytes(
       new Blob([raw]).size,
     )}`;
+    if (facts) facts.textContent = evidenceFacts(raw, path);
   } catch (error) {
     text.textContent = error.message;
     meta.textContent = "Datei konnte nicht geöffnet werden.";
@@ -1330,6 +1615,35 @@ function closeArtifact() {
   $("#artifactViewer").classList.add("hidden");
   $("#artifactViewerText").textContent = "";
   $("#artifactViewerMeta").textContent = "";
+  const facts = $("#artifactViewerFacts");
+  if (facts) facts.textContent = "";
+}
+
+function openImageViewer(url, label = "Screenshot der Aufnahme") {
+  const viewer = $("#imageViewer");
+  const image = $("#imageViewerImage");
+  const meta = $("#imageViewerMeta");
+  const download = $("#imageDownload");
+  $("#imageViewerTitle").textContent = label;
+  meta.textContent = "Lade Screenshot …";
+  download.href = url;
+  image.onload = () => {
+    meta.textContent = `${label} · ${image.naturalWidth} × ${
+      image.naturalHeight
+    } Pixel`;
+  };
+  image.onerror = () => {
+    meta.textContent = "Screenshot konnte nicht geladen werden.";
+    toast("Screenshot konnte nicht geladen werden.", true);
+  };
+  image.src = url;
+  viewer.classList.remove("hidden");
+}
+
+function closeImageViewer() {
+  $("#imageViewer").classList.add("hidden");
+  $("#imageViewerImage").removeAttribute("src");
+  $("#imageViewerMeta").textContent = "";
 }
 
 async function run(args, label) {
@@ -1926,7 +2240,7 @@ function refreshMcpButtons() {
     checking
       ? "Der Dienststatus wird geprüft …"
       : available !== true
-        ? "termux-services (sv) fehlt. Starten ist deshalb nicht möglich."
+        ? "Der MCP-Dienst kann hier nicht gestartet werden. Die Hilfe nennt den manuellen Start."
         : running
           ? "Der Dienst läuft bereits. Nutze bei Bedarf „Neu starten“."
           : "",
@@ -1937,7 +2251,7 @@ function refreshMcpButtons() {
     checking
       ? "Der Dienststatus wird geprüft …"
       : available !== true
-        ? "termux-services (sv) fehlt. Neu starten ist deshalb nicht möglich."
+        ? "Der MCP-Dienst kann hier nicht neu gestartet werden. Die Hilfe nennt den manuellen Start."
         : !running
           ? "Der Dienst ist gestoppt. Starte ihn zuerst."
           : "",
@@ -1948,7 +2262,7 @@ function refreshMcpButtons() {
     checking
       ? "Der Dienststatus wird geprüft …"
       : available !== true
-        ? "termux-services (sv) fehlt. Stoppen ist deshalb nicht möglich."
+        ? "Der MCP-Dienst kann hier nicht gestoppt werden. Die Hilfe nennt den manuellen Start."
         : !running
           ? "Der Dienst ist bereits gestoppt."
           : "",
@@ -1965,7 +2279,7 @@ function refreshMcpButtons() {
     hint.classList.add("warn");
   } else if (available !== true) {
     hint.textContent =
-      "Start, Neustart und Stopp sind deaktiviert, weil termux-services (sv) auf diesem System fehlt. Installation und Einrichtung stehen in der Hilfe; „Log anzeigen“ bleibt verfügbar.";
+      "Start, Neustart und Stopp sind deaktiviert, weil der MCP-Dienst auf diesem System nicht gesteuert werden kann. Die Hilfe nennt den manuellen Start; „Log anzeigen“ bleibt verfügbar.";
     hint.classList.add("warn");
   } else if (running) {
     hint.textContent =
@@ -1982,12 +2296,14 @@ function renderMcp(data) {
   const box = $("#mcpStatus");
   const available = data.available !== false;
   const running = Boolean(data.running);
+  const port = Number(data.port) || 8765;
   state.mcpAvailable = available;
   state.mcpRunning = running;
   box.innerHTML = `
     <div class="status-summary">
       <span class="pill ${available ? (running ? "good" : "warn") : "warn"}">${available ? (running ? "läuft" : "gestoppt") : "nicht verfügbar"}</span>
-      <span class="pill">Port 8765</span>
+      <span class="pill">Port ${escapeHtml(port)}</span>
+      ${data.managed ? `<span class="pill">von REA Studio verwaltet</span>` : ""}
     </div>
     <div class="status-line ${running ? "ok" : "bad"}">
       <span class="mark">${running ? "✓" : "!"}</span>
@@ -1995,10 +2311,12 @@ function renderMcp(data) {
     </div>
     ${
       !available
-        ? `<small>Nächster Schritt: termux-services im Termux installieren und den Dienst einmal starten. Danach hier „Aktualisieren“ drücken. Auf einem reinen Desktop-System bleibt diese Steuerung deaktiviert.</small>`
+        ? `<small>Nächster Schritt: MCP manuell starten mit <code>node scripts/rea.mjs mcp --http --port ${escapeHtml(port)}</code> und danach „Aktualisieren“ drücken.</small>`
         : !running
           ? `<small>Nächster Schritt: „Starten“ drücken und danach den Status erneut prüfen.</small>`
-          : ""
+          : data.owned === false
+            ? `<small>Der Dienst läuft außerhalb dieser Oberfläche. „Stoppen“ lässt ihn bewusst laufen.</small>`
+            : ""
     }
   `;
   refreshMcpButtons();
@@ -2030,7 +2348,7 @@ async function mcpAction(action) {
   }
   if (state.mcpAvailable !== true) {
     toast(
-      "Der MCP-Dienst ist auf diesem System nicht verfügbar. Installiere termux-services; die Hilfe nennt die Schritte.",
+      "Der MCP-Dienst ist auf diesem System nicht verfügbar. Die Hilfe nennt den manuellen Start.",
       true,
     );
     return;
@@ -2236,7 +2554,15 @@ async function runWebAnalysis() {
       toast("Aufnahme und Analyse sind fertig.");
       refreshWebPreflight(false);
     } else {
-      toast("Die Aufnahme wurde mit Hinweisen beendet.", true);
+      const captureFinished = (result.web?.steps || []).every(
+        (step) => step.status === "completed",
+      );
+      toast(
+        captureFinished
+          ? "Aufnahme fertig – Hinweise stehen im Ergebnis."
+          : "Die Aufnahme wurde mit Hinweisen beendet.",
+        !captureFinished,
+      );
     }
   } catch (error) {
     const message = friendlyClientError(error);
@@ -2259,6 +2585,7 @@ async function runWebAnalysis() {
     stopWebProgress();
     state.busy = false;
     button.disabled = false;
+    void loadWebRuns();
     refreshBlueprintPanel();
   }
 }
@@ -2542,12 +2869,19 @@ function blueprintWebInfo() {
   const web = state.lastWeb || state.lastResult?.web;
   if (!web?.evidence?.capture) return null;
   const localSource = expandHome($("#blueprintLocalSource")?.value || "");
+  const landing = web.landing || {};
+  const warning = landing.authWall
+    ? `Die Aufnahme endete auf einer Anmeldeseite (${landing.finalUrl}). Eine Blaupause daraus belegt nur diese Seite. Nimm die Zielseite ohne Anmeldung auf oder ergänze einen lokalen Quellordner.`
+    : landing.redirected
+      ? `Die Aufnahme wurde auf ${landing.finalUrl} weitergeleitet. Prüfe, ob das noch die Zielseite ist.`
+      : "";
   return {
     kind: "web",
     available: true,
     target: web.url || "",
     tab: "web",
     label: `Web-Analyse: ${web.url || "ohne URL"}`,
+    warning,
     help: `${web.network?.transactions ?? 0} Requests, ${web.scripts?.fileCount ?? 0} Skripte und die Aufnahme werden übernommen.${localSource ? " Der lokale Quellordner wird zusätzlich statisch ausgewertet." : ""}`,
     input: {
       url: web.url || "",
@@ -2661,10 +2995,12 @@ function refreshBlueprintPanel() {
   if (info) {
     target.title = info.target;
     help.textContent = info.help;
-    hint.textContent = state.blueprintBusy
-      ? "Die Blaupause wird erstellt. Der Fortschritt steht direkt darunter."
-      : "Alles bereit. REA bündelt jetzt Oberfläche, Verhalten, Innenleben und Beweise in einer ZIP-Datei.";
-    hint.classList.remove("warn");
+    hint.textContent = info.warning
+      ? info.warning
+      : state.blueprintBusy
+        ? "Die Blaupause wird erstellt. Der Fortschritt steht direkt darunter."
+        : "Alles bereit. REA bündelt jetzt Oberfläche, Verhalten, Innenleben und Beweise in einer ZIP-Datei.";
+    hint.classList.toggle("warn", Boolean(info.warning));
   } else {
     target.title = "";
     help.textContent =
@@ -2769,6 +3105,7 @@ async function buildBlueprintNow(options = {}) {
       }),
     });
     renderBlueprintResult(result);
+    void loadBlueprintPackages();
     renderBlueprintProgress({
       active: false,
       stage: "done",
@@ -2818,6 +3155,13 @@ function renderGateViolations(data) {
   checks.replaceChildren();
   const gaps = $("#blueprintCompletenessGaps");
   gaps.replaceChildren();
+  const landing = state.lastWeb?.landing;
+  if (landing?.authWall) {
+    const warning = document.createElement("p");
+    warning.className = "hint warn";
+    warning.textContent = `Die Aufnahme endete auf einer Anmeldeseite (${landing.finalUrl}). Eine Blaupause daraus belegt nur diese Anmeldeseite, nicht die eigentliche App. Nimm die Zielseite ohne Anmeldung auf oder gib einen lokalen Quellordner an.`;
+    gaps.append(warning);
+  }
   for (const violation of data.violations) {
     const item = document.createElement("div");
     item.className = "completeness-gap";
@@ -2858,8 +3202,11 @@ function renderBlueprintCompleteness(completeness) {
       partial: "Teilweise belegt",
       insufficient: "Unvollständig",
     }[completeness.status] || "Nicht geprüft";
-  $("#blueprintCompletenessScore").textContent =
-    `${completeness.score ?? 0} % · ${completeness.passed ?? 0}/${completeness.checks.length}`;
+  $("#blueprintCompletenessScore").textContent = `${
+    completeness.score ?? 0
+  } % Abdeckung · ${completeness.passed ?? 0}/${
+    completeness.checks.length
+  } Prüfungen`;
 
   const checks = $("#blueprintCompletenessChecks");
   checks.replaceChildren();
@@ -2992,6 +3339,21 @@ function bindEvents() {
   });
 
   document.addEventListener("click", (event) => {
+    const useRun = event.target.closest?.("[data-use-web-run]");
+    if (useRun) {
+      const run = state.webRuns.find(
+        (entry) => entry.id === useRun.dataset.useWebRun,
+      );
+      if (run) useSavedWebRun(run);
+      return;
+    }
+    const focusUrl = event.target.closest?.("[data-focus-url]");
+    if (focusUrl) {
+      const field = $("#webUrl");
+      field?.scrollIntoView({ behavior: "smooth", block: "center" });
+      field?.focus();
+      return;
+    }
     const go = event.target.closest?.("[data-go]");
     if (go) showTab(go.dataset.go);
   });
@@ -3007,6 +3369,12 @@ function bindEvents() {
   $("#viewBlueprint").addEventListener("click", toggleBlueprintPreview);
 
   $("#refreshStatus").addEventListener("click", refreshStatus);
+  $("#refreshWebRuns").addEventListener("click", () => {
+    void loadWebRuns();
+  });
+  $("#refreshBlueprintPackages").addEventListener("click", () => {
+    void loadBlueprintPackages();
+  });
   $("#apkChoose").addEventListener("click", () => {
     const input = $("#apkFile");
     input.value = "";
@@ -3144,6 +3512,17 @@ function bindEvents() {
     const scripts = event.target.closest("[data-evidence-scripts]");
     if (scripts) loadEvidenceTree(scripts.dataset.evidenceScripts);
   });
+  $("#webRunsList").addEventListener("click", (event) => {
+    const shot = event.target.closest("[data-image-view]");
+    if (shot) {
+      openImageViewer(shot.dataset.imageView, shot.dataset.imageLabel);
+      return;
+    }
+    const view = event.target.closest("[data-artifact-view]");
+    if (view) {
+      openArtifact(view.dataset.artifactView, view.dataset.artifactLabel);
+    }
+  });
   $("#evidenceTreeList").addEventListener("click", (event) => {
     const view = event.target.closest("[data-artifact-view]");
     if (view)
@@ -3156,9 +3535,17 @@ function bindEvents() {
   $("#artifactViewer").addEventListener("click", (event) => {
     if (event.target === $("#artifactViewer")) closeArtifact();
   });
+  $("#imageClose").addEventListener("click", closeImageViewer);
+  $("#imageViewer").addEventListener("click", (event) => {
+    if (event.target === $("#imageViewer")) closeImageViewer();
+  });
 
   document.addEventListener("keydown", (event) => {
     if (event.key !== "Escape") return;
+    if (!$("#imageViewer").classList.contains("hidden")) {
+      closeImageViewer();
+      return;
+    }
     if (!$("#artifactViewer").classList.contains("hidden")) {
       closeArtifact();
       return;
@@ -3259,6 +3646,7 @@ async function init() {
   refreshStatus();
   refreshApkActions();
   refreshBlueprintPanel();
+  void loadWebRuns();
   scheduleCodeCheck();
   void refreshMcp();
 

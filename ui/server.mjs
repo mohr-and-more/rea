@@ -29,11 +29,16 @@ import { Transform } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { buildBlueprint } from "./blueprint.mjs";
+import {
+  applyBrowserRuntimeEnvironment,
+  findManagedChrome,
+} from "./browser-runtime.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..");
 const UI_DIR = HERE;
 const REA_SCRIPT = join(ROOT, "scripts", "rea.mjs");
+const BROWSER_SETUP_SCRIPT = join(ROOT, "scripts", "rea-browser-setup.mjs");
 const REA_RUNTIME = join(ROOT, "dist", "cli-runtime", "cli.js");
 const LOCAL_TOOLCHAIN = join(ROOT, "artifacts", "toolchain");
 const LOCAL_JAVA_HOME = join(LOCAL_TOOLCHAIN, "jdk");
@@ -60,6 +65,9 @@ if (existsSync(LOCAL_JADX_JAR) && !process.env.REA_JADX_MCP_JAR) {
 if (existsSync(join(LOCAL_GHIDRA, "support", "analyzeHeadless"))) {
   process.env.GHIDRA_INSTALL_DIR = LOCAL_GHIDRA;
 }
+// The managed browser runtime carries its own shared libraries and fonts;
+// deriving both here keeps captures working without manual environment setup.
+applyBrowserRuntimeEnvironment();
 const requestedPort = Number(process.env.REA_UI_PORT || 8787);
 const PORT =
   Number.isInteger(requestedPort) && requestedPort > 0 && requestedPort < 65_536
@@ -79,6 +87,15 @@ const BLUEPRINT_DIR = join(ARTIFACTS_DIR, "blueprints");
 const TERMUX = Boolean(
   process.env.TERMUX_VERSION || process.env.PREFIX?.includes("com.termux"),
 );
+const MCP_PORT = (() => {
+  const value = Number(
+    process.env.REA_MCP_PORT || process.env.MCP_PORT || 8765,
+  );
+  return Number.isInteger(value) && value > 0 && value < 65_536 ? value : 8765;
+})();
+const MCP_LOG_DIR = join(homedir(), "rea-ui", "logs");
+const MCP_LOG_PATH = join(MCP_LOG_DIR, "rea-mcp.log");
+let managedMcp = null;
 const ACCESS_TOKEN = process.env.REA_UI_TOKEN || "";
 const LOCAL_MODE = process.env.REA_UI_LOCAL === "1";
 const NO_OPEN = process.argv.includes("--no-open");
@@ -693,7 +710,7 @@ async function resolveBrowser(explicitPath = "") {
         path: null,
         detail: "Der Browser-Pfad muss absolut sein.",
         remediation:
-          "Beispiel: /data/data/com.termux/files/usr/bin/chromium-browser",
+          "Beispiel: /usr/bin/chromium oder /usr/bin/google-chrome",
       };
     }
     if (!(await isExecutableFile(requested))) {
@@ -769,6 +786,20 @@ async function resolveBrowser(explicitPath = "") {
     }
   }
 
+  const managedChrome = await findManagedChrome();
+  if (managedChrome) {
+    const probe = await probeBrowser(managedChrome);
+    if (probe.ok) {
+      return {
+        ok: true,
+        path: managedChrome,
+        source: "Verwalteter Browser",
+        version: probe.version,
+      };
+    }
+    firstFailure ??= `${managedChrome}: ${probe.detail}`;
+  }
+
   const playwrightChrome = await findPlaywrightChrome();
   if (playwrightChrome) {
     const probe = await probeBrowser(playwrightChrome);
@@ -798,12 +829,211 @@ async function resolveBrowser(explicitPath = "") {
         : "Kein Chromium/Chrome gefunden.",
     technical: firstFailure,
     remediation:
-      "Installiere Chromium oder Chrome und trage den absoluten Pfad ein; alternativ REA_BROWSER_EXECUTABLE setzen.",
+      "REA richtet beim Start automatisch einen verwalteten Chromium ein. Bleibt das ohne Erfolg, prüfe `node scripts/rea-browser-setup.mjs` oder trage einen absoluten Pfad ein.",
   };
 }
 
+let browserProvisioning = null;
+
+/**
+ * Installs the managed browser runtime once when no browser can be resolved,
+ * so a fresh workspace becomes capture-ready without manual setup.
+ */
+function provisionManagedBrowser() {
+  browserProvisioning ??= (async () => {
+    const resolved = await resolveBrowser();
+    if (resolved.ok) return resolved;
+    if (!existsSync(BROWSER_SETUP_SCRIPT)) return resolved;
+    console.log(
+      "[web] Kein Browser gefunden; richte den verwalteten Chromium ein …",
+    );
+    const setup = await runProcess(process.execPath, [BROWSER_SETUP_SCRIPT], {
+      timeoutMs: 30 * 60_000,
+      maxBytes: 256 * 1024,
+    });
+    const output = `${setup.stdout}${setup.stderr}`.trim();
+    if (output) console.log(output);
+    if (!setup.ok) {
+      console.error(
+        `[web] Browser-Einrichtung fehlgeschlagen (Exit ${setup.exitCode}).`,
+      );
+      // Allow the next capture or status check to try again.
+      browserProvisioning = null;
+      return resolved;
+    }
+    applyBrowserRuntimeEnvironment();
+    const ready = await resolveBrowser();
+    console.log(
+      ready.ok
+        ? `[web] Web-Aufnahme bereit: ${ready.path}`
+        : `[web] ${ready.detail}`,
+    );
+    return ready;
+  })().catch((error) => {
+    console.error(
+      `[web] Browser-Einrichtung fehlgeschlagen: ${error instanceof Error ? error.message : String(error)}`,
+    );
+    browserProvisioning = null;
+    return { ok: false, path: null };
+  });
+  return browserProvisioning;
+}
+
+const MAX_WEB_EVIDENCE_BYTES = 16 * 1024 * 1024;
+const WEB_RUN_LIMIT = 12;
+
+/** First captured screenshot of a scenario evidence document, newest step first. */
+function captureScreenshot(evidence) {
+  const capture = evidence?.normalized_result ?? evidence?.capture ?? evidence;
+  const steps = Array.isArray(capture?.steps) ? capture.steps : [];
+  for (let index = steps.length - 1; index >= 0; index -= 1) {
+    const screenshot = steps[index]?.artifacts?.screenshot;
+    if (screenshot?.state === "captured" && screenshot.value?.data_base64) {
+      return screenshot.value;
+    }
+  }
+  return null;
+}
+
+/** Recent Studio web runs, newest first, with their step status and screenshot. */
+async function listWebRuns(limit = WEB_RUN_LIMIT) {
+  let entries;
+  try {
+    entries = await readdir(WEB_DIR, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  const ids = entries
+    .filter(
+      (entry) => entry.isDirectory() && /^\d{4}-\d{2}-\d{2}T/.test(entry.name),
+    )
+    .map((entry) => entry.name)
+    .sort()
+    .reverse()
+    .slice(0, limit);
+  const runs = [];
+  for (const id of ids) {
+    const capturePath = join(WEB_DIR, id, "capture-evidence.json");
+    const info = await stat(capturePath).catch(() => null);
+    if (!info?.isFile() || info.size > MAX_WEB_EVIDENCE_BYTES) continue;
+    let evidence;
+    try {
+      evidence = JSON.parse(await readFile(capturePath, "utf8"));
+    } catch {
+      continue;
+    }
+    const capture =
+      evidence?.normalized_result ?? evidence?.capture ?? evidence;
+    const rawSteps = Array.isArray(capture?.steps) ? capture.steps : [];
+    const steps = rawSteps.map((step) => ({
+      step_id: step?.step_id ?? null,
+      action: step?.action ?? null,
+      status: step?.status ?? "unknown",
+      elapsed_ms: Number.isInteger(step?.elapsed_ms) ? step.elapsed_ms : null,
+    }));
+    const screenshot = captureScreenshot(evidence);
+    const startUrl =
+      browserUrl(rawSteps[0]?.after_url ?? rawSteps[0]?.before_url) || "";
+    const finalUrl =
+      browserUrl(capture?.steps?.at(-1)?.after_url) || startUrl || null;
+    const analysisPath = join(WEB_DIR, id, "analysis-evidence.json");
+    const scriptsPath = join(WEB_DIR, id, "scripts");
+    const analysisInputPath = join(scriptsPath, "analysis-input.json");
+    const transactions = new Set(
+      (Array.isArray(capture?.events?.items) ? capture.events.items : [])
+        .map((event) => event?.transaction_id)
+        .filter(Boolean),
+    ).size;
+    runs.push({
+      id,
+      startedAt: id.slice(0, 24).replace(/-(\d{3})Z$/, ".$1Z"),
+      url: startUrl || null,
+      finalUrl,
+      landing: webLanding(startUrl, finalUrl || startUrl),
+      durationMs: Number.isFinite(capture?.duration_ms)
+        ? capture.duration_ms
+        : null,
+      browser:
+        capture?.browser?.product && capture?.browser?.version
+          ? `${capture.browser.product} ${capture.browser.version}`
+          : null,
+      completeness: capture?.completeness?.status ?? null,
+      steps,
+      completed:
+        steps.length > 0 && steps.every((step) => step.status === "completed"),
+      evidence: capturePath,
+      scenario: join(WEB_DIR, id, "scenario.json"),
+      analysis: existsSync(analysisPath) ? analysisPath : null,
+      scripts: existsSync(scriptsPath) ? scriptsPath : null,
+      analysisInput: existsSync(analysisInputPath) ? analysisInputPath : null,
+      scriptCount: await countFiles(scriptsPath),
+      networkTransactions: transactions,
+      screenshot: screenshot
+        ? {
+            url: `/api/web/screenshot?path=${encodeURIComponent(capturePath)}`,
+            sha256: screenshot.sha256 ?? null,
+            bytes: screenshot.bytes ?? null,
+            mediaType: screenshot.media_type ?? "image/png",
+          }
+        : null,
+    });
+  }
+  return runs;
+}
+
+async function handleWebScreenshot(res, url) {
+  const requested = String(url.searchParams.get("path") || "").trim();
+  if (!requested || !isAbsolute(requested)) {
+    throw artifactError(400, "Absoluter Dateipfad erwartet.");
+  }
+  let root;
+  let target;
+  try {
+    root = await realpath(WEB_DIR);
+    target = await realpath(resolve(requested));
+  } catch {
+    throw artifactError(404, "Die Evidenz wurde nicht gefunden.");
+  }
+  if (target !== root && !target.startsWith(`${root}${sep}`)) {
+    throw artifactError(400, "Der Pfad liegt außerhalb der Web-Evidenz.");
+  }
+  const info = await stat(target).catch(() => null);
+  if (!info?.isFile()) {
+    throw artifactError(404, "Die Evidenz wurde nicht gefunden.");
+  }
+  if (info.size > MAX_WEB_EVIDENCE_BYTES) {
+    throw artifactError(413, "Die Evidenz ist zu groß zum Auslesen.");
+  }
+  let evidence;
+  try {
+    evidence = JSON.parse(await readFile(target, "utf8"));
+  } catch {
+    throw artifactError(400, "Die Evidenz ist kein gültiges JSON.");
+  }
+  const screenshot = captureScreenshot(evidence);
+  if (!screenshot) {
+    throw artifactError(404, "Diese Aufnahme enthält keinen Screenshot.");
+  }
+  const data = Buffer.from(String(screenshot.data_base64), "base64");
+  res.writeHead(200, {
+    "content-type": screenshot.media_type || "image/png",
+    "content-length": data.length,
+    "cache-control": "no-store",
+    "content-disposition": `inline; filename="${sanitizeName(
+      `${basename(dirname(target))}-screenshot`,
+      "screenshot",
+    )}.png"`,
+    ...(screenshot.sha256
+      ? { "x-rea-screenshot-sha256": screenshot.sha256 }
+      : {}),
+  });
+  res.end(data);
+}
+
 async function getWebPreflight(explicitPath = "") {
-  return { browser: await resolveBrowser(explicitPath) };
+  const browser = await resolveBrowser(explicitPath);
+  if (!browser.ok && !explicitPath) void provisionManagedBrowser();
+  return { browser };
 }
 
 function normalizeWebUrl(raw) {
@@ -1397,6 +1627,46 @@ function withoutLimitationFields(value) {
   return cleaned;
 }
 
+/**
+ * What the capture actually landed on. A page that bounces to another origin's
+ * login form is a real capture of that form, but it is not the requested app;
+ * saying so keeps the report and the blueprint from pretending otherwise.
+ */
+function webLanding(startUrl, finalUrl) {
+  const originOf = (value) => {
+    try {
+      return new URL(value).origin;
+    } catch {
+      return null;
+    }
+  };
+  const startOrigin = originOf(startUrl);
+  const finalOrigin = originOf(finalUrl);
+  const redirected = Boolean(
+    startOrigin && finalOrigin && startOrigin !== finalOrigin,
+  );
+  let pathname = "";
+  let search = "";
+  try {
+    const parsed = new URL(finalUrl);
+    pathname = parsed.pathname;
+    search = parsed.search;
+  } catch {
+    // Keep the neutral landing record.
+  }
+  const loginPath =
+    /(?:^|\/)(?:auth|login|log-in|signin|sign-in|sso|oauth|account\/login)(?:\/|$)/i.test(
+      pathname,
+    );
+  const oauthQuery = /[?&](?:response_type|client_id)=/.test(search);
+  return {
+    startUrl,
+    finalUrl,
+    redirected,
+    authWall: redirected && (loginPath || oauthQuery),
+  };
+}
+
 function buildWebData({
   url,
   scenarioPath,
@@ -1416,9 +1686,11 @@ function buildWebData({
     ? captureSummary.steps
     : [];
   const stored = (path) => (path && existsSync(path) ? path : null);
+  const finalUrl = browserUrl(steps.at(-1)?.after_url) || url;
   return {
     url,
-    finalUrl: browserUrl(steps.at(-1)?.after_url) || url,
+    finalUrl,
+    landing: webLanding(url, finalUrl),
     completeness: captureSummary?.completeness ?? null,
     reportTable: reportTable ?? null,
     network: captureSummary?.network ?? null,
@@ -1458,6 +1730,101 @@ async function isInsideRoot(root, candidate) {
   } catch {
     return false;
   }
+}
+
+const BLUEPRINT_PACKAGE_LIMIT = 12;
+const MAX_BLUEPRINT_META_BYTES = 8 * 1024 * 1024;
+
+/**
+ * Finished packages on disk, newest first. The Studio downloads are streamed
+ * from these directories, so the list must be derived from the same place a
+ * reload forgets its in-memory result. A directory without a zip is a failed
+ * build and stays out of the list.
+ */
+async function listBlueprintPackages(limit = BLUEPRINT_PACKAGE_LIMIT) {
+  let entries;
+  try {
+    entries = await readdir(BLUEPRINT_DIR, { withFileTypes: true });
+  } catch {
+    return [];
+  }
+  const ids = entries
+    .filter(
+      (entry) => entry.isDirectory() && /^bp-\d{4}-\d{2}-\d{2}T/.test(entry.name),
+    )
+    .map((entry) => entry.name)
+    .sort()
+    .reverse();
+  const packages = [];
+  // The limit counts finished packages, not directories: empty or aborted
+  // builds must not push older downloadable packages out of the list.
+  for (const id of ids) {
+    if (packages.length >= limit) break;
+    const directory = join(BLUEPRINT_DIR, id);
+    let files;
+    try {
+      files = await readdir(directory, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    const zipName = files
+      .filter((entry) => entry.isFile() && entry.name.endsWith(".zip"))
+      .map((entry) => entry.name)
+      .sort()[0];
+    if (!zipName) continue;
+    const zipPath = join(directory, zipName);
+    const zipInfo = await stat(zipPath).catch(() => null);
+    if (!zipInfo?.isFile() || zipInfo.size === 0) continue;
+
+    // The blueprint JSON names the target and the honesty of the package. It is
+    // optional here: a package whose JSON was moved still has its zip and stays
+    // downloadable.
+    const blueprintPath = join(directory, "blueprint.json");
+    const blueprintInfo = await stat(blueprintPath).catch(() => null);
+    let blueprint = null;
+    if (
+      blueprintInfo?.isFile() &&
+      blueprintInfo.size <= MAX_BLUEPRINT_META_BYTES
+    ) {
+      try {
+        blueprint = JSON.parse(await readFile(blueprintPath, "utf8"));
+      } catch {
+        blueprint = null;
+      }
+    }
+    const coverage = blueprint?.coverage ?? {};
+    // `open_points` is the ledger's gap count; older packages that list the
+    // points as an array must still count them, and `closure.gap` is the same
+    // fact when the coverage block predates it.
+    const openPoints = Number.isInteger(coverage.open_points)
+      ? coverage.open_points
+      : Array.isArray(coverage.open_points)
+        ? coverage.open_points.length
+        : Number.isInteger(blueprint?.closure?.gap)
+          ? blueprint.closure.gap
+          : null;
+    packages.push({
+      id,
+      target:
+        blueprint?.target?.name ||
+        zipName.replace(/-blueprint\.zip$/, "") ||
+        id,
+      url: blueprint?.target?.url || blueprint?.target?.input || null,
+      kind: blueprint?.target?.kind ?? null,
+      createdAt: id.replace(/^bp-/, "").slice(0, 24).replace(/-(\d{3})Z$/, ".$1Z"),
+      zipBytes: zipInfo.size,
+      coverage: {
+        status: coverage.status ?? null,
+        ratio: Number.isFinite(coverage.ratio) ? coverage.ratio : null,
+        openPoints,
+      },
+      ceiling: blueprint?.ceiling?.ceiling ?? null,
+      downloadUrl: `/api/blueprint/download?path=${encodeURIComponent(
+        zipPath,
+      )}&download=1`,
+    });
+  }
+  return packages;
 }
 
 async function handleBlueprintBuild(req, res) {
@@ -1695,7 +2062,19 @@ async function handleWebAnalyze(req, res) {
   );
   const body = await readJsonBody(req, 1_000_000);
   const url = normalizeWebUrl(body?.url);
-  const browser = await resolveBrowser(body?.browserPath || "");
+  let browser = await resolveBrowser(body?.browserPath || "");
+  if (!browser.ok && !body?.browserPath) {
+    // A fresh workspace provides the browser on first use; wait for that run
+    // instead of failing a capture the user already started.
+    setWebProgress(
+      "prepare",
+      "Browser wird eingerichtet",
+      "Chromium wird einmalig bereitgestellt. Das kann beim ersten Mal einige Minuten dauern.",
+      10,
+    );
+    await provisionManagedBrowser();
+    browser = await resolveBrowser(body?.browserPath || "");
+  }
   if (!browser.ok) {
     finishWebProgress("error", "Browser fehlt", browser.detail);
     json(res, 503, {
@@ -1955,7 +2334,134 @@ async function handleWebAnalyze(req, res) {
   });
 }
 
+async function probeMcpEndpoint() {
+  try {
+    const response = await fetch(`http://127.0.0.1:${MCP_PORT}/mcp`, {
+      method: "GET",
+      headers: { accept: "application/json, text/event-stream" },
+      signal: AbortSignal.timeout(1_500),
+    });
+    return { reachable: true, status: response.status };
+  } catch {
+    return { reachable: false, status: null };
+  }
+}
+
+async function readMcpLogTail() {
+  try {
+    const value = await readFile(MCP_LOG_PATH, "utf8");
+    const lines = value.split("\n");
+    return lines.slice(-250).join("\n").slice(-200_000);
+  } catch {
+    return "";
+  }
+}
+
+async function startManagedMcp() {
+  const existing = await probeMcpEndpoint();
+  if (existing.reachable) {
+    return {
+      ok: true,
+      output: `rea mcp läuft bereits auf http://127.0.0.1:${MCP_PORT}/mcp (HTTP ${existing.status}).`,
+    };
+  }
+
+  if (!managedMcp?.child || managedMcp.child.exitCode !== null) {
+    await mkdir(MCP_LOG_DIR, { recursive: true });
+    const { command, prefix } = await getLauncher();
+    const log = createWriteStream(MCP_LOG_PATH, { flags: "a" });
+    log.on("error", () => {});
+    log.write(
+      `\n--- ${new Date().toISOString()} rea mcp --http --port ${MCP_PORT} ---\n`,
+    );
+    const child = spawn(
+      command,
+      [...prefix, "mcp", "--http", "--port", String(MCP_PORT)],
+      {
+        cwd: ROOT,
+        env: {
+          ...process.env,
+          NO_COLOR: "1",
+          FORCE_COLOR: "0",
+          TERM: "dumb",
+          MCP_HOST: "127.0.0.1",
+          MCP_PORT: String(MCP_PORT),
+        },
+        stdio: ["ignore", "pipe", "pipe"],
+      },
+    );
+    const entry = { child, startedAt: Date.now(), log };
+    managedMcp = entry;
+    child.stdout.pipe(log, { end: false });
+    child.stderr.pipe(log, { end: false });
+    child.on("error", (error) => {
+      log.write(`\n[rea-ui] Start fehlgeschlagen: ${error.message}\n`);
+    });
+    child.on("exit", (code, signal) => {
+      log.write(
+        `\n[rea-ui] rea mcp beendet (Code ${code ?? "?"}${signal ? `, Signal ${signal}` : ""}).\n`,
+      );
+      log.end();
+      if (managedMcp === entry) managedMcp = null;
+    });
+  }
+
+  for (let attempt = 0; attempt < 40; attempt += 1) {
+    await new Promise((resolvePromise) => setTimeout(resolvePromise, 500));
+    const ready = await probeMcpEndpoint();
+    if (ready.reachable) {
+      return {
+        ok: true,
+        output: `rea mcp gestartet: http://127.0.0.1:${MCP_PORT}/mcp`,
+      };
+    }
+    if (!managedMcp?.child || managedMcp.child.exitCode !== null) break;
+  }
+  const tail = await readMcpLogTail();
+  return {
+    ok: false,
+    output: `rea mcp wurde gestartet, ist aber nicht erreichbar.\n${tail.slice(-1_000)}`,
+  };
+}
+
+async function stopManagedMcp() {
+  const entry = managedMcp;
+  const child = entry?.child;
+  if (!child || child.exitCode !== null) {
+    const existing = await probeMcpEndpoint();
+    if (existing.reachable) {
+      return {
+        ok: false,
+        output: `Auf Port ${MCP_PORT} läuft ein MCP-Server, den nicht REA Studio gestartet hat. Er wird hier bewusst nicht beendet.`,
+      };
+    }
+    return { ok: true, output: "rea mcp läuft nicht." };
+  }
+  child.kill("SIGTERM");
+  for (let attempt = 0; attempt < 20 && child.exitCode === null; attempt += 1) {
+    await new Promise((resolvePromise) => setTimeout(resolvePromise, 250));
+  }
+  if (child.exitCode === null) child.kill("SIGKILL");
+  return { ok: true, output: "rea mcp wurde gestoppt." };
+}
+
 async function handleMcpStatus() {
+  if (!TERMUX) {
+    const probe = await probeMcpEndpoint();
+    const owned = Boolean(
+      managedMcp?.child && managedMcp.child.exitCode === null,
+    );
+    return {
+      available: true,
+      managed: true,
+      owned,
+      running: probe.reachable,
+      port: MCP_PORT,
+      raw: probe.reachable
+        ? `rea mcp --http läuft auf http://127.0.0.1:${MCP_PORT}/mcp (HTTP ${probe.status})${owned ? ", gestartet von REA Studio" : ", extern gestartet"}.`
+        : `rea mcp --http läuft nicht. Starte ihn hier oder manuell mit „node scripts/rea.mjs mcp --http --port ${MCP_PORT}“.`,
+    };
+  }
   try {
     const result = await runProcess("sv", ["status", "rea-mcp"], {
       cwd: ROOT,
@@ -1965,14 +2471,18 @@ async function handleMcpStatus() {
     const raw = `${result.stdout}${result.stderr}`.trim();
     return {
       available: true,
+      managed: false,
       running: /^run:/m.test(raw),
+      port: MCP_PORT,
       raw:
         raw || (result.ok ? "rea-mcp ist aktiv." : "rea-mcp ist nicht aktiv."),
     };
   } catch (error) {
     return {
       available: false,
+      managed: false,
       running: false,
+      port: MCP_PORT,
       raw:
         error?.code === "ENOENT"
           ? "termux-services/sv wurde nicht gefunden. Installiere termux-services und starte den Dienst einmal."
@@ -1988,6 +2498,27 @@ async function handleMcpAction(action) {
     throw Object.assign(new Error("Unbekannte MCP-Aktion."), {
       statusCode: 400,
     });
+  }
+  if (!TERMUX) {
+    if (action === "up") return startManagedMcp();
+    if (action === "down") return stopManagedMcp();
+    if (action === "restart") {
+      const owned = Boolean(
+        managedMcp?.child && managedMcp.child.exitCode === null,
+      );
+      const running = await probeMcpEndpoint();
+      if (running.reachable && !owned) {
+        return {
+          ok: false,
+          action,
+          output: `Auf Port ${MCP_PORT} läuft ein externer MCP-Server. REA Studio startet oder beendet ihn nicht.`,
+        };
+      }
+      await stopManagedMcp();
+      return startManagedMcp();
+    }
+    const status = await handleMcpStatus();
+    return { ok: true, action, output: status.raw };
   }
   try {
     const result = await runProcess("sv", [action, "rea-mcp"], {
@@ -2014,6 +2545,16 @@ async function handleMcpAction(action) {
 }
 
 async function handleMcpLog() {
+  if (!TERMUX) {
+    const text = await readMcpLogTail();
+    return {
+      available: Boolean(text),
+      path: MCP_LOG_PATH,
+      text:
+        text ||
+        "Noch keine Logdatei gefunden. Starte den Dienst und prüfe danach erneut.",
+    };
+  }
   const prefix = process.env.PREFIX || "";
   const candidates = [
     prefix ? join(prefix, "var", "log", "rea-mcp", "current") : null,
@@ -2323,6 +2864,11 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    if (req.method === "GET" && url.pathname === "/api/blueprint/packages") {
+      json(res, 200, { packages: await listBlueprintPackages() });
+      return;
+    }
+
     if (req.method === "GET" && url.pathname === "/api/blueprint/download") {
       await handleBlueprintDownload(res, url);
       return;
@@ -2330,6 +2876,16 @@ const server = createServer(async (req, res) => {
 
     if (req.method === "GET" && url.pathname === "/api/web/artifact") {
       await handleWebArtifact(res, url);
+      return;
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/web/runs") {
+      json(res, 200, { runs: await listWebRuns() });
+      return;
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/web/screenshot") {
+      await handleWebScreenshot(res, url);
       return;
     }
 
@@ -2419,6 +2975,8 @@ server.on("error", (error) => {
   process.exit(1);
 });
 
+void provisionManagedBrowser();
+
 server.listen(PORT, HOST, () => {
   const displayHost = HOST === "0.0.0.0" ? "127.0.0.1" : HOST;
   const url = `http://${displayHost}:${PORT}`;
@@ -2440,8 +2998,10 @@ server.listen(PORT, HOST, () => {
 });
 
 const shutdown = () => {
+  managedMcp?.child?.kill("SIGTERM");
   server.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 2_000).unref();
 };
 process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);
 process.on("SIGTERM", shutdown);

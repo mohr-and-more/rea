@@ -58,7 +58,7 @@
           <h2>Was möchtest du untersuchen?</h2>
           <p class="lead">
             Wähle einen Einstieg. Du brauchst keine Programmierkenntnisse und
-            keine REA-Befehle. Alles läuft lokal auf diesem Handy – Dateien
+            keine REA-Befehle. Alles läuft lokal auf diesem Rechner – Dateien
             werden nicht ins Internet hochgeladen.
           </p>
           <div class="quick-grid">
@@ -103,12 +103,12 @@
             <h3>So funktioniert es</h3>
             <ol class="steps">
               <li>
-                <strong>Datei auswählen</strong
-                ><span>APK antippen oder einen Pfad eingeben.</span>
+                <strong>Ziel wählen</strong
+                ><span>URL, APK oder einen Ordner bzw. eine Datei angeben.</span>
               </li>
               <li>
-                <strong>Aktion wählen</strong
-                ><span>Zum Beispiel „Überblick“ oder „Signatur“.</span>
+                <strong>Analyse starten</strong
+                ><span>Zum Beispiel „Aufnehmen &amp; verstehen“ oder „Überblick“.</span>
               </li>
               <li>
                 <strong>Ergebnis lesen</strong
@@ -169,14 +169,12 @@
               <option value="quick">
                 Seite ansehen und Daten sammeln (empfohlen)
               </option>
-              <option value="slow">
-                Seite mit viel Nachladen aufnehmen
-              </option>
+              <option value="slow">Seite mit viel Nachladen aufnehmen</option>
               <option value="clicks">Einen Ablauf mit Klicks testen</option>
             </select>
             <small id="webPresetHelp"
-              >REA lädt die Seite, wartet kurz und sammelt Requests, Events,
-              DOM und Skripte. Für die meisten Seiten ist das richtig.</small
+              >REA lädt die Seite, wartet kurz und sammelt Requests, Events, DOM
+              und Skripte. Für die meisten Seiten ist das richtig.</small
             >
           </label>
 
@@ -309,6 +307,32 @@ button.buy
           </p>
         </article>
 
+        <article class="card" id="webRunsCard">
+          <div class="card-head">
+            <div>
+              <h3>Gespeicherte Aufnahmen</h3>
+              <p class="hint">
+                Jeder Lauf aus diesem Studio, neueste zuerst. Der Screenshot
+                zeigt, was REA beim Aufnehmen wirklich gesehen hat: Er steckt
+                als Beweis in der Evidenz des Laufs, mit Größe und Prüfsumme.
+                Er beweist also nur, dass die Seite geladen war – er ist kein
+                Ergebnis für sich.
+              </p>
+            </div>
+            <button class="btn small ghost" type="button" id="refreshWebRuns">
+              Liste aktualisieren
+            </button>
+          </div>
+          <div id="webRunsList" class="web-runs">
+            <p class="muted">
+              Noch keine eigene Aufnahme – ein Lauf erzeugt hier seinen Beleg.
+              <button class="btn small ghost" type="button" data-focus-url>
+                URL oben eintragen
+              </button>
+            </p>
+          </div>
+        </article>
+
         <article class="card">
           <h3>2. Was REA daraus macht</h3>
           <ul class="help-list">
@@ -346,9 +370,8 @@ button.buy
             <p class="lead">
               REA Studio bündelt eine abgeschlossene Analyse zu einem
               herunterladbaren Bauplan: äußere Oberfläche, beobachtetes
-              Verhalten, Innenleben mit Funktionen und Aufrufen, Beweise und
-              ein fertiger Auftrag für einen Coding-Agenten – von Anfang bis
-              Ende.
+              Verhalten, Innenleben mit Funktionen und Aufrufen, Beweise und ein
+              fertiger Auftrag für einen Coding-Agenten – von Anfang bis Ende.
             </p>
           </div>
         </div>
@@ -358,8 +381,8 @@ button.buy
             <div>
               <h3>1. Quelle wählen</h3>
               <p class="hint">
-                Nimm die Analyse, die du gerade gemacht hast. Die Blaupause
-                baut darauf auf, ohne dass du etwas neu einrichten musst.
+                Nimm die Analyse, die du gerade gemacht hast. Die Blaupause baut
+                darauf auf, ohne dass du etwas neu einrichten musst.
               </p>
             </div>
             <span class="simple-badge">Schritt 1</span>
@@ -390,7 +413,9 @@ button.buy
             >
               <span class="quick-icon">APP</span>
               <strong>Programm / Datei</strong>
-              <span id="blueprintCodeStatus">Noch kein Programm ausgewählt.</span>
+              <span id="blueprintCodeStatus"
+                >Noch kein Programm ausgewählt.</span
+              >
             </button>
           </div>
           <label class="field">
@@ -414,9 +439,9 @@ button.buy
               placeholder="z. B. /pfad/zum/projekt"
             />
             <small
-              >Bei einem lokalen Web-Projekt ergänzt REA Serverrouten,
-              Handler, Signaturen, Aufrufe, Fehlerpfade und Event-Bindings aus
-              dem Quellcode.</small
+              >Bei einem lokalen Web-Projekt ergänzt REA Serverrouten, Handler,
+              Signaturen, Aufrufe, Fehlerpfade und Event-Bindings aus dem
+              Quellcode.</small
             >
           </label>
           <div class="check-row">
@@ -439,7 +464,11 @@ button.buy
             </button>
             <button class="btn" id="gotoBlueprintSource">Zur Analyse</button>
           </div>
-          <div class="web-progress hidden" id="blueprintProgress" aria-live="polite">
+          <div
+            class="web-progress hidden"
+            id="blueprintProgress"
+            aria-live="polite"
+          >
             <div class="web-progress-head">
               <strong id="blueprintProgressLabel">Bereit</strong>
               <span id="blueprintProgressPercent">0 %</span>
@@ -449,6 +478,78 @@ button.buy
             </div>
             <p class="hint" id="blueprintProgressDetail"></p>
           </div>
+        </article>
+
+        <article class="card" id="blueprintPackagesCard">
+          <div class="card-head">
+            <div>
+              <h3>Fertige Pakete</h3>
+              <p class="hint">
+                Alle Blaupausen, die auf diesem Rechner gebaut wurden – neueste
+                zuerst. Die Liste kommt von der Festplatte und bleibt deshalb
+                auch nach einem Neuladen der Seite erhalten.
+              </p>
+            </div>
+            <button
+              class="btn small ghost"
+              type="button"
+              id="refreshBlueprintPackages"
+            >
+              Liste aktualisieren
+            </button>
+          </div>
+          <div id="blueprintPackagesList" class="blueprint-packages">
+            <p class="muted">Fertige Pakete werden geladen …</p>
+          </div>
+        </article>
+
+        <article class="card" id="blueprintRebuild">
+          <h3>So wird aus der Blaupause deine Kopie</h3>
+          <p class="hint">
+            Die ZIP-Datei ist der Bauauftrag, nicht die fertige App. Den Nachbau
+            übernimmt ein Coding-Agent in vier Schritten:
+          </p>
+          <ol class="steps">
+            <li>
+              <strong>ZIP entpacken</strong
+              ><span
+                ><code>BLUEPRINT.md</code> ist der Bauplan,
+                <code>AGENT-PROMPT.md</code> der fertige Auftrag, dazu kommen
+                Schemas, Abnahmekriterien und Beweise.</span
+              >
+            </li>
+            <li>
+              <strong>Agentenauftrag übergeben</strong
+              ><span
+                >Leeres Projekt anlegen und den Inhalt von
+                <code>AGENT-PROMPT.md</code> in deinen Coding-Agenten einfügen
+                (oder ihn auf die entpackte Datei zeigen lassen).</span
+              >
+            </li>
+            <li>
+              <strong>In der vorgegebenen Reihenfolge bauen</strong
+              ><span
+                >Erst Gerüst, dann belegte Oberfläche, Verhalten und Logik. Der
+                Agent dokumentiert jede Abweichung und arbeitet die Lückenliste
+                aus Abschnitt 9 ab.</span
+              >
+            </li>
+            <li>
+              <strong>Abnahme ausführen</strong
+              ><span
+                ><code>acceptance.json</code> und
+                <code>audit/</code> prüfen: erst wenn die Abnahmekriterien
+                erfüllt sind, ist die Kopie belegt – nicht schon, wenn sie
+                startet.</span
+              >
+            </li>
+          </ol>
+          <p class="hint">
+            Wichtig: Die Kopie kann nur so vollständig sein wie die Aufnahme.
+            Eine Anmeldeseite, ein Captcha oder ein nicht erreichbarer Bereich
+            lässt sich daraus nicht rekonstruieren. Für die eigene App lohnt
+            sich zusätzlich der lokale Quellordner.
+          </p>
         </article>
 
         <article class="card hidden" id="blueprintResult">
@@ -492,15 +593,14 @@ button.buy
                 >–</span
               >
             </div>
-            <ul class="completeness-checks" id="blueprintCompletenessChecks"></ul>
+            <ul
+              class="completeness-checks"
+              id="blueprintCompletenessChecks"
+            ></ul>
             <div class="completeness-gaps" id="blueprintCompletenessGaps"></div>
           </div>
           <div class="button-row">
-            <a
-              class="btn primary"
-              id="blueprintDownload"
-              href="#"
-              download
+            <a class="btn primary" id="blueprintDownload" href="#" download
               >Blaupause herunterladen (.zip)</a
             >
             <button class="btn" id="copyBlueprintPrompt">
@@ -511,7 +611,9 @@ button.buy
           <p class="hint">
             Die ZIP-Datei enthält <code>BLUEPRINT.md</code>,
             <code>AGENT-PROMPT.md</code>, <code>blueprint.json</code> sowie die
-            Beweise und Quellen. Öffne sie mit dem Coding-Agenten deiner Wahl.
+            Beweise und Quellen. Entpacke sie und übergib den Agentenauftrag an
+            den Coding-Agenten deiner Wahl; die Schritte stehen oben unter „So
+            wird aus der Blaupause deine Kopie“.
           </p>
           <pre id="blueprintPreview" class="output hidden"></pre>
         </article>
@@ -554,7 +656,7 @@ button.buy
             <input
               id="apkPath"
               type="text"
-              placeholder="/storage/emulated/0/Download/app.apk"
+              placeholder="~/Downloads/app.apk"
               autocomplete="off"
             />
             <button class="btn" id="useApkPath">Pfad übernehmen</button>
@@ -734,7 +836,7 @@ button.buy
             <input
               id="codePath"
               type="text"
-              placeholder="/storage/emulated/0/Download/app.asar"
+              placeholder="~/Downloads/app.asar"
               autocomplete="off"
             />
             <small
@@ -744,8 +846,8 @@ button.buy
           </label>
           <p class="hint action-state-hint" id="codeActionHint">
             Trage zuerst einen Pfad ein. Danach prüft die Oberfläche, ob die
-            Datei oder der Ordner existiert, und schaltet die passenden
-            Aktionen frei.
+            Datei oder der Ordner existiert, und schaltet die passenden Aktionen
+            frei.
           </p>
           <div class="action-grid">
             <div class="action">
@@ -837,8 +939,8 @@ button.buy
             <h2>MCP-Server</h2>
             <p class="lead">
               Der MCP-Server macht REA für Agenten und MCP-Clients verfügbar.
-              Wenn termux-services vorhanden ist, kannst du den Dienst hier
-              starten und stoppen. Sonst zeigt die Oberfläche, was fehlt.
+              Auf dem PC startet und stoppt REA Studio den Dienst hier direkt –
+              ohne Termux und ohne adb.
             </p>
           </div>
         </div>
@@ -867,8 +969,9 @@ button.buy
             Der Dienststatus wird beim Öffnen dieses Bereichs geprüft.
           </p>
           <p class="hint">
-            HTTP-Endpunkt: <code>http://127.0.0.1:8765/mcp</code>. Vom Laptop
-            erreichbar mit <code>adb forward tcp:8765 tcp:8765</code>.
+            HTTP-Endpunkt: <code>http://127.0.0.1:8765/mcp</code>. Auf dem PC
+            direkt erreichbar; ein anderes Gerät im Netz braucht eine bewusst
+            freigegebene Bindung. Die Standardbindung bleibt lokal.
           </p>
           <pre id="mcpLog" class="output hidden"></pre>
         </article>
@@ -912,7 +1015,7 @@ button.buy
               id="commandArgs"
               rows="5"
               spellcheck="false"
-              placeholder="--format md /storage/emulated/0/Download/app.apk"
+              placeholder="--format md ~/Downloads/app.apk"
             ></textarea>
             <small>
               Wie in der Shell: Leerzeichen trennen Argumente, Anführungszeichen
@@ -956,11 +1059,8 @@ button.buy
             <h3>Wo liegen meine Dateien?</h3>
             <ul class="help-list">
               <li>
-                <code>~/storage/downloads/</code> – Downloads im Termux-Home.
-              </li>
-              <li>
-                <code>/storage/emulated/0/Download/</code> – der normale
-                Android-Downloads-Ordner.
+                <code>~/Downloads/</code> – der normale Downloads-Ordner unter
+                Ubuntu (teilweise auch <code>~/Download/</code>).
               </li>
               <li>
                 <code>~/rea-artifacts/</code> – gespeicherte Evidenz aus dieser
@@ -970,10 +1070,15 @@ button.buy
                 <code>~/rea-ui/uploads/</code> – über die Oberfläche
                 hochgeladene Dateien.
               </li>
+              <li>
+                <code>~/rea-ui/web/</code> – Aufnahmen, Screenshots und Evidenz
+                der Web-App-Analyse.
+              </li>
             </ul>
             <p class="hint">
-              In Termux kannst du <code>ls ~/storage/downloads</code> eingeben,
-              um Dateinamen zu sehen.
+              Mit <code>ls ~/Downloads</code> siehst du die Dateinamen. In der
+              Oberfläche funktioniert auch <code>~/Downloads/app.apk</code>, weil
+              REA <code>~</code> zum Home-Verzeichnis auflöst.
             </p>
           </article>
 
@@ -1005,7 +1110,7 @@ button.buy
                 </tr>
                 <tr>
                   <td>Native Binärdateien: Inspect/Analyse</td>
-                  <td>Ghidra (im Projekt eingerichtet)</td>
+                  <td>Ghidra headless (separat installiert)</td>
                 </tr>
                 <tr>
                   <td>JavaScript/Electron</td>
@@ -1039,7 +1144,8 @@ button.buy
             <ul class="help-list">
               <li>
                 „command not found“: REA ist nicht global installiert →
-                <code>HUSKY=0 npm link</code> in <code>~/rea</code>.
+                <code>HUSKY=0 npm link</code> im REA-Projektordner ausführen
+                oder die Oberfläche mit <code>npm run ui</code> starten.
               </li>
               <li>
                 „Is a directory“: Es wurde ein Ordner statt einer Datei
@@ -1057,8 +1163,8 @@ button.buy
             <p>
               Die Oberfläche bindet standardmäßig nur an <code>127.0.0.1</code>.
               Sie hat keine Anmeldung und darf nicht ohne Schutz im Netzwerk
-              freigegeben werden. Analysierte Dateien bleiben auf dem Gerät; REA
-              lädt sie nicht hoch.
+              freigegeben werden. Analysierte Dateien bleiben auf dem Rechner;
+              REA lädt sie nicht hoch.
             </p>
             <p class="hint">
               Setze <code>REA_UI_HOST</code> nur bewusst, z. B. für einen
@@ -1069,13 +1175,13 @@ button.buy
           <article class="card">
             <h3>MCP verbinden</h3>
             <p>
-              Wenn der MCP-Server läuft, erreicht ihn ein MCP-Client auf Port
-              <code>8765</code>. Vom Laptop geht das nach
-              <code>adb forward tcp:8765 tcp:8765</code> über
-              <code>http://127.0.0.1:8765/mcp</code>. Ein normales Browser-GET
-              auf diese URL ist kein gültiger MCP-Aufruf und kann 406 liefern.
-              Den aktuellen Dienststatus und die Einrichtung findest du unter
-              <strong>Mehr → MCP-Server</strong>.
+              Wenn der MCP-Server läuft, erreicht ihn ein MCP-Client auf dem PC
+              direkt über <code>http://127.0.0.1:8765/mcp</code>. Ein normales
+              Browser-GET auf diese URL ist kein gültiger MCP-Aufruf und kann
+              406 liefern. Starten, Stoppen und das Log findest du unter
+              <strong>Mehr → MCP-Server</strong>. Manuell startest du ihn im
+              Projektordner mit
+              <code>node scripts/rea.mjs mcp --http --port 8765</code>.
             </p>
           </article>
         </div>
@@ -1154,7 +1260,11 @@ button.buy
           </div>
         </div>
         <div class="result-meta" id="resultMeta"></div>
-        <section class="web-progress hidden" id="webProgress" aria-live="polite">
+        <section
+          class="web-progress hidden"
+          id="webProgress"
+          aria-live="polite"
+        >
           <div class="web-progress-head">
             <strong id="webProgressLabel">Lauf wird vorbereitet …</strong>
             <span id="webProgressPercent">0 %</span>
@@ -1246,10 +1356,10 @@ button.buy
               <h4 id="requestTableTitle">Requests</h4>
               <p class="hint">
                 Klicke auf eine Spalte, um zu sortieren. Tippe in das Feld, um
-                zu filtern. „Text kopieren“ und „CSV speichern“ übernehmen
-                genau die sichtbaren Zeilen in dieser Sortierung. Die
-                vollständige Tabelle bleibt in „Bericht kopieren“ und
-                „Bericht speichern“ erhalten.
+                zu filtern. „Text kopieren“ und „CSV speichern“ übernehmen genau
+                die sichtbaren Zeilen in dieser Sortierung. Die vollständige
+                Tabelle bleibt in „Bericht kopieren“ und „Bericht speichern“
+                erhalten.
               </p>
             </div>
             <label class="request-filter">
@@ -1302,9 +1412,9 @@ button.buy
       <div class="copy-fallback-box">
         <h4 id="copyFallbackTitle">Kopieren nicht möglich</h4>
         <p class="hint">
-          Dieser Browser erlaubt keinen Zugriff auf die Zwischenablage. Der
-          Text ist unten markiert: Kopiere ihn mit langer Berührung →
-          „Kopieren“ oder mit Strg+C.
+          Dieser Browser erlaubt keinen Zugriff auf die Zwischenablage. Der Text
+          ist unten markiert: Kopiere ihn mit langer Berührung → „Kopieren“ oder
+          mit Strg+C.
         </p>
         <textarea
           id="copyFallbackText"
@@ -1334,19 +1444,43 @@ button.buy
           <div>
             <h4 id="artifactViewerTitle">Datei ansehen</h4>
             <p class="hint" id="artifactViewerMeta"></p>
+            <p class="artifact-facts" id="artifactViewerFacts"></p>
           </div>
           <div class="artifact-viewer-actions">
-            <a class="btn small" id="artifactDownload" download>Herunterladen</a>
-            <button
-              class="btn small ghost"
-              type="button"
-              id="artifactClose"
+            <a class="btn small" id="artifactDownload" download
+              >Herunterladen</a
             >
+            <button class="btn small ghost" type="button" id="artifactClose">
               Schließen
             </button>
           </div>
         </div>
         <pre id="artifactViewerText"></pre>
+      </div>
+    </div>
+    <div
+      class="artifact-viewer hidden"
+      id="imageViewer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="imageViewerTitle"
+    >
+      <div class="artifact-viewer-box image-viewer-box">
+        <div class="artifact-viewer-head">
+          <div>
+            <h4 id="imageViewerTitle">Screenshot ansehen</h4>
+            <p class="hint" id="imageViewerMeta"></p>
+          </div>
+          <div class="artifact-viewer-actions">
+            <a class="btn small" id="imageDownload" download>Herunterladen</a>
+            <button class="btn small ghost" type="button" id="imageClose">
+              Schließen
+            </button>
+          </div>
+        </div>
+        <div class="image-viewer-body">
+          <img id="imageViewerImage" alt="Screenshot der Aufnahme" />
+        </div>
       </div>
     </div>
     <script src="/app.js" defer></script>
