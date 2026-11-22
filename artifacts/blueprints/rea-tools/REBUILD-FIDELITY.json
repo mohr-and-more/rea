@@ -6,10 +6,12 @@
     "ceiling": "executed"
   },
   "scope": {
-    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-proof-final-2; Web-Wurzel source/web/project/_site; keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
+    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-cleanroom-final; Web-Wurzel source/web/project/_site; keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
     "original_accessible": false,
     "proves": "Der Bericht belegt nur, dass der geprüfte Rebuild die aufgeführten Prüfungen besteht; woraus er abgeleitet wurde und ob das Original zugänglich war, ist nicht erklärt.",
-    "does_not_prove": ["Gleichheit mit dem Originalartefakt"]
+    "does_not_prove": [
+      "Gleichheit mit dem Originalartefakt"
+    ]
   },
   "criteria": [
     {
@@ -1006,5 +1008,21 @@
     "skipped": 0,
     "unexecutable": 0
   },
-  "verdict": "pass"
+  "verdict": "pass",
+  "capture": {
+    "source": "evidence/web-capture.json",
+    "source_sha256": "9aa4843657efe15b42b0f8247dad33c1efb56b294bac317ad209dac39d9119ab",
+    "url": "https://rea.tools/",
+    "steps": 2,
+    "events": 56,
+    "events_dropped": 0,
+    "requests": 11,
+    "response_bodies_captured": 11,
+    "dom_bytes": 53606,
+    "completeness": "complete",
+    "missing_sections": [],
+    "truncated_sections": [],
+    "screenshot_sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
+    "screenshot_byte_identical_to_rebuild": false
+  }
 }

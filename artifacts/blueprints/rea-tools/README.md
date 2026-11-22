@@ -20,7 +20,18 @@ Zielbelege verglichen.
 | Vollständigkeitsprüfung | 25 von 25 Pflichtprüfungen, Score 100, 0 Gaps                           |
 | Abnahmeprüfungen        | 141 von 141 im externen Fidelity-Lauf                                   |
 | Rebuild                 | 482 von 482 Routen im Browser gerendert; Fidelity 141 von 141           |
-| Reproduzierbarkeit      | Zwei Builds byte-identisch; SHA-256 wie oben                            |
+| Reproduzierbarkeit      | Zwei Builds SHA-gleich; SHA-256 wie oben                            |
+
+## Capture-Wahrheit: 56, nicht 57
+
+Der Capture-Lauf, aus dem dieses ZIP gebaut wurde, enthält **56 Events**.
+Die frühere Zwischenmeldung mit 57 Events stammte aus einem verworfenen
+Draft-Capture und ist nicht die Quelle dieses Pakets. `evidence/web-capture.json`
+im ZIP, Ledger, BUILD-REPORT, REBUILD-REPORT und REBUILD-FIDELITY beziehen sich
+auf genau diesen Lauf: 56 Events, 11 Requests, 11/11 Response-Bodies, 2 Schritte,
+DOM 53.606 Bytes, Screenshot-SHA-256 `53960d…`, `completeness = complete` und
+`missing_sections = []`. Der Screenshot ist **nicht byte-identisch** zum Rebuild;
+außerhalb der live-dynamischen `.nav-github`-Maske gibt es 0 abweichende Pixel.
 
 ## Was im Lauf erfasst wurde
 
@@ -91,7 +102,7 @@ Response-Bodies und `service-absence:ai.confirmed = true`.
   **nicht byte-identisch**: Der frische Lauf zeigt live den GitHub-Stand
   `474.004`, der Rebuild-Snapshot ist auf `473.945` fixiert. Außerhalb der
   aus dem DOM gemessenen `.nav-github`-Maske (2 px Padding, 5.136 Pixel) gibt
-  es 0 abweichende Pixel; Evidenz: `evidence/pixel-diff.json`.
+  es 0 abweichende Pixel; innerhalb der Maske 301 Pixel; Evidenz: `evidence/pixel-diff.json`.
 
 ## Rebuild-Beweis
 
@@ -100,7 +111,7 @@ dem ZIP erzeugt:
 
 1. ZIP entpacken.
 2. `source/web/project/_site/` als Web-Wurzel ausliefern
-   (`python3 -m http.server 8917 --bind 127.0.0.1`).
+   (`python3 -m http.server 8920 --bind 127.0.0.1`).
 3. Alle 482 Routen mit Chromium rendern; nach jeder Navigation 1,5 s settlen.
 4. Dateien, Routen, DOM, Netzwerk, Speicher, O1/O2-Belege und die
    Fidelity-Lane vergleichen.
@@ -118,7 +129,7 @@ Ergebnis:
 | Netzwerk               | 11 / 11 Requests in Methode, Pfad, Typ und Status gleich                                                     |
 | Speicherzustand        | Cookies, Local Storage und Session Storage gleich (leer)                                                     |
 | O1                     | 8 / 8 Live-Proben bestanden                                                                                  |
-| O2                     | 0 abweichende Pixel außerhalb der Maske; Screenshot nicht byte-identisch                                     |
+| O2                     | 0 abweichende Pixel außerhalb der Maske, 301 innerhalb der live-dynamischen Maske; Screenshot nicht byte-identisch |
 | Fidelity-Lane          | 141 / 141 bestanden, 0 fehlgeschlagen, 0 skipped, 0 unexecutable                                             |
 | Tests                  | `npm run test:blueprint-evidence`: 243 / 243 in 29 Dateien; fokussierte Capture-Tests 75 / 75                |
 | Schnelle Abnahme       | `npm run check:fast`: grün (Typecheck, Lint, Architektur-Guards, Evidence- und UI-Runtime-Tests)             |
@@ -126,7 +137,7 @@ Ergebnis:
 ### Frischer Build und Repo-ZIP
 
 Das ausgelieferte ZIP wurde nach dem letzten Quellstand zweimal mit
-`scripts/blueprint-build-target.mjs` gebaut. Beide Builds sind byte-identisch
+`scripts/blueprint-build-target.mjs` gebaut. Beide Builds sind SHA-gleich
 zum Repo-Artefakt: **12.839.047 Bytes, SHA-256 `bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9`**.
 Zusätzlich wurde ein Replay ausschließlich aus den im ZIP/Repo liegenden
 Quell- und Evidence-Dateien gebaut; es ergibt dieselbe SHA-256. Die
@@ -135,20 +146,24 @@ verwendeten Capture-/Sweep-/Worker-/Pixel-Belege liegen unter
 
 ### Externer Blindlauf aus dem finalen ZIP
 
-Der abschließende Beweis lief in `/tmp/rea-proof-final-2` — ohne
+Der abschließende Beweis lief in `/tmp/rea-cleanroom-final` — ohne
 Repository, ohne Originalquelle und ohne Env-Dateien. Die ZIP-eigenen Skripte
 `audit/scripts/blueprint-verify.mjs`, `snapshot-home.mjs`, `sweep-routes.mjs`
 und `verify-rebuild.mjs` wurden dort aus dem entpackten Paket ausgeführt:
 
 - **Paketprüfung:** 1.029 Dateien, 35.453/35.453 Referenzen, 1.114 Hashes,
   Gate `pass`, Status `complete`, 0 Violations.
-- **Lokale Instanz:** `python3 -m http.server 8917` mit
+- **Capture-/Ledger-Audit im ZIP:** 56 Events, 2 Schritte, 6/6 Endartefakte
+  `captured`, `completeness = complete`, `missing_sections = []`; Service-
+  Inventar `absence.confirmed = true`, `ai_calls = 0`, `service_calls = 3`,
+  `scripts_scanned = 17`; Ledger-Eintrag `service-absence:ai` = `covered`.
+- **Lokale Instanz:** `python3 -m http.server 8920` mit
   `source/web/project/_site`; Startseite HTTP 200.
 - **Routen:** 482/482 gerendert, 0 fehlgeschlagen.
 - **DOM:** im Browser gerendert (nicht rohes HTML); 140/140 Basiskriterien
   bestanden.
 - **Fidelity:** 141/141 bestanden, 0 failed/skipped/unexecutable.
-- **Screenshot:** 0 abweichende Pixel außerhalb der gemessenen Maske. Die
+- **Screenshot:** 0 abweichende Pixel außerhalb der gemessenen Maske, 301 innerhalb der Maske. Die
   SHA-256-Werte unterscheiden sich, weil die frische Aufnahme live `474.004`
   Sterne zeigt und der Rebuild-Snapshot auf `473.945` fixiert ist
   (`surface/screenshot.png` `53960d…`, `surface/rebuild-screenshot.png`
@@ -164,7 +179,7 @@ Drei Differenzen sind erklärt und keine Blaupausen-Defekte:
   abgerufenen GitHub-API; Quelle, Request, Antwortvertrag und Fallback stehen
   im ZIP. Für den Pixel-Vergleich wurde 473.945 als Fixture gesetzt und die
   gemessene Maske angewendet. Ein eingefrorener Wert wäre sonst falsch.
-- **Origin**: live `https://rea.tools`, Rebuild `http://127.0.0.1:8917`.
+- **Origin**: live `https://rea.tools`, Rebuild `http://127.0.0.1:8920`.
   Alle Pfade, Typen und Status sind gleich; absolute Links im HTML bleiben
   `rea.tools`.
 - **Cloudflare-Header und `_headers`**: der lokale Static-Server wendet
@@ -201,6 +216,16 @@ Auftrag geforderten Inhaltsklassen an ihren Paketstellen geprüft:
 Alle drei Klassen lösen im Paketverzeichnis auf (35.453/35.453 Referenzen) und
 sind mit den 141 externen Fidelity-Prüfungen bzw. 639/639 Ledger-Einheiten
 abgedeckt. Der externe Prüfer braucht dafür keine Datei außerhalb des ZIPs.
+
+## Ledger-Abgleich
+
+Der Ledger ist aus derselben Capture abgeleitet wie die Berichte. Der Eintrag
+`capture-completeness:capture completeness` zeigt auf
+`evidence/web-capture.json#/normalized_result/completeness`; der Eintrag
+`service-absence:ai` zeigt auf
+`evidence/service-inventory.json#/absence` und ist mit `covered` geschlossen.
+Die Aufnahme enthält 56 Events, 11 Requests und 11/11 erfasste Response-Bodies;
+es gibt keinen Ledger- oder Report-Eintrag aus dem verworfenen 57-Event-Draft.
 
 ## Keine offenen Gaps
 

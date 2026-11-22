@@ -4,16 +4,19 @@
 Punkte:** 0 · **Unerklärte Abweichungen:** 0
 
 - **Paket:** `rea-tools-blueprint.zip`
+- **Capture:** 56 Events · 2 Schritte · 11/11 Response-Bodies · `complete` · `missing_sections=[]`; nicht byte-identisch, 0 Pixel außerhalb der Maske
+
 - **Blueprint-ID:** `bp-1813341f4c20c478`
 - **SHA-256:** `bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9`
 - **Größe:** 12.839.047 Bytes
 - **Rebuild:** ausschließlich aus dem ZIP materialisiert; Web-Wurzel
-  `source/web/project/_site`, Static-Server `http://127.0.0.1:8917`
+  `source/web/project/_site`, Static-Server `http://127.0.0.1:8920`
 
 ## Prüfergebnis
 
 | Prüfung                | Ergebnis                                                                                                               |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Capture               | 56 Events · 2 Schritte · 11/11 Response-Bodies · `complete` · `missing_sections=[]`; Screenshot `53960d…`, nicht byte-identisch |
 | ZIP-Integrität         | 12.839.047 Bytes; SHA wie oben; 1.029 Einträge                                                                         |
 | Blueprint-Verifikation | 1.029 Dateien, 35.453/35.453 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, `complete`, Coverage 1.0     |
 | Dateiparität           | 938/938 live verfügbare Dateien byte-gleich; `_headers` ist Host-Konfiguration                                         |
@@ -26,7 +29,7 @@ Punkte:** 0 · **Unerklärte Abweichungen:** 0
 | Geschäftslogik         | 15 JS-Dateien, 34.658 Bytes, 44 Funktionen, 155 Aufrufe, 37 Events, 3 Fehlerpfade; alle Source-Hashes belegt           |
 | Dienstkommunikation    | 19 Quellen, 17 Skripte (152.963 Bytes); einziger Provider GitHub mit 3 Call-Records; 0 KI-Aufrufe, Abwesenheit belegt  |
 | O1 Worker              | 8/8 frische Live-Proben; Evidenz im ZIP                                                                                |
-| O2 Pixel               | 0 abweichende Pixel außerhalb von 5.136 maskierten Pixeln; Referenz `53960d…`, Rebuild `bf248f…`, nicht byte-identisch |
+| O2 Pixel               | 0 abweichende Pixel außerhalb der 5.136 maskierten Pixel; 301 Pixel innerhalb der live-dynamischen Maske; Referenz `53960d…`, Rebuild `bf248f…`, nicht byte-identisch |
 | Fidelity-Lane          | 141/141 bestanden, 0 failed, 0 skipped, 0 unexecutable                                                                 |
 | Tests                  | 243/243 Evidence-Tests, 75/75 fokussierte Capture-Tests, `check:fast` grün                                             |
 
@@ -37,7 +40,7 @@ Punkte:** 0 · **Unerklärte Abweichungen:** 0
    abgerufenen GitHub-API; Quelle, Request, Antwortvertrag und Fallback sind im
    ZIP. Der Pixel-Vergleich nutzt 473.945 als Fixture und die aus dem DOM
    gemessene Maske. Das ist externe Live-Dynamik, kein Blaupausen-Defekt.
-2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8917`.
+2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8920`.
    Pfad, Typ und Status aller Requests sind gleich; absolute Links bleiben
    `rea.tools`.
 3. **Cloudflare-Header und `_headers`:** Der Static-Server wendet die
