@@ -537,6 +537,100 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
  * check is not quietly dropped: it stays an `assumed` claim with a blocking
  * ledger gap, and the O1 question remains open in the builder.
  */
+/**
+ * The measured pixel comparison as a claim.
+ *
+ * An exact run outside a measured mask is an executed observation. A missing
+ * mask or a non-zero diff stays an `assumed` claim with a blocking gap: the
+ * O2 question must not disappear because a comparison was merely attempted.
+ */
+function pixelUnits(targetClass, ceiling, built) {
+  const record = built?.internals?.visual?.pixel_diff;
+  if (!record) return [];
+  const diff = record.diff;
+  const mask = record.mask?.rect;
+  const exact = diff?.exact === true && Boolean(mask);
+  const subject = "visual pixels";
+  const entryId = `visual-pixels:${subject}`;
+  const id = claimId(
+    `${targetClass}.visual-pixels`,
+    exact ? "exact" : "different",
+  );
+  const evidence = [
+    {
+      path: "evidence/pixel-diff.json",
+      selector: { type: "pointer", pointer: "/diff" },
+    },
+  ];
+  const maskText = mask
+    ? `(${mask.x},${mask.y},${mask.width},${mask.height})`
+    : "(nicht gemessen)";
+  if (exact) {
+    return [
+      {
+        claim: makeClaim({
+          id,
+          statement: `Der Rebuild-Screenshot ${record.rebuild?.screenshot || "?"} stimmt mit der Referenz ${record.reference?.path || "?"} überein: ${diff.differing} abweichende Pixel außerhalb der gemessenen Maske ${maskText}; ${diff.masked} Pixel maskiert.`,
+          kind: "observed",
+          ceiling,
+          subject: "/diff",
+          evidence,
+          falsifier: `gap:${entryId}`,
+          limits: [
+            "Gilt für 1280x900, DPR 1, de-DE, Europe/Berlin und den eingefrorenen reduced-motion-Zustand; andere Viewports und Interaktionen sind nicht belegt.",
+          ],
+        }),
+        entry: {
+          id: entryId,
+          class: "visual-pixels",
+          subject,
+          source: evidence[0],
+          status: "covered",
+          claims: [id],
+        },
+      },
+    ];
+  }
+  const why = !mask
+    ? `Die Maske wurde nicht gemessen: ${record.why || record.verdict || "unbekannt"}.`
+    : `Der Pixel-Vergleich ist nicht exakt: ${diff?.differing ?? "?"} abweichende Pixel, bbox ${JSON.stringify(diff?.bbox ?? null)}, Maske ${maskText}.`;
+  return [
+    {
+      claim: makeClaim({
+        id,
+        statement: `Der Pixel-Vergleich ist nicht exakt. ${why}`,
+        kind: "assumed",
+        ceiling: "inferred-only",
+        subject: "/diff",
+        evidence,
+        assumption: {
+          statement: "Die visuelle Gleichheit ist nicht belegt.",
+          impact: why,
+          resolution:
+            "Den Rebuild im selben Szenario rendern, die Maske messen und den Pixel-Diff wiederholen.",
+        },
+        falsifier: `gap:${entryId}`,
+        limits: ["Die Abweichung ist belegt; die Gleichheit ist nicht belegt."],
+      }),
+      entry: {
+        id: entryId,
+        class: "visual-pixels",
+        subject,
+        source: evidence[0],
+        status: "gap",
+        claims: [id],
+        gap: {
+          id: entryId,
+          why,
+          action:
+            "Den Rebuild im selben Szenario rendern, die Maske messen und den Pixel-Diff wiederholen.",
+          blocking: true,
+        },
+      },
+    },
+  ];
+}
+
 function workerNegotiationUnits(targetClass, ceiling, built) {
   const probe = built?.internals?.worker_negotiation;
   if (!probe || !Array.isArray(probe.checks)) return [];
@@ -756,6 +850,7 @@ function factsOf(built, reconstruction, openQuestions) {
     capture_limits: built?.capture?.limitations ?? [],
     services: built?.internals?.services ?? built?.services ?? null,
     worker_negotiation: built?.internals?.worker_negotiation ?? null,
+    visual: built?.internals?.visual ?? null,
     coverage: built?.coverage ?? [],
     reconstruction,
     acceptance: built?.acceptance ?? [],
@@ -786,6 +881,8 @@ function unitsOf({
           [...evidenceUnits, ...captureUnits].map((unit) => unit.claim.id),
         )
       : [];
+  const pixelClaims =
+    targetClass === "web" ? pixelUnits(targetClass, ceiling, built) : [];
   const workerClaims =
     targetClass === "web"
       ? workerNegotiationUnits(targetClass, ceiling, built)
@@ -810,6 +907,7 @@ function unitsOf({
     ...evidenceUnits,
     ...captureUnits,
     ...completenessUnits,
+    ...pixelClaims,
     ...workerClaims,
     ...serviceClaims,
     ...derived,

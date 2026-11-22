@@ -3387,6 +3387,41 @@ async function buildWeb(ctx) {
     );
   }
 
+  const pixelDiffPath = input.web?.pixelDiff
+    ? String(input.web.pixelDiff)
+    : null;
+  let pixelDiff = null;
+  if (pixelDiffPath && existsSync(pixelDiffPath)) {
+    try {
+      pixelDiff = JSON.parse(await readFile(pixelDiffPath, "utf8"));
+    } catch (error) {
+      ctx.limits.push(
+        `Der Pixel-Differenzbericht ${pixelDiffPath} ist nicht lesbar: ${error?.message ?? error}`,
+      );
+    }
+  }
+  if (pixelDiff) {
+    await addBuffer(
+      ctx,
+      "Pixel-Vergleich Referenz/Rebuild mit gemessener Maske",
+      "evidence/pixel-diff.json",
+      Buffer.from(JSON.stringify(pixelDiff, null, 2), "utf8"),
+      { derived: true },
+    );
+  }
+  const rebuildScreenshotPath = input.web?.rebuildScreenshot
+    ? String(input.web.rebuildScreenshot)
+    : null;
+  if (rebuildScreenshotPath && existsSync(rebuildScreenshotPath)) {
+    await addBuffer(
+      ctx,
+      "Screenshot des Rebuilds (1280x900, DPR 1, reduced motion)",
+      "surface/rebuild-screenshot.png",
+      await readFile(rebuildScreenshotPath),
+      { derived: true },
+    );
+  }
+
   const surface = {
     title: html?.title || input.url || ctx.target,
     url: input.url || ctx.target,
@@ -3453,6 +3488,12 @@ async function buildWeb(ctx) {
   const internals = {
     services,
     worker_negotiation: workerNegotiation,
+    visual: {
+      pixel_diff: pixelDiff,
+      rebuild_screenshot: rebuildScreenshotPath
+        ? "surface/rebuild-screenshot.png"
+        : null,
+    },
     scripts: {
       directory: input.web?.scripts
         ? (portableSource ?? basename(String(input.web.scripts)))
@@ -3620,13 +3661,25 @@ async function buildWeb(ctx) {
   // equality does not rule out font, anti-aliasing or layout differences, so
   // pixel equality needs its own rebuild artifact and diff report.
   if (screenshot?.data_base64) {
-    openQuestion(
-      ctx,
-      "Ist die visuelle Darstellung pixelweise belegt?",
-      "surface/screenshot.png ist eine Referenz, aber es wurde kein Screenshot des Rebuilds unter demselben Browser, Viewport und Device-Pixel-Ratio aufgenommen und kein Pixel-Diff gerechnet. DOM-Gleichheit schließt Font-, Anti-Aliasing- und Layoutunterschiede nicht aus.",
-      "Den Rebuild mit demselben Browser, Viewport und Device-Pixel-Ratio rendern, surface/screenshot.png als Referenz verwenden und einen Pixel-/Visual-Regression-Bericht mit dokumentierter Toleranz und Diff-Maske erzeugen. Fehlend: Rebuild-Screenshot und Pixel-Differenzbericht.",
-      ["surface/screenshot.png", "evidence/web-capture.json"],
-    );
+    const exact = pixelDiff?.diff?.exact === true && pixelDiff?.mask?.rect;
+    if (!exact) {
+      const why = !pixelDiff
+        ? "Es liegt kein Pixel-Differenzbericht vor; surface/screenshot.png ist nur eine Referenz. DOM-Gleichheit schließt Font-, Anti-Aliasing- und Layoutunterschiede nicht aus. Fehlend: Rebuild-Screenshot und Pixel-Differenzbericht."
+        : pixelDiff.verdict === "mask_not_measured"
+          ? `Die Maske konnte nicht gemessen werden: ${pixelDiff.why}. Ein Pixel-Vergleich ohne gemessene Maske wäre geraten. Fehlend: gemessene Maske.`
+          : `Der Pixel-Vergleich ist nicht exakt: ${pixelDiff.diff?.differing ?? "?"} abweichende Pixel außerhalb der Maske, bbox ${JSON.stringify(pixelDiff.diff?.bbox ?? null)}. Fehlend: exakter Pixel-Diff.`;
+      openQuestion(
+        ctx,
+        "Ist die visuelle Darstellung pixelweise belegt?",
+        why,
+        "node scripts/blueprint-pixel-diff.mjs --reference surface/screenshot.png --rebuild http://127.0.0.1:8901/ --screenshot surface/rebuild-screenshot.png --out evidence/pixel-diff.json. Fehlend: exakter Pixel-Diff mit gemessener Maske.",
+        [
+          "surface/screenshot.png",
+          "evidence/pixel-diff.json",
+          "evidence/web-capture.json",
+        ],
+      );
+    }
   }
   if (
     network.transactions > 0 &&
@@ -3929,6 +3982,12 @@ function probesFor(kind, built) {
     built?.internals?.worker_negotiation?.complete === true
   ) {
     tags.push("worker-negotiation");
+  }
+  if (
+    kind === "web" &&
+    built?.internals?.visual?.pixel_diff?.diff?.exact === true
+  ) {
+    tags.push("pixel-diff");
   }
   return tags.map((tag) => ({ id: tag, tags: [tag] }));
 }

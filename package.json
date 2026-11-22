@@ -371,6 +371,7 @@
     "blueprint:build": "node scripts/blueprint-build.mjs",
     "blueprint:check": "node scripts/blueprint-build.mjs --check",
     "blueprint:probe-worker": "node scripts/blueprint-probe-worker.mjs",
+    "blueprint:pixel-diff": "node scripts/blueprint-pixel-diff.mjs",
     "blueprint:fidelity": "node scripts/blueprint-fidelity.mjs",
     "blueprint:fidelity:negative": "node scripts/verify-blueprint-fidelity-negative.mjs",
     "blueprint:verify": "node scripts/blueprint-verify.mjs"

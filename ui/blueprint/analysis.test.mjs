@@ -444,6 +444,79 @@ test("a live Worker negotiation check becomes an executed claim", () => {
   assert.equal(denominator.items, 1);
 });
 
+test("an exact pixel diff with a measured mask becomes an executed claim", () => {
+  const built = builtFixture();
+  built.internals.visual = {
+    pixel_diff: {
+      reference: { path: "surface/screenshot.png" },
+      rebuild: { screenshot: "surface/rebuild-screenshot.png" },
+      mask: {
+        selector: ".nav-github",
+        counter_selector: ".nav-github-count",
+        padding: 2,
+        rect: { x: 1043.390625, y: 20, width: 106.609375, height: 48 },
+      },
+      diff: {
+        width: 1280,
+        height: 900,
+        differing: 0,
+        ratio: 0,
+        considered: 1146864,
+        masked: 5136,
+        bbox: null,
+        exact: true,
+      },
+      verdict: "exact",
+    },
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.visual-pixels."),
+  );
+  assert.equal(claim.kind, "observed");
+  assert.equal(claim.ceiling, "executed");
+  assert.equal(claim.evidence[0].path, "evidence/pixel-diff.json");
+  assert.deepEqual(claim.evidence[0].selector, {
+    type: "pointer",
+    pointer: "/diff",
+  });
+  assert.match(claim.statement, /0 abweichende Pixel/);
+  const entry = analysis.ledger.find((item) => item.class === "visual-pixels");
+  assert.equal(entry.status, "covered");
+  const denominator = ledgerFromAnalysis(analysis).denominators.find(
+    (item) => item.class === "visual-pixels",
+  );
+  assert.equal(denominator.items, 1);
+});
+
+test("a pixel diff without a measured mask stays a blocking gap", () => {
+  const built = builtFixture();
+  built.internals.visual = {
+    pixel_diff: {
+      reference: { path: "surface/screenshot.png" },
+      rebuild: { screenshot: "surface/rebuild-screenshot.png" },
+      mask: { selector: ".nav-github", rect: null },
+      diff: {
+        width: 1280,
+        height: 900,
+        differing: 120,
+        bbox: { x: 1044, y: 376, width: 8, height: 15 },
+        exact: false,
+      },
+      verdict: "different",
+    },
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.visual-pixels."),
+  );
+  assert.equal(claim.kind, "assumed");
+  assert.equal(claim.ceiling, "inferred-only");
+  const entry = analysis.ledger.find((item) => item.class === "visual-pixels");
+  assert.equal(entry.status, "gap");
+  assert.equal(entry.gap.blocking, true);
+});
+
 test("a failed Worker negotiation check stays a blocking gap", () => {
   const built = builtFixture();
   built.internals.worker_negotiation = {

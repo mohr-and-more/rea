@@ -399,6 +399,26 @@ export function renderMarkdown(compiled) {
           );
         }
       }
+      const visual = bp.internals?.visual?.pixel_diff;
+      if (visual) {
+        add("");
+        add("### Visuelle Gleichheit");
+        add("");
+        add(
+          `- **Pixel-Diff:** ${visual.diff?.differing ?? "?"} abweichende Pixel außerhalb der Maske; ${visual.diff?.masked ?? 0} Pixel maskiert`,
+        );
+        if (visual.mask?.rect) {
+          add(
+            `- **Maske:** ${visual.mask.selector} (${visual.mask.rect.x}, ${visual.mask.rect.y}, ${visual.mask.rect.width}, ${visual.mask.rect.height}); Zähler: ${visual.mask.counter_selector}`,
+          );
+        }
+        add(
+          `- **Referenz/Rebuild:** \`${visual.reference?.path || "?"}\` / \`${visual.rebuild?.screenshot || "?"}\``,
+        );
+        add(
+          `- **Szenario:** ${visual.scenario?.viewport || "?"}, DPR ${visual.scenario?.dpr ?? "?"}, ${visual.scenario?.locale || "?"}, ${visual.scenario?.timezone || "?"}, reduced motion`,
+        );
+      }
       if (b.network.contracts?.length > 0) {
         add("");
         add("### Datenverträge");
