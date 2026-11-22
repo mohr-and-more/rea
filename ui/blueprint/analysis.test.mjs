@@ -408,6 +408,72 @@ test("service calls become observed claims with their own denominator", () => {
   assert.equal(denominator.items, 1);
 });
 
+test("a live Worker negotiation check becomes an executed claim", () => {
+  const built = builtFixture();
+  built.internals.worker_negotiation = {
+    complete: true,
+    missing: [],
+    checks: [
+      {
+        id: "markdown-get",
+        method: "GET",
+        path: "/",
+        accept: "text/markdown",
+        status: 200,
+        contentType: "text/markdown; charset=utf-8",
+        vary: "Accept",
+        link: '</index.md>; rel="alternate"; type="text/markdown"',
+        ok: true,
+      },
+    ],
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.worker-negotiation."),
+  );
+  assert.equal(claim.kind, "observed");
+  assert.equal(claim.ceiling, "executed");
+  assert.match(claim.statement, /text\/markdown/);
+  const entry = analysis.ledger.find(
+    (item) => item.class === "worker-negotiation",
+  );
+  assert.equal(entry.status, "covered");
+  const denominator = ledgerFromAnalysis(analysis).denominators.find(
+    (item) => item.class === "worker-negotiation",
+  );
+  assert.equal(denominator.items, 1);
+});
+
+test("a failed Worker negotiation check stays a blocking gap", () => {
+  const built = builtFixture();
+  built.internals.worker_negotiation = {
+    complete: false,
+    missing: ["markdown-get"],
+    checks: [
+      {
+        id: "markdown-get",
+        method: "GET",
+        path: "/",
+        accept: "text/markdown",
+        status: 500,
+        contentType: "text/html",
+        ok: false,
+      },
+    ],
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.worker-negotiation."),
+  );
+  assert.equal(claim.kind, "assumed");
+  assert.equal(claim.ceiling, "inferred-only");
+  const entry = analysis.ledger.find(
+    (item) => item.class === "worker-negotiation",
+  );
+  assert.equal(entry.status, "gap");
+  assert.equal(entry.gap.blocking, true);
+});
+
 test("unproven AI absence is a blocking gap, not a covered claim", () => {
   const built = builtFixture();
   built.internals.services = {

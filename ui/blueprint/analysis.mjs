@@ -530,6 +530,103 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
   return units;
 }
 
+/**
+ * Claims for the live Worker negotiation probe.
+ *
+ * A successful check is an executed observation of the live origin. A failed
+ * check is not quietly dropped: it stays an `assumed` claim with a blocking
+ * ledger gap, and the O1 question remains open in the builder.
+ */
+function workerNegotiationUnits(targetClass, ceiling, built) {
+  const probe = built?.internals?.worker_negotiation;
+  if (!probe || !Array.isArray(probe.checks)) return [];
+  return probe.checks.map((check, index) => {
+    const subject = String(check.id || `check-${index + 1}`);
+    const entryId = `worker-negotiation:${subject}`;
+    const id = claimId(`${targetClass}.worker-negotiation`, subject);
+    const pointer = `/checks/${index}`;
+    const evidence = [
+      {
+        path: "evidence/worker-negotiation.json",
+        selector: { type: "pointer", pointer },
+      },
+    ];
+    const statement = `${check.method || "GET"} ${check.path || "/"} mit Accept: ${
+      check.accept || "(nicht gesetzt)"
+    } → ${check.status ?? "Fehler"}${
+      check.contentType ? `, ${check.contentType}` : ""
+    }${check.vary ? `, Vary: ${check.vary}` : ""}${
+      check.link ? `, Link: ${check.link}` : ""
+    }${check.redirected ? ` (Weiterleitung nach ${check.finalUrl})` : ""}.`;
+    if (check.ok === true) {
+      return {
+        claim: makeClaim({
+          id,
+          statement,
+          kind: "observed",
+          ceiling,
+          subject: pointer,
+          evidence,
+          falsifier: `gap:${entryId}`,
+          limits: [
+            "Live-Antwort des Origins; eine lokale workerd-Ausführung mit dem ASSETS-Binding ist damit nicht bewiesen.",
+          ],
+        }),
+        entry: {
+          id: entryId,
+          class: "worker-negotiation",
+          subject,
+          source: evidence[0],
+          status: "covered",
+          claims: [id],
+        },
+      };
+    }
+    const why = check.error
+      ? `Die Probe scheiterte: ${check.error}.`
+      : `Die Antwort erfüllt den Quellvertrag nicht: Status ${
+          check.status ?? "?"
+        }, Content-Type ${check.contentType || "(leer)"}${
+          check.vary ? `, Vary ${check.vary}` : ""
+        }${check.contentRange ? `, Content-Range ${check.contentRange}` : ""}.`;
+    return {
+      claim: makeClaim({
+        id,
+        statement: `${statement} ${why}`,
+        kind: "assumed",
+        ceiling: "inferred-only",
+        subject: pointer,
+        evidence,
+        assumption: {
+          statement,
+          impact: why,
+          resolution:
+            "Die Live-Probe erneut ausführen und die Abweichung im Worker oder in der Erwartung korrigieren.",
+        },
+        falsifier: `gap:${entryId}`,
+        limits: [
+          "Die Abweichung ist belegt; der Quellvertrag ist damit nicht erfüllt.",
+        ],
+      }),
+      entry: {
+        id: entryId,
+        class: "worker-negotiation",
+        subject,
+        source: evidence[0],
+        status: "gap",
+        claims: [id],
+        gap: {
+          id: entryId,
+          why,
+          action:
+            "Die Live-Probe erneut ausführen und die Abweichung im Worker oder in der Erwartung korrigieren.",
+          blocking: true,
+        },
+      },
+    };
+  });
+}
+
 function derivedUnits(targetClass, ceiling, reconstruction, inputs) {
   if (inputs.length === 0) return [];
   return reconstruction.map((step, index) => {
@@ -658,6 +755,7 @@ function factsOf(built, reconstruction, openQuestions) {
     capture_completeness: built?.capture?.completeness ?? null,
     capture_limits: built?.capture?.limitations ?? [],
     services: built?.internals?.services ?? built?.services ?? null,
+    worker_negotiation: built?.internals?.worker_negotiation ?? null,
     coverage: built?.coverage ?? [],
     reconstruction,
     acceptance: built?.acceptance ?? [],
@@ -688,6 +786,10 @@ function unitsOf({
           [...evidenceUnits, ...captureUnits].map((unit) => unit.claim.id),
         )
       : [];
+  const workerClaims =
+    targetClass === "web"
+      ? workerNegotiationUnits(targetClass, ceiling, built)
+      : [];
   const serviceClaims =
     targetClass === "web"
       ? serviceUnits(
@@ -708,6 +810,7 @@ function unitsOf({
     ...evidenceUnits,
     ...captureUnits,
     ...completenessUnits,
+    ...workerClaims,
     ...serviceClaims,
     ...derived,
     ...assumed,

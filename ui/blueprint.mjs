@@ -3335,6 +3335,58 @@ async function buildWeb(ctx) {
     { derived: true },
   );
 
+  // The Worker probe is recorded once and consumed from that file: a live call
+  // during the package build would make the ZIP depend on the clock and the
+  // network. A caller that explicitly asks for a live run may omit the file.
+  const workerNegotiationPath = input.web?.workerNegotiation
+    ? String(input.web.workerNegotiation)
+    : null;
+  let workerNegotiation = null;
+  if (workerNegotiationPath && existsSync(workerNegotiationPath)) {
+    try {
+      workerNegotiation = JSON.parse(
+        await readFile(workerNegotiationPath, "utf8"),
+      );
+    } catch (error) {
+      ctx.limits.push(
+        `Die Worker-Negotiations-Evidenz ${workerNegotiationPath} ist nicht lesbar: ${error?.message ?? error}`,
+      );
+    }
+  } else if (
+    input.web?.liveOrigin &&
+    ctx.includeSources &&
+    sourceRoot &&
+    existsSync(join(String(sourceRoot), "worker.mjs")) &&
+    existsSync(join(String(sourceRoot), "wrangler.toml"))
+  ) {
+    try {
+      const { probeWorkerNegotiation } =
+        await import("./blueprint/probes/worker-negotiation.mjs");
+      workerNegotiation = await probeWorkerNegotiation({
+        origin: input.web.liveOrigin,
+        timeoutMs: input.web.probeTimeoutMs ?? 10000,
+        ...(input.web.fallbackPath
+          ? { fallbackPath: input.web.fallbackPath }
+          : {}),
+      });
+    } catch (error) {
+      ctx.limits.push(
+        `Die Live-Worker-Probe ist fehlgeschlagen: ${error?.message ?? error}`,
+      );
+    }
+  }
+  if (workerNegotiation) {
+    await addBuffer(
+      ctx,
+      "Live-Probe der Worker-Aushandlung (Markdown, HTML, 304, Range)",
+      "evidence/worker-negotiation.json",
+      Buffer.from(JSON.stringify(workerNegotiation, null, 2), "utf8"),
+      // The probe checks are the claims; the file itself must not add a
+      // structure check the rebuild cannot satisfy.
+      { derived: true },
+    );
+  }
+
   const surface = {
     title: html?.title || input.url || ctx.target,
     url: input.url || ctx.target,
@@ -3400,6 +3452,7 @@ async function buildWeb(ctx) {
   };
   const internals = {
     services,
+    worker_negotiation: workerNegotiation,
     scripts: {
       directory: input.web?.scripts
         ? (portableSource ?? basename(String(input.web.scripts)))
@@ -3534,17 +3587,34 @@ async function buildWeb(ctx) {
     existsSync(join(String(sourceRoot), "worker.mjs")) &&
     existsSync(join(String(sourceRoot), "wrangler.toml"))
   ) {
-    openQuestion(
-      ctx,
-      "Ist die Markdown-Aushandlung des Cloudflare-Workers live belegt?",
-      "worker.mjs und wrangler.toml sind im Paket, aber die Live-Aufnahme hat nur die HTML-Darstellung mit normalem Accept-Header abgerufen. Damit sind die text/markdown-Aushandlung, Vary: Accept, Link: rel=alternate, die HEAD-Probe, das Verhalten bei 304/206 sowie der HTML-Fallback nur aus dem Quellcode bekannt und nicht live verifiziert.",
-      "Den Worker in Cloudflare/workerd mit dem ASSETS-Binding ausführen und GET-/HEAD-Anfragen mit Accept: text/markdown, text/html, */* und q-Werten sowie If-None-Match und Range aufnehmen; Antwortstatus, Content-Type, Vary, Link und Body mit dem Quellvertrag vergleichen. Fehlend: Live-Antworten des Workers und ein Header-/Body-Vergleich.",
-      [
-        "source/web/project/worker.mjs",
-        "source/web/project/wrangler.toml",
-        "evidence/web-capture.json",
-      ],
-    );
+    if (!workerNegotiation || workerNegotiation.complete !== true) {
+      const missing = Array.isArray(workerNegotiation?.missing)
+        ? workerNegotiation.missing
+        : [];
+      const errors = (workerNegotiation?.checks || [])
+        .filter((check) => check.error)
+        .map((check) => `${check.id}: ${check.error}`);
+      openQuestion(
+        ctx,
+        "Ist die Markdown-Aushandlung des Cloudflare-Workers live belegt?",
+        `worker.mjs und wrangler.toml sind im Paket, aber die Live-Aufnahme hat nur die HTML-Darstellung mit normalem Accept-Header abgerufen.${
+          missing.length > 0
+            ? ` Fehlend: ${missing.join(", ")}.`
+            : !workerNegotiation
+              ? " Fehlend: Live-Antworten des Workers und ein Header-/Body-Vergleich."
+              : ""
+        }${
+          errors.length > 0 ? ` Fehler: ${errors.join("; ")}.` : ""
+        } Damit sind die text/markdown-Aushandlung, Vary: Accept, Link: rel=alternate, die HEAD-Probe, das Verhalten bei 304/206 sowie der HTML-Fallback nicht live verifiziert.`,
+        "node scripts/blueprint-probe-worker.mjs --origin https://rea.tools/ --out artifacts/captures/rea-tools/worker-negotiation.json. Fehlend: Live-Antworten des Workers und ein Header-/Body-Vergleich.",
+        [
+          "source/web/project/worker.mjs",
+          "source/web/project/wrangler.toml",
+          "evidence/web-capture.json",
+          "evidence/worker-negotiation.json",
+        ],
+      );
+    }
   }
   // The screenshot is a reference artifact, not a visual comparison.  DOM
   // equality does not rule out font, anti-aliasing or layout differences, so
@@ -3853,6 +3923,12 @@ function probesFor(kind, built) {
   const tags = [];
   if (kind === "web" && (built?.behavior?.steps?.length ?? 0) > 0) {
     tags.push("journey-executed");
+  }
+  if (
+    kind === "web" &&
+    built?.internals?.worker_negotiation?.complete === true
+  ) {
+    tags.push("worker-negotiation");
   }
   return tags.map((tag) => ({ id: tag, tags: [tag] }));
 }
