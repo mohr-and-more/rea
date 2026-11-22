@@ -1273,7 +1273,10 @@ function renderWebRuns(runs) {
 
 function useSavedWebRun(run) {
   if (!run?.evidence) {
-    toast("Diese Aufnahme hat keine Evidenz und kann nicht als Quelle dienen.", true);
+    toast(
+      "Diese Aufnahme hat keine Evidenz und kann nicht als Quelle dienen.",
+      true,
+    );
     return;
   }
   state.lastWeb = {

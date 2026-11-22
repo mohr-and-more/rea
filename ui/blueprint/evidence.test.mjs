@@ -44,16 +44,19 @@ test("request resolves the evidence envelope's normalized capture", () => {
       steps: [{ after_url: "https://shop.test/" }],
       events: {
         items: [
-          { kind: "request", url: { url: "https://shop.test/" }, method: "GET" },
+          {
+            kind: "request",
+            url: { url: "https://shop.test/" },
+            method: "GET",
+          },
           { kind: "response", url: { url: "https://shop.test/" }, status: 200 },
         ],
       },
     },
   });
-  assert.deepEqual(
-    resolveSelector(envelope, { type: "request", index: 0 }),
-    { ok: true },
-  );
+  assert.deepEqual(resolveSelector(envelope, { type: "request", index: 0 }), {
+    ok: true,
+  });
   assert.equal(
     resolveSelector(envelope, { type: "request", index: 1 }).ok,
     false,

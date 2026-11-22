@@ -14,13 +14,13 @@ The `ui-evidence` project is the whole stage gate here:
 the end, and its `lint` half cannot run on a 4 GB host without swap (see
 `plan.md#environment`).
 
-| Task | Requirement | Command                                                        |
-| ---- | ----------- | -------------------------------------------------------------- |
-| 1    | R1          | `npx vitest run --project ui-evidence ui/blueprint/evidence.test.mjs` |
-| 2    | R2          | `npx vitest run --project ui-evidence ui/blueprint/gate.test.mjs`     |
-| 3    | R3          | `npx vitest run --project ui-evidence ui/blueprint/package-verify.test.mjs` |
+| Task | Requirement | Command                                                                                             |
+| ---- | ----------- | --------------------------------------------------------------------------------------------------- |
+| 1    | R1          | `npx vitest run --project ui-evidence ui/blueprint/evidence.test.mjs`                               |
+| 2    | R2          | `npx vitest run --project ui-evidence ui/blueprint/gate.test.mjs`                                   |
+| 3    | R3          | `npx vitest run --project ui-evidence ui/blueprint/package-verify.test.mjs`                         |
 | 4    | R4          | `npx vitest run --project ui-evidence ui/blueprint/manifest.test.mjs ui/blueprint/schemas.test.mjs` |
-| 5    | R5          | `npm run docs:check`                                            |
+| 5    | R5          | `npm run docs:check`                                                                                |
 
 Stage gate after Task 5: `npx vitest run --project ui-evidence` and
 `npm run docs:check` exit 0.

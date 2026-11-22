@@ -1,11 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "vitest";
 import { claimId, makeClaim } from "../claims.mjs";
-import {
-  webDenominators,
-  webEntries,
-  webRequestItems,
-} from "./web.mjs";
+import { webDenominators, webEntries, webRequestItems } from "./web.mjs";
 
 const facts = () => ({
   surface: {

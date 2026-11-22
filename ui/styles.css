@@ -1229,16 +1229,16 @@ textarea {
   font-weight: 700;
 }
 
-.request-table-grid td.request-status.2xx,
-.request-table-grid td.request-status.3xx {
+.request-table-grid td.request-status[class~="2xx"],
+.request-table-grid td.request-status[class~="3xx"] {
   color: var(--good);
 }
 
-.request-table-grid td.request-status.4xx {
+.request-table-grid td.request-status[class~="4xx"] {
   color: var(--warn);
 }
 
-.request-table-grid td.request-status.5xx,
+.request-table-grid td.request-status[class~="5xx"],
 .request-table-grid td.request-status.failed {
   color: #ffb7bf;
 }

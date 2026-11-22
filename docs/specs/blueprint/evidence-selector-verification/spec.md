@@ -69,12 +69,12 @@ belongs. Bring the parent spec back in line with what shipped.
 
 ## 4. Requirements
 
-| ID  | Requirement                                                                                                                 |
-| --- | --------------------------------------------------------------------------------------------------------------------------- |
-| R1  | One resolver understands `whole`, `pointer`, `lines`, `dom`, `request`, `byte-range` and the legacy shorthand               |
-| R2  | The build gate refuses a claim whose evidence selector resolves nowhere, with a named violation code                        |
-| R3  | `blueprint:verify` performs the same selector check on an unpacked package, without the source tree                          |
-| R4  | `MANIFEST.json` records the requested ceiling and the probes that forced a downgrade                                        |
+| ID  | Requirement                                                                                                                         |
+| --- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | One resolver understands `whole`, `pointer`, `lines`, `dom`, `request`, `byte-range` and the legacy shorthand                       |
+| R2  | The build gate refuses a claim whose evidence selector resolves nowhere, with a named violation code                                |
+| R3  | `blueprint:verify` performs the same selector check on an unpacked package, without the source tree                                 |
+| R4  | `MANIFEST.json` records the requested ceiling and the probes that forced a downgrade                                                |
 | R5  | `claim-compiler/spec.md` names the shipped file paths, package parts, schema set and violation codes; the index lists both features |
 
 ## 5. Acceptance

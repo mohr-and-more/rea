@@ -24,12 +24,12 @@
 
 Verified on this Linux box on 2026-11-20 (Ubuntu-family, 2 vCPU, 3.9 GB RAM, no swap):
 
-| Check | Result |
-| --- | --- |
-| `npx vitest run --project ui-evidence` | 145/145 pass |
-| `npm run typecheck` | exit 0 |
-| `npm run docs:check` | exit 0 — **only** under the pinned Node 24.22.1 |
-| `npx oxlint .` | **SIGABRT**, oxc#20331 |
+| Check                                  | Result                                          |
+| -------------------------------------- | ----------------------------------------------- |
+| `npx vitest run --project ui-evidence` | 145/145 pass                                    |
+| `npm run typecheck`                    | exit 0                                          |
+| `npm run docs:check`                   | exit 0 — **only** under the pinned Node 24.22.1 |
+| `npx oxlint .`                         | **SIGABRT**, oxc#20331                          |
 
 Two facts an implementer will otherwise hit:
 
@@ -120,10 +120,12 @@ Violation code (R2, R3): `claim.evidence.selector_unresolved`, added to
 ### Task 1: The selector resolver
 
 **Files:**
+
 - Create: `ui/blueprint/evidence.mjs`, `ui/blueprint/evidence.test.mjs`
 - Modify: `ui/blueprint.mjs` (`resolveEvidenceRef` delegates the new selector shapes; keep its exported behaviour)
 
 **Interfaces:**
+
 - Consumes: `matchesSelector(html, {type:"dom", path})` from `./run-acceptance.mjs`; `jsonPointerValue` logic already in `ui/blueprint.mjs` (move it into `evidence.mjs` and import it back if that is simpler than duplicating it).
 - Produces: `SELECTOR_TYPES`, `resolveSelector`, `resolveEvidence` for Tasks 2–3.
 
@@ -136,12 +138,17 @@ import { resolveSelector } from "./evidence.mjs";
 
 const json = (value) => Buffer.from(JSON.stringify(value), "utf8");
 const capture = json({
-  events: { items: [
-    { kind: "request", url: "/api/orders", method: "POST" },
-    { kind: "request", url: "/api/cart", method: "GET" },
-  ] },
+  events: {
+    items: [
+      { kind: "request", url: "/api/orders", method: "POST" },
+      { kind: "request", url: "/api/cart", method: "GET" },
+    ],
+  },
 });
-const html = Buffer.from('<button id="buy">Kaufen</button><a href="/orders">x</a>', "utf8");
+const html = Buffer.from(
+  '<button id="buy">Kaufen</button><a href="/orders">x</a>',
+  "utf8",
+);
 
 test("whole resolves only a non-empty file", () => {
   assert.deepEqual(resolveSelector(html, { type: "whole" }), { ok: true });
@@ -150,8 +157,13 @@ test("whole resolves only a non-empty file", () => {
 });
 
 test("request indexes the recorded requests", () => {
-  assert.deepEqual(resolveSelector(capture, { type: "request", index: 1 }), { ok: true });
-  assert.equal(resolveSelector(capture, { type: "request", index: 2 }).ok, false);
+  assert.deepEqual(resolveSelector(capture, { type: "request", index: 1 }), {
+    ok: true,
+  });
+  assert.equal(
+    resolveSelector(capture, { type: "request", index: 2 }).ok,
+    false,
+  );
   assert.match(
     resolveSelector(capture, { type: "request", index: 2 }).reason,
     /Anfrage #2/,
@@ -159,30 +171,64 @@ test("request indexes the recorded requests", () => {
 });
 
 test("dom uses the acceptance matcher and does not match loosely", () => {
-  assert.deepEqual(resolveSelector(html, { type: "dom", path: "#buy" }), { ok: true });
-  assert.deepEqual(resolveSelector(html, { type: "dom", path: 'a[href="/orders"]' }), { ok: true });
-  assert.equal(resolveSelector(html, { type: "dom", path: "#missing" }).ok, false);
-  assert.equal(resolveSelector(html, { type: "dom", path: "#buy-now" }).ok, false);
-  assert.equal(resolveSelector(html, { type: "dom", path: 'a[href="/orders-old"]' }).ok, false);
+  assert.deepEqual(resolveSelector(html, { type: "dom", path: "#buy" }), {
+    ok: true,
+  });
+  assert.deepEqual(
+    resolveSelector(html, { type: "dom", path: 'a[href="/orders"]' }),
+    { ok: true },
+  );
+  assert.equal(
+    resolveSelector(html, { type: "dom", path: "#missing" }).ok,
+    false,
+  );
+  assert.equal(
+    resolveSelector(html, { type: "dom", path: "#buy-now" }).ok,
+    false,
+  );
+  assert.equal(
+    resolveSelector(html, { type: "dom", path: 'a[href="/orders-old"]' }).ok,
+    false,
+  );
 });
 
 test("pointer resolves a JSON pointer and refuses a missing index", () => {
   const doc = json({ requests: [{ id: 1 }, { id: 2 }] });
-  assert.deepEqual(resolveSelector(doc, { type: "pointer", pointer: "/requests/1" }), { ok: true });
-  assert.equal(resolveSelector(doc, { type: "pointer", pointer: "/requests/3" }).ok, false);
+  assert.deepEqual(
+    resolveSelector(doc, { type: "pointer", pointer: "/requests/1" }),
+    { ok: true },
+  );
+  assert.equal(
+    resolveSelector(doc, { type: "pointer", pointer: "/requests/3" }).ok,
+    false,
+  );
 });
 
 test("lines counts CRLF lines and refuses a range past the end", () => {
   const text = Buffer.from("a\r\nb\r\nc\r\n", "utf8");
-  assert.deepEqual(resolveSelector(text, { type: "lines", from: 1, to: 3 }), { ok: true });
-  assert.equal(resolveSelector(text, { type: "lines", from: 2, to: 4 }).ok, false);
-  assert.equal(resolveSelector(text, { type: "lines", from: 3, to: 2 }).ok, false);
+  assert.deepEqual(resolveSelector(text, { type: "lines", from: 1, to: 3 }), {
+    ok: true,
+  });
+  assert.equal(
+    resolveSelector(text, { type: "lines", from: 2, to: 4 }).ok,
+    false,
+  );
+  assert.equal(
+    resolveSelector(text, { type: "lines", from: 3, to: 2 }).ok,
+    false,
+  );
 });
 
 test("byte-range measures raw bytes", () => {
   const png = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x00, 0xff, 0x10]);
-  assert.deepEqual(resolveSelector(png, { type: "byte-range", from: 0, to: 7 }), { ok: true });
-  assert.equal(resolveSelector(png, { type: "byte-range", from: 0, to: 8 }).ok, false);
+  assert.deepEqual(
+    resolveSelector(png, { type: "byte-range", from: 0, to: 7 }),
+    { ok: true },
+  );
+  assert.equal(
+    resolveSelector(png, { type: "byte-range", from: 0, to: 8 }).ok,
+    false,
+  );
 });
 
 test("an unknown selector type is refused, never silent", () => {
@@ -216,9 +262,11 @@ git commit -m "feat(blueprint): resolve evidence selectors by type"
 ### Task 2: The gate refuses unresolvable selectors
 
 **Files:**
+
 - Modify: `ui/blueprint/gate.mjs` (`VIOLATION_CODES`, `checkEvidence`), `ui/blueprint.mjs` (both `gate(...)` calls), `ui/blueprint/gate.test.mjs`
 
 **Interfaces:**
+
 - Consumes: `resolveEvidence` from Task 1.
 - Produces: `checkEvidence(claim, files, violations, readFile)`; the code `claim.evidence.selector_unresolved`.
 
@@ -250,9 +298,11 @@ git commit -m "feat(blueprint): refuse claims whose selector resolves nowhere"
 ### Task 3: The unpacked package check
 
 **Files:**
+
 - Modify: `ui/blueprint/package-verify.mjs`, `ui/blueprint/package-verify.test.mjs`
 
 **Interfaces:**
+
 - Consumes: `resolveEvidence` from Task 1.
 - Produces: `claims.selectors: { checked, unresolved }` in the `verifyPackageDir` report; the same violation code as Task 2.
 
@@ -284,9 +334,11 @@ git commit -m "feat(blueprint): check claim selectors in an unpacked package"
 ### Task 4: The manifest records the downgrade
 
 **Files:**
+
 - Modify: `ui/blueprint/manifest.mjs`, `ui/blueprint/manifest.test.mjs`, `ui/blueprint/schemas/manifest.schema.json`, `ui/blueprint/schemas.test.mjs`, `ui/blueprint.mjs` (the `buildManifest` call)
 
 **Interfaces:**
+
 - Consumes: `bp.ceiling` = `{ requested, ceiling, downgraded_by }`, already produced by `analysis.mjs`.
 - Produces: `manifest.ceiling_requested` and `manifest.downgraded_by` (array of `<class>:<reason>`).
 
@@ -318,6 +370,7 @@ git commit -m "feat(blueprint): record the ceiling downgrade in the manifest"
 ### Task 5: Bring the parent spec in line with the shipped package
 
 **Files:**
+
 - Modify: `docs/specs/blueprint/claim-compiler/spec.md` (lines ~248, ~255–258, §5, §6, §8, §10), `docs/specs/README.md`
 
 **Interfaces:** none; documentation only.
@@ -353,8 +406,8 @@ git commit -m "docs(blueprint): describe the selectors and parts the package shi
 
 ## Risks
 
-| Risk | Mitigation |
-| --- | --- |
-| Legacy refs regress and `blueprint-evidence.test.mjs` breaks | `resolveEvidence` keeps the shorthand path; that file runs in every task's Step 4 |
-| Gate passes disagree and report convergence instead of the violation | Task 2 passes `readFile` to both passes |
-| A real package now fails because a selector was never checked | Corpus + e2e run before merging: `blueprint:verify` (175/175) and `blueprint:fidelity` (`pass`) must stay green |
+| Risk                                                                 | Mitigation                                                                                                      |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| Legacy refs regress and `blueprint-evidence.test.mjs` breaks         | `resolveEvidence` keeps the shorthand path; that file runs in every task's Step 4                               |
+| Gate passes disagree and report convergence instead of the violation | Task 2 passes `readFile` to both passes                                                                         |
+| A real package now fails because a selector was never checked        | Corpus + e2e run before merging: `blueprint:verify` (175/175) and `blueprint:fidelity` (`pass`) must stay green |

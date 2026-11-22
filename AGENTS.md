@@ -115,13 +115,13 @@ The following pre-existing upstream source media are tracked and intentionally
 outside the binary/deliverable scope; they are not blueprint artifacts and must
 not be removed as part of this rule:
 
-| Asset | Upstream origin | Purpose |
-| --- | --- | --- |
-| `assets/rea-plugin.png` | `8397a0c9e` | Plugin-listing preview used by the plugin documentation. |
-| `docs/assets/rea-hopper-analysis.png` | `08981a31b` | Hopper analysis screenshot referenced by the documentation. |
-| `website/artwork/rea-social-preview.png` | `753321dda` / `1dd25d87c` | Website social-preview artwork. |
-| `website/public/assets/rea-icon.png` | `2c4776d9a` | Website icon and wordmark asset. |
-| `website/public/contributors/avatars.png` | `ba31a1118` | Contributor directory artwork on the website. |
+| Asset                                     | Upstream origin           | Purpose                                                     |
+| ----------------------------------------- | ------------------------- | ----------------------------------------------------------- |
+| `assets/rea-plugin.png`                   | `8397a0c9e`               | Plugin-listing preview used by the plugin documentation.    |
+| `docs/assets/rea-hopper-analysis.png`     | `08981a31b`               | Hopper analysis screenshot referenced by the documentation. |
+| `website/artwork/rea-social-preview.png`  | `753321dda` / `1dd25d87c` | Website social-preview artwork.                             |
+| `website/public/assets/rea-icon.png`      | `2c4776d9a`               | Website icon and wordmark asset.                            |
+| `website/public/contributors/avatars.png` | `ba31a1118`               | Contributor directory artwork on the website.               |
 
 ## Tool and Test Changes
 
