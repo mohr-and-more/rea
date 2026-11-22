@@ -1,0 +1,314 @@
+{
+  "schema": "rea.blueprint.rebuild-report.real",
+  "schema_version": 1,
+  "package": {
+    "zip": "rea-tools-blueprint.zip",
+    "sha256": "fdbe792297f28e953eb403341d26ab86120addcaa402b8e83e8f33dd0612c990",
+    "bytes": 12823075,
+    "blueprint_id": "bp-5706c2f9bce57e80"
+  },
+  "scope": {
+    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP materialisiert: Entpacken des ZIP, Materialisieren von source/web/project/_site als Web-Wurzel; kein Zugriff auf das Original-Repository und kein Sitzungswissen",
+    "original_accessible": false,
+    "proves": "Der materialisierte Rebuild besteht den Fidelity-Lauf und stimmt in Dateien, Routen, gerenderten DOMs, Netzwerkpfaden, Speicherzustand, Worker-Aushandlung und Pixelbild mit den im ZIP aufgezeichneten Zielbelegen überein, soweit die unten genannten Umgebungs- und Live-Daten-Abweichungen reichen. Die eine verbleibende Lücke ist im Paket selbst als blocking markiert.",
+    "does_not_prove": [
+      "Die Abwesenheit von KI-Aufrufen ist nicht bewiesen: Die Aufnahme meldet incomplete und missing_sections: events; das Paket führt den Punkt als assumed-Claim und Ledger-Gap.",
+      "O1 wurde als aufgezeichnete Live-Probe gegen das Original belegt; der statische Rebuild führt worker.mjs nicht erneut aus.",
+      "Verhalten außerhalb der im ZIP dokumentierten Routen, Aufnahme und Quellanalyse."
+    ]
+  },
+  "method": {
+    "unzip": "unzip -q <zip>",
+    "web_root": "source/web/project/_site",
+    "serve": "python3 -m http.server 8902 --bind 127.0.0.1",
+    "browser": "Chromium 158.0.8127.36 via REA capture-browser-scenario",
+    "routes": 482,
+    "settle_ms": 1500,
+    "no_original_repo": true,
+    "no_session_knowledge": true,
+    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8902. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt; DOM und Storage wurden aus dem Rebuild erfasst."
+  },
+  "checks": {
+    "zip_integrity": {
+      "status": "pass",
+      "zip_bytes": 12823075,
+      "sha256": "fdbe792297f28e953eb403341d26ab86120addcaa402b8e83e8f33dd0612c990",
+      "package_files": 1024
+    },
+    "package_verification": {
+      "status": "pass",
+      "files": 1024,
+      "references": "35418/35418",
+      "claim_sha256_checked": 1114,
+      "claim_sha256_mismatches": 0,
+      "gate": "pass",
+      "gate_status": "partial",
+      "coverage": 0.9984,
+      "open_points": 1
+    },
+    "file_parity": {
+      "status": "pass",
+      "package_files": 939,
+      "live_compared": 938,
+      "live_matched": 938,
+      "host_config_file": "_headers",
+      "host_config_note": "_headers ist Cloudflare-Host-Konfiguration; live antwortet https://rea.tools/_headers mit 404. Der lokale Static-Server liefert die Datei als gewöhnliche Datei mit 200; sie ist deshalb nicht Teil der Live-Byte-Parität.",
+      "live_bytes": 27957541,
+      "package_bytes": 27957971,
+      "bytes_difference": 430,
+      "failed": 0,
+      "source": "evidence/site-fetch.json",
+      "types": {
+        "_headers": 1,
+        "json": 7,
+        "zip": 2,
+        "html": 482,
+        "md": 305,
+        "js": 14,
+        "svg": 122,
+        "txt": 2,
+        "png": 1,
+        "css": 1,
+        "py": 1,
+        "xml": 1
+      }
+    },
+    "route_http_parity": {
+      "status": "pass",
+      "compared": 482,
+      "matched": 482,
+      "failed": 0,
+      "all_status_200": true,
+      "sha256_match": true
+    },
+    "translation_parity": {
+      "status": "pass",
+      "locales": 24,
+      "html_routes": 482,
+      "localized_html_files": 460,
+      "markdown_files": 305,
+      "note": "Alle 23 nicht-englischen Sprachfassungen (460 HTML-Dateien) sind als Dateien gehasht und über HTTP byte-gleich."
+    },
+    "homepage_dom": {
+      "status": "pass",
+      "live_bytes": 53606,
+      "rebuild_bytes": 53606,
+      "normalized_equal": true,
+      "live_stars": ["473,797"],
+      "rebuild_stars": ["473,818"],
+      "only_difference": "live GitHub-Sternezähler"
+    },
+    "route_sweep_dom": {
+      "status": "pass",
+      "routes": 482,
+      "matched": 482,
+      "failed": 0,
+      "normalization": "GitHub-Sternezähler in aria-label/title und Count-Span (lokalisiert)",
+      "settled_ms": 1500
+    },
+    "network": {
+      "status": "pass",
+      "live_requests": 11,
+      "rebuild_requests": 11,
+      "matched": 11,
+      "only_live": 0,
+      "only_rebuild": 0,
+      "status_class_match": true,
+      "external": [
+        {
+          "method": "GET",
+          "path": "/repos/morluto/rea",
+          "type": "fetch",
+          "status": 200,
+          "url": "https://api.github.com/repos/morluto/rea"
+        }
+      ]
+    },
+    "storage": {
+      "status": "pass",
+      "live": {
+        "fingerprint_version": 2,
+        "cookies": [],
+        "local_storage": [],
+        "session_storage": []
+      },
+      "rebuild": {
+        "fingerprint_version": 2,
+        "cookies": [],
+        "local_storage": [],
+        "session_storage": []
+      },
+      "equal": true
+    },
+    "business_logic": {
+      "status": "pass",
+      "js_files": 15,
+      "js_bytes": 34658,
+      "functions": 44,
+      "calls": 155,
+      "events": 37,
+      "error_paths": 3,
+      "outbound_source_calls": 3,
+      "file_hashes_equal": true,
+      "hash_scope": "Alle im MANIFEST geführten Source-Dateien sind gehasht; die Blueprint-Verifikation bestätigt 1114 Claim-Hashes ohne Abweichung."
+    },
+    "external_communication": {
+      "status": "pass",
+      "observed_requests": 11,
+      "observed_external": [
+        {
+          "method": "GET",
+          "path": "/repos/morluto/rea",
+          "type": "fetch",
+          "status": 200,
+          "url": "https://api.github.com/repos/morluto/rea"
+        }
+      ],
+      "source_outbound": [
+        {
+          "kind": "fetch",
+          "method": "GET",
+          "url": "../showcase/aegis/test-vectors.json",
+          "file": "source/web/project/_site/assets/aegis-demo.js",
+          "line": 64,
+          "scope": "same-origin"
+        },
+        {
+          "kind": "fetch",
+          "method": "GET",
+          "url": "https://api.github.com/repos/morluto/rea",
+          "file": "source/web/project/_site/assets/main.js",
+          "line": 145,
+          "scope": "external"
+        },
+        {
+          "kind": "fetch",
+          "method": "GET",
+          "url": "./notes.json",
+          "file": "source/web/project/_site/examples/notes-web/export.js",
+          "line": 4,
+          "scope": "same-origin"
+        }
+      ],
+      "ai_provider_calls": 0,
+      "ai_absence_confirmed": false,
+      "service_inventory": {
+        "sources_scanned": 19,
+        "scripts_scanned": 17,
+        "bytes_scanned": 152963,
+        "providers": ["github"],
+        "service_calls": 3
+      },
+      "note": "Kein Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst im ausgelieferten JavaScript. ChatGPT/Claude erscheinen nur als Installationsdokumentation für Coding-Agenten. Die Abwesenheit bleibt wegen incomplete/events offen."
+    },
+    "worker_negotiation": {
+      "status": "pass",
+      "complete": true,
+      "checks": 8,
+      "probes": [
+        "markdown-get",
+        "markdown-head",
+        "html-get",
+        "html-q",
+        "wildcard",
+        "not-modified",
+        "range",
+        "html-fallback"
+      ],
+      "evidence": "evidence/worker-negotiation.json"
+    },
+    "pixel_diff": {
+      "status": "pass",
+      "verdict": "exact",
+      "differing": 0,
+      "masked": 5136,
+      "bbox": null,
+      "reference_sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9",
+      "rebuild_sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9",
+      "viewport": "1280x900",
+      "dpr": 1,
+      "reduced_motion": "reduce",
+      "evidence": "evidence/pixel-diff.json"
+    },
+    "fidelity_lane": {
+      "status": "pass",
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "unexecutable": 0,
+      "report": "REBUILD-FIDELITY.json"
+    },
+    "tests": {
+      "status": "pass",
+      "command": "npm run test:blueprint-evidence",
+      "passed": 243,
+      "failed": 0,
+      "test_files": 29,
+      "check_fast": "grün"
+    }
+  },
+  "deviations": [
+    {
+      "id": "github-stars-external-live-value",
+      "classification": "external-live-data",
+      "unexplained": false,
+      "field": "GitHub-Sternezähler (aria-label/title und Count-Span)",
+      "live": "473.797 (Startseite), 473.914 (Pixel-Probe)",
+      "rebuild": ["473.818 (Routen-Sweep), 473.797 (Pixel-Fixture)"],
+      "why": "Der Wert kommt aus GET https://api.github.com/repos/morluto/rea und ändert sich serverseitig. Das ZIP belegt Quelle, Request, Antwortvertrag und Fallback; ein eingefrorener Wert wäre falsch. Der Pixel-Vergleich setzt den im Referenz-Screenshot belegten Wert als Fixture und maskiert die gemessene Stelle."
+    },
+    {
+      "id": "origin-host",
+      "classification": "environment",
+      "unexplained": false,
+      "field": "Origin der lokalen Asset-Requests",
+      "live": "https://rea.tools",
+      "rebuild": "http://127.0.0.1:8902",
+      "why": "Der Rebuild läuft auf einem lokalen Static-Server. Pfad, Typ und Status aller 11 Requests stimmen überein; absolute Links im HTML bleiben rea.tools."
+    },
+    {
+      "id": "host-headers",
+      "classification": "environment/tool",
+      "unexplained": false,
+      "field": "Cloudflare-Header, _headers-Anwendung und _headers-Status",
+      "live": "Cloudflare-Edge-Header; GET https://rea.tools/_headers → 404",
+      "rebuild": "keine Edge-Header; Python http.server liefert _headers als Datei → 200",
+      "why": "Der Vergleich prüft ausgelieferte Bytes und Routen. _site/_headers und wrangler.toml sind im ZIP; ein Static-Server wendet die Cloudflare-Konfiguration nicht an."
+    }
+  ],
+  "limitations": [
+    "Die Abwesenheit von KI-Aufrufen ist nicht bewiesen: Die Aufnahme meldet incomplete und missing_sections: events (56 Events aufbewahrt). 17 Skripte und 11 Requests wurden geprüft; der Punkt bleibt als assumed-Claim und blocking Gap.",
+    "O1 ist als aufgezeichnete Live-Probe vollständig (8/8); der statische Rebuild führt worker.mjs nicht erneut aus.",
+    "Cloudflare-Edge-Header und die Anwendung von _headers sind nicht Teil des Static-Rebuilds; die Datei ist im ZIP und live als 404 belegt."
+  ],
+  "summary": {
+    "status": "pass",
+    "checks": 15,
+    "unexplained_deviations": 0,
+    "explained_deviations": 3,
+    "limitations": 3,
+    "open_items": 1,
+    "gate": "pass",
+    "gate_status": "partial",
+    "coverage": 0.9984,
+    "verdict": "0 unerklärte Abweichungen; 1 ausdrücklich offene, blockierende Service-Lücke"
+  },
+  "open_items": [
+    {
+      "id": "service-absence:ai",
+      "question": "Ist die Abwesenheit von KI-Aufrufen bewiesen?",
+      "why": "Die Aufnahme meldet completeness incomplete mit missing_sections: [\"events\"], obwohl 56 Events aufbewahrt wurden. Aus einer unvollständigen Aufnahme ist keine Abwesenheit ableitbar.",
+      "missing": "Aufnahme vollständig wiederholen (alle Abschnitte, Events und Skripte) und das Dienst-Inventar neu erzeugen; danach die Abwesenheit erneut prüfen.",
+      "evidence": [
+        "evidence/service-inventory.json",
+        "evidence/web-capture.json"
+      ],
+      "package_locations": [
+        "claims:web.service-absence.ai",
+        "blueprint.json#/completeness/gaps",
+        "ledger.json#/entries/service-absence:ai",
+        "BLUEPRINT.md"
+      ]
+    }
+  ]
+}

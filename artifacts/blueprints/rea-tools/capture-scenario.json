@@ -1,0 +1,44 @@
+{
+  "browser": {
+    "mode": "launch",
+    "executable_path": "/snap/bin/chromium",
+    "headless": true
+  },
+  "start_url": { "url": "https://rea.tools/" },
+  "environment": {
+    "viewport": { "width": 1280, "height": 900, "device_scale_factor": 1 },
+    "locale": "de-DE",
+    "timezone": "Europe/Berlin",
+    "service_workers": "allow"
+  },
+  "actions": [
+    { "step_id": "settle", "action": "wait_for_timeout", "duration_ms": 3500 }
+  ],
+  "capture": {
+    "after_each_step": [],
+    "at_end": [
+      "url",
+      "dom",
+      "accessibility",
+      "history",
+      "storage",
+      "screenshot"
+    ],
+    "events": [
+      "console",
+      "page-errors",
+      "network",
+      "websockets",
+      "frames",
+      "workers",
+      "popups",
+      "downloads"
+    ],
+    "network": {
+      "request_body": true,
+      "response_body": true,
+      "header_values": true
+    }
+  },
+  "command_timeout_ms": 90000
+}

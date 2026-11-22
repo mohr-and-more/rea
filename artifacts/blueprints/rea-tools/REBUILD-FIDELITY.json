@@ -1,0 +1,1013 @@
+{
+  "schema": "rea.blueprint.rebuild-report",
+  "schema_version": 2,
+  "package": {
+    "id": "bp-5706c2f9bce57e80",
+    "ceiling": "executed"
+  },
+  "scope": {
+    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP materialisiert: der vollständige Publish-Baum unter source/web/project/_site; kein Zugriff auf das Original-Repository oder Sitzungswissen",
+    "original_accessible": false,
+    "proves": "Der Lauf belegt, dass das ZIP den vollständigen Publish-Baum, die Routen und die Abnahmeprüfungen trägt und dass der daraus materialisierte Rebuild die dokumentierten Kriterien erfüllt.",
+    "does_not_prove": [
+      "Gleichheit mit dem Originalartefakt; der Browservergleich wird separat im Rebuild-Report geführt.",
+      "Verhalten außerhalb der dokumentierten Kriterien und der als offen gekennzeichneten Punkte."
+    ]
+  },
+  "criteria": [
+    {
+      "id": "acceptance.criterion.die-api-aufrufe-stimmen-in-methode-pfad-und-stat",
+      "criterion": "Die API-Aufrufe stimmen in Methode, Pfad und Statusklasse mit der Netzwerkliste überein.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "11 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.criterion.die-startseite-rendert-mit-denselben-landmarks-b",
+      "criterion": "Die Startseite rendert mit denselben Landmarks, Überschriften und sichtbaren Bedienelementen.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "87 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.criterion.formulare-und-buttons-l-sen-dieselben-beobachtet",
+      "criterion": "Formulare und Buttons lösen dieselben beobachteten Requests aus.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "13 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.criterion.jede-im-blaupausen-dokument-genannte-route-ist-e",
+      "criterion": "Jede im Blaupausen-Dokument genannte Route ist erreichbar und rendert ohne Konsolenfehler.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "482 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.criterion.local-storage-session-storage-und-cookies-verwen",
+      "criterion": "Local Storage, Session Storage und Cookies verwenden dieselben Schlüssel und dieselbe Bedeutung.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.asset.image-assets/figures/analyst-thinking.svg",
+      "criterion": "image:assets/figures/analyst-thinking.svg wird vom aufgenommenen DOM referenziert.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.asset.script-./assets/theme.js",
+      "criterion": "script:./assets/theme.js wird vom aufgenommenen DOM referenziert.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.asset.script-assets/dino-demo.js",
+      "criterion": "script:assets/dino-demo.js wird vom aufgenommenen DOM referenziert.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.asset.script-assets/home.js",
+      "criterion": "script:assets/home.js wird vom aufgenommenen DOM referenziert.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.asset.script-assets/main.js",
+      "criterion": "script:assets/main.js wird vom aufgenommenen DOM referenziert.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.asset.stylesheet-assets/styles.css",
+      "criterion": "stylesheet:assets/styles.css wird vom aufgenommenen DOM referenziert.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.-input",
+      "criterion": "<input> ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.-input-2",
+      "criterion": "<input> #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button",
+      "criterion": "button:% ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-01-decode-branches",
+      "criterion": "button:01 Decode branches ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-02-trace-calls",
+      "criterion": "button:02 Trace calls ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-03-recover-the-rule",
+      "criterion": "button:03 Recover the rule ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-2",
+      "criterion": "button:= ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-200-10",
+      "criterion": "button:200 + 10% ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-200-10-2",
+      "criterion": "button:200 × 10% ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-copy",
+      "criterion": "button:Copy ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-copy-2",
+      "criterion": "button:Copy #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-copy-3",
+      "criterion": "button:Copy #3 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-copy-4",
+      "criterion": "button:Copy #4 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-copy-5",
+      "criterion": "button:Copy #5 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-copy-6",
+      "criterion": "button:Copy #6 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-copy-7",
+      "criterion": "button:Copy #7 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-copy-8",
+      "criterion": "button:Copy #8 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-jump",
+      "criterion": "button:Jump ↑ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-play",
+      "criterion": "button:Play ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-reset",
+      "criterion": "button:Reset ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-restart",
+      "criterion": "button:Restart ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-switch-to-dark-mode",
+      "criterion": "button:Switch to dark mode ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./",
+      "criterion": "link:./ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./-2",
+      "criterion": "link:./ #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./ar/",
+      "criterion": "link:./ar/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./bg/",
+      "criterion": "link:./bg/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./blog/",
+      "criterion": "link:./blog/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./contributors/",
+      "criterion": "link:./contributors/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./de/",
+      "criterion": "link:./de/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./el/",
+      "criterion": "link:./el/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./es/",
+      "criterion": "link:./es/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./fa/",
+      "criterion": "link:./fa/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./faq/",
+      "criterion": "link:./faq/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./fr/",
+      "criterion": "link:./fr/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./get-started/",
+      "criterion": "link:./get-started/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./guides/",
+      "criterion": "link:./guides/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./id/",
+      "criterion": "link:./id/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./it/",
+      "criterion": "link:./it/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./ja/",
+      "criterion": "link:./ja/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./ko/",
+      "criterion": "link:./ko/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./ml/",
+      "criterion": "link:./ml/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./pl/",
+      "criterion": "link:./pl/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./pt-br/",
+      "criterion": "link:./pt-BR/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./ro/",
+      "criterion": "link:./ro/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./ru/",
+      "criterion": "link:./ru/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./showcase/",
+      "criterion": "link:./showcase/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./th/",
+      "criterion": "link:./th/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./tr/",
+      "criterion": "link:./tr/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./uk/",
+      "criterion": "link:./uk/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./ur-latn/",
+      "criterion": "link:./ur-Latn/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./vi/",
+      "criterion": "link:./vi/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./zh-cn/",
+      "criterion": "link:./zh-CN/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-./zh-tw/",
+      "criterion": "link:./zh-TW/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-analyze",
+      "criterion": "link:#analyze ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-assets/licenses/dinosaur.txt",
+      "criterion": "link:assets/licenses/dinosaur.txt ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-blog/",
+      "criterion": "link:blog/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-calculator",
+      "criterion": "link:#calculator ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-calculator-2",
+      "criterion": "link:#calculator #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-dinosaur",
+      "criterion": "link:#dinosaur ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-dinosaur-2",
+      "criterion": "link:#dinosaur #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-examples/dino-lab/",
+      "criterion": "link:examples/dino-lab/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-examples/dino-lab/-2",
+      "criterion": "link:examples/dino-lab/ #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-faq/",
+      "criterion": "link:faq/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-first-investigation/",
+      "criterion": "link:first-investigation/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-get-started/",
+      "criterion": "link:get-started/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-get-started/-2",
+      "criterion": "link:get-started/ #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-get-started/-curl-installation",
+      "criterion": "link:get-started/#curl-installation ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-get-started/-node-linux-help",
+      "criterion": "link:get-started/#node-linux-help ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-get-started/-node-macos-help",
+      "criterion": "link:get-started/#node-macos-help ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-get-started/-node-windows-help",
+      "criterion": "link:get-started/#node-windows-help ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-guides/browser/",
+      "criterion": "link:guides/browser/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-guides/browser/-prepare",
+      "criterion": "link:guides/browser/#prepare ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-guides/javascript/",
+      "criterion": "link:guides/javascript/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-guides/native/",
+      "criterion": "link:guides/native/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-guides/native/-2",
+      "criterion": "link:guides/native/ #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-guides/rl-environments/",
+      "criterion": "link:guides/rl-environments/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//discord.gg/gkcrymnjdm",
+      "criterion": "link:https://discord.gg/GkcryMnJDM ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//discord.gg/gkcrymnjdm-2",
+      "criterion": "link:https://discord.gg/GkcryMnJDM #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//discord.gg/gkcrymnjdm-3",
+      "criterion": "link:https://discord.gg/GkcryMnJDM #3 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//github.com/microsoft/calculator/blob/d125246a4e19842ce1332e6c7839cf0e110027d8/src/calcmanager/cengine/scifunc.cpp-l98-l111",
+      "criterion": "link:https://github.com/microsoft/calculator/blob/d125246a4e19842ce1332e6c7839cf0e110027d8/src/CalcManager/CEngine/scifunc.cpp#L98-L111 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//github.com/microsoft/calculator/blob/d125246a4e19842ce1332e6c7839cf0e110027d8/src/calculatorunittests/calculatormanagertest.cpp-l350-l370",
+      "criterion": "link:https://github.com/microsoft/calculator/blob/d125246a4e19842ce1332e6c7839cf0e110027d8/src/CalculatorUnitTests/CalculatorManagerTest.cpp#L350-L370 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//github.com/morluto/rea",
+      "criterion": "link:https://github.com/morluto/rea ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//github.com/morluto/rea-2",
+      "criterion": "link:https://github.com/morluto/rea #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//github.com/morluto/rea/blob/main/license",
+      "criterion": "link:https://github.com/morluto/rea/blob/main/LICENSE ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//github.com/morluto/rea/issues/new/choose",
+      "criterion": "link:https://github.com/morluto/rea/issues/new/choose ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//github.com/wayou/t-rex-runner/blob/5455bfa408ec6b707c7300ff194b7390733a766d/index.js-l565-l571",
+      "criterion": "link:https://github.com/wayou/t-rex-runner/blob/5455bfa408ec6b707c7300ff194b7390733a766d/index.js#L565-L571 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//wayou.github.io/t-rex-runner/",
+      "criterion": "link:https://wayou.github.io/t-rex-runner/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//wayou.github.io/t-rex-runner/-2",
+      "criterion": "link:https://wayou.github.io/t-rex-runner/ #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//x.com/reatools",
+      "criterion": "link:https://x.com/reatools ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//x.com/reatools-2",
+      "criterion": "link:https://x.com/reatools #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-https-//x.com/reatools/status/2112574822584918075-s-20",
+      "criterion": "link:https://x.com/reatools/status/2112574822584918075?s=20 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-main",
+      "criterion": "link:#main ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-rl-environments",
+      "criterion": "link:#rl-environments ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-rl-environments-2",
+      "criterion": "link:#rl-environments #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-setup",
+      "criterion": "link:#setup ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-showcase/",
+      "criterion": "link:showcase/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-showcase/-2",
+      "criterion": "link:showcase/ #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-showcase/aegis/",
+      "criterion": "link:showcase/aegis/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-showcase/dx-ball/",
+      "criterion": "link:showcase/dx-ball/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-showcase/dx-ball/-2",
+      "criterion": "link:showcase/dx-ball/ #2 ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-showcase/notion/",
+      "criterion": "link:showcase/notion/ ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-showcases",
+      "criterion": "link:#showcases ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-top",
+      "criterion": "link:#top ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-try-rea",
+      "criterion": "link:#try-rea ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-what-is-re",
+      "criterion": "link:#what-is-re ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.evidence.evidence/route-sweep.json",
+      "criterion": "Die Belegdatei evidence/route-sweep.json (Live-Route-Sweep (gerenderte DOMs mehrerer Routen)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.evidence/site-fetch.json",
+      "criterion": "Die Belegdatei evidence/site-fetch.json (Live-Abruf des Publish-Baums (Status und Hashes je Datei)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.evidence/source-analysis.json",
+      "criterion": "Die Belegdatei evidence/source-analysis.json (Statische Quellanalyse (Routen, Funktionen, Aufrufe, Fehler und Events)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.evidence/web-analysis.json",
+      "criterion": "Die Belegdatei evidence/web-analysis.json (Statische JavaScript-Analyse (vollständige Evidenz)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.evidence/web-capture.json",
+      "criterion": "Die Belegdatei evidence/web-capture.json (Web-Aufnahme (vollständige Evidenz)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.source/web/assets/3de1e1f2bfd3-styles.css",
+      "criterion": "Die Belegdatei source/web/assets/3de1e1f2bfd3-styles.css (Aufgezeichnete CSS-Antwort (https://rea.tools/assets/styles.css)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.source/web/assets/bd7f0877a9a1-asset.html",
+      "criterion": "Die Belegdatei source/web/assets/bd7f0877a9a1-asset.html (Aufgezeichnete HTML-Antwort (https://rea.tools/)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.surface/accessibility.txt",
+      "criterion": "Die Belegdatei surface/accessibility.txt (Accessibility-Baum der aufgenommenen Seite) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.surface/dom.html",
+      "criterion": "Die Belegdatei surface/dom.html (DOM der aufgenommenen Seite) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.surface/history.json",
+      "criterion": "Die Belegdatei surface/history.json (Navigationsverlauf der Aufnahme) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.surface/screenshot.png",
+      "criterion": "Die Belegdatei surface/screenshot.png (Screenshot der aufgenommenen Seite) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.surface/site-routes.json",
+      "criterion": "Die Belegdatei surface/site-routes.json (Routeninventar der ausgelieferten Site (HTML, Sprachen, Hashes, Render-Belege)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.surface/storage.json",
+      "criterion": "Die Belegdatei surface/storage.json (Speicherzustand der Seite (Schlüssel und Typen)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//api.github.com/repos/morluto/rea",
+      "criterion": "GET https://api.github.com/repos/morluto/rea wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/",
+      "criterion": "GET https://rea.tools/ wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/assets/dino-demo.js",
+      "criterion": "GET https://rea.tools/assets/dino-demo.js wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/assets/dino-speed.js",
+      "criterion": "GET https://rea.tools/assets/dino-speed.js wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/assets/favicon.svg-v-2",
+      "criterion": "GET https://rea.tools/assets/favicon.svg?v=2 wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/assets/figures/analyst-thinking.svg",
+      "criterion": "GET https://rea.tools/assets/figures/analyst-thinking.svg wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/assets/home.js",
+      "criterion": "GET https://rea.tools/assets/home.js wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/assets/i18n.js",
+      "criterion": "GET https://rea.tools/assets/i18n.js wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/assets/main.js",
+      "criterion": "GET https://rea.tools/assets/main.js wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/assets/styles.css",
+      "criterion": "GET https://rea.tools/assets/styles.css wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//rea.tools/assets/theme.js",
+      "criterion": "GET https://rea.tools/assets/theme.js wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "rebuild.route-sweep",
+      "criterion": "Jede Route des Routeninventars rendert im Rebuild im Browser.",
+      "kind": "render",
+      "status": "passed",
+      "detail": "482/482 Routen gerendert, 0 fehlgeschlagen"
+    }
+  ],
+  "summary": {
+    "passed": 141,
+    "failed": 0,
+    "skipped": 0,
+    "unexecutable": 0
+  },
+  "verdict": "pass"
+}

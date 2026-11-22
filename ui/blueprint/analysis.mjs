@@ -442,10 +442,10 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
       });
       return;
     }
-    const observedCeiling =
-      call.kind === "network" || call.kind === "outbound"
-        ? ceiling
-        : staticCeiling(ceiling);
+    // The inventory is recorded evidence, not a re-executable check: the
+    // rebuild has no live provider call to replay. Keep the claim observed at
+    // the static ceiling instead of attaching an unrelated acceptance check.
+    const observedCeiling = staticCeiling(ceiling);
     units.push({
       claim: makeClaim({
         id,
@@ -595,7 +595,7 @@ function routeSweepUnits(targetClass, ceiling, built) {
           id,
           statement: `${ok}/${total} Routen wurden im Browser gegen ${sweep.base || "den Rebuild"} gerendert; jede Route lieferte Status 200 und ein DOM.`,
           kind: "observed",
-          ceiling,
+          ceiling: "statically-evidenced",
           subject: "/summary",
           evidence,
           falsifier: `gap:${entryId}`,
@@ -682,7 +682,7 @@ function pixelUnits(targetClass, ceiling, built) {
           id,
           statement: `Der Rebuild-Screenshot ${record.rebuild?.screenshot || "?"} stimmt mit der Referenz ${record.reference?.path || "?"} überein: ${diff.differing} abweichende Pixel außerhalb der gemessenen Maske ${maskText}; ${diff.masked} Pixel maskiert.`,
           kind: "observed",
-          ceiling,
+          ceiling: "statically-evidenced",
           subject: "/diff",
           evidence,
           falsifier: `gap:${entryId}`,
@@ -768,7 +768,7 @@ function workerNegotiationUnits(targetClass, ceiling, built) {
           id,
           statement,
           kind: "observed",
-          ceiling,
+          ceiling: "statically-evidenced",
           subject: pointer,
           evidence,
           falsifier: `gap:${entryId}`,

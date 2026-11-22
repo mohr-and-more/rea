@@ -1,0 +1,306 @@
+{
+  "schema": "rea.blueprint.build-report",
+  "schema_version": 1,
+  "target": {
+    "kind": "web",
+    "input": "https://rea.tools/",
+    "name": "REA: Reverse Engineering for Your Coding Agent",
+    "url": "https://rea.tools/",
+    "final_url": "https://rea.tools/",
+    "size_bytes": null,
+    "sha256": null,
+    "platform": "web"
+  },
+  "produced_at": "2026-11-22T19:00:00.000Z",
+  "blueprint_id": "bp-5706c2f9bce57e80",
+  "package": {
+    "zip": "rea-tools-blueprint.zip",
+    "bytes": 12823075,
+    "sha256": "fdbe792297f28e953eb403341d26ab86120addcaa402b8e83e8f33dd0612c990",
+    "files": 1024,
+    "manifest_files": 1023,
+    "source_files": 980,
+    "evidence_files": 8,
+    "note": "Das ZIP enthält 1024 Einträge: 1023 im MANIFEST.json geführte Dateien plus MANIFEST.json selbst. Das ZIP zählt nicht mit."
+  },
+  "capture": {
+    "scenario": "capture-scenario.json",
+    "url": "https://rea.tools/",
+    "steps": 2,
+    "events": 56,
+    "requests": 11,
+    "dom_bytes": 53606,
+    "completeness_status": "incomplete",
+    "missing_sections": ["events"],
+    "browser": {
+      "mode": "launch",
+      "process_ownership": "provider-owned",
+      "cleanup": "terminated-owned-process",
+      "product": "Chromium",
+      "version": "158.0.8127.36"
+    }
+  },
+  "site": {
+    "files": 939,
+    "html": 482,
+    "markdown": 305,
+    "routes": 482,
+    "rendered_routes": 482,
+    "locales": 24,
+    "route_sweep": {
+      "evidence": "evidence/route-sweep.json",
+      "base": "http://127.0.0.1:8901",
+      "summary": {
+        "total": 482,
+        "ok": 482,
+        "failed": 0
+      }
+    }
+  },
+  "source_analysis": {
+    "files": 15,
+    "bytes": 34658,
+    "functions": 44,
+    "calls": 155,
+    "outbound": 3,
+    "errors": 3,
+    "events": 37,
+    "routes": 0,
+    "coverage": {
+      "files_scanned": 15,
+      "bytes_scanned": 34658,
+      "files_skipped": 0,
+      "truncated": false
+    }
+  },
+  "services": {
+    "evidence": "evidence/service-inventory.json",
+    "coverage": {
+      "sources_scanned": 19,
+      "scripts_scanned": 17,
+      "bytes_scanned": 152963
+    },
+    "providers": [
+      {
+        "id": "github",
+        "name": "GitHub",
+        "kind": "service",
+        "hosts": ["api.github.com"],
+        "models": [],
+        "calls": 3,
+        "observed": true,
+        "static": true
+      }
+    ],
+    "service_calls": 3,
+    "ai_calls": 0,
+    "absence_confirmed": false,
+    "absence_reason": "Die Aufnahme meldet Vollständigkeit \"incomplete\" und fehlende Abschnitte events; daraus ist keine Abwesenheit ableitbar."
+  },
+  "worker_negotiation": {
+    "evidence": "evidence/worker-negotiation.json",
+    "complete": true,
+    "checks": 8,
+    "probes": [
+      "markdown-get",
+      "markdown-head",
+      "html-get",
+      "html-q",
+      "wildcard",
+      "not-modified",
+      "range",
+      "html-fallback"
+    ]
+  },
+  "pixel_diff": {
+    "evidence": "evidence/pixel-diff.json",
+    "verdict": "exact",
+    "viewport": "1280x900",
+    "dpr": 1,
+    "reduced_motion": "reduce",
+    "reference_sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9",
+    "rebuild_sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9",
+    "differing": 0,
+    "masked": 5136,
+    "bbox": null,
+    "exact": true
+  },
+  "gate": {
+    "ok": true,
+    "status": "partial",
+    "coverage": 0.9984,
+    "violations": 0
+  },
+  "closure": {
+    "covered": 638,
+    "gap": 1,
+    "out_of_scope": 0,
+    "ratio": 0.9984
+  },
+  "coverage": {
+    "status": "teilweise",
+    "ratio": 0.9984,
+    "available": [
+      "DOM und sichtbare Oberfläche",
+      "Accessibility-Baum",
+      "Screenshot und Pixel-Diff",
+      "Netzwerk und Events",
+      "Skripte und statischer Anwendungsgraph",
+      "Vollständige Publish-Routen und Sprachfassungen",
+      "Event-Bindings aus DOM/JavaScript",
+      "Speicherzustand",
+      "Cloudflare-Worker-Aushandlung (Live-Proben)",
+      "Dienst-Inventar und Call-Sites"
+    ],
+    "open_points": 1
+  },
+  "completeness": {
+    "status": "partial",
+    "score": 100,
+    "passed": 25,
+    "total": 25,
+    "gaps": 1,
+    "gap_ids": ["service-absence:ai"]
+  },
+  "claims": {
+    "total": 639,
+    "observed": 630,
+    "derived": 8,
+    "assumed": 1
+  },
+  "open_questions": [],
+  "violations": [],
+  "denominators": [
+    {
+      "class": "asset",
+      "items": 6
+    },
+    {
+      "class": "capture-completeness",
+      "items": 1
+    },
+    {
+      "class": "dom-node",
+      "items": 105
+    },
+    {
+      "class": "evidence",
+      "items": 13
+    },
+    {
+      "class": "request",
+      "items": 11
+    },
+    {
+      "class": "route",
+      "items": 482
+    },
+    {
+      "class": "route-sweep",
+      "items": 1
+    },
+    {
+      "class": "service-absence",
+      "items": 1
+    },
+    {
+      "class": "service-call",
+      "items": 3
+    },
+    {
+      "class": "step",
+      "items": 7
+    },
+    {
+      "class": "visual-pixels",
+      "items": 1
+    },
+    {
+      "class": "worker-negotiation",
+      "items": 8
+    }
+  ],
+  "verification": {
+    "command": "node audit/scripts/blueprint-verify.mjs .",
+    "exit": 0,
+    "files": 1024,
+    "references": "35418/35418",
+    "claim_sha256_checked": 1114,
+    "claim_sha256_mismatches": 0,
+    "gate": "pass",
+    "gate_status": "partial",
+    "coverage": 0.9984,
+    "open_points": 1,
+    "note": "Gegen das entpackte finale ZIP ausgeführt; 1024 Einträge und alle 35418 Referenzen geprüft."
+  },
+  "reproducibility": {
+    "builds": 2,
+    "byte_identical": true,
+    "zip_sha256": "fdbe792297f28e953eb403341d26ab86120addcaa402b8e83e8f33dd0612c990",
+    "zip_bytes": 12823075,
+    "workspace": ".freebuff/worktrees/8a32b859/a183692902a284289f016c9cd71e7f05ca9eae122d0875b2"
+  },
+  "external_communication": {
+    "observed_requests": 11,
+    "external": ["GET https://api.github.com/repos/morluto/rea"],
+    "source_outbound": [
+      {
+        "kind": "fetch",
+        "method": "GET",
+        "url": "../showcase/aegis/test-vectors.json",
+        "file": "source/web/project/_site/assets/aegis-demo.js",
+        "line": 64,
+        "scope": "same-origin"
+      },
+      {
+        "kind": "fetch",
+        "method": "GET",
+        "url": "https://api.github.com/repos/morluto/rea",
+        "file": "source/web/project/_site/assets/main.js",
+        "line": 145,
+        "scope": "external"
+      },
+      {
+        "kind": "fetch",
+        "method": "GET",
+        "url": "./notes.json",
+        "file": "source/web/project/_site/examples/notes-web/export.js",
+        "line": 4,
+        "scope": "same-origin"
+      }
+    ],
+    "ai_provider_calls": 0,
+    "ai_absence_confirmed": false,
+    "note": "Der Scan der 17 ausführbaren Skripte und die 11 beobachteten Requests enthalten keinen KI-Anbieter-Aufruf. Die Abwesenheit ist wegen der unvollständigen Aufnahme (missing_sections: events) nicht bewiesen und bleibt als assumed-Claim plus Ledger-Gap markiert."
+  },
+  "fidelity": {
+    "report": "REBUILD-FIDELITY.json",
+    "criteria": 141,
+    "passed": 141,
+    "failed": 0,
+    "skipped": 0,
+    "unexecutable": 0,
+    "verdict": "pass"
+  },
+  "rebuild": {
+    "base": "http://127.0.0.1:8902",
+    "routes": 482,
+    "rendered": 482,
+    "failed": 0,
+    "route_sweep": "evidence/rebuild-route-sweep.json",
+    "unexplained_deviations": 0
+  },
+  "tests": {
+    "command": "npm run test:blueprint-evidence",
+    "passed": 243,
+    "failed": 0,
+    "test_files": 29,
+    "check_fast": "grün (Typecheck, Lint, Architektur-Guards, test:blueprint-evidence, test:ui-runtime)",
+    "corpus_check": {
+      "command": "npm run blueprint:check",
+      "sha256": "53e1a976a0f0ed047460f97fcfb75e47eb13c32205d4e25a504e48da0588ce5e",
+      "result": "Identisch"
+    },
+    "note": "Der finale Testlauf enthält die Service-, Worker-, Pixel- und Routen-Sweep-Tests."
+  }
+}

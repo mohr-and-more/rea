@@ -113,6 +113,7 @@ export function renderMarkdown(compiled) {
     compiled,
     bp,
   );
+  const completenessGapCount = bp.completeness?.gaps?.length ?? 0;
   const lines = [];
   const add = (...values) => lines.push(...values);
   const bullet = (value) => add(`- ${value}`);
@@ -140,7 +141,7 @@ export function renderMarkdown(compiled) {
   if (bp.target.size_bytes) add(`- **Größe:** ${bp.target.size_bytes} Bytes`);
   add(`- **Belegt:** ${bp.coverage.available.join(", ") || "keine Kerndaten"}`);
   add(
-    `- **Offene Punkte:** ${bp.open_questions.length === 0 ? "keine im Rahmen dieser Erhebung" : bp.open_questions.length}`,
+    `- **Offene Punkte:** ${bp.open_questions.length === 0 ? "keine offenen Fragen" : bp.open_questions.length}${completenessGapCount === 0 ? "" : `; ${completenessGapCount} Lücke(n) in Abschnitt 9`}`,
   );
   add(
     `- **Enthaltene Beweise:** ${bp.evidence.length} Datei(en), ${bp.bundle.bytes_raw} Bytes vor Kompression`,
@@ -1301,6 +1302,7 @@ export function renderPrompt(compiled) {
     countLine: claimCountLine,
     downgradeLine,
   } = claimDeclaration(compiled, bp);
+  const completenessGapCount = bp.completeness?.gaps?.length ?? 0;
   const kind = blueprintKind(bp);
   const guide = agentKindGuide(kind, bp.source_included !== false);
   // `bundle.files` counts the collected bundle, not the archive. Naming it as
@@ -1367,15 +1369,18 @@ export function renderPrompt(compiled) {
     assumed === 0
       ? "Angenommen (assumed): keine Annahme im Paket; jede neue Annahme ist zu kennzeichnen und zu prüfen."
       : "Angenommen (assumed): jede Annahme nennt Wirkung und Prüfschritt.",
-    bp.open_questions.length === 0
+    bp.open_questions.length === 0 && completenessGapCount === 0
       ? "Offene Lücken: keine im Rahmen dieser Erhebung."
-      : "Offene Lücken: Abschnitt 9 der Blaupause ist die Arbeitsliste.",
+      : `Offene Lücken: Abschnitt 9 der Blaupause ist die Arbeitsliste (${bp.open_questions.length} offene Frage(n), ${completenessGapCount} Lücke(n)).`,
     ...(bp.open_questions.length === 0
       ? []
       : bp.open_questions.map(
           (item) =>
             `- **${item.id} ${item.question}** — Warum offen: ${item.why} → So schließen: ${item.how}`,
         )),
+    ...(bp.completeness?.gaps || []).map(
+      (gap) => `- **Lücke ${gap.id}:** ${gap.why} → ${gap.action}`,
+    ),
     ...(bp.closure
       ? [
           `Closure: ${bp.closure.covered} von ${bp.closure.covered + bp.closure.gap + bp.closure.out_of_scope} Einheiten belegt (Ratio ${bp.closure.ratio})`,

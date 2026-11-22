@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "vitest";
 import {
+  captureScripts,
   hostOf,
   modelsInText,
   providerForHost,
@@ -163,6 +164,36 @@ test("an unassigned model string is an assumed gap, not a silent hit", () => {
   assert.equal(inventory.unknowns[0].model, "house-model-7b");
   assert.equal(inventory.calls[0].assumed, true);
   assert.equal(inventory.absence.confirmed, false);
+});
+
+test("captured DOM markup is not a script, but its inline script is", () => {
+  const capture = {
+    steps: [
+      {
+        artifacts: {
+          dom: {
+            value: {
+              text: [
+                "<!doctype html><html><body>",
+                '<a href="https://wayou.github.io/t-rex-runner/">dinosaur page</a>',
+                "<script>fetch('https://api.openai.com/v1/chat/completions')</script>",
+                "</body></html>",
+              ].join(""),
+            },
+          },
+        },
+      },
+    ],
+  };
+  const sources = captureScripts(capture);
+  assert.equal(
+    sources.some((item) => item.text.includes("wayou.github.io")),
+    false,
+  );
+  assert.equal(
+    sources.some((item) => item.text.includes("api.openai.com")),
+    true,
+  );
 });
 
 test("model detection reads quoted values and model assignments, not prose", () => {

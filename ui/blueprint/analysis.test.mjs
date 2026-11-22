@@ -408,7 +408,7 @@ test("service calls become observed claims with their own denominator", () => {
   assert.equal(denominator.items, 1);
 });
 
-test("a live Worker negotiation check becomes an executed claim", () => {
+test("a live Worker negotiation check becomes a recorded observation", () => {
   const built = builtFixture();
   built.internals.worker_negotiation = {
     complete: true,
@@ -432,7 +432,7 @@ test("a live Worker negotiation check becomes an executed claim", () => {
     entry.id.startsWith("web.worker-negotiation."),
   );
   assert.equal(claim.kind, "observed");
-  assert.equal(claim.ceiling, "executed");
+  assert.equal(claim.ceiling, "statically-evidenced");
   assert.match(claim.statement, /text\/markdown/);
   const entry = analysis.ledger.find(
     (item) => item.class === "worker-negotiation",
@@ -444,7 +444,7 @@ test("a live Worker negotiation check becomes an executed claim", () => {
   assert.equal(denominator.items, 1);
 });
 
-test("a complete route sweep becomes an executed claim for every route", () => {
+test("a complete route sweep becomes a recorded claim for every route", () => {
   const built = builtFixture();
   built.internals = {
     routes: [
@@ -469,7 +469,7 @@ test("a complete route sweep becomes an executed claim for every route", () => {
     entry.id.startsWith("web.route-sweep."),
   );
   assert.equal(claim.kind, "observed");
-  assert.equal(claim.ceiling, "executed");
+  assert.equal(claim.ceiling, "statically-evidenced");
   assert.match(claim.statement, /1\/1 Routen/);
   const entry = analysis.ledger.find((item) => item.class === "route-sweep");
   assert.equal(entry.status, "covered");
@@ -505,7 +505,7 @@ test("a route sweep with a failed route stays a blocking gap", () => {
   assert.equal(entry.gap.blocking, true);
 });
 
-test("an exact pixel diff with a measured mask becomes an executed claim", () => {
+test("an exact pixel diff with a measured mask becomes a recorded claim", () => {
   const built = builtFixture();
   built.internals.visual = {
     pixel_diff: {
@@ -535,7 +535,7 @@ test("an exact pixel diff with a measured mask becomes an executed claim", () =>
     entry.id.startsWith("web.visual-pixels."),
   );
   assert.equal(claim.kind, "observed");
-  assert.equal(claim.ceiling, "executed");
+  assert.equal(claim.ceiling, "statically-evidenced");
   assert.equal(claim.evidence[0].path, "evidence/pixel-diff.json");
   assert.deepEqual(claim.evidence[0].selector, {
     type: "pointer",

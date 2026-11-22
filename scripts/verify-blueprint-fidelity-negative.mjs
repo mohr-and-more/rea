@@ -13,11 +13,12 @@
 
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { cp, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
+import { cp, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+
+import { VerifierFixture } from "./lib/verifier-fixture.mjs";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const ARCHIVE = join(ROOT, "dist", "blueprint-1.0.0-corpus.zip");
@@ -52,7 +53,11 @@ async function runFidelity(args) {
   }
 }
 
-const work = await mkdtemp(join(tmpdir(), "rea-fidelity-negative-"));
+const fixture = await VerifierFixture.open({
+  prefix: "rea-fidelity-negative-",
+  private: false,
+});
+const work = fixture.path;
 try {
   const rebuild = join(work, "rebuild");
   const reportPath = join(work, "rebuild-report.json");
@@ -118,5 +123,5 @@ try {
     `Kriterium: ${failed[0].id}\nKlassifikation: ${failed[0].classification}\nDetail: ${failed[0].detail}\n`,
   );
 } finally {
-  await rm(work, { recursive: true, force: true });
+  await fixture.release();
 }

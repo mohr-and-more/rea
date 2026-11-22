@@ -373,6 +373,7 @@
     "blueprint:probe-worker": "node scripts/blueprint-probe-worker.mjs",
     "blueprint:pixel-diff": "node scripts/blueprint-pixel-diff.mjs",
     "blueprint:route-sweep": "node scripts/blueprint-route-sweep.mjs",
+    "blueprint:build-target": "node scripts/blueprint-build-target.mjs",
     "blueprint:fidelity": "node scripts/blueprint-fidelity.mjs",
     "blueprint:fidelity:negative": "node scripts/verify-blueprint-fidelity-negative.mjs",
     "blueprint:verify": "node scripts/blueprint-verify.mjs"

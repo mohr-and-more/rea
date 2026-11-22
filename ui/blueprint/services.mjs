@@ -842,6 +842,12 @@ export function inlineScripts(dom, { max = 100 } = {}) {
 export function captureScripts(capture, { max = 200 } = {}) {
   const items = [];
   const seen = new Set();
+  const push = (text, path, kind) => {
+    const key = digest(text);
+    if (!text || seen.has(key)) return;
+    seen.add(key);
+    items.push({ path, kind, text });
+  };
   const walk = (value, path) => {
     if (items.length >= max) return;
     if (Array.isArray(value)) {
@@ -853,18 +859,25 @@ export function captureScripts(capture, { max = 200 } = {}) {
       const next = `${path}/${key}`;
       if (
         typeof item === "string" &&
-        /^(body|content|source|text)$/i.test(key) &&
-        /(?:function|=>|var |let |const |class )/.test(item)
+        /^(body|content|source|text)$/i.test(key)
       ) {
         const text = item.trim();
-        const key = digest(text);
-        if (text && !seen.has(key)) {
-          seen.add(key);
-          items.push({
-            path: `evidence/web-capture.json#${next}`,
-            kind: "capture",
-            text,
-          });
+        if (!text) continue;
+        // A captured DOM is markup, not a script. Extract its real inline
+        // <script> bodies; treating the whole document as code would turn
+        // every article link into a service call.
+        if (/<\s*(?:!doctype|html|head|body|script|style)\b/i.test(text)) {
+          for (const [index, script] of inlineScripts(text).entries()) {
+            push(
+              script.text,
+              `evidence/web-capture.json#${next}#inline-script-${index + 1}`,
+              "inline",
+            );
+          }
+          continue;
+        }
+        if (/(?:function|=>|var |let |const |class )/.test(text)) {
+          push(text, `evidence/web-capture.json#${next}`, "capture");
         }
         continue;
       }

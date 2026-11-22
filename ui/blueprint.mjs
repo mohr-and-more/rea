@@ -11,7 +11,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join } from "node:path";
+import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { analysisDigest, toAnalysis } from "./blueprint/analysis.mjs";
 import { COMPILER_ID, compile } from "./blueprint/compile.mjs";
@@ -40,6 +40,22 @@ import {
 } from "./blueprint/services.mjs";
 
 const MAX_TEXT = 4000;
+
+/** Only executable source can carry a service call; article markup and prose
+ * links are surface content, not outbound communication. */
+const SERVICE_SOURCE_EXTENSIONS = new Set([
+  ".js",
+  ".mjs",
+  ".cjs",
+  ".jsx",
+  ".ts",
+  ".tsx",
+  ".mts",
+  ".cts",
+]);
+
+const isServiceSource = (item) =>
+  SERVICE_SOURCE_EXTENSIONS.has(extname(item.path).toLowerCase());
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value)
@@ -3135,6 +3151,17 @@ async function buildWeb(ctx) {
   const portableSource = sourceRoot
     ? (packagedSourceRoot ?? basename(String(sourceRoot)))
     : null;
+  const packageSourcePrefix = portableSource || "source";
+  // Service evidence must name the path the package really ships. A source
+  // analyser returns paths relative to its root (`_site/assets/main.js`), so
+  // map both absolute and root-relative values through the packaged prefix.
+  const packagePathForSource = (value) => {
+    if (!sourceRoot || typeof value !== "string" || !value) return null;
+    const absolute = resolve(String(sourceRoot), value);
+    const rel = relative(String(sourceRoot), absolute);
+    if (!rel || rel.startsWith("..") || rel === "..") return null;
+    return `${packageSourcePrefix}/${rel.replaceAll("\\", "/")}`;
+  };
   const analysisRoot = input.web?.analysisSource || sourceRoot;
   const portableAnalysisRoot = analysisRoot
     ? ctx.includeSources && analysisRoot !== sourceRoot
@@ -3311,10 +3338,10 @@ async function buildWeb(ctx) {
   const serviceSources = [];
   if (input.web?.scripts && existsSync(input.web.scripts)) {
     const read = await sourceTexts(input.web.scripts, {
-      prefix: "scripts",
+      prefix: packagePathForSource(input.web.scripts) || "scripts",
       kind: "script",
     });
-    serviceSources.push(...read.items);
+    serviceSources.push(...read.items.filter(isServiceSource));
     if (read.files_skipped > 0) {
       ctx.limits.push(
         `${read.files_skipped} Skriptdatei(en) konnten für das Dienst-Inventar nicht gelesen werden.`,
@@ -3323,10 +3350,10 @@ async function buildWeb(ctx) {
   }
   if (input.web?.source && existsSync(input.web.source)) {
     const read = await sourceTexts(input.web.source, {
-      prefix: "source",
+      prefix: packageSourcePrefix,
       kind: "source",
     });
-    serviceSources.push(...read.items);
+    serviceSources.push(...read.items.filter(isServiceSource));
     if (read.files_skipped > 0) {
       ctx.limits.push(
         `${read.files_skipped} Quelldatei(en) konnten für das Dienst-Inventar nicht gelesen werden.`,
@@ -3349,10 +3376,19 @@ async function buildWeb(ctx) {
     requests: network.requests,
     sources: serviceSources,
     functions: [
-      ...(sourceAnalysis?.functions || []),
-      ...(semantic.functions || []),
+      ...(sourceAnalysis?.functions || []).map((fn) => ({
+        ...fn,
+        file: packagePathForSource(fn.file) || fn.file,
+      })),
+      ...(semantic.functions || []).map((fn) => ({
+        ...fn,
+        file: packagePathForSource(fn.file) || fn.file,
+      })),
     ],
-    outbound: sourceAnalysis?.outbound || [],
+    outbound: (sourceAnalysis?.outbound || []).map((item) => ({
+      ...item,
+      file: packagePathForSource(item.file) || item.file,
+    })),
   });
   await addBuffer(
     ctx,
@@ -4259,6 +4295,7 @@ export async function buildBlueprint(config) {
   // The file guide must not name a directory the package does not ship, and it
   // must not carry prose about a different archive: both would describe a
   // boundary the download cannot show.
+  const openGaps = bp.completeness?.gaps || [];
   const readmeLines = [
     "REA Studio — Blaupause",
     "",
@@ -4285,7 +4322,7 @@ export async function buildBlueprint(config) {
     "Behauptungen stehen in BLUEPRINT.md, Abschnitt 5-7; Abnahmekriterien in Abschnitt 8, offene Punkte in Abschnitt 9.",
     "",
     "Grenzen dieses Pakets",
-    `Evidenz-Decke: ${bp.ceiling?.ceiling ?? "nicht deklariert"}; Abdeckung: ${bp.closure?.covered ?? 0} von ${(bp.closure?.covered ?? 0) + (bp.closure?.gap ?? 0) + (bp.closure?.out_of_scope ?? 0)} Ledger-Einheiten (Ratio ${bp.closure?.ratio ?? 0}; ${bp.open_questions.length} offene${bp.open_questions.length === 1 ? "r" : ""} Punkt${bp.open_questions.length === 1 ? "" : "e"}).`,
+    `Evidenz-Decke: ${bp.ceiling?.ceiling ?? "nicht deklariert"}; Abdeckung: ${bp.closure?.covered ?? 0} von ${(bp.closure?.covered ?? 0) + (bp.closure?.gap ?? 0) + (bp.closure?.out_of_scope ?? 0)} Ledger-Einheiten (Ratio ${bp.closure?.ratio ?? 0}; ${bp.open_questions.length} offene${bp.open_questions.length === 1 ? "r" : ""} Punkt${bp.open_questions.length === 1 ? "" : "e"}; ${openGaps.length} Lücke${openGaps.length === 1 ? "" : "n"}).`,
     "Nicht belegte Punkte stehen in BLUEPRINT.md, Abschnitt 9, und in blueprint.json.",
     ...(bp.open_questions.length === 0
       ? []
@@ -4295,6 +4332,15 @@ export async function buildBlueprint(config) {
           ...bp.open_questions.map(
             (item) =>
               `- ${item.id}: ${item.question} Warum offen: ${item.why} So schließen: ${item.how}`,
+          ),
+        ]),
+    ...(openGaps.length === 0
+      ? []
+      : [
+          "",
+          "Blockierende Lücken (Arbeitsliste für den Nachbau)",
+          ...openGaps.map(
+            (gap) => `- ${gap.id}: ${gap.why} So schließen: ${gap.action}`,
           ),
         ]),
   );
