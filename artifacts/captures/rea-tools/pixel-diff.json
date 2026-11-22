@@ -13,14 +13,14 @@
     "path": "surface/screenshot.png",
     "width": 1280,
     "height": 900,
-    "sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9"
+    "sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35"
   },
   "rebuild": {
-    "url": "http://127.0.0.1:8901/",
+    "url": "http://127.0.0.1:8904/",
     "screenshot": "surface/rebuild-screenshot.png",
     "width": 1280,
     "height": 900,
-    "sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9"
+    "sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35"
   },
   "mask": {
     "selector": ".nav-github",
@@ -32,7 +32,7 @@
       "width": 102.609375,
       "height": 44,
       "visible": true,
-      "text": "473,914"
+      "text": "473,962"
     },
     "live_mask": {
       "x": 1043.390625,
@@ -47,7 +47,7 @@
       "width": 102.609375,
       "height": 44,
       "visible": true,
-      "text": "473,797"
+      "text": "473,945"
     },
     "counter_rect": {
       "x": 1086.390625,
@@ -55,7 +55,7 @@
       "width": 50.609375,
       "height": 23.09375,
       "visible": true,
-      "text": "473,797"
+      "text": "473,945"
     },
     "counter_visible": true,
     "rect": {
@@ -67,7 +67,7 @@
   },
   "fixture": {
     "url": "https://api.github.com/repos/morluto/rea",
-    "stargazers_count": 473797,
+    "stargazers_count": 473945,
     "why": "Der Sternzähler ist externe Dynamik; der gepackte Wert stellt den im Referenz-Screenshot belegten Layoutzustand wieder her und wird von der Maske abgedeckt."
   },
   "diff": {

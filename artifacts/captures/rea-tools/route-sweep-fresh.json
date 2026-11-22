@@ -1,0 +1,4832 @@
+{
+  "base": "https://rea.tools",
+  "started_at": "2026-11-22T21:07:36.453Z",
+  "finished_at": "2026-11-22T21:12:06.877Z",
+  "routes": [
+    {
+      "path": "/ar/blog/",
+      "url": "https://rea.tools/ar/blog/",
+      "status": 200,
+      "title": "REA مدونة-أفكار حول الهندسة العكسية",
+      "h1": "مدونة.",
+      "dom_sha256": "9cb6ce8506d83cbe36ab5934e85ccbd97e7a8dba4ed45e4c0db35ca9e66c236f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ar/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "هل تحتاج الهندسة العكسية إلى نموذج أكبر؟ | REA",
+      "h1": "هل تحتاج الهندسة العكسية إلى نموذج أكبر؟",
+      "dom_sha256": "da23f6f33f99c4366e187aa9fce89f2e3de6417717cf04c17d16ca3e45f8d615",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ar/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "الثورة الصناعية للهندسة العكسية — REA",
+      "h1": "الثورة الصناعية في الهندسة العكسية.",
+      "dom_sha256": "629a65e6ec5463d678c95ce2b0adc9c0713cb41a6068ae625bd0d730b202db5b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/contributors/",
+      "url": "https://rea.tools/ar/contributors/",
+      "status": 200,
+      "title": "المساهمون · REA",
+      "h1": "نبنيه معًا.",
+      "dom_sha256": "c2b5f7aca25e63ff074367b2cea75902d28fc27297b2fb6cf25b01ef71d6be1a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/examples/dino-lab/",
+      "url": "https://rea.tools/ar/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome لعبة الديناصورات: إعادة بناء قاعدة السرعة — REA",
+      "h1": "إعادة بناء قاعدة سرعة الديناصور.",
+      "dom_sha256": "edf5b15c7659664a131c751caad45c019b0189ce7852ef9ef29f11e754ca2235",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/faq/",
+      "url": "https://rea.tools/ar/faq/",
+      "status": 200,
+      "title": "REA التعليمات: الإعداد والتحديثات واستكشاف الأخطاء وإصلاحها",
+      "h1": "REA التعليمات.",
+      "dom_sha256": "e98d0f477b3a53a0f903d01f0fc044c59d821f2687e76a619c26bb3d90fba486",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/first-investigation/",
+      "url": "https://rea.tools/ar/first-investigation/",
+      "status": 200,
+      "title": "أول تحقيق في الهندسة العكسية — REA",
+      "h1": "اكتشف أينالملاحظات المصدرة تذهب.",
+      "dom_sha256": "97a60ab9532b86655d7722f33f3ac9d991659b4a78cb83eed80c9aa98c010a3f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/get-started/",
+      "url": "https://rea.tools/ar/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "02cf4af3a5f12b7086457e3f467bcd4c53dfe55a59b1e5a3af868ab1d5e13dbb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/guides/browser/",
+      "url": "https://rea.tools/ar/guides/browser/",
+      "status": 200,
+      "title": "تحليل المتصفح والشبكة — REA",
+      "h1": "انظر ماذا سيحدثعند النقر فوق.",
+      "dom_sha256": "8f61814f7bdf3a6b587e9307019376dad08982483c193155533928832aa8f283",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/guides/",
+      "url": "https://rea.tools/ar/guides/",
+      "status": 200,
+      "title": "أدلة الهندسة العكسية — REA",
+      "h1": "REA أدلة.",
+      "dom_sha256": "80d4d1e7c57c895ffa106346ba4ed56f315eea4895535ad498ec36a07e841f37",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/guides/javascript/",
+      "url": "https://rea.tools/ar/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "3f031f34ba6190bf10e7f78d0551911a0110421795c0b570f2192921e05e9ab7",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/guides/native/",
+      "url": "https://rea.tools/ar/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "9b0ad7c9c98eaa41482a7748ce0c0debcaf4c10ec5dd1c8841d09557ee5cc56c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/guides/rl-environments/",
+      "url": "https://rea.tools/ar/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "2a8bf6f50f01e15766d208da100ef311ce92bf0dd164fd56cddf28beaef091ef",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/",
+      "url": "https://rea.tools/ar/",
+      "status": 200,
+      "title": "REA - الهندسة العكسية لعامل الترميز الخاص بك",
+      "h1": "اكتشف كيفتعمل البرامج.",
+      "dom_sha256": "f919a8b8695b8560c4c45a51c8a760bcbccada9d3fa32d797cf5c3b22b8cd2c0",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/showcase/aegis/",
+      "url": "https://rea.tools/ar/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "65988bf97fdb03f231d1d01d4a72433457e3b92b27a6f5733de175f66b761b86",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/showcase/ctf/",
+      "url": "https://rea.tools/ar/showcase/ctf/",
+      "status": 200,
+      "title": "كتف الهندسة العكسية: داونندركتف مدقق العلم — REA",
+      "h1": "ابحث عن العلم فيثنائي كتف.",
+      "dom_sha256": "7068033e30defded5f8d008a3207bd4c1f118d47fcc15b4881189a484f4cd407",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/showcase/dx-ball/",
+      "url": "https://rea.tools/ar/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball الهندسة العكسية: بالغسل الصوت — REA",
+      "h1": "إعادة البناء DX-Ballمن قابل للتنفيذ.",
+      "dom_sha256": "917858c9e344856a48ad64f003286ccdb408dbb4b51e1b10e8c6148fb6a5b7e4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/showcase/",
+      "url": "https://rea.tools/ar/showcase/",
+      "status": 200,
+      "title": "دراسات حالة الهندسة العكسية — REA",
+      "h1": "REA دراسات الحالة.",
+      "dom_sha256": "757d5e6c6e68b7607f89f4153505cf7774c18467c946166d6496c7746e6f09f3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/showcase/notion/",
+      "url": "https://rea.tools/ar/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron الهندسة العكسية: الحافظة — REA",
+      "h1": "كيف Notion نسخالنص و هتمل.",
+      "dom_sha256": "dc0e6f4958663fc2c81e99ad415412fc4064040e9baf392dcb3af4a84c108ca9",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ar/showcase/th04/",
+      "url": "https://rea.tools/ar/showcase/th04/",
+      "status": 200,
+      "title": "TH04 الهندسة العكسية: أنماط رصاصة دوس — REA",
+      "h1": "إعادة البناء TH04فيأنماط رصاصة.",
+      "dom_sha256": "be955cad5c10e451ff18e5b7229d74634ce4189e2d5a59f1f7d1f30d8dfc4f16",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/blog/",
+      "url": "https://rea.tools/bg/blog/",
+      "status": 200,
+      "title": "REA Blog — Thoughts on Reverse Engineering",
+      "h1": "Blog.",
+      "dom_sha256": "e56bbfddfbb67fe35f531fad144a21ab3e47dd2a21e8d52334b7a73e3fff8273",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/bg/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Does reverse engineering need a bigger model? | REA",
+      "h1": "Does reverse engineering need a bigger model?",
+      "dom_sha256": "d901a109b2f794222427783e4bc0873fedbd02a4eb11cf9ba3b0ca252f4a5c4e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/bg/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Reverse Engineering’s Industrial Revolution — REA",
+      "h1": "The industrial revolution in reverse engineering.",
+      "dom_sha256": "5b0b5247601f9d27ba943e20e110804dc086c1580f3edc51cb2676ab4f0b11ce",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/contributors/",
+      "url": "https://rea.tools/bg/contributors/",
+      "status": 200,
+      "title": "Contributors · REA",
+      "h1": "Built together.",
+      "dom_sha256": "748021c1127786cc32d9ba6d750f48658cbc66ec620bc0dabebf5cc5b8fe62cb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/examples/dino-lab/",
+      "url": "https://rea.tools/bg/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
+      "h1": "Rebuild the dinosaur’s speed rule.",
+      "dom_sha256": "74aacaf46b57f0fb69d6eb0db4645153f3ad5535c634ed465ad3ad40afb58c77",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/faq/",
+      "url": "https://rea.tools/bg/faq/",
+      "status": 200,
+      "title": "REA FAQ: Setup, Updates and Troubleshooting",
+      "h1": "REA FAQ.",
+      "dom_sha256": "832dcd8744e781b60a5e7b627a23eac9d3ad30dd342d8e6eb39e65f8fe3b05a5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/first-investigation/",
+      "url": "https://rea.tools/bg/first-investigation/",
+      "status": 200,
+      "title": "Your First Reverse Engineering Investigation — REA",
+      "h1": "Find out whereexported notes go.",
+      "dom_sha256": "3e4607ed0a6aee1eda6897621bb2511a3de62c2f91f91f54656ef48bb2a42b0a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/get-started/",
+      "url": "https://rea.tools/bg/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "c1f64ccb18a89562ab4f91c3aeb36b980b3414d6c0de00a167f0b567433f6e85",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/guides/browser/",
+      "url": "https://rea.tools/bg/guides/browser/",
+      "status": 200,
+      "title": "Browser and Network Analysis — REA",
+      "h1": "See what happenswhen you click.",
+      "dom_sha256": "eca2e6bd8a8ba13cb4f9a1d720ef6f62e0df9fe252dd64e1d2cac249e06f8561",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/guides/",
+      "url": "https://rea.tools/bg/guides/",
+      "status": 200,
+      "title": "Reverse Engineering Guides — REA",
+      "h1": "REA guides.",
+      "dom_sha256": "c0b32e0ccd8ae57825f4fe75bb5598a3c96308625a740dbb538938801a859816",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/guides/javascript/",
+      "url": "https://rea.tools/bg/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "ff1ad3d23e67675780d49c8542b487502e9d2ef64e60e18f44b6330ab0bd7d65",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/guides/native/",
+      "url": "https://rea.tools/bg/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "d6c0622736dba92bca2fe4c7d97819f79736a82ce0d3166ced1149609c78986f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/guides/rl-environments/",
+      "url": "https://rea.tools/bg/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "a5ea9b797b806a7ea1e1553b192b040bd204e3f53ff1b9e4177c91b1a0b5ebcb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/",
+      "url": "https://rea.tools/bg/",
+      "status": 200,
+      "title": "REA: Reverse Engineering for Your Coding Agent",
+      "h1": "Find out howsoftware works.",
+      "dom_sha256": "1b65744c4bb52784ea755052bc99f766f04d6f0227b0b94c8ec8e41a30103d3e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/showcase/aegis/",
+      "url": "https://rea.tools/bg/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "8020a66bdb57d6440b774ed0ea93c541ffe1e0b3fe2e8e52b3406b4163cc4aca",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/showcase/ctf/",
+      "url": "https://rea.tools/bg/showcase/ctf/",
+      "status": 200,
+      "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
+      "h1": "Find the flag ina CTF binary.",
+      "dom_sha256": "9ca6389a8902c66fd42361487b415398aff1142da68575b5d8920801f607d280",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/showcase/dx-ball/",
+      "url": "https://rea.tools/bg/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
+      "h1": "Rebuilding DX-Ballfrom its executable.",
+      "dom_sha256": "99edae31ff1c90c82edbb8531b01a5854cca40963850d94adbebdecdf1509e0d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/showcase/",
+      "url": "https://rea.tools/bg/showcase/",
+      "status": 200,
+      "title": "Reverse Engineering Case Studies — REA",
+      "h1": "REA case studies.",
+      "dom_sha256": "9ac8b7824c04045c655db15f80b1824b1c925648775046e10b2a998634d03b80",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/showcase/notion/",
+      "url": "https://rea.tools/bg/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Reverse Engineering: Clipboard — REA",
+      "h1": "How Notion copiestext and HTML.",
+      "dom_sha256": "4bcfefc800b3d69c5dc8b99d062d3c477b9a026d5aa5b0b2bf49627194d25d0f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/bg/showcase/th04/",
+      "url": "https://rea.tools/bg/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
+      "h1": "Reconstructing TH04'sbullet patterns.",
+      "dom_sha256": "efa58ab0b9ee720f0eb14fade6321916508616f9629c29a761b4981a35efba12",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/blog/",
+      "url": "https://rea.tools/blog/",
+      "status": 200,
+      "title": "REA Blog — Thoughts on Reverse Engineering",
+      "h1": "Blog.",
+      "dom_sha256": "a2448097029a507d30e86c88ebafecf3677bc2e5185df4c011c86b0d3fdec799",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Does reverse engineering need a bigger model? | REA",
+      "h1": "Does reverse engineering need a bigger model?",
+      "dom_sha256": "9250ab215c272c6fe0c01081c8375ebebd055f608508881f42c29009479916b9",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Reverse Engineering’s Industrial Revolution — REA",
+      "h1": "The industrial revolution in reverse engineering.",
+      "dom_sha256": "dd70d6f8f78ac2d1f45be443a6cbf27d81fd5437f01afcd4d5e4f7fbe748edbc",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/contributors/",
+      "url": "https://rea.tools/contributors/",
+      "status": 200,
+      "title": "Contributors · REA",
+      "h1": "Built together.",
+      "dom_sha256": "19172dad78ca4077dccd2c894cea923ff18ad6e462bd02df3fe45eb46cc73c57",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/blog/",
+      "url": "https://rea.tools/de/blog/",
+      "status": 200,
+      "title": "REA Blog - Gedanken zum Reverse Engineering",
+      "h1": "Blog.",
+      "dom_sha256": "1289b196e9be788a9d6a13c5a8d5cc158f6e288dab62b2fecc826b20f89b2cf3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/de/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Braucht Reverse Engineering ein größeres Modell? | REA",
+      "h1": "Braucht Reverse Engineering ein größeres Modell?",
+      "dom_sha256": "3377b416c03f528902c1e6843f9cde65023d1a2d55b8f8dbb332c271e22984a4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/de/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Die industrielle Revolution des Reverse Engineerings - REA",
+      "h1": "Die industrielle Revolution im Reverse Engineering.",
+      "dom_sha256": "d995c546caf8c687ca2fe36799bdefba9784c02c1dee4f13dff5697377597fc4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/contributors/",
+      "url": "https://rea.tools/de/contributors/",
+      "status": 200,
+      "title": "Mitwirkende · REA",
+      "h1": "Gemeinsam entwickelt.",
+      "dom_sha256": "30fa38f7ba08534fd5fbf6370d09f41ae5243a4cfe9415edbdd23e9829afc0cb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/examples/dino-lab/",
+      "url": "https://rea.tools/de/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome Dinosaurier-Spiel: Bauen Sie seine Geschwindigkeitsregel wieder auf - REA",
+      "h1": "Baue die Geschwindigkeitsregel des Dinosauriers wieder auf.",
+      "dom_sha256": "287d0d814332049bded49f6195db612be630c232003b7600e0bce1c816e48b13",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/faq/",
+      "url": "https://rea.tools/de/faq/",
+      "status": 200,
+      "title": "REA FAQ: Einrichtung, Updates und Fehlerbehebung",
+      "h1": "REA HÄUFIG GESTELLTE FRAGEN.",
+      "dom_sha256": "7bbdc0ff9a2a467f4d739287f05cf72c9a0575b5e752c6d2081b89d65f3747b8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/first-investigation/",
+      "url": "https://rea.tools/de/first-investigation/",
+      "status": 200,
+      "title": "Ihre erste Reverse Engineering Untersuchung - REA",
+      "h1": "Finden Sie heraus, woexportierte Notizen gehen.",
+      "dom_sha256": "d3cd861ba2335942a3c2108d9e8af0632259fa97b2d771f838790e45ba136ed3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/get-started/",
+      "url": "https://rea.tools/de/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "2d016889aeb6d9a15a9f38728d1d9b5364ba6046f463b6ecb5af83c67b351b21",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/guides/browser/",
+      "url": "https://rea.tools/de/guides/browser/",
+      "status": 200,
+      "title": "Browser- und Netzwerkanalyse - REA",
+      "h1": "Sehen Sie, was passiertwenn Sie klicken.",
+      "dom_sha256": "bf419ff4ebc781b3f38c2e73db3293bbab669a7b87892f666595a3edb8f73210",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/guides/",
+      "url": "https://rea.tools/de/guides/",
+      "status": 200,
+      "title": "Anleitungen zum Reverse Engineering - REA",
+      "h1": "REA Anleitungen.",
+      "dom_sha256": "c612a757c7547edca8f65c520e1f72637ed080f441c15e05af4982787ee13687",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/guides/javascript/",
+      "url": "https://rea.tools/de/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "b3a516666046d7f3facc420722c5fca8bbf800618eb7a52f0e1718e778d903eb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/guides/native/",
+      "url": "https://rea.tools/de/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "a01f4b58750215ab2171686d4e7f19a54b4ffdb5438fcf86ec3eb6a7d9928272",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/guides/rl-environments/",
+      "url": "https://rea.tools/de/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "1dd2b9f7802e32497d389a05cc67da921f14842501e0471afc184830cb8370e4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/",
+      "url": "https://rea.tools/de/",
+      "status": 200,
+      "title": "REA - Reverse Engineering für Ihr Codiermittel",
+      "h1": "Finde heraus,wie Software funktioniert.",
+      "dom_sha256": "0cf1c787d8ee4032be053e73499b313c09a8bf41adf619101948a9309048db69",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/showcase/aegis/",
+      "url": "https://rea.tools/de/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "9b15b39d83808096e2726fba0b16a280dae71d9400fec77bc5aadd071b61e8e3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/showcase/ctf/",
+      "url": "https://rea.tools/de/showcase/ctf/",
+      "status": 200,
+      "title": "CTF-Rückentwicklung: DownUnderCTF-Flaggenprüfer - REA",
+      "h1": "Finde die Flagge ineine CTF-Binärdatei.",
+      "dom_sha256": "ad015a1a64360f85f568d8959bf563b25dcee8d2f6388c9753407e4323dfce8a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/showcase/dx-ball/",
+      "url": "https://rea.tools/de/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Rückentwicklung: Tonschwenken - REA",
+      "h1": "Umbau DX-Ball von seiner ausführbaren Datei.",
+      "dom_sha256": "c949dee737e881152a8e834cc076c051aa05785faafe2bc1c99943e4b3140160",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/showcase/",
+      "url": "https://rea.tools/de/showcase/",
+      "status": 200,
+      "title": "Fallstudien zum Reverse Engineering - REA",
+      "h1": "REA Fallstudien.",
+      "dom_sha256": "dd050aa0890c5ced868111062acf845427c9e9f8639451cb9343132e89326d01",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/showcase/notion/",
+      "url": "https://rea.tools/de/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Rückentwicklung: Zwischenablage - REA",
+      "h1": "Wie Notion kopierttext und HTML.",
+      "dom_sha256": "1fdc85b686acfff4e5f5aab27428241b2038aa5a3e17c6856246c6ed47cc0006",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/de/showcase/th04/",
+      "url": "https://rea.tools/de/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Rückentwicklung: DOS-Bullet-Muster - REA",
+      "h1": "Rekonstruktion des TH04aufzählungsmuster.",
+      "dom_sha256": "5700b7963f4c63bd178eb251efce99903b10e724fa9d77a457e554a5e4ed8988",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/blog/",
+      "url": "https://rea.tools/el/blog/",
+      "status": 200,
+      "title": "Ιστολόγιο REA — Σκέψεις για την αντίστροφη μηχανική",
+      "h1": "Ιστολόγιο.",
+      "dom_sha256": "1e196bc7da5e62717b25363634ed1b3051facfb26ea61e1e9e1de7653269f574",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/el/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Χρειάζεται η αντίστροφη μηχανική μεγαλύτερο μοντέλο; | REA",
+      "h1": "Χρειάζεται η αντίστροφη μηχανική μεγαλύτερο μοντέλο;",
+      "dom_sha256": "d73b797972dba53ae2c96341b02fdac44edd96295697d6bf6508cc22675cd4da",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/el/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Η βιομηχανική επανάσταση της αντίστροφης μηχανικής — REA",
+      "h1": "Η βιομηχανική επανάσταση στην αντίστροφη μηχανική.",
+      "dom_sha256": "19c6a721929a3cf8c609e0b3f84f1078b74d03be61763dcb6424f5d5501b05a2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/contributors/",
+      "url": "https://rea.tools/el/contributors/",
+      "status": 200,
+      "title": "Συνεισφέροντες · REA",
+      "h1": "Το φτιάχνουμε μαζί.",
+      "dom_sha256": "ace5c0d492515aeb760c72594dc9724c57c495aa33c3740641c1dbdad5a54c4f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/examples/dino-lab/",
+      "url": "https://rea.tools/el/examples/dino-lab/",
+      "status": 200,
+      "title": "Παιχνίδι δεινοσαύρου του Chrome: ανακατασκευάστε τον κανόνα ταχύτητας — REA",
+      "h1": "Ανακατασκευάστε τον κανόνα ταχύτητας του δεινοσαύρου.",
+      "dom_sha256": "d511731314d5fcbeccbf7eee158e16aa068d44aacf1ce6ffe35c72c2985b69a6",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/faq/",
+      "url": "https://rea.tools/el/faq/",
+      "status": 200,
+      "title": "Συχνές ερωτήσεις για το REA: Ρύθμιση, ενημερώσεις και αντιμετώπιση προβλημάτων",
+      "h1": "Συχνές ερωτήσεις για το REA.",
+      "dom_sha256": "374429d860da19af3db686ae12e2123a721f9dd79f3a2da69e547abd2a87d9ba",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/first-investigation/",
+      "url": "https://rea.tools/el/first-investigation/",
+      "status": 200,
+      "title": "Η πρώτη σας διερεύνηση αντίστροφης μηχανικής — REA",
+      "h1": "Μάθετε πού καταλήγουνοι εξαγόμενες σημειώσεις.",
+      "dom_sha256": "bd47b663f599080dab7725ef7875d6ead8176f705856534300177d75170f075c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/get-started/",
+      "url": "https://rea.tools/el/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "82cd575610470bd9aa1b22541a3d7bd576a9abbfc7c54cf9cc177db2e3818747",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/guides/browser/",
+      "url": "https://rea.tools/el/guides/browser/",
+      "status": 200,
+      "title": "Ανάλυση browser και δικτύου — REA",
+      "h1": "Δείτε τι συμβαίνειόταν κάνετε κλικ.",
+      "dom_sha256": "91656143812a6e9e424a5a4304f525c04467454e9edbc6013d0c099e346d2763",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/guides/",
+      "url": "https://rea.tools/el/guides/",
+      "status": 200,
+      "title": "Οδηγοί αντίστροφης μηχανικής — REA",
+      "h1": "Οδηγοί REA.",
+      "dom_sha256": "f0cdd35fb0d0ebcc4a623085175cf236041666ed909682cd5f0034a897b6718c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/guides/javascript/",
+      "url": "https://rea.tools/el/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "44eece6b258ce5d74b1bfc791baec7be15fe046351887acb86089cf675f1b46d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/guides/native/",
+      "url": "https://rea.tools/el/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "05a1512e97f1f87691081af711f482586a03973030e237a00d8fb130f1d4f05b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/guides/rl-environments/",
+      "url": "https://rea.tools/el/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "d1257c51a2e62ab68117fc56644e5cb7b1d9bbb11373c840aa5475f95e17a294",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/",
+      "url": "https://rea.tools/el/",
+      "status": 200,
+      "title": "REA: Αντίστροφη μηχανική για τον βοηθό προγραμματισμού σας",
+      "h1": "Μάθετε πώςλειτουργεί το λογισμικό.",
+      "dom_sha256": "8ea8bee9ef3829eeb6e4e28bda26b4db019033c14bef53888698cb6f3be61923",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/showcase/aegis/",
+      "url": "https://rea.tools/el/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "6b3256ec7fa30417a1004a42487ba64f26d58f955912ac11db11ff3f34829ed3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/showcase/ctf/",
+      "url": "https://rea.tools/el/showcase/ctf/",
+      "status": 200,
+      "title": "Αντίστροφη μηχανική CTF: Πρόγραμμα ελέγχου σημαίας DownUnderCTF — REA",
+      "h1": "Βρείτε τη σημαία σεένα δυαδικό αρχείο CTF.",
+      "dom_sha256": "64f543534f712caf6f697ea2af28c239377416d108487726dca87bf6eb8fae13",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/showcase/dx-ball/",
+      "url": "https://rea.tools/el/showcase/dx-ball/",
+      "status": 200,
+      "title": "Αντίστροφη μηχανική του DX-Ball: Στερεοφωνική θέση του ήχου — REA",
+      "h1": "Ανακατασκευή του DX-Ballαπό το εκτελέσιμό του.",
+      "dom_sha256": "9d26dd430c7b5be6a33af1c435b4a1344fb8d3f218aeef19401e4706403fa1b5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/showcase/",
+      "url": "https://rea.tools/el/showcase/",
+      "status": 200,
+      "title": "Μελέτες αντίστροφης μηχανικής — REA",
+      "h1": "Μελέτες REA.",
+      "dom_sha256": "9a27728a9d00c8823a324033f387d10133abc74d2fbc02a4ddee5d6ecba274d3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/showcase/notion/",
+      "url": "https://rea.tools/el/showcase/notion/",
+      "status": 200,
+      "title": "Αντίστροφη μηχανική του Notion Electron: Πρόχειρο — REA",
+      "h1": "Πώς το Notion αντιγράφεικείμενο και HTML.",
+      "dom_sha256": "162172ad4456f7f76fd506bd5aed81a435b71316c60bf65ca18f12a22a28b39f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/el/showcase/th04/",
+      "url": "https://rea.tools/el/showcase/th04/",
+      "status": 200,
+      "title": "Αντίστροφη μηχανική του TH04: Σχηματισμοί βολίδων DOS — REA",
+      "h1": "Ανακατασκευή των σχηματισμώνβολίδων του TH04.",
+      "dom_sha256": "cd16b0305a1094191bd94951c5fcd06f5e15d32b6c746b2ed2c8c438871dc9b4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/blog/",
+      "url": "https://rea.tools/es/blog/",
+      "status": 200,
+      "title": "Blog de REA — Reflexiones sobre ingeniería inversa",
+      "h1": "Blog.",
+      "dom_sha256": "d21e46f65d26d6e2043edf2ffcf88922ccc3dff18caa0af6695f9bd568a557f9",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/es/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "¿Necesita la ingeniería inversa un modelo más grande? | REA",
+      "h1": "¿Necesita la ingeniería inversa un modelo más grande?",
+      "dom_sha256": "478a90e78dc23b50737e434597e8c3a673dca305e8076b7abcaf82133878137a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/es/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "La revolución industrial de la ingeniería inversa — REA",
+      "h1": "La revolución industrial de la ingeniería inversa.",
+      "dom_sha256": "4d9166970daf22396d27cce9c5238258d6f2ed2f8e1897daa79acaacebbc0687",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/contributors/",
+      "url": "https://rea.tools/es/contributors/",
+      "status": 200,
+      "title": "Colaboradores · REA",
+      "h1": "Lo construimos juntos.",
+      "dom_sha256": "269a87af6a34d6dba2cb1d230b543d0759fd83f0883594c165adf48a571cd80d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/examples/dino-lab/",
+      "url": "https://rea.tools/es/examples/dino-lab/",
+      "status": 200,
+      "title": "El juego del dinosaurio de Chrome: recrea su regla de velocidad — REA",
+      "h1": "Reconstruye la regla de velocidad del dinosaurio.",
+      "dom_sha256": "c799111d59cbf47483ac44e65fd6030931ec11da308dc1befd5aa8719d2f4fb4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/faq/",
+      "url": "https://rea.tools/es/faq/",
+      "status": 200,
+      "title": "Preguntas frecuentes sobre REA: configuración, actualizaciones y solución de problemas",
+      "h1": "Preguntas frecuentes sobre REA.",
+      "dom_sha256": "60ab10911f2cc756b36154bc20dd15cb1fa26bce54cbb516c0d7eae9dfa72881",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/first-investigation/",
+      "url": "https://rea.tools/es/first-investigation/",
+      "status": 200,
+      "title": "Tu primera investigación de ingeniería inversa — REA",
+      "h1": "Averigua adóndevan las notas exportadas.",
+      "dom_sha256": "dedc3bb0b21ca5aefc0ac68eac3c8c0f1f671e5a9f802d8eeccf023a85a6d817",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/get-started/",
+      "url": "https://rea.tools/es/get-started/",
+      "status": 200,
+      "title": "Instala REA y configura tu agente de programación",
+      "h1": "Configura REA.",
+      "dom_sha256": "1411666f47c583dd8338accc3725166f1ac8d66cd57e80c93ee0b465a625de39",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/guides/browser/",
+      "url": "https://rea.tools/es/guides/browser/",
+      "status": 200,
+      "title": "Análisis del navegador y de la red — REA",
+      "h1": "Mira qué ocurrecuando haces clic.",
+      "dom_sha256": "f319d00c967d72058541734efec43d279d8586cbe8ee016ee194de4391c99912",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/guides/",
+      "url": "https://rea.tools/es/guides/",
+      "status": 200,
+      "title": "Guías de ingeniería inversa — REA",
+      "h1": "Guías de REA.",
+      "dom_sha256": "3a649fee201e68ccabd89c778ed7464a8c18d77881dace432fe72edd886c71d4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/guides/javascript/",
+      "url": "https://rea.tools/es/guides/javascript/",
+      "status": 200,
+      "title": "Análisis de JavaScript y Electron — REA",
+      "h1": "Sigue una exportacióna CSV en Electron.",
+      "dom_sha256": "6612da7ca884f648bd1560bd6f060879e7864cd4dff9b55266052de998ff7970",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/guides/native/",
+      "url": "https://rea.tools/es/guides/native/",
+      "status": 200,
+      "title": "Análisis de binarios nativos — REA",
+      "h1": "Recupera el cálculo de laposición estéreo del sonido en DX-Ball.",
+      "dom_sha256": "ee14dd18fc089222531f518c0d81bf11c63a3f8bb685315b5a44c58af0ea5c7e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/guides/rl-environments/",
+      "url": "https://rea.tools/es/guides/rl-environments/",
+      "status": 200,
+      "title": "Crea entornos de RL con REA",
+      "h1": "Crea entornos de RL.",
+      "dom_sha256": "e641c4eef3b038ac3608792ea83c15edd29edfaa6246125894a3e649de2b2dfd",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/",
+      "url": "https://rea.tools/es/",
+      "status": 200,
+      "title": "REA: ingeniería inversa para tu agente de programación",
+      "h1": "Descubre cómofunciona el software.",
+      "dom_sha256": "ed4cf66ff59ca83ae7b058fac57491952a15cbf67dbc01004a58bf174b462672",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/showcase/aegis/",
+      "url": "https://rea.tools/es/showcase/aegis/",
+      "status": 200,
+      "title": "Ingeniería inversa del APK de Aegis: códigos de acceso — REA",
+      "h1": "¿Cómo genera un autenticadorun código de acceso?",
+      "dom_sha256": "7e62f6c5f2148f67ce886ee1c9b9cb4382ec9d66241b3c17e0a559d59ac2d1d4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/showcase/ctf/",
+      "url": "https://rea.tools/es/showcase/ctf/",
+      "status": 200,
+      "title": "Ingeniería inversa en CTF: el comprobador de banderas de DownUnderCTF — REA",
+      "h1": "Encuentra la bandera enun binario de CTF.",
+      "dom_sha256": "142a2e1b77653193bae2d92f4e053f12358e7279c91ce2c9e2fc45cfee513444",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/showcase/dx-ball/",
+      "url": "https://rea.tools/es/showcase/dx-ball/",
+      "status": 200,
+      "title": "Ingeniería inversa de DX-Ball: posición estéreo del sonido — REA",
+      "h1": "Reconstruir DX-Balla partir de su ejecutable.",
+      "dom_sha256": "81e6e495656845999707d1230143c5b899e68f6b6bb05d42b07442a6e8637fde",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/showcase/",
+      "url": "https://rea.tools/es/showcase/",
+      "status": 200,
+      "title": "Casos prácticos de ingeniería inversa — REA",
+      "h1": "Casos prácticos de REA.",
+      "dom_sha256": "af410f1195d584cd6aa12a0ec521e5f9b9abb570c48744f4aade6bac8e4b86c9",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/showcase/notion/",
+      "url": "https://rea.tools/es/showcase/notion/",
+      "status": 200,
+      "title": "Ingeniería inversa de Notion en Electron: el portapapeles — REA",
+      "h1": "Cómo copia Notiontexto y HTML.",
+      "dom_sha256": "3d4ad8b15d8c0a6916b03f111b416b865bf0ab5bf171fbc9ef72e6fbc23b4fa5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/es/showcase/th04/",
+      "url": "https://rea.tools/es/showcase/th04/",
+      "status": 200,
+      "title": "Ingeniería inversa de TH04: patrones de balas en DOS — REA",
+      "h1": "Reconstruir los patronesde balas de TH04.",
+      "dom_sha256": "71c4d3e55bd32fdc4f42cf489053dbfbbbe9c56d76abc1602b12d154cce6158c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/examples/dino-lab/",
+      "url": "https://rea.tools/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
+      "h1": "Rebuild the dinosaur’s speed rule.",
+      "dom_sha256": "72c5fa98f99ba4afbdc98f938a638bd71a545487680454385950406d1bb4194a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/examples/notes-electron/",
+      "url": "https://rea.tools/examples/notes-electron/",
+      "status": 200,
+      "title": "Notes — Electron analysis example",
+      "h1": "Notes",
+      "dom_sha256": "e3f8cf29e612fb28a0415660b58cb71d88be571de0b487a29a579453f0f74db2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/examples/notes-web/",
+      "url": "https://rea.tools/examples/notes-web/",
+      "status": 200,
+      "title": "Notes — REA browser example",
+      "h1": "Notes",
+      "dom_sha256": "9edd540f616e3bef6c117e7d9221500a6d40ba626831812c31de6058e5a16b28",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/blog/",
+      "url": "https://rea.tools/fa/blog/",
+      "status": 200,
+      "title": "وبلاگ REA-افکار در مهندسی معکوس",
+      "h1": "وبلاگ.",
+      "dom_sha256": "a1eb5805a963fde232ca5f80a616ed39bf63db90bd0564892acdd2aad597a3ad",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/fa/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "آیا مهندسی معکوس به مدل بزرگتری نیاز دارد؟ | REA",
+      "h1": "آیا مهندسی معکوس به مدل بزرگتری نیاز دارد؟",
+      "dom_sha256": "f9b9000acade3ec83dca50d86e2079b6a360c22a81aedce0b59e75c849ab8bc4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/fa/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "انقلاب صنعتی مهندسی معکوس-REA",
+      "h1": "انقلاب صنعتی در مهندسی معکوس",
+      "dom_sha256": "89534a9998d3bb1ae22de5f90632739fa7828729f99372cfc0a0a234be51cae8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/contributors/",
+      "url": "https://rea.tools/fa/contributors/",
+      "status": 200,
+      "title": "مشارکت‌کنندگان · REA",
+      "h1": "با هم می‌سازیم.",
+      "dom_sha256": "3b133fd7901bbb1beac7f409d4866302fd070ab124a47e370bf57e8aaa3202c4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/examples/dino-lab/",
+      "url": "https://rea.tools/fa/examples/dino-lab/",
+      "status": 200,
+      "title": "بازی دایناسور Chrome: قانون سرعت خود را بازسازی کنید-REA",
+      "h1": "قانون سرعت دایناسور رو دوباره بساز",
+      "dom_sha256": "9e0a688eeb042e5e03ed840c05dee38c5396bd46b4967746543b315042407047",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/faq/",
+      "url": "https://rea.tools/fa/faq/",
+      "status": 200,
+      "title": "REA سوالات متداول: راه اندازی ، به روز رسانی و عیب یابی",
+      "h1": "REA سوالات متداول.",
+      "dom_sha256": "56397cf32e548523dac2afbe6ba6721787611354a05b1fc2d40df65ba475676c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/first-investigation/",
+      "url": "https://rea.tools/fa/first-investigation/",
+      "status": 200,
+      "title": "اولین تحقیق مهندسی معکوس شما-REA",
+      "h1": "پیدا کردن که در آناسکناس های صادر شده می روند.",
+      "dom_sha256": "31dcc7ab48b3db8e0de77399371ac9089a079c7c7023a93f424e18d2ad07ee7c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/get-started/",
+      "url": "https://rea.tools/fa/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "dcff58982bc6ca5742ed74460a6f774d9adf4c894118e523feebe058c1e48adf",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/guides/browser/",
+      "url": "https://rea.tools/fa/guides/browser/",
+      "status": 200,
+      "title": "تجزیه و تحلیل مرورگر و شبکه-REA",
+      "h1": "ببینید چه اتفاقی می افتدوقتی کلیک می کنید.",
+      "dom_sha256": "9b04b101603b8be35e61ba9e8aacca62b10b6cd919dfbdab17d1c6ed2ce46524",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/guides/",
+      "url": "https://rea.tools/fa/guides/",
+      "status": 200,
+      "title": "راهنماهای مهندسی معکوس-REA",
+      "h1": "راهنماهای REA.",
+      "dom_sha256": "f1495579627ebcfb1b7231878fa8a12bee5c17ac9e7feb35ab1b5263c4308cf4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/guides/javascript/",
+      "url": "https://rea.tools/fa/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "5c85f9d0fb6420a1fa658e282de0a80473461e356ace4c89458b8b7425a14e9a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/guides/native/",
+      "url": "https://rea.tools/fa/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "b8bcfd7ba0d34e5d2ccc14fb25ce5c65037ca2dd567b1b9bacca7f8524c68487",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/guides/rl-environments/",
+      "url": "https://rea.tools/fa/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "679a7d070e100845144158c6982bf1b727578705fc6eddb69628b3f108c99f77",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/",
+      "url": "https://rea.tools/fa/",
+      "status": 200,
+      "title": "REA-مهندسی معکوس برای عامل برنامه نویسی شما",
+      "h1": "بفهمید نرم‌افزارچطور کار می‌کند.",
+      "dom_sha256": "24e76d60abd93270829caecd408b21821b510ba17419490d7b8143f2c5290d37",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/showcase/aegis/",
+      "url": "https://rea.tools/fa/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "0bcf52699922699a32e521af50a4f939db054fafad9e1086273a6935b150a7cd",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/showcase/ctf/",
+      "url": "https://rea.tools/fa/showcase/ctf/",
+      "status": 200,
+      "title": "مهندسی معکوس CTF: چک کننده پرچم DownUnderCTF-REA",
+      "h1": "پرچم را دریک باینری CTF.",
+      "dom_sha256": "e00dfe5addbb62d1481e32ee609073204639085596c0d5ba369a36ecf6156576",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/showcase/dx-ball/",
+      "url": "https://rea.tools/fa/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball مهندسی معکوس: پانینگ صدا-REA",
+      "h1": "بازسازی DX-Ball از فایل اجرایی آن.",
+      "dom_sha256": "c5544f263c0f7ccacaef1c196a6cec6378295f11a2bfff037e20cba67a58d677",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/showcase/",
+      "url": "https://rea.tools/fa/showcase/",
+      "status": 200,
+      "title": "مطالعات موردی مهندسی معکوس-REA",
+      "h1": "مطالعات موردی REA.",
+      "dom_sha256": "026b7360521845ede08f14b095d2ec5c5303bc021f759a2707ae282f6f9ffa2a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/showcase/notion/",
+      "url": "https://rea.tools/fa/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron مهندسی معکوس: کلیپ بورد-REA",
+      "h1": "چگونه Notion کپیمتن و HTML.",
+      "dom_sha256": "6d7e3bd420a9cd708a81c3dcd6a38844bb5af15af17b497e630545b1e297bdc1",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fa/showcase/th04/",
+      "url": "https://rea.tools/fa/showcase/th04/",
+      "status": 200,
+      "title": "TH04 مهندسی معکوس: الگوهای گلوله DOS-REA",
+      "h1": "بازسازی TH04الگوهای گلوله.",
+      "dom_sha256": "f44876f458e7b2e5b539ba0efc32360bb2cb5acda1125c18edeeaf2bbe2ec490",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/faq/",
+      "url": "https://rea.tools/faq/",
+      "status": 200,
+      "title": "REA FAQ: Setup, Updates and Troubleshooting",
+      "h1": "REA FAQ.",
+      "dom_sha256": "4e1dc3341dc001f5798fbd26237c56c8476bae7b310f9283a09b39086875c744",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/first-investigation/",
+      "url": "https://rea.tools/first-investigation/",
+      "status": 200,
+      "title": "Your First Reverse Engineering Investigation — REA",
+      "h1": "Find out whereexported notes go.",
+      "dom_sha256": "6d1d7e3fda299b0dd94f9c70eb1ff36ade7003b37cdcd3ad1f552a519d82f859",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/blog/",
+      "url": "https://rea.tools/fr/blog/",
+      "status": 200,
+      "title": "Blog REA-Réflexions sur l'ingénierie inverse",
+      "h1": "Blogue.",
+      "dom_sha256": "59b581eda8820810956c60e98678d6117c1c7274896cc4786e4b4cb04c150c1c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/fr/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "L'ingénierie inverse nécessite-t-elle un modèle plus grand ? | REA",
+      "h1": "L'ingénierie inverse nécessite-t-elle un modèle plus grand ?",
+      "dom_sha256": "281e50813d2409dd66b526769f9b0b26517f3f75f96333f65fc46bd35f490e42",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/fr/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "La Révolution industrielle de la Rétro-Ingénierie-REA",
+      "h1": "La révolution industrielle dans l'ingénierie inverse.",
+      "dom_sha256": "2c28ebd71e8d8cb0f90656c044ab2404e738a30252b74fb6284f33d11347f7d6",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/contributors/",
+      "url": "https://rea.tools/fr/contributors/",
+      "status": 200,
+      "title": "Contributeurs · REA",
+      "h1": "Construit ensemble.",
+      "dom_sha256": "3c8cf66e4b9199de3a9892b346ae185b684f40b5d987c1c3717a3e251bc7551c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/examples/dino-lab/",
+      "url": "https://rea.tools/fr/examples/dino-lab/",
+      "status": 200,
+      "title": "Jeu de Dinosaure Chrome: Reconstruisez Sa Règle de Vitesse-REA",
+      "h1": "Reconstruisez la règle de vitesse du dinosaure.",
+      "dom_sha256": "19fe2fdaa9d1e5ab94190bb362bc58b639216d3400ec04992dfd9bc867275bc8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/faq/",
+      "url": "https://rea.tools/fr/faq/",
+      "status": 200,
+      "title": "FAQ REA: Configuration, mises à jour et dépannage",
+      "h1": "FOIRE aux questions sur REA.",
+      "dom_sha256": "724cd032a3c5dbbab4dd872d7f392e559cd13de451446809ef72d21aa5162f7c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/first-investigation/",
+      "url": "https://rea.tools/fr/first-investigation/",
+      "status": 200,
+      "title": "Votre Première Enquête d'Ingénierie Inverse-REA",
+      "h1": "Découvrez oùles notes exportées disparaissent.",
+      "dom_sha256": "91a7acc764b6c8863019e2911e7bb830545a5edd89cd2ed7efdfc195a5cbcc14",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/get-started/",
+      "url": "https://rea.tools/fr/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "fb37ffe9e77a91b127084d9e68416ba001fc792b2847b20475df9a8e4446cc78",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/guides/browser/",
+      "url": "https://rea.tools/fr/guides/browser/",
+      "status": 200,
+      "title": "Analyse du navigateur et du réseau-REA",
+      "h1": "Voyez ce qui se passelorsque vous cliquez.",
+      "dom_sha256": "dab8bb2d5c7dd4e6728f7bff140476b7e1b88f65d6320ca2120c87cb2b61e232",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/guides/",
+      "url": "https://rea.tools/fr/guides/",
+      "status": 200,
+      "title": "Guides d'ingénierie inverse-REA",
+      "h1": "Guides d'utilisation REA.",
+      "dom_sha256": "8ef9fc6d6574c20f882be8e3da94f60e41e19fe48ddb273d4b0f723bc47d50fc",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/guides/javascript/",
+      "url": "https://rea.tools/fr/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "986cd6db0b40052a4b19dd27a6ca580dd4aff9bec5a64877b391aa26b87b05b3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/guides/native/",
+      "url": "https://rea.tools/fr/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "d2565fe0ccad0c772a5842f55e3f4de719882a2245a4ffa1831c259530509477",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/guides/rl-environments/",
+      "url": "https://rea.tools/fr/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "e878bf731c0302d6fa1f0211563ad8b3e2e32ddadcc9bc73415a1e2d76ac68d6",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/",
+      "url": "https://rea.tools/fr/",
+      "status": 200,
+      "title": "REA-Ingénierie inverse pour Votre Agent de codage",
+      "h1": "Découvrez commentfonctionne un logiciel.",
+      "dom_sha256": "e871a965aaf75dc3c8c0507bd660f74247104cb387dfe673756d4414838beaa4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/showcase/aegis/",
+      "url": "https://rea.tools/fr/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "9a14eb3e8f2762c87580c37bfcc0978701ef902f0cdda29c87c2b39fc73a0c08",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/showcase/ctf/",
+      "url": "https://rea.tools/fr/showcase/ctf/",
+      "status": 200,
+      "title": "Ingénierie inverse CTF: Vérificateur de drapeau DownUnderCTF-REA",
+      "h1": "Trouvez le drapeau dansun binaire CTF.",
+      "dom_sha256": "acc590a656b3d0c20a36537e05ebed7b75c837149e2bd9bff4075bfe62b28c78",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/showcase/dx-ball/",
+      "url": "https://rea.tools/fr/showcase/dx-ball/",
+      "status": 200,
+      "title": "Ingénierie inverse DX-Ball: Panoramique du son — REA",
+      "h1": "Reconstruction DX-Ballde son exécutable.",
+      "dom_sha256": "94798dd84c13464b102b0671b8d0813b24c5d92892ef002f45b12423c70b0bae",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/showcase/",
+      "url": "https://rea.tools/fr/showcase/",
+      "status": 200,
+      "title": "Études de cas d'Ingénierie Inverse-REA",
+      "h1": "Études de cas REA.",
+      "dom_sha256": "6325b99250b877b6a2c0a2cc80fe40fb31c1d2f1ade40078f9582ee01298effc",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/showcase/notion/",
+      "url": "https://rea.tools/fr/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Ingénierie inverse: Presse-papiers — REA",
+      "h1": "Comment se copie Notiontexte et HTML.",
+      "dom_sha256": "731339d832022a9bef3ac415a5bee1c31f5a8105baf1a89183ecad66f934242a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/fr/showcase/th04/",
+      "url": "https://rea.tools/fr/showcase/th04/",
+      "status": 200,
+      "title": "Ingénierie inverse TH04: Modèles de puces DOS-REA",
+      "h1": "Reconstruction TH04'smotifs de balles.",
+      "dom_sha256": "53b7a88858c0558050431a742ddbeb3f8edd7a816d51f9a14b13590a397b8f0b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/get-started/",
+      "url": "https://rea.tools/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "163735a6159afef5c8269fd20af730ba80753b6b1d91c087656b3ba7df401372",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/guides/browser/",
+      "url": "https://rea.tools/guides/browser/",
+      "status": 200,
+      "title": "Browser and Network Analysis — REA",
+      "h1": "See what happenswhen you click.",
+      "dom_sha256": "b3a5ed7499a210acc1b86610504fe0273390251d7b409fd3a2c0e1a848a8a131",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/guides/",
+      "url": "https://rea.tools/guides/",
+      "status": 200,
+      "title": "Reverse Engineering Guides — REA",
+      "h1": "REA guides.",
+      "dom_sha256": "74bc73206f205ecfdf2acbc39606f284739623a6d3112b7ea7edffcafa3c92b1",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/guides/javascript/",
+      "url": "https://rea.tools/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "1fa7bc1c06789fe9d3c30651c53231a793a7d6bfa4ac79813966792f9d53cc8a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/guides/native/",
+      "url": "https://rea.tools/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "4598591f19e51b024dd0a2fad70f5fe7567acfba74b18f8e1e39f3f23cbfc91e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/guides/rl-environments/",
+      "url": "https://rea.tools/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "2f6cb68352a2238c50adfddc37a19788afa56ab68b72a1e5c4a9f4f7a02ee3d0",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/blog/",
+      "url": "https://rea.tools/id/blog/",
+      "status": 200,
+      "title": "Blog REA-Pemikiran tentang Rekayasa Balik",
+      "h1": "Blog.",
+      "dom_sha256": "c6f0b28f2c8a91238492ad1f1c862d7c06a9b4ee1b78816190ce5697b73c955d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/id/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Apakah rekayasa balik memerlukan model yang lebih besar? | REA",
+      "h1": "Apakah rekayasa balik memerlukan model yang lebih besar?",
+      "dom_sha256": "fe54b68098bdcc01f0c7fd1fcb156edfeab9d14d88525384948b37280c0c7422",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/id/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Revolusi Industri Rekayasa Balik — REA",
+      "h1": "Revolusi industri dalam rekayasa terbalik.",
+      "dom_sha256": "5845d77e2684956766178ab94387eb874e70381e4d4dcc98a77d669b1bf11c68",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/contributors/",
+      "url": "https://rea.tools/id/contributors/",
+      "status": 200,
+      "title": "Kontributor · REA",
+      "h1": "Dibangun bersama.",
+      "dom_sha256": "1e09846e5cfc61354a6ab3ba0fa252e65aa272bf78d0d534701c6a3843b51ea2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/examples/dino-lab/",
+      "url": "https://rea.tools/id/examples/dino-lab/",
+      "status": 200,
+      "title": "Game Dinosaurus Chrome: Bangun Kembali Aturan Kecepatannya-REA",
+      "h1": "Bangun kembali aturan kecepatan dinosaurus.",
+      "dom_sha256": "5179f6e0d4e788235f4fdd5daa9b76f027b87018a2a001c9306b6979866cce19",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/faq/",
+      "url": "https://rea.tools/id/faq/",
+      "status": 200,
+      "title": "FAQ REA: Penyiapan, Pembaruan, dan Pemecahan Masalah",
+      "h1": "FAQ REA.",
+      "dom_sha256": "652fbbe48590718800a8e993dd8ae235e0d58d6670f87faf798d0800ac323863",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/first-investigation/",
+      "url": "https://rea.tools/id/first-investigation/",
+      "status": 200,
+      "title": "Investigasi Rekayasa Balik Pertama Anda-REA",
+      "h1": "Cari tahu di manacatatan yang diekspor pergi.",
+      "dom_sha256": "4230441ea616bd20ba767b05c1eeb81d9643520383a375eee9bb5bfb4bbd167b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/get-started/",
+      "url": "https://rea.tools/id/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "832fbc693b89e7857b22a6828cfd3ba919c9ca22a350e3d39af90922ede30f43",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/guides/browser/",
+      "url": "https://rea.tools/id/guides/browser/",
+      "status": 200,
+      "title": "Analisis Peramban dan Jaringan-REA",
+      "h1": "Lihat apa yang terjadisaat Anda mengklik.",
+      "dom_sha256": "3e0f21f53b571193844949b6acc52b30f708220948acb19a2ff770e842f92d98",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/guides/",
+      "url": "https://rea.tools/id/guides/",
+      "status": 200,
+      "title": "Panduan Rekayasa Terbalik-REA",
+      "h1": "Panduan REA.",
+      "dom_sha256": "a82df2b67781bffd7f7e7e6f06e4b550da6ef3d9b426400483a6ad650e7246c7",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/guides/javascript/",
+      "url": "https://rea.tools/id/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "c5f4f6d0884b9758df755f0d9ff0c1f3660c743f345ac9b63877c234cfde518e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/guides/native/",
+      "url": "https://rea.tools/id/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "819c347d7ddfbd33a99e37f175ba87e9d5584ef08f59b3aad130e257203e2976",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/guides/rl-environments/",
+      "url": "https://rea.tools/id/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "9fc546fc9bc8a1e264e749ce877f9cf0e19693f8ea2b6f4bcd27cb2d153a7d99",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/",
+      "url": "https://rea.tools/id/",
+      "status": 200,
+      "title": "REA-Rekayasa Balik untuk Agen Pengkodean Anda",
+      "h1": "Cari tahu bagaimanaperangkat lunak bekerja.",
+      "dom_sha256": "cf7937f3101b13de0c0dd6a096493552dde6682624ce081b6716272b1de64302",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/showcase/aegis/",
+      "url": "https://rea.tools/id/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "34b8a6b0d9708592fe766243f80957d9dcbacdfc85a77f5a160058427811f804",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/showcase/ctf/",
+      "url": "https://rea.tools/id/showcase/ctf/",
+      "status": 200,
+      "title": "Rekayasa Balik KKP: Pemeriksa Bendera DownUnderCTF-REA",
+      "h1": "Temukan bendera dibiner KKP.",
+      "dom_sha256": "97153ab39a902dc033be8e82d87d73479f493f3dbeaafa6f28ce150c8271623e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/showcase/dx-ball/",
+      "url": "https://rea.tools/id/showcase/dx-ball/",
+      "status": 200,
+      "title": "Rekayasa Balik DX-Ball: Panning Suara-REA",
+      "h1": "Membangun kembali DX-Ball dari executable-nya.",
+      "dom_sha256": "a825c629be8b9de8288b03cf4a0a3a98515b4f7291de6add9b3c14c2939c38b3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/showcase/",
+      "url": "https://rea.tools/id/showcase/",
+      "status": 200,
+      "title": "Studi Kasus Rekayasa Terbalik-REA",
+      "h1": "Studi kasus REA.",
+      "dom_sha256": "1aa59e491cb047798d9d0bca726ce90dad5c9c6a4f6e93d5e8a2f98c15cfd68d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/showcase/notion/",
+      "url": "https://rea.tools/id/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Rekayasa Balik: Papan Klip-REA",
+      "h1": "Bagaimana salinan Notionteks dan HTML.",
+      "dom_sha256": "f8daa4e13b24bf927d535f59d670815acd3c4c5a9db3a8378a9d3754c4835f82",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/id/showcase/th04/",
+      "url": "https://rea.tools/id/showcase/th04/",
+      "status": 200,
+      "title": "Rekayasa Balik TH04: Pola Peluru DOS-REA",
+      "h1": "Merekonstruksi TH04pola peluru.",
+      "dom_sha256": "f8b357c4ecc4a76c8b182ef08165ea4a50d9cd932c7085904146ed7c18a198cd",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/",
+      "url": "https://rea.tools/",
+      "status": 200,
+      "title": "REA: Reverse Engineering for Your Coding Agent",
+      "h1": "Find out howsoftware works.",
+      "dom_sha256": "a484515cd11b31692457f48a1e041cc0b5cdc34a99bceb906d6ea1c9de2ea6c8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/blog/",
+      "url": "https://rea.tools/it/blog/",
+      "status": 200,
+      "title": "REA Blog-Pensieri sul Reverse Engineering",
+      "h1": "Blog.",
+      "dom_sha256": "894367f54e0923aec480f50608fe69ce370029f81b059f1e297138d0681268d5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/it/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Il reverse engineering necessita di un modello più grande? | REA",
+      "h1": "Il reverse engineering necessita di un modello più grande?",
+      "dom_sha256": "8cf2a0b6b2dcd7a74fd3024436004eef910e03952da97840c5ffdb223667b790",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/it/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "La rivoluzione industriale del Reverse Engineering-REA",
+      "h1": "La rivoluzione industriale nel reverse engineering.",
+      "dom_sha256": "17a36be2b5c58932bdd3f8f97dc5945a36829a3bb16f52e449b9efe84626e939",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/contributors/",
+      "url": "https://rea.tools/it/contributors/",
+      "status": 200,
+      "title": "Collaboratori · REA",
+      "h1": "Lo costruiamo insieme.",
+      "dom_sha256": "aaa1757c3713e387a86ae751b6b78ca1525eebf6119d97486e78cd7234cc833e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/examples/dino-lab/",
+      "url": "https://rea.tools/it/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome Dinosaur Game: ricostruisci la sua regola di velocità-REA",
+      "h1": "Ricostruisci la regola della velocità del dinosauro.",
+      "dom_sha256": "d8694023f3aa4c0191731eec4279acc32e0c905a9ed710cd2833b71049253022",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/faq/",
+      "url": "https://rea.tools/it/faq/",
+      "status": 200,
+      "title": "REA FAQ: Configurazione, aggiornamenti e risoluzione dei problemi",
+      "h1": "Domande FREQUENTI SU REA.",
+      "dom_sha256": "0b800f48b8c29be4065861d568ec70e22749ea2dbd713d9d72ea31025702c0ad",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/first-investigation/",
+      "url": "https://rea.tools/it/first-investigation/",
+      "status": 200,
+      "title": "La tua prima indagine di Reverse engineering-REA",
+      "h1": "Scopri dovele note esportate vanno.",
+      "dom_sha256": "8802cbe75eaf3891aef211840ecb6c978ba59b15594912004f766cf811d87fc2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/get-started/",
+      "url": "https://rea.tools/it/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "615bdcf55e19e9dfef64f9d559f43478541f5219289ee83160ab910df88af223",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/guides/browser/",
+      "url": "https://rea.tools/it/guides/browser/",
+      "status": 200,
+      "title": "Analisi del browser e della rete-REA",
+      "h1": "Vedi cosa succedequando si fa clic.",
+      "dom_sha256": "f10b9fc9c61560fcb184be2c0a49cf274831f7010000f80636ea00e33b486a5b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/guides/",
+      "url": "https://rea.tools/it/guides/",
+      "status": 200,
+      "title": "Guida al reverse engineering-REA",
+      "h1": "Guide REA.",
+      "dom_sha256": "b134620143cd25b5fc231c35450850c4df9c8c76a9d790201796875cc0bab857",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/guides/javascript/",
+      "url": "https://rea.tools/it/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "669e12c40a39a2e67f18aec4ad0ccd4e4de28f7d81eba65a96bd33f84a0e4e16",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/guides/native/",
+      "url": "https://rea.tools/it/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "cb7ac37f98f3eba1b10fbace7dfb77f23dfffe369d1173db99622eeeff7a7e9e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/guides/rl-environments/",
+      "url": "https://rea.tools/it/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "3850afd09b22fa13be55ecb6012abf71f5eecfd413176551a88cf31ff0dcb9e7",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/",
+      "url": "https://rea.tools/it/",
+      "status": 200,
+      "title": "REA-Reverse Engineering per il tuo agente di codifica",
+      "h1": "Scopri comefunziona il software.",
+      "dom_sha256": "669e25f26676e5c3ca6e56337bc482af8e623b4e499f51abb8cf56dc2ea311f3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/showcase/aegis/",
+      "url": "https://rea.tools/it/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "d2696dc9b1ea5441d3e041577b6afef001ee2e98cbac761e51cbf9c6fa1ac858",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/showcase/ctf/",
+      "url": "https://rea.tools/it/showcase/ctf/",
+      "status": 200,
+      "title": "Reverse Engineering CTF: Controllo bandiera DownUnderCTF-REA",
+      "h1": "Trova la bandiera inun binario CTF.",
+      "dom_sha256": "4e622720c6bb2f3e9f6d65e49f810922eef776c96ecc175b9d7bac0ddb858e07",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/showcase/dx-ball/",
+      "url": "https://rea.tools/it/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Reverse Engineering: Panning del suono-REA",
+      "h1": "Ricostruzione DX-Ball dal suo eseguibile.",
+      "dom_sha256": "731ec4f444940d2247240411056a2696628cf2095971566e2cde8f694e76da71",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/showcase/",
+      "url": "https://rea.tools/it/showcase/",
+      "status": 200,
+      "title": "Studi di casi di reverse engineering-REA",
+      "h1": "Studi di casi REA.",
+      "dom_sha256": "f2b7cdca3d91f98a11922a7c3dd54880b51d16ede555946b0a1b9179fe465bce",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/showcase/notion/",
+      "url": "https://rea.tools/it/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Reverse Engineering: Appunti-REA",
+      "h1": "Come copie Notiontesto e HTML.",
+      "dom_sha256": "142b1d07a393d8dc7fe6eebf128c3abbe99b19a45830827704d798297746bdea",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/it/showcase/th04/",
+      "url": "https://rea.tools/it/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Reverse Engineering: modelli di proiettile DOS-REA",
+      "h1": "Ricostruzione di TH04modelli di proiettile.",
+      "dom_sha256": "b90908356f97f67c3a9ba67ab286004a3c19d6e0351866533452ff56aaf74428",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/blog/",
+      "url": "https://rea.tools/ja/blog/",
+      "status": 200,
+      "title": "REAブログ-リバースエンジニアリングに関する考え",
+      "h1": "ブログ。",
+      "dom_sha256": "fdc77c197c3eecd6dde0e988542517662bf16aeca891009130668a95a0d60136",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ja/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "リバースエンジニアリングに、より大きなモデルは必要か？ | REA",
+      "h1": "リバースエンジニアリングに、より大きなモデルは必要か？",
+      "dom_sha256": "b887113ab54550820d50f44383e493c26bbd97f1c5bf6db55ca8fa587de170c7",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ja/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "リバースエンジニアリングの産業革命-REA",
+      "h1": "リバースエンジニアリングにおける産業革命。",
+      "dom_sha256": "1c07bab3230d3a74828a09ddd3968671e73b6292af9da4b3b25049ec9b8e2929",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/contributors/",
+      "url": "https://rea.tools/ja/contributors/",
+      "status": 200,
+      "title": "貢献者 · REA",
+      "h1": "みんなで作る。",
+      "dom_sha256": "725af24e78f983f63b8ca907f77569b8a63587c898e2a5eca69bb7265f754932",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/examples/dino-lab/",
+      "url": "https://rea.tools/ja/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome恐竜ゲーム：その速度ルールを再構築-REA",
+      "h1": "恐竜のスピードルールを再構築します。",
+      "dom_sha256": "3d57fa26b27e5474883d8e667a6afcdc63cc0e14370e90f2ae91e58a26db2f3f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/faq/",
+      "url": "https://rea.tools/ja/faq/",
+      "status": 200,
+      "title": "REA FAQ:セットアップ、アップデート、およびトラブルシューティング",
+      "h1": "REAよくある質問。",
+      "dom_sha256": "1f97a861172b67d4271b37abf33a9c27709f0219dc81459c2874d5b854503847",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/first-investigation/",
+      "url": "https://rea.tools/ja/first-investigation/",
+      "status": 200,
+      "title": "あなたの最初のリバースエンジニアリング調査-REA",
+      "h1": "どこを見つけるエクスポートされたノートは行きます。",
+      "dom_sha256": "5a32e4f228956cad20be76f062e2c452290be6a4377bf3a9bc4fdab44d13560b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/get-started/",
+      "url": "https://rea.tools/ja/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "74c00d46a862cd71ab925db6d39a6e9ce66915b2324d3b438f82ab827b01bada",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/guides/browser/",
+      "url": "https://rea.tools/ja/guides/browser/",
+      "status": 200,
+      "title": "ブラウザとネットワーク分析-REA",
+      "h1": "何が起こるか見てくださいあなたがクリックすると。",
+      "dom_sha256": "b27f6ac53ddb6a31d1f92ffd49f9f2b1741e26858a0b7cf5745f2bef83b33870",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/guides/",
+      "url": "https://rea.tools/ja/guides/",
+      "status": 200,
+      "title": "リバースエンジニアリングガイド-REA",
+      "h1": "REAガイド.",
+      "dom_sha256": "cf28190fa2d210adc88831c65ad0721a554d88f047cc1189292122fb0846039e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/guides/javascript/",
+      "url": "https://rea.tools/ja/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "3f7a54f899555e80ade43c3555993b7b3cbfdf1d0795baf6cdaa37bb8484f7eb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/guides/native/",
+      "url": "https://rea.tools/ja/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "215c2535717bf811b79da7c490f542314ae458fa808baffa5bfa3d1bf43fbc2f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/guides/rl-environments/",
+      "url": "https://rea.tools/ja/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "07dc540249fec969517e25353a27c4eaa353cd345e6ba4d34518a40e96f4566f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/",
+      "url": "https://rea.tools/ja/",
+      "status": 200,
+      "title": "REA-コーディングエージェントのリバースエンジニアリング",
+      "h1": "ソフトウェアの仕組みを知ろう。",
+      "dom_sha256": "6800a1be1e2d931500f1c7a93bb5ead4ab30eeb8e780850d6e2c560e85329882",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/showcase/aegis/",
+      "url": "https://rea.tools/ja/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "f12b960e22e7b05543ef9184938dda71ce300aab6809176c0c6721a913d0558c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/showcase/ctf/",
+      "url": "https://rea.tools/ja/showcase/ctf/",
+      "status": 200,
+      "title": "CTFリバースエンジニアリング:DownUnderCTFフラグチェッカー-REA",
+      "h1": "で旗を見つけるCTFバイナリ。",
+      "dom_sha256": "21d1a41ff218fcba4509265a95c7601d1b83da317782a365a09f0f4e778e797f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/showcase/dx-ball/",
+      "url": "https://rea.tools/ja/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ballリバースエンジニアリング:サウンドパン—REA",
+      "h1": "DX-Ballの再構築 その実行可能ファイルから。",
+      "dom_sha256": "1bea73470e63e1aef1aa8ed92b2e8c12632cd3fdcfb49bc3bf9a5cdd99669dc0",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/showcase/",
+      "url": "https://rea.tools/ja/showcase/",
+      "status": 200,
+      "title": "リバースエンジニアリングのケーススタディ-REA",
+      "h1": "REAケーススタディ.",
+      "dom_sha256": "7dce22b2a2870955dd3d57c96f7c1854d08bb5e3035395cbdce8f4acd48ae7e2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/showcase/notion/",
+      "url": "https://rea.tools/ja/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electronリバースエンジニアリング:クリップボード-REA",
+      "h1": "どのようにNotionコピーテキストとHTML。",
+      "dom_sha256": "4c7e56ec17a27272a5754cc5d7fc0c9016056e056ee17267d0489eb76800c2c6",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ja/showcase/th04/",
+      "url": "https://rea.tools/ja/showcase/th04/",
+      "status": 200,
+      "title": "TH04リバースエンジニアリング:DOS弾丸パターン-REA",
+      "h1": "TH04の再構築弾丸のパターン。",
+      "dom_sha256": "98ce135f26bd4b149b6ee125977869c6cdfe6eef709bdeae89b5c65c192a7111",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/blog/",
+      "url": "https://rea.tools/ko/blog/",
+      "status": 200,
+      "title": "REA 블로그 — 리버스 엔지니어링에 대한 생각",
+      "h1": "블로그",
+      "dom_sha256": "12dc13492a102e45f9408c72fd0a6c0ebb7c5f22379b20ed73516b0e44833f2e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ko/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "리버스 엔지니어링에 더 큰 모델이 필요할까? | REA",
+      "h1": "리버스 엔지니어링에 더 큰 모델이 필요할까?",
+      "dom_sha256": "cd77e1ea71e014c12731f7c93d874360f044a58755307eb04a63130418fc2b7c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ko/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "리버스 엔지니어링의 산업 혁명—REA",
+      "h1": "리버스 엔지니어링의 산업 혁명",
+      "dom_sha256": "ccd4fc295d49ed279fc8540310d247dcdbd2d56d7d3d39e5436776c3a1d4c940",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/contributors/",
+      "url": "https://rea.tools/ko/contributors/",
+      "status": 200,
+      "title": "기여자 · REA",
+      "h1": "함께 만듭니다",
+      "dom_sha256": "de84f003bb5d0dbb013234a13f70e4925ea79d747d623c3d699e78bc4f3eb4fa",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/examples/dino-lab/",
+      "url": "https://rea.tools/ko/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome 공룡 게임: 속도 규칙 재현 — REA",
+      "h1": "공룡 게임의 속도 규칙을 재현해 보세요",
+      "dom_sha256": "e7d82ff94e7f05d57ef2576e53c26ff968a724e4a1a53eb83a42707e13884c49",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/faq/",
+      "url": "https://rea.tools/ko/faq/",
+      "status": 200,
+      "title": "REA 자주 묻는 질문: 설정, 업데이트, 문제 해결",
+      "h1": "REA 자주 묻는 질문",
+      "dom_sha256": "592e9f54674b75621141c8c1a041dda659c6784b9c38a03fd20612a1c63572b4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/first-investigation/",
+      "url": "https://rea.tools/ko/first-investigation/",
+      "status": 200,
+      "title": "첫 리버스 엔지니어링 조사 — REA",
+      "h1": "내보낸 메모가어디로 가는지 알아보세요",
+      "dom_sha256": "160a1c2daba7b8270903b9b813515cf06fa7be9daeaa276cc4fc193764f29cb5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/get-started/",
+      "url": "https://rea.tools/ko/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "15a65fb5d5fca6bf5dde3ab0c25d7d24a39606a8d1cb466cbc9d91fb2c0fe7a8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/guides/browser/",
+      "url": "https://rea.tools/ko/guides/browser/",
+      "status": 200,
+      "title": "브라우저와 네트워크 분석—REA",
+      "h1": "클릭하면 어떤 일이일어나는지 살펴보세요",
+      "dom_sha256": "99a98d59e61fad03e1d1eee6a3cc97046b09c32d0b4fe619118bb2186edc0290",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/guides/",
+      "url": "https://rea.tools/ko/guides/",
+      "status": 200,
+      "title": "리버스 엔지니어링 가이드 — REA",
+      "h1": "REA 가이드",
+      "dom_sha256": "e96888328cee6148891abfc519c1bf54ecfbed3d5c16699b41993fdeaf2c0049",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/guides/javascript/",
+      "url": "https://rea.tools/ko/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "94486af8569e73ad39aca75a7442ddfd225f6a7cdfcfd107752b23adf4d88de5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/guides/native/",
+      "url": "https://rea.tools/ko/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "9f9657f28dd7d46b22ca6980ac64f48c6fe70e2f3d01cc5b72297fc43554035a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/guides/rl-environments/",
+      "url": "https://rea.tools/ko/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "e88f5addb5a2283ff9fe294cdf1f684eec7b4493ddd7e9d2122c8b00fa179046",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/",
+      "url": "https://rea.tools/ko/",
+      "status": 200,
+      "title": "REA: 코딩 에이전트를 위한 리버스 엔지니어링",
+      "h1": "소프트웨어가어떻게 작동하는지 알아보세요",
+      "dom_sha256": "8179ec8bf9c98dcabc27cc6cdf22ac42fdc21e295c0f81801a3383d204833720",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/showcase/aegis/",
+      "url": "https://rea.tools/ko/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "9b2b100f40bf5af48b8488411a5fa9cf6d602dbb4a75b4efae5408c9cfa0ca9d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/showcase/ctf/",
+      "url": "https://rea.tools/ko/showcase/ctf/",
+      "status": 200,
+      "title": "CTF 리버스 엔지니어링: DownUnderCTF 플래그 검사기 — REA",
+      "h1": "CTF 바이너리에서플래그를 찾으세요",
+      "dom_sha256": "5386407bfac4f9923d653f9711985ef9b6240ab60c8523207ba8201084d9d62b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/showcase/dx-ball/",
+      "url": "https://rea.tools/ko/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball 리버스 엔지니어링: 사운드 패닝 — REA",
+      "h1": "실행 파일로부터DX-Ball 재구성하기",
+      "dom_sha256": "673a0e33fb414d41345bd24319f250ebfa8d260e11e1ffc56b22fa25bbeda9f6",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/showcase/",
+      "url": "https://rea.tools/ko/showcase/",
+      "status": 200,
+      "title": "리버스 엔지니어링 사례 연구—REA",
+      "h1": "REA 사례 연구",
+      "dom_sha256": "dd8027ad765c3bfb686a575a9282a2a48b01f4d8feaeb7118ba76af0eea52dfc",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/showcase/notion/",
+      "url": "https://rea.tools/ko/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron 리버스 엔지니어링: 클립보드 — REA",
+      "h1": "Notion이텍스트와 HTML을 복사하는 방법.",
+      "dom_sha256": "1d59451900ad39cf23d3560d956425b0cd806ad5e430091dabaa29732f8f308b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ko/showcase/th04/",
+      "url": "https://rea.tools/ko/showcase/th04/",
+      "status": 200,
+      "title": "TH04 리버스 엔지니어링: DOS 탄막 패턴 — REA",
+      "h1": "TH04의 탄막 패턴재구성하기",
+      "dom_sha256": "6c0c16b0e0a7ba337aa6e13d3a31e68ed3423a1b3ffc7cf835eab32acf12b0a5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/blog/",
+      "url": "https://rea.tools/ml/blog/",
+      "status": 200,
+      "title": "REA Blog — Thoughts on Reverse Engineering",
+      "h1": "Blog.",
+      "dom_sha256": "1593c4e77cadbda24aca50402b964f025b07a60fdc5278f4af21869fedee8e2f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ml/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Does reverse engineering need a bigger model? | REA",
+      "h1": "Does reverse engineering need a bigger model?",
+      "dom_sha256": "a58b95bd4d7bffa298cfad3a93f891093ebbd9164bc27f842c0c2dc12c07e08d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ml/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Reverse Engineering’s Industrial Revolution — REA",
+      "h1": "The industrial revolution in reverse engineering.",
+      "dom_sha256": "e20dc4b0f0a59ec06ac17be14d3867390b658709aefba98076db099d637d6c8a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/contributors/",
+      "url": "https://rea.tools/ml/contributors/",
+      "status": 200,
+      "title": "Contributors · REA",
+      "h1": "Built together.",
+      "dom_sha256": "2f99f03999c841565f5392b7e26a72aa2cb7739cb8b9774190891688cde0da53",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/examples/dino-lab/",
+      "url": "https://rea.tools/ml/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
+      "h1": "Rebuild the dinosaur’s speed rule.",
+      "dom_sha256": "615f4743e81e3243937e5092fc5c349361bad825424f24fba477138e3e4272f5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/faq/",
+      "url": "https://rea.tools/ml/faq/",
+      "status": 200,
+      "title": "REA FAQ: Setup, Updates and Troubleshooting",
+      "h1": "REA FAQ.",
+      "dom_sha256": "4150f8d2ddce8b81413649ccb19c131538c23a240468682618972e3e6fe2468e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/first-investigation/",
+      "url": "https://rea.tools/ml/first-investigation/",
+      "status": 200,
+      "title": "Your First Reverse Engineering Investigation — REA",
+      "h1": "Find out whereexported notes go.",
+      "dom_sha256": "bff9997b27a29d40a9e7f7735287a52d4d38f5d81649e8dba7a43a40cf71fb3d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/get-started/",
+      "url": "https://rea.tools/ml/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "6a6681391171b84ff2503a32a843eb0c516caa79f0fd419fc5298d01e56a00e2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/guides/browser/",
+      "url": "https://rea.tools/ml/guides/browser/",
+      "status": 200,
+      "title": "Browser and Network Analysis — REA",
+      "h1": "See what happenswhen you click.",
+      "dom_sha256": "16e132fbe7ce3065cb47707634ffb6d6ccd37ef3868edbd9fc43aae70b99a156",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/guides/",
+      "url": "https://rea.tools/ml/guides/",
+      "status": 200,
+      "title": "Reverse Engineering Guides — REA",
+      "h1": "REA guides.",
+      "dom_sha256": "367568b16c8745813ca534a1dd302771a1c8496599eab009bb519ea6bcaf2001",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/guides/javascript/",
+      "url": "https://rea.tools/ml/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "94938d6750a5bf145e258546948fb66917d9ee2561642309dcf4ea951a239139",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/guides/native/",
+      "url": "https://rea.tools/ml/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "02f318c8c0cba10a85d7c5b0577c2412e8be5582c2bbf40878aaae57bbef37ce",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/guides/rl-environments/",
+      "url": "https://rea.tools/ml/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "71e365c3d20789b495563bfafe88c6492f1008e5cdf4069ba4ad14d48f47c101",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/",
+      "url": "https://rea.tools/ml/",
+      "status": 200,
+      "title": "REA: Reverse Engineering for Your Coding Agent",
+      "h1": "Find out howsoftware works.",
+      "dom_sha256": "c8ab5d03c8768a7506427933ef09f9c0b64fd21737c6f9681c10bb80c691752e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/showcase/aegis/",
+      "url": "https://rea.tools/ml/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "346e1be0eab38a84c429b1b058e54a28b54c33c7697e1aba0510e62995a99061",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/showcase/ctf/",
+      "url": "https://rea.tools/ml/showcase/ctf/",
+      "status": 200,
+      "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
+      "h1": "Find the flag ina CTF binary.",
+      "dom_sha256": "5884c34b97bb0335a3716d913c9152f841c64af73cde6eb28dae2fa4030d44d4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/showcase/dx-ball/",
+      "url": "https://rea.tools/ml/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
+      "h1": "Rebuilding DX-Ballfrom its executable.",
+      "dom_sha256": "82cec5c7b6d17ab3d5c2e3c9fa84d3f87418aff0dd2e445b3b85869cffbec784",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/showcase/",
+      "url": "https://rea.tools/ml/showcase/",
+      "status": 200,
+      "title": "Reverse Engineering Case Studies — REA",
+      "h1": "REA case studies.",
+      "dom_sha256": "9380a38510c75bafdca28e2be7dd15d66b494a8c57cc47da31ffea8bc2a48e64",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/showcase/notion/",
+      "url": "https://rea.tools/ml/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Reverse Engineering: Clipboard — REA",
+      "h1": "How Notion copiestext and HTML.",
+      "dom_sha256": "982f854fd8b63b35654cd0b1241ac394cf9a2b9f868f85e3537ef41efc0a6702",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ml/showcase/th04/",
+      "url": "https://rea.tools/ml/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
+      "h1": "Reconstructing TH04'sbullet patterns.",
+      "dom_sha256": "40f9a20907bccd7e786aafc21a65eccfa7fe95829ef3d68507ce666ac630c0e4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/blog/",
+      "url": "https://rea.tools/pl/blog/",
+      "status": 200,
+      "title": "REA Blog-przemyślenia na temat inżynierii odwrotnej",
+      "h1": "Blog.",
+      "dom_sha256": "565d3a03f71b354afebfe6ce109d31f1da78854446d8cc3c362e21a825f9a9a6",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/pl/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Czy inżynieria odwrotna potrzebuje większego modelu? | REA",
+      "h1": "Czy inżynieria odwrotna potrzebuje większego modelu?",
+      "dom_sha256": "544aea7af676e80cf179f5d12aa8cac9ff67259cec52c69a5e447ddd8b106784",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/pl/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Rewolucja przemysłowa inżynierii odwrotnej-REA",
+      "h1": "Rewolucja przemysłowa w inżynierii odwrotnej.",
+      "dom_sha256": "0d99ff48f83b9f0a518536e3c9c153423dfa35bf7d6ac39fc8ad0db20c1c4c47",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/contributors/",
+      "url": "https://rea.tools/pl/contributors/",
+      "status": 200,
+      "title": "Współtwórcy · REA",
+      "h1": "Tworzymy razem.",
+      "dom_sha256": "28fc72420b810c6130742eb4dfe99acf36bf0bd910c8038a82e738d199b3872c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/examples/dino-lab/",
+      "url": "https://rea.tools/pl/examples/dino-lab/",
+      "status": 200,
+      "title": "Gra dinozaurów Chrome: Odbuduj regułę prędkości-REA",
+      "h1": "Odbuduj zasadę prędkości dinozaura.",
+      "dom_sha256": "9817bb27cd895a456a8e8cbe8f0bac281f3081f0c59f0ecddd03690f2510c6bb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/faq/",
+      "url": "https://rea.tools/pl/faq/",
+      "status": 200,
+      "title": "REA FAQ: Konfiguracja, aktualizacje i rozwiązywanie problemów",
+      "h1": "REA FAQ.",
+      "dom_sha256": "db6783e0a6e4be0917049c9c8ec7166928e6401bd44938e311ad4181035ef126",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/first-investigation/",
+      "url": "https://rea.tools/pl/first-investigation/",
+      "status": 200,
+      "title": "Twoje pierwsze badanie inżynierii odwrotnej-REA",
+      "h1": "Dowiedz się, gdzieeksportowane notatki go.",
+      "dom_sha256": "c13ee1675dd36bf7e0acfb251f2e5e450964b4d22a4a0ce8e2c9a0367cca69f0",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/get-started/",
+      "url": "https://rea.tools/pl/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "1914cd08248e16aba5688e3b2af13465a081dcba403913c36468248c5adfd541",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/guides/browser/",
+      "url": "https://rea.tools/pl/guides/browser/",
+      "status": 200,
+      "title": "Analiza przeglądarek i sieci — REA",
+      "h1": "Zobacz, co się staniepo kliknięciu.",
+      "dom_sha256": "e0af1055b904854d5df1721c4f727d995ad0844422c241be82a8f995b4fa8361",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/guides/",
+      "url": "https://rea.tools/pl/guides/",
+      "status": 200,
+      "title": "Reverse Engineering Guides-REA",
+      "h1": "Przewodniki REA.",
+      "dom_sha256": "b23a8ec67304e029b6d0515ad7d77e3f6bdfc51ec5a9e0ab63d6192ec4b7f27c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/guides/javascript/",
+      "url": "https://rea.tools/pl/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "3b65cdea7c176371dbd44a71a63204797e62a8f26b3d9ecf5fcd0adb8f195583",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/guides/native/",
+      "url": "https://rea.tools/pl/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "2d1cedee74bba6cf8de35735a29b74793e63cf3f336ac5f06dd7f136a3bb76c1",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/guides/rl-environments/",
+      "url": "https://rea.tools/pl/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "325e71fd97aa25571dac685f20e00d8343de3c35aab9530ade8c3223d6d37f2a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/",
+      "url": "https://rea.tools/pl/",
+      "status": 200,
+      "title": "REA - inżynieria odwrotna dla Twojego agenta kodującego",
+      "h1": "Dowiedz się,jak działa oprogramowanie.",
+      "dom_sha256": "6cd8e8af17ca4cc433469d43c3294e3cd64739c58c56910c27e23eae8df75630",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/showcase/aegis/",
+      "url": "https://rea.tools/pl/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "43d53cc94735da084e6c288c96a1f4c63257abdf48be093a6439866b9f8b0b1d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/showcase/ctf/",
+      "url": "https://rea.tools/pl/showcase/ctf/",
+      "status": 200,
+      "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker-REA",
+      "h1": "Znajdź flagę wbinarny CTF.",
+      "dom_sha256": "b447f48b2b9078a84180e0fce214399157a8dbe364a25cabee67d47c844e0e0f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/showcase/dx-ball/",
+      "url": "https://rea.tools/pl/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball inżynieria odwrotna: panoramowanie dźwięku-REA",
+      "h1": "Przebudowa DX-Ball z jego pliku wykonywalnego.",
+      "dom_sha256": "f35ffe5ca3a6d48fd255679e0c6554efb521cc2a63d7cc23ffba3a122d8df811",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/showcase/",
+      "url": "https://rea.tools/pl/showcase/",
+      "status": 200,
+      "title": "Studia przypadków inżynierii odwrotnej-REA",
+      "h1": "REA case studies.",
+      "dom_sha256": "85b7f1f0e66d70f477efecc361e2d526bed8751dc56083e2b371180dcc8c25db",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/showcase/notion/",
+      "url": "https://rea.tools/pl/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron inżynieria odwrotna: Schowek-REA",
+      "h1": "Jak kopie Notiontekst i HTML.",
+      "dom_sha256": "515a18599c0941f321f745e37dcb601d3b6d38b2158cfbcd91c9bc737438527a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pl/showcase/th04/",
+      "url": "https://rea.tools/pl/showcase/th04/",
+      "status": 200,
+      "title": "TH04 inżynieria odwrotna: wzory pocisków dos-REA",
+      "h1": "Rekonstrukcja TH04wzory pocisków.",
+      "dom_sha256": "755bf6586cdb672a458baa1209b35baeb5b78cb80114e14a5996cbebee712de5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/blog/",
+      "url": "https://rea.tools/pt-BR/blog/",
+      "status": 200,
+      "title": "REA Blog-reflexões sobre engenharia reversa",
+      "h1": "Blog.",
+      "dom_sha256": "894d0404c92631b03acfd81b442b0570a2c03ba0d31e8a19f5ad2a23fc3b2f3d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/pt-BR/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "A engenharia reversa precisa de um modelo maior? | REA",
+      "h1": "A engenharia reversa precisa de um modelo maior?",
+      "dom_sha256": "e20da08a70fabe1eba0630501119f74e665c90545beee0373b3bc2e4be42c799",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/pt-BR/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Revolução Industrial da engenharia reversa-REA",
+      "h1": "A Revolução industrial na engenharia reversa.",
+      "dom_sha256": "665c8530efaacac1d999a3fc10b01a6374248079979c68325f2bb4cffe5a3fc9",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/contributors/",
+      "url": "https://rea.tools/pt-BR/contributors/",
+      "status": 200,
+      "title": "Colaboradores · REA",
+      "h1": "Construído em conjunto.",
+      "dom_sha256": "145e27a456c8803e971a12f677587edda55b85f043012bcffb97f98b246d9af1",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/examples/dino-lab/",
+      "url": "https://rea.tools/pt-BR/examples/dino-lab/",
+      "status": 200,
+      "title": "Jogo Do Dinossauro de Chrome: reconstrua sua regra da velocidade-REA",
+      "h1": "Reconstrua a regra da velocidade do dinossauro.",
+      "dom_sha256": "458b4052c81eeee67813982cfbee91bdf337fa67f40f29e4da74f6c10fc8dfd5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/faq/",
+      "url": "https://rea.tools/pt-BR/faq/",
+      "status": 200,
+      "title": "REA FAQ: configuração, atualizações e resolução de problemas",
+      "h1": "REA FAQ.",
+      "dom_sha256": "dabbcf570022b2252e1f12e1009043cfd571e92834e8af80592b1e29dc1ca100",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/first-investigation/",
+      "url": "https://rea.tools/pt-BR/first-investigation/",
+      "status": 200,
+      "title": "Sua primeira investigação de engenharia reversa-REA",
+      "h1": "Descubra ondenotas exportadas vão.",
+      "dom_sha256": "cb3fd929f13d5e1546ac0380c4c44cba585aa2c9d0d33120e9ce3b29595cd36a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/get-started/",
+      "url": "https://rea.tools/pt-BR/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "915587cb3b5806f49ef1ec4a840e2762465ae7af81239ad725a128eb207da9a2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/guides/browser/",
+      "url": "https://rea.tools/pt-BR/guides/browser/",
+      "status": 200,
+      "title": "Análise de navegador e rede-REA",
+      "h1": "Veja o que acontecequando você clica.",
+      "dom_sha256": "d772ac96fc12a110f00d8bc15ac5ea3798f0f32a0bc3e2902ffa90c0fd107152",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/guides/",
+      "url": "https://rea.tools/pt-BR/guides/",
+      "status": 200,
+      "title": "Guias de engenharia reversa-REA",
+      "h1": "Guias REA.",
+      "dom_sha256": "7909e3ade143db0ba2954ba966323e3cc3248d94c63f3760c22627b5879148d8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/guides/javascript/",
+      "url": "https://rea.tools/pt-BR/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "1c6d7174d5930a8189f7386c511342b33a0b2c62f173dfd9e9c84afeb318f6a3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/guides/native/",
+      "url": "https://rea.tools/pt-BR/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "fa5fe84ed9e5cd2a8b53d36312a68d5617960c39621697fe488ed8b50fd2d0f0",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/guides/rl-environments/",
+      "url": "https://rea.tools/pt-BR/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "6915ca2387c2c4b8f7454ee2e2511572e1c0d0a1836ecda3f62a23183737cbf9",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/",
+      "url": "https://rea.tools/pt-BR/",
+      "status": 200,
+      "title": "REA-engenharia reversa para o seu agente de codificação",
+      "h1": "Descubra comoo software funciona.",
+      "dom_sha256": "8b0473d32849f0b518a37e731b8b145865415f56db7505c4be1ba6ef25f8c789",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/showcase/aegis/",
+      "url": "https://rea.tools/pt-BR/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "4b79b8cc0f7533e5db48584931c650a4a939f493701eaf2ca148269f10d2d3d8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/showcase/ctf/",
+      "url": "https://rea.tools/pt-BR/showcase/ctf/",
+      "status": 200,
+      "title": "Engenharia reversa de CTF: Verificador Da Bandeira de DownUnderCTF-REA",
+      "h1": "Encontre a bandeira emum binário CTF.",
+      "dom_sha256": "6ac65a41bce7602f84dde7590095118c9c839768dab12efd9b45edb038aa80a3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/showcase/dx-ball/",
+      "url": "https://rea.tools/pt-BR/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball engenharia reversa: panorâmica sonora-REA",
+      "h1": "Reconstrução DX-Ball do seu executável.",
+      "dom_sha256": "fa724acd220af4621e4f7466da5cb9186aa26f82f508f85b539d6e5c8c14ff70",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/showcase/",
+      "url": "https://rea.tools/pt-BR/showcase/",
+      "status": 200,
+      "title": "Estudos de caso de engenharia reversa-REA",
+      "h1": "REA estudos de caso.",
+      "dom_sha256": "e2896493d3a0b78da406730a3247cf930bcdc48d429b533266ce545f9e48e684",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/showcase/notion/",
+      "url": "https://rea.tools/pt-BR/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron engenharia reversa: prancheta-REA",
+      "h1": "Como cópias Notiontexto e HTML.",
+      "dom_sha256": "693b0c60b9eb5bd7fb0e7198aacf0d7695bb13cfb8c9c6183c2b70c27f106020",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/pt-BR/showcase/th04/",
+      "url": "https://rea.tools/pt-BR/showcase/th04/",
+      "status": 200,
+      "title": "Engenharia reversa de TH04: testes padrões da bala do DOS-REA",
+      "h1": "Reconstrução de TH04padrões de bala.",
+      "dom_sha256": "5d2b029504df19db1b54eb8de05f2fc3ccee70aeb2aac08e6218c625cba4043f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/blog/",
+      "url": "https://rea.tools/ro/blog/",
+      "status": 200,
+      "title": "REA Blog — Thoughts on Reverse Engineering",
+      "h1": "Blog.",
+      "dom_sha256": "40b258ee28362addf46f981ea8558b4c89409cba1758c562f30b6aeab68f00af",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ro/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Does reverse engineering need a bigger model? | REA",
+      "h1": "Does reverse engineering need a bigger model?",
+      "dom_sha256": "79a98535857d8150430e0109e7c0545f9e0a0ddb49d563af45805dafb6afa34d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ro/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Reverse Engineering’s Industrial Revolution — REA",
+      "h1": "The industrial revolution in reverse engineering.",
+      "dom_sha256": "5f51e725d748341862a83e53f30169560633fbe58100cc48eded3c0b51a54162",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/contributors/",
+      "url": "https://rea.tools/ro/contributors/",
+      "status": 200,
+      "title": "Contributors · REA",
+      "h1": "Built together.",
+      "dom_sha256": "13b699c987c18436c6146a7e969e00836d55d731fda0c866cc2c11a43e2f6375",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/examples/dino-lab/",
+      "url": "https://rea.tools/ro/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
+      "h1": "Rebuild the dinosaur’s speed rule.",
+      "dom_sha256": "213e87a8ef5fcf528dc5c7ec47ac5d4f6914bfbefde7175d97177e3299a99567",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/faq/",
+      "url": "https://rea.tools/ro/faq/",
+      "status": 200,
+      "title": "REA FAQ: Setup, Updates and Troubleshooting",
+      "h1": "REA FAQ.",
+      "dom_sha256": "1a364210f3050def7aed4a77dba1f0c5307080287f7df91f772f7918e958217b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/first-investigation/",
+      "url": "https://rea.tools/ro/first-investigation/",
+      "status": 200,
+      "title": "Your First Reverse Engineering Investigation — REA",
+      "h1": "Find out whereexported notes go.",
+      "dom_sha256": "9b0b1b93203387c2ec21b934f7c561d10c1a50aa2b2c9812a521c549b74f4151",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/get-started/",
+      "url": "https://rea.tools/ro/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "2c5a236601c5d5253f77b4d88045114a7028610032e55798613e30526aa87594",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/guides/browser/",
+      "url": "https://rea.tools/ro/guides/browser/",
+      "status": 200,
+      "title": "Browser and Network Analysis — REA",
+      "h1": "See what happenswhen you click.",
+      "dom_sha256": "5bf0c4c2e477fb84da54d898075e367367eff0991e635cada1304a1716cbf2d0",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/guides/",
+      "url": "https://rea.tools/ro/guides/",
+      "status": 200,
+      "title": "Reverse Engineering Guides — REA",
+      "h1": "REA guides.",
+      "dom_sha256": "64add9aadd504f65f64e267cc1cc2dc37973e8148552ca1cbcbaf61f0da2a314",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/guides/javascript/",
+      "url": "https://rea.tools/ro/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "6b437adee6720893684473685b7b7e58f2212541a4e7f9bf90777df5dce6d212",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/guides/native/",
+      "url": "https://rea.tools/ro/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "4b279a48f13ffb5b2dfb1b8498689def4ac331d92a3ae5f5c45eb47ef653614e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/guides/rl-environments/",
+      "url": "https://rea.tools/ro/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "439604ee3b2ac77dc31045205c9e9f2dbdbd36cbe08e68cf4ee2010e75c9a0c5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/",
+      "url": "https://rea.tools/ro/",
+      "status": 200,
+      "title": "REA: Reverse Engineering for Your Coding Agent",
+      "h1": "Find out howsoftware works.",
+      "dom_sha256": "f1f4d6c9dcf70b635cca6babd483513753e1f6656c6aeca7f3886cb62176414c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/showcase/aegis/",
+      "url": "https://rea.tools/ro/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "344012bd30de251fb7bb9312f808d882090cc3fda5e5ee876b87b0b52840f65c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/showcase/ctf/",
+      "url": "https://rea.tools/ro/showcase/ctf/",
+      "status": 200,
+      "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
+      "h1": "Find the flag ina CTF binary.",
+      "dom_sha256": "283b24bf6615945dc6d88365651b49a35ec1fd180f47e4c466abd4d624a237eb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/showcase/dx-ball/",
+      "url": "https://rea.tools/ro/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
+      "h1": "Rebuilding DX-Ballfrom its executable.",
+      "dom_sha256": "3f32e17ec3b4f151df75448d8b4cb38be5e05bdc23e09e91bb63eb60b05e2c9e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/showcase/",
+      "url": "https://rea.tools/ro/showcase/",
+      "status": 200,
+      "title": "Reverse Engineering Case Studies — REA",
+      "h1": "REA case studies.",
+      "dom_sha256": "711fd06107dd5f11b9590af257603880fcab33d9a4a9586690c8d670c781dbbe",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/showcase/notion/",
+      "url": "https://rea.tools/ro/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Reverse Engineering: Clipboard — REA",
+      "h1": "How Notion copiestext and HTML.",
+      "dom_sha256": "0bd1d9da02e1e461359be4afa80ebf2027eac7a1714e4937c08f4d31075d1a1d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ro/showcase/th04/",
+      "url": "https://rea.tools/ro/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
+      "h1": "Reconstructing TH04'sbullet patterns.",
+      "dom_sha256": "30982f96e5b1dd5de46e443f8dc07bff6492c65c8e84faa13b49365fd910b802",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/blog/",
+      "url": "https://rea.tools/ru/blog/",
+      "status": 200,
+      "title": "Блог REA — Мысли о реверс-инжиниринге",
+      "h1": "Блог.",
+      "dom_sha256": "b637b87567564f211251e3398d9ad481aa139a4d24f2df3a9b478a946f77a499",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ru/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Нужна ли реверс-инжинирингу модель большего размера? | REA",
+      "h1": "Нужна ли реверс-инжинирингу модель большего размера?",
+      "dom_sha256": "8a2b6c159c5ab379a5b2fa2877c157430cc1ec1dd3b3f52c06f4583eea9d40b0",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ru/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Промышленная революция в области реверс—инжиниринга - REA",
+      "h1": "Промышленная революция в области реверс-инжиниринга.",
+      "dom_sha256": "514c5291da87a1029d18b3e70842f4451729cd7e7a28d660c2e76fb781964085",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/contributors/",
+      "url": "https://rea.tools/ru/contributors/",
+      "status": 200,
+      "title": "Участники · REA",
+      "h1": "Создаём вместе.",
+      "dom_sha256": "64933f1d507b22896178d306632081efc737042f2b1019fb6226d20eb1d19c87",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/examples/dino-lab/",
+      "url": "https://rea.tools/ru/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome Игра про динозавров: перестроить правила скорости — REA",
+      "h1": "Восстановите скоростное правило динозавра.",
+      "dom_sha256": "4855d067da5d4b9df61c276b31299d5b509d01495779c0af3b96236209ff7668",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/faq/",
+      "url": "https://rea.tools/ru/faq/",
+      "status": 200,
+      "title": "Часто задаваемые вопросы по REA: Настройка, обновления и устранение неполадок",
+      "h1": "ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ по REA.",
+      "dom_sha256": "f5639cc7a20e3399d88610cb740f87c8bbc80c442a7158e676f6fd2b03052858",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/first-investigation/",
+      "url": "https://rea.tools/ru/first-investigation/",
+      "status": 200,
+      "title": "Ваше первое исследование в области реверс—инжиниринга - REA",
+      "h1": "Узнайте, куда отправляютсяэкспортированные заметки.",
+      "dom_sha256": "570d2780a599a58acef67b5b665c58f3708d80767ef2e6fda269ca5c598b3191",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/get-started/",
+      "url": "https://rea.tools/ru/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "ee4cf1042e1da0326fc9a833a9dfd99aae2a4b8efc809c84dfe1f82f5a0f6b85",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/guides/browser/",
+      "url": "https://rea.tools/ru/guides/browser/",
+      "status": 200,
+      "title": "Анализ браузера и сети — REA",
+      "h1": "Посмотрим, что произойдеткогда вы нажмете.",
+      "dom_sha256": "233d9a416fa2e3c099f8e087b5125cc49bacacad294b1726bb2839c9f96bdd56",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/guides/",
+      "url": "https://rea.tools/ru/guides/",
+      "status": 200,
+      "title": "Руководства по реверс—инжинирингу - REA",
+      "h1": "Направляющие REA.",
+      "dom_sha256": "5ab28115606a4777c4c498b50c3d1f418aaf15df060f530871f37435b416d80e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/guides/javascript/",
+      "url": "https://rea.tools/ru/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "f904eadceea21967dd2ebe5e15ae589f266b69714de341637779bf3e1e5f6b24",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/guides/native/",
+      "url": "https://rea.tools/ru/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "e023fb0159c74b16172fe67c9863a7e85950074d04a28c1c30ed392f317dd38e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/guides/rl-environments/",
+      "url": "https://rea.tools/ru/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "c86ffc81cdfbb7b4884b68cfd8fe14a83d01f58f9b81ca0116e98b3f3902c8f2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/",
+      "url": "https://rea.tools/ru/",
+      "status": 200,
+      "title": "REA: Реверс-инжиниринг с вашим ИИ-помощником для программирования",
+      "h1": "Узнайте, какработает программа.",
+      "dom_sha256": "aef7c1935fd54e855f5cf50ad963d0a1bca968d99f1c5f99b4dcdc699f918152",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/showcase/aegis/",
+      "url": "https://rea.tools/ru/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "7a298fc4df434989be22d10125606307763cf4c901b28e511a4bceb53692a043",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/showcase/ctf/",
+      "url": "https://rea.tools/ru/showcase/ctf/",
+      "status": 200,
+      "title": "Обратный инжиниринг CTF: проверка флага DownUnderCTF — REA",
+      "h1": "Найдите флаг вдвоичном формате CTF.",
+      "dom_sha256": "79042bdda2b39b9770dfe214b1cc5e56dc5a73768b6b4e7d6b077d8a6e7f9b8a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/showcase/dx-ball/",
+      "url": "https://rea.tools/ru/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Обратный инжиниринг: Панорамирование звука — REA",
+      "h1": "Восстанавливаем DX-Ball из его исполняемого файла.",
+      "dom_sha256": "29a8c23116f94946d797472857fef5098c6c7290cb046f07790b7a1502dc66a7",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/showcase/",
+      "url": "https://rea.tools/ru/showcase/",
+      "status": 200,
+      "title": "Тематические исследования по реверс—инжинирингу - REA",
+      "h1": "Тематические исследования REA.",
+      "dom_sha256": "704b2511e893532a9e119c7ce3bdbc6d2d08f2326ff4b1121469966448f23c38",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/showcase/notion/",
+      "url": "https://rea.tools/ru/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Обратный инжиниринг: Буфер обмена — REA",
+      "h1": "Как Notion копируеттекст и HTML.",
+      "dom_sha256": "59c5878a9e220363c45550d7e780f5e439a35220125343503552957678552158",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ru/showcase/th04/",
+      "url": "https://rea.tools/ru/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Обратный инжиниринг: шаблоны маркеров DOS — REA",
+      "h1": "Реконструкции TH04 сузоры пули.",
+      "dom_sha256": "4b7e1917b36488b79e558b7416e02c096974db1426221e2457182f5c9a209f4d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/showcase/aegis/",
+      "url": "https://rea.tools/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "2a5e3f75aecad166be7aa4b7bf1be59e367343f3ce0a2858e3787b2f41b18bda",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/showcase/ctf/",
+      "url": "https://rea.tools/showcase/ctf/",
+      "status": 200,
+      "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
+      "h1": "Find the flag ina CTF binary.",
+      "dom_sha256": "e98521e1d5da8097ade3b4d42518e5d6ec2f2000e19fe53afd98e5a6957c3dda",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/showcase/dx-ball/",
+      "url": "https://rea.tools/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
+      "h1": "Rebuilding DX-Ballfrom its executable.",
+      "dom_sha256": "27c3eb1f6c69f1d69f9f1140bc1df5828664130a350c71a9417e9dd13a8daed2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/showcase/",
+      "url": "https://rea.tools/showcase/",
+      "status": 200,
+      "title": "Reverse Engineering Case Studies — REA",
+      "h1": "REA case studies.",
+      "dom_sha256": "daab2080bcb57371105d88e4023949969eb4552ce2338ca72942ed6997c21ff8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/showcase/notion/",
+      "url": "https://rea.tools/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Reverse Engineering: Clipboard — REA",
+      "h1": "How Notion copiestext and HTML.",
+      "dom_sha256": "c75b2ba89ac951f7eb5bbc536b7a97fd0daaef6be6500d3a9a015a4d540228d4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/showcase/th04/",
+      "url": "https://rea.tools/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
+      "h1": "Reconstructing TH04'sbullet patterns.",
+      "dom_sha256": "e98ba73c279b269685558e8fe17d8da841e4b8468548a06aef78a5f534e47d98",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/blog/",
+      "url": "https://rea.tools/th/blog/",
+      "status": 200,
+      "title": "REA บล็อก-ความคิดเกี่ยวกับวิศวกรรมย้อนกลับ",
+      "h1": "บล็อก",
+      "dom_sha256": "f7c9ddbf13671698c17031e4c47a14a664da899ddf09b50a3055479d73a9d026",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/th/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "วิศวกรรมย้อนกลับจำเป็นต้องมีโมเดลที่ใหญ่กว่านี้หรือไม่? | REA",
+      "h1": "วิศวกรรมย้อนกลับจำเป็นต้องมีโมเดลที่ใหญ่กว่านี้หรือไม่?",
+      "dom_sha256": "4d3c641b1851333777b874e4014e127415eda08f3b4e652b81000c9efb622485",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/th/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "การปฏิวัติอุตสาหกรรมของวิศวกรรมย้อนกลับ — REA",
+      "h1": "การปฏิวัติอุตสาหกรรมในวิศวกรรมย้อนกลับ",
+      "dom_sha256": "9391cb806a48e53108b3c6bf20c2be311cc9acd1c7237e25d5f71f6ec1f00595",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/contributors/",
+      "url": "https://rea.tools/th/contributors/",
+      "status": 200,
+      "title": "ผู้มีส่วนร่วม · REA",
+      "h1": "ร่วมกันสร้าง REA",
+      "dom_sha256": "9f073e1c439e9e0a7b7dee019f90f13c5f99b06100d052a9ee00c9353ea2cedf",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/examples/dino-lab/",
+      "url": "https://rea.tools/th/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome เกมไดโนเสาร์:สร้างกฎความเร็ว — REA",
+      "h1": "สร้างกฎความเร็วของไดโนเสาร์",
+      "dom_sha256": "0babd6dfa0289dee354f4e7117fd89feae9c539356ee3425856386c90a85e841",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/faq/",
+      "url": "https://rea.tools/th/faq/",
+      "status": 200,
+      "title": "REAคำถามที่พบบ่อย:การติดตั้งการปรับปรุงและการแก้ไขปัญหา",
+      "h1": "REAคำถามที่พบบ่อย",
+      "dom_sha256": "58ac97d39bdae6d561b7824da5eb3ff6653799ce899ab97cc9073dd287629ecb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/first-investigation/",
+      "url": "https://rea.tools/th/first-investigation/",
+      "status": 200,
+      "title": "การสืบสวนวิศวกรรมย้อนกลับครั้งแรกของคุณ — REA",
+      "h1": "หาที่บันทึกการส่งออกไป",
+      "dom_sha256": "346874f9c07dcbd0050d4ef657dc6497df3369dcb564c98c0a1645ff7b515e07",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/get-started/",
+      "url": "https://rea.tools/th/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "4b8981ed4306f6d4c61f32c6642cd19254b911953a03c6eddb0be000b779d0cb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/guides/browser/",
+      "url": "https://rea.tools/th/guides/browser/",
+      "status": 200,
+      "title": "เบราว์เซอร์และการวิเคราะห์เครือข่าย — REA",
+      "h1": "ดูว่าเกิดอะไรขึ้นเมื่อคุณคลิก",
+      "dom_sha256": "f890243b13a16fd75f6db3f916e52266fc7554efaca058a1fce9f33bf298238c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/guides/",
+      "url": "https://rea.tools/th/guides/",
+      "status": 200,
+      "title": "คู่มือวิศวกรรมย้อนกลับ — REA",
+      "h1": "REA กเขา",
+      "dom_sha256": "2788ef60ea480780b0508a812d9b6fadcca8f8fe431ee39a4bdebc82450d633d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/guides/javascript/",
+      "url": "https://rea.tools/th/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "505191daa4d2c45b28929d40c437b5dab7a2385d93f74186e9cde2e65f305ceb",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/guides/native/",
+      "url": "https://rea.tools/th/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "123fc0b3047b74a2ea7e4b01a378260321a14beda168bee129e89dfbdd895bf5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/guides/rl-environments/",
+      "url": "https://rea.tools/th/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "772690a539cfb6babe4cd05d9a191635d0d5df9de78a410bfeaad1a9b3ce7652",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/",
+      "url": "https://rea.tools/th/",
+      "status": 200,
+      "title": "REA-วิศวกรรมย้อนกลับสำหรับตัวแทนการเข้ารหัสของคุณ",
+      "h1": "เรียนรู้ว่าซอฟต์แวร์ทำงานอย่างไร",
+      "dom_sha256": "724063390a1fe7b2fc8ee85dcd47b08c9ad5c33f90301903e808d60eb6db2a1b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/showcase/aegis/",
+      "url": "https://rea.tools/th/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "ff710286b0daf532fc1c0364bfe7fc425a67da8162bc5f7a662efb53c6b0ca0d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/showcase/ctf/",
+      "url": "https://rea.tools/th/showcase/ctf/",
+      "status": 200,
+      "title": "การควบคุมการสั่นสะเทือนและการสั่นสะเทือน — REA",
+      "h1": "หาธงในไบนารีซีทีเอฟ",
+      "dom_sha256": "e4a70ed30fcd6bf6eff2cf6acf3d2bac4ee6087887d7c2a10769429b2cd61083",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/showcase/dx-ball/",
+      "url": "https://rea.tools/th/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball วิศวกรรมย้อนกลับ:เสียงแพน — REA",
+      "h1": "การฟื้นฟู DX-Ballจากปฏิบัติการของ",
+      "dom_sha256": "c15259f3fd320ec8fa205e9296c683a2a21d3d072b7b835a442c3d1ff9e0bacc",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/showcase/",
+      "url": "https://rea.tools/th/showcase/",
+      "status": 200,
+      "title": "กรณีศึกษาวิศวกรรมย้อนกลับ — REA",
+      "h1": "REA กรณีศึกษา",
+      "dom_sha256": "33a35fe64c240b8f06a54395af23a67829373814ea719b3d13628aa1a35c32b8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/showcase/notion/",
+      "url": "https://rea.tools/th/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron วิศวกรรมย้อนกลับ:คลิปบอร์ด — REA",
+      "h1": "ยังไง Notion สำเนาข้อความและเอชทีเอ็ม",
+      "dom_sha256": "65ae9d6d3d4c4684691b5a11c1e397f7009157936dd70f00cab940f6a4bd892c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/th/showcase/th04/",
+      "url": "https://rea.tools/th/showcase/th04/",
+      "status": 200,
+      "title": "TH04 การวิเคราะห์ทางวิทยาศาสตร์ — REA",
+      "h1": "การฟื้นฟู TH04ของรูปแบบกระสุน",
+      "dom_sha256": "967de0bab61af7af345944e0840babb6b375c7e22188f6bb7a7fe4632665f7ba",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/blog/",
+      "url": "https://rea.tools/tr/blog/",
+      "status": 200,
+      "title": "REA Blog - Tersine Mühendislik Üzerine Düşünceler",
+      "h1": "Blog.",
+      "dom_sha256": "dc37c9b4c7e245aa315c1e3afb8537da8d01b9c34cfad0a6014ac997e5768465",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/tr/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Tersine mühendisliğin daha büyük bir modele ihtiyacı var mı? | REA",
+      "h1": "Tersine mühendisliğin daha büyük bir modele ihtiyacı var mı?",
+      "dom_sha256": "c655b5ba7130036b96fb2309e50dcb34af59222b9b68558d06b8c1dae0667c14",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/tr/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Tersine Mühendisliğin Endüstri Devrimi - REA",
+      "h1": "Tersine mühendislikte sanayi devrimi.",
+      "dom_sha256": "66ed7473ae3d68e367beb60b26bff25defd4c3e75fcf4eff43b38fe7a4b80a45",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/contributors/",
+      "url": "https://rea.tools/tr/contributors/",
+      "status": 200,
+      "title": "Katkıda bulunanlar · REA",
+      "h1": "Birlikte geliştiriyoruz.",
+      "dom_sha256": "8a23d25eb45374f2e9960e941e04cd21c99381fa12c40c0a0f34a0a238f2ccb8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/examples/dino-lab/",
+      "url": "https://rea.tools/tr/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome Dinozor Oyunu: Hız Kuralını Yeniden Oluşturun - REA",
+      "h1": "Dinozorun hız kuralını yeniden oluşturun.",
+      "dom_sha256": "3c7ca256db40f0fcf5ff2bc01fec1df394e5759f887e0daf5ad27fa3e7a93262",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/faq/",
+      "url": "https://rea.tools/tr/faq/",
+      "status": 200,
+      "title": "REA SSS: Kurulum, Güncellemeler ve Sorun Giderme",
+      "h1": "REA SSS.",
+      "dom_sha256": "22a4e9eb846298da914eb70a2a798ebccb65bbcaa7daebdb1138c985c8457823",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/first-investigation/",
+      "url": "https://rea.tools/tr/first-investigation/",
+      "status": 200,
+      "title": "İlk Tersine Mühendislik Araştırmanız - REA",
+      "h1": "Dışa aktarılan notlarınnereye gittiğini öğrenin.",
+      "dom_sha256": "529fa974c6ce2f5c3e92c3f1417157ce4592fd9c7debcd3690fd74580a99de92",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/get-started/",
+      "url": "https://rea.tools/tr/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "9b513c20fc4a61a90c2b042032bea5da747dc063b52fb701901fe36527404063",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/guides/browser/",
+      "url": "https://rea.tools/tr/guides/browser/",
+      "status": 200,
+      "title": "Tarayıcı ve Ağ Analizi - REA",
+      "h1": "Tıkladığınızdane olduğunu görün.",
+      "dom_sha256": "d7be6dc86e194964116439492d5dd61bdde2bd1496f74cff20ff987d2339097b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/guides/",
+      "url": "https://rea.tools/tr/guides/",
+      "status": 200,
+      "title": "Tersine Mühendislik Kılavuzları - REA",
+      "h1": "REA kılavuzları.",
+      "dom_sha256": "c4ff69fbc13123953b976081ea0cdf6a2e5ad2833bfef4dde2b3ff0f2afc1cac",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/guides/javascript/",
+      "url": "https://rea.tools/tr/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "14e19008fd2f0fd8d75a876d4628b5656c02218de08b82eb66851196fadd6ca8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/guides/native/",
+      "url": "https://rea.tools/tr/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "551fd5e751cf4028792a40197d855fa07cc0e49c9da953212988e20b21859d1c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/guides/rl-environments/",
+      "url": "https://rea.tools/tr/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "bdb7b73aeb368c19ce2341333f398c79028c4487e3b6351ba6fd27b39e791c51",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/",
+      "url": "https://rea.tools/tr/",
+      "status": 200,
+      "title": "REA - Kodlama Aracınız için Tersine Mühendislik",
+      "h1": "Yazılımın nasılçalıştığını öğrenin.",
+      "dom_sha256": "17874a0a536ce261020dce816d03f7b980ad43a016040a862bdfae07d8187c6b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/showcase/aegis/",
+      "url": "https://rea.tools/tr/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "117dbe49f7cda2bd3f3bc1d5807fda1eb8f3497480060ce0479c05b54498a2b3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/showcase/ctf/",
+      "url": "https://rea.tools/tr/showcase/ctf/",
+      "status": 200,
+      "title": "CTF Tersine Mühendislik: DownUnderCTF Bayrak Denetleyicisi - REA",
+      "h1": "Bayrağı bulunbir CTF ikilisi.",
+      "dom_sha256": "0d8a59427dd74e9617ba58072ad518ae17cf7c274ac0aa6a77746fcd72ad7e2a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/showcase/dx-ball/",
+      "url": "https://rea.tools/tr/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Tersine Mühendislik: Ses Kaydırma - REA",
+      "h1": "DX-Ball'YU yeniden oluşturma yürütülebilir dosyasından.",
+      "dom_sha256": "f1df86f1ca96d0a3b8aae10ada8af646ea23abcee1351914f058e6dd154ff0cf",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/showcase/",
+      "url": "https://rea.tools/tr/showcase/",
+      "status": 200,
+      "title": "Tersine Mühendislik Vaka Çalışmaları - REA",
+      "h1": "REA vaka çalışmaları.",
+      "dom_sha256": "833ccab66160e920097a3e60da3d3752752ea8e5024901be801413a5f2810adf",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/showcase/notion/",
+      "url": "https://rea.tools/tr/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Tersine Mühendislik: Pano - REA",
+      "h1": "Notion nasıl kopyalanırmetin ve HTML.",
+      "dom_sha256": "eb63927424d728de20d009a2998df6084272b48d01451d33dfacce406c9b2801",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/tr/showcase/th04/",
+      "url": "https://rea.tools/tr/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Tersine Mühendislik: DOS Mermi Modelleri - REA",
+      "h1": "TH04’ün yeniden yapılandırılmasıkurşun izleri.",
+      "dom_sha256": "e477eb5dadc3f6bee753c04af81dedef632710384b3184850558692896aadd2e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/blog/",
+      "url": "https://rea.tools/uk/blog/",
+      "status": 200,
+      "title": "Блог REA - думки про реверс-інжиніринг",
+      "h1": "Блог.",
+      "dom_sha256": "ec6a34105a7bd8f98dd2b1650c1c48381f4ef29c20b38c42db46c38d5f8eddf8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/uk/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Чи потрібна для зворотного проектування більша модель? | REA",
+      "h1": "Чи потрібна для зворотного проектування більша модель?",
+      "dom_sha256": "46f8894fda409f6387a1c07ade6fcaa1f1d5c9b9b6b639245ba4c86e4fca7211",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/uk/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Промислова революція в галузі реверс-інжинірингу-REA",
+      "h1": "Промислова революція в області реверс-інжинірингу.",
+      "dom_sha256": "49d27e83a8f69b8eba4ef52d3e56592aa249b4503363f427bbec3bec0ce0768c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/contributors/",
+      "url": "https://rea.tools/uk/contributors/",
+      "status": 200,
+      "title": "Учасники · REA",
+      "h1": "Створюємо разом.",
+      "dom_sha256": "0ef316f2aba9a63fc87507c29e6eaf80d13b27067bfa91552e035a534c15ad06",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/examples/dino-lab/",
+      "url": "https://rea.tools/uk/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome гра про динозаврів: перебудувати правила швидкості-REA",
+      "h1": "Відновіть правило швидкості динозавра.",
+      "dom_sha256": "4dcc0f3b1639bfe1cca2d106d6dbdadd51358295d11800b94447f825e9ab3fbd",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/faq/",
+      "url": "https://rea.tools/uk/faq/",
+      "status": 200,
+      "title": "Поширені запитання щодо REA: Налаштування, Оновлення та усунення несправностей",
+      "h1": "Поширені запитання щодо REA.",
+      "dom_sha256": "fe296318acf0cab0bb2ae9caaec321ac96a02b56fa5eb433016c2975adf42530",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/first-investigation/",
+      "url": "https://rea.tools/uk/first-investigation/",
+      "status": 200,
+      "title": "Ваше перше дослідження в області реверс-інжинірингу-REA",
+      "h1": "Дізнайтеся, куди відправляютьсяекспортовані нотатки.",
+      "dom_sha256": "8c61c299af0144a2422ce064447ed11927d32997249156f85b59234436446530",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/get-started/",
+      "url": "https://rea.tools/uk/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "10100721d40cbe2ed59eb48efc1fa73dbd3d0b0f2f3a23ef05aa6e83456123ec",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/guides/browser/",
+      "url": "https://rea.tools/uk/guides/browser/",
+      "status": 200,
+      "title": "Аналіз браузера та мережі-REA",
+      "h1": "Подивимося, що станетьсяколи ви натиснете.",
+      "dom_sha256": "008841f0d6818005529d3e325b9ee9049f70dd830d4b382fde762801adb3db6f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/guides/",
+      "url": "https://rea.tools/uk/guides/",
+      "status": 200,
+      "title": "Посібники з реверс-інжинірингу-REA",
+      "h1": "Напрямні REA.",
+      "dom_sha256": "5b94dbac24ba70d077b66e09064c6a14e9b2fcf18340b9f892efd45f6abb660f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/guides/javascript/",
+      "url": "https://rea.tools/uk/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "fb55a2d6b6bc78cec82072196d7c657c5b07c79dba47ba25c3793495fdca5366",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/guides/native/",
+      "url": "https://rea.tools/uk/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "bb3ced3e31d3b72916b90dde172865f40288536fde08bfd8379ceed7c4887737",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/guides/rl-environments/",
+      "url": "https://rea.tools/uk/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "d573350a4b205eddfe4840f832ac19ce19405e83dadb6bb2351f3ecf9ac3a101",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/",
+      "url": "https://rea.tools/uk/",
+      "status": 200,
+      "title": "REA: Реверс-інжиніринг з вашим ШІ-помічником для програмування",
+      "h1": "Дізнайтеся, якпрацює програма.",
+      "dom_sha256": "04ad94fffdba1aa8ac3a2b7c7589f4c4a19cd273b89e7cd434df25464721625b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/showcase/aegis/",
+      "url": "https://rea.tools/uk/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "ac4453bc8daa6bb4acfa7e843069ed0b275b9049432b8c82cdf608c67bcf77e8",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/showcase/ctf/",
+      "url": "https://rea.tools/uk/showcase/ctf/",
+      "status": 200,
+      "title": "Зворотна інженерія CTF: перевірка прапора DownUnderCTF-REA",
+      "h1": "Знайдіть прапор удвійковому форматі CTF.",
+      "dom_sha256": "e51ea6ce7e5af01aba34b29e706e7f8d2ecc338e234190a22607a4e42c74c2fe",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/showcase/dx-ball/",
+      "url": "https://rea.tools/uk/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball зворотний інжиніринг: панорамування звуку-REA",
+      "h1": "Відновлюємо DX-Ball з його виконуваного файлу.",
+      "dom_sha256": "877fb4b50c36a7a896c1fb39f250e9940393a5d0f99faeaaf6937b3eaaefaaff",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/showcase/",
+      "url": "https://rea.tools/uk/showcase/",
+      "status": 200,
+      "title": "Тематичні дослідження з реверс-інжинірингу-REA",
+      "h1": "Тематичні дослідження REA.",
+      "dom_sha256": "00723a7babd28b20d4e0a6df0d5a8f284ada14723872023e7bfca9de32e61b93",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/showcase/notion/",
+      "url": "https://rea.tools/uk/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron зворотна інженерія: Буфер обміну-REA",
+      "h1": "Як Notion копіюєтекст і HTML.",
+      "dom_sha256": "da1c4f223f679d57898953013eeca509c2d624ef70fa75ca4f186186fd57d00e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/uk/showcase/th04/",
+      "url": "https://rea.tools/uk/showcase/th04/",
+      "status": 200,
+      "title": "TH04 зворотний інжиніринг: шаблони маркерів DOS-REA",
+      "h1": "Реконструкції TH04 звізерунки кулі.",
+      "dom_sha256": "735b1b9c0c3f0a507465cf3480481834ca32895c9d5cc1e2232e171d10b0d9a0",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/blog/",
+      "url": "https://rea.tools/ur-Latn/blog/",
+      "status": 200,
+      "title": "REA Blog — Thoughts on Reverse Engineering",
+      "h1": "Blog.",
+      "dom_sha256": "e6695d975a940ad8a62ba3c6ac4cf6425d8567f62b395a55120a81955744a4af",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ur-Latn/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Does reverse engineering need a bigger model? | REA",
+      "h1": "Does reverse engineering need a bigger model?",
+      "dom_sha256": "060a6af54862af0ecea53fb1dd91fad755b2cf2144fafb30d912c9251a9393e9",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ur-Latn/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Reverse Engineering’s Industrial Revolution — REA",
+      "h1": "The industrial revolution in reverse engineering.",
+      "dom_sha256": "6f97b36342396ada5e1f84974e9dc4b6b0db84cb7f8ab0b3fac407daf7d454af",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/contributors/",
+      "url": "https://rea.tools/ur-Latn/contributors/",
+      "status": 200,
+      "title": "Contributors · REA",
+      "h1": "Built together.",
+      "dom_sha256": "53770d003e9fc67e5744bb4de20df49270aca224110aacf009229c678a363bae",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/examples/dino-lab/",
+      "url": "https://rea.tools/ur-Latn/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
+      "h1": "Rebuild the dinosaur’s speed rule.",
+      "dom_sha256": "4509c29d52c40cc752c10732ec164d67faeac3057a9a0a3af20b13b113cd2ced",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/faq/",
+      "url": "https://rea.tools/ur-Latn/faq/",
+      "status": 200,
+      "title": "REA FAQ: Setup, Updates and Troubleshooting",
+      "h1": "REA FAQ.",
+      "dom_sha256": "310255e6326fe819020d0547f12b0a8fd722bc18ad5104107083560c5e9f90b3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/first-investigation/",
+      "url": "https://rea.tools/ur-Latn/first-investigation/",
+      "status": 200,
+      "title": "Your First Reverse Engineering Investigation — REA",
+      "h1": "Find out whereexported notes go.",
+      "dom_sha256": "7ba76f5aacc5af2dd88522aa19eebc3512f731002cd39886023a2e08a099a23e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/get-started/",
+      "url": "https://rea.tools/ur-Latn/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "4957b77be1b0d1e2458a75257ff3e471fd7cab94707ca22ab86f01117d048d6d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/guides/browser/",
+      "url": "https://rea.tools/ur-Latn/guides/browser/",
+      "status": 200,
+      "title": "Browser and Network Analysis — REA",
+      "h1": "See what happenswhen you click.",
+      "dom_sha256": "2bdab509af1c301aad9fc41a07dc42371310901da1682b5286aeedb0c888bc41",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/guides/",
+      "url": "https://rea.tools/ur-Latn/guides/",
+      "status": 200,
+      "title": "Reverse Engineering Guides — REA",
+      "h1": "REA guides.",
+      "dom_sha256": "7153c349908750ef30409811aceb845542a9dc6f62f1f5a46055f07c91c2de6c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/guides/javascript/",
+      "url": "https://rea.tools/ur-Latn/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "6f15c9ec446b00dab20164ab70d832f3c13283dc1f95060c108629f758b2fb00",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/guides/native/",
+      "url": "https://rea.tools/ur-Latn/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "d8d4ba5976cdf78fdd598511803d514fd9263e2af8a3299cf29b19ea19d55689",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/guides/rl-environments/",
+      "url": "https://rea.tools/ur-Latn/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "1d2e9b1d36cf38eecd68498760205dbb462aa81e795765bf89d7fce8dfc89eca",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/",
+      "url": "https://rea.tools/ur-Latn/",
+      "status": 200,
+      "title": "REA: Reverse Engineering for Your Coding Agent",
+      "h1": "Find out howsoftware works.",
+      "dom_sha256": "bfd620218ddc3d3e99293d160d2b9851d695827364d339a76893489ff586c3c2",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/showcase/aegis/",
+      "url": "https://rea.tools/ur-Latn/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "1970c5c284512002a3f514bddfd1108c2a6af303f8801b0ce8edd25d373a25e3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/showcase/ctf/",
+      "url": "https://rea.tools/ur-Latn/showcase/ctf/",
+      "status": 200,
+      "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
+      "h1": "Find the flag ina CTF binary.",
+      "dom_sha256": "acdfbab0b739f501d5ae924425abf5baa288b389b927331f15c5572c3034e129",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/showcase/dx-ball/",
+      "url": "https://rea.tools/ur-Latn/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
+      "h1": "Rebuilding DX-Ballfrom its executable.",
+      "dom_sha256": "6807ce4129c6c178826ebbe137f6b548f14ee0c1863b5a96cec138ec292fac36",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/showcase/",
+      "url": "https://rea.tools/ur-Latn/showcase/",
+      "status": 200,
+      "title": "Reverse Engineering Case Studies — REA",
+      "h1": "REA case studies.",
+      "dom_sha256": "e4ebc1112a38fd73163022e4057ad9eff93181213c0f4894e78d69712c8ae019",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/showcase/notion/",
+      "url": "https://rea.tools/ur-Latn/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Reverse Engineering: Clipboard — REA",
+      "h1": "How Notion copiestext and HTML.",
+      "dom_sha256": "c1ec6c997c52c5ebfa66b25ad6116dc8f350506f3ab437bc1ced6f02f9e4a99e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/ur-Latn/showcase/th04/",
+      "url": "https://rea.tools/ur-Latn/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
+      "h1": "Reconstructing TH04'sbullet patterns.",
+      "dom_sha256": "cdb8d5731f4b8074b45424da8f3956dc7992d613f578884e73c029b0fe8d3a98",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/blog/",
+      "url": "https://rea.tools/vi/blog/",
+      "status": 200,
+      "title": "REA Blog-Suy Nghĩ Về Kỹ Thuật Đảo Ngược",
+      "h1": "Blog.",
+      "dom_sha256": "5eda737968c3ec0024a04537f35d47ebb3b2a55ac760ab4c374089070ae3132e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/vi/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "Kỹ thuật đảo ngược có cần một mô hình lớn hơn không? | REA",
+      "h1": "Kỹ thuật đảo ngược có cần một mô hình lớn hơn không?",
+      "dom_sha256": "54ed7988614c013f51212f4db6041ce3162837500ac222ceb597e54620a7e72c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/vi/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "Cuộc Cách mạng công nghiệp của Reverse Engineering-REA",
+      "h1": "Cuộc cách mạng công nghiệp trong kỹ thuật đảo ngược.",
+      "dom_sha256": "ba2033527edab092d87e195e98f209ebf316fe3c3531d25302626a9899ca3629",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/contributors/",
+      "url": "https://rea.tools/vi/contributors/",
+      "status": 200,
+      "title": "Người đóng góp · REA",
+      "h1": "Cùng nhau xây dựng.",
+      "dom_sha256": "524e57038a73e68a351ffcbbb66a78985cebb29e05b1275d25ba3626ce02d067",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/examples/dino-lab/",
+      "url": "https://rea.tools/vi/examples/dino-lab/",
+      "status": 200,
+      "title": "TRÒ Chơi Khủng Long Chrome: Xây Dựng Lại Quy tắc Tốc độ của Nó — REA",
+      "h1": "Xây dựng lại quy tắc tốc độ của khủng long.",
+      "dom_sha256": "7e02489327ec9a9c84991752b6486a06edd96fb0a8632f3cbe517f3a43fba3cd",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/faq/",
+      "url": "https://rea.tools/vi/faq/",
+      "status": 200,
+      "title": "REA FAQ: Thiết Lập, Cập nhật Và Khắc phục Sự Cố",
+      "h1": "REA CÂU HỎI THƯỜNG GẶP.",
+      "dom_sha256": "3275d77a351566dfe6e3ebe6e1d1a599115b1aa13954c58c34c22a696b6c8dda",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/first-investigation/",
+      "url": "https://rea.tools/vi/first-investigation/",
+      "status": 200,
+      "title": "Điều Tra Kỹ Thuật Đảo Ngược Đầu tiên của bạn-REA",
+      "h1": "Tìm ra nơixuất khẩu ghi chú đi.",
+      "dom_sha256": "4eb2b1d99e27736e1e216e3d2fd084fc54b796f285d1e8c53709c761547fef6f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/get-started/",
+      "url": "https://rea.tools/vi/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "4f30494e7d0d88d933e6a883c5a45166f103dd67039ddf42743a9443c7980d42",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/guides/browser/",
+      "url": "https://rea.tools/vi/guides/browser/",
+      "status": 200,
+      "title": "Phân tích Trình duyệt Và Mạng-REA",
+      "h1": "Xem những gì xảy rakhi bạn nhấp vào.",
+      "dom_sha256": "ac001d77d99f1bcbd0ad1b583802fe0baed1b6a4126b07e587827babfbf7f16d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/guides/",
+      "url": "https://rea.tools/vi/guides/",
+      "status": 200,
+      "title": "Hướng Dẫn kỹ thuật đảo ngược-REA",
+      "h1": "REA hướng dẫn.",
+      "dom_sha256": "ba888d8f550ac12b43b72ded5b2e764e06eb3f975c04da47b9559f80aaac9944",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/guides/javascript/",
+      "url": "https://rea.tools/vi/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "10ebb77657f4d92098d157a711e20bfbaf8867e1fbeba0f54be5216525e653d7",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/guides/native/",
+      "url": "https://rea.tools/vi/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "09c77f4aeca2d7d71e0d82dabcbb2db97baa19488d5f12a0f092f11dfe12a69a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/guides/rl-environments/",
+      "url": "https://rea.tools/vi/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "2fd6cd84ea0b03ccc3dc01d9f0d289cd2a3a71a85656d15fdd2a2e06061de352",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/",
+      "url": "https://rea.tools/vi/",
+      "status": 200,
+      "title": "REA-Kỹ Thuật Đảo ngược Cho Đại Lý Mã Hóa Của Bạn",
+      "h1": "Tìm hiểu cáchphần mềm hoạt động.",
+      "dom_sha256": "8bf0e54952f7ae74affc0b7f2c356982c3f65a7c57909c837dcebb7a9937ca5f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/showcase/aegis/",
+      "url": "https://rea.tools/vi/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "6946858cbd7e65a4740b971aacd1c36825078f802ac5f61668b7c0c3cb02d1f5",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/showcase/ctf/",
+      "url": "https://rea.tools/vi/showcase/ctf/",
+      "status": 200,
+      "title": "CTF Kỹ Thuật Đảo Ngược: DownUnderCTF Cờ Checker-REA",
+      "h1": "Tìm cờ trongMỘT NHỊ phân CTF.",
+      "dom_sha256": "cf9092d713df03e500dee172426fa39fe6cf5e04e9273fed894992dbb4bc1da3",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/showcase/dx-ball/",
+      "url": "https://rea.tools/vi/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball Kỹ Thuật Đảo Ngược: Âm Thanh Panning-REA",
+      "h1": "XÂY DỰNG LẠI DX-Ball từ thực thi của nó.",
+      "dom_sha256": "e964683b8b1be645d3fe7b96152737857a8b32f2329325f81d33beb9f4457504",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/showcase/",
+      "url": "https://rea.tools/vi/showcase/",
+      "status": 200,
+      "title": "Nghiên cứu Trường hợp kỹ thuật đảo ngược-REA",
+      "h1": "REA nghiên cứu trường hợp.",
+      "dom_sha256": "ccdd483306aff1dbbd81805f02ee91a59fabe4024f0e770dd7df676e5697d597",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/showcase/notion/",
+      "url": "https://rea.tools/vi/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron Kỹ Thuật Đảo Ngược: Clipboard-REA",
+      "h1": "Notion sao CHÉP như THẾ NÀOvăn bản VÀ HTML.",
+      "dom_sha256": "12f991207af03f83a53ee5f72970b4e98e81f3115ed24ee1191b9a8cb3f15ffa",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/vi/showcase/th04/",
+      "url": "https://rea.tools/vi/showcase/th04/",
+      "status": 200,
+      "title": "TH04 Kỹ Thuật Đảo ngược: Dos Bullet Patterns-REA",
+      "h1": "XÂY DỰNG LẠI TH04 ' smẫu đạn.",
+      "dom_sha256": "d94d2a791df6d91b91487fa182ed72b90e3311d6879b775ca13e06c71e6098e4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/blog/",
+      "url": "https://rea.tools/zh-CN/blog/",
+      "status": 200,
+      "title": "REA博客-逆向工程的思考",
+      "h1": "博客。",
+      "dom_sha256": "3b400a8a6d19d1402bffae140c30f6788f44635519f16d84e9f7a417de758191",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/zh-CN/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "逆向工程需要更大的模型吗？ | REA",
+      "h1": "逆向工程需要更大的模型吗？",
+      "dom_sha256": "20eb97faaec7fc9317ebf3d0a2793f2c64fb59008c926c26984c93ddfd9d40dd",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/zh-CN/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "逆向工程的工业革命-REA",
+      "h1": "逆向工程的工业革命。",
+      "dom_sha256": "3b055d764bf763227889fd80ba5709787f1c373d644779098175c61769adba08",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/contributors/",
+      "url": "https://rea.tools/zh-CN/contributors/",
+      "status": 200,
+      "title": "贡献者 · REA",
+      "h1": "共同打造。",
+      "dom_sha256": "c171c68c10a19b1f12f9d727014f0f3d202848db121fca1e6813fe379a3274d0",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/examples/dino-lab/",
+      "url": "https://rea.tools/zh-CN/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome恐龙游戏：重建其速度规则-REA",
+      "h1": "重建恐龙的速度规则。",
+      "dom_sha256": "405cbe22dbf6c3c3ce282db2419f35b3f42ce932012e3668424c614ed8735a68",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/faq/",
+      "url": "https://rea.tools/zh-CN/faq/",
+      "status": 200,
+      "title": "REA FAQ：安装、更新与故障排查",
+      "h1": "REA 常见问题。",
+      "dom_sha256": "4d0ddf17cc3c6eab5702397f61112d32c05d323d0c8f31af42166a66b2860613",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/first-investigation/",
+      "url": "https://rea.tools/zh-CN/first-investigation/",
+      "status": 200,
+      "title": "你的第一次逆向工程调查-REA",
+      "h1": "弄清楚导出的笔记写到哪里。",
+      "dom_sha256": "4fe4fdb69630cc7c513a8a6f4349bd5efa8d17a356559369f067354b63f0c815",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/get-started/",
+      "url": "https://rea.tools/zh-CN/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "806a0110b77d4bc83fa3d8a53cda9bd92631e198616c26c7b9548addd7c904da",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/guides/browser/",
+      "url": "https://rea.tools/zh-CN/guides/browser/",
+      "status": 200,
+      "title": "浏览器和网络分析-REA",
+      "h1": "看看会发生什么当你点击。",
+      "dom_sha256": "36876adc80f97e504e2b6e7ac61b68f203c4d0eb90b2a05638a0a341c6f3186a",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/guides/",
+      "url": "https://rea.tools/zh-CN/guides/",
+      "status": 200,
+      "title": "逆向工程指南-REA",
+      "h1": "REA 分析指南。",
+      "dom_sha256": "9a6aa07e31a476dda0febc6853d4e76577961e2513975d028711c3c1eeafdc3b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/guides/javascript/",
+      "url": "https://rea.tools/zh-CN/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript和Electron分析-REA",
+      "h1": "追踪 Electron 应用的CSV 导出流程。",
+      "dom_sha256": "0832550492013efba9986f8230b8c3d218e0224271598ff0222419ab72f24275",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/guides/native/",
+      "url": "https://rea.tools/zh-CN/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "f98dda7e6655126b3b2017c6c9f5acde356328637008e46e25bf54bd04107158",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/guides/rl-environments/",
+      "url": "https://rea.tools/zh-CN/guides/rl-environments/",
+      "status": 200,
+      "title": "用 REA 构建 RL 环境",
+      "h1": "构建 RL 环境。",
+      "dom_sha256": "d545696a1c66bfb95102583cfe678510b95bf9ac233399ccd67a9d9a3a0a5831",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/",
+      "url": "https://rea.tools/zh-CN/",
+      "status": 200,
+      "title": "REA: 和编程助手一起做逆向工程",
+      "h1": "弄清楚软件如何工作。",
+      "dom_sha256": "6f7066995d4e3ae8d6c2e3a5cca82f695b8ebbf2ecf5c50d6dae2519d60dea48",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/showcase/aegis/",
+      "url": "https://rea.tools/zh-CN/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK逆向工程：登录代码-REA",
+      "h1": "身份验证器如何生成登录代码？",
+      "dom_sha256": "a229ab5ea4ac1e902971c2fc3588ebe71802276e83fb65e59b41cd8c04eb4232",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/showcase/ctf/",
+      "url": "https://rea.tools/zh-CN/showcase/ctf/",
+      "status": 200,
+      "title": "CTF 逆向工程：DownUnderCTF flag 检查器 — REA",
+      "h1": "在一个 CTF 二进制文件中找到 flag。",
+      "dom_sha256": "4aabf58064041abd6a9fdcd2efde79a32ee56565aa3ec5744306ee55caa80812",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/showcase/dx-ball/",
+      "url": "https://rea.tools/zh-CN/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball 逆向工程：声像计算 — REA",
+      "h1": "从可执行文件重建 DX-Ball。",
+      "dom_sha256": "a0b0df18fc3e8b7d574f6bbe62031b12644207c9ac1169c62cb848cd5f42c6f7",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/showcase/",
+      "url": "https://rea.tools/zh-CN/showcase/",
+      "status": 200,
+      "title": "逆向工程案例研究-REA",
+      "h1": "REA 实际案例。",
+      "dom_sha256": "fed0a0b2d60a14c66e0fff29969dd362f8658b6d0b850356010ece8107489693",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/showcase/notion/",
+      "url": "https://rea.tools/zh-CN/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron 逆向工程：剪贴板 — REA",
+      "h1": "如何 Notion 复制文本和HTML。",
+      "dom_sha256": "9a63773eb29b844ef166896b9fb806b05329bbdf396fe8990f9988848e9ef475",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-CN/showcase/th04/",
+      "url": "https://rea.tools/zh-CN/showcase/th04/",
+      "status": 200,
+      "title": "TH04 逆向工程：DOS 弹幕图案 — REA",
+      "h1": "重建TH04子弹图案。",
+      "dom_sha256": "67a3df90aa2eccd4ef77217509624f4ff2428614ec0ca8171f7739ab0df30386",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/blog/",
+      "url": "https://rea.tools/zh-TW/blog/",
+      "status": 200,
+      "title": "REA部落格-逆向工程的思考",
+      "h1": "部落格。",
+      "dom_sha256": "ada31e53bc15c3c1110ae6427be0086ceed38baf794f474ad0ff38033970169d",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/zh-TW/blog/reverse-engineering-models/",
+      "status": 200,
+      "title": "逆向工程需要更大的模型嗎？ | REA",
+      "h1": "逆向工程需要更大的模型嗎？",
+      "dom_sha256": "876b038576fdb8dc81fccd545f709830ad25c887ca46b2a21646201d03d5f02e",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/zh-TW/blog/touhou-reconstruction/",
+      "status": 200,
+      "title": "逆向工程的工業革命-REA",
+      "h1": "逆向工程的工業革命。",
+      "dom_sha256": "ca29cfabe875519e553ca63476eece22c778fae79accfde5fed0254b114265a7",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/contributors/",
+      "url": "https://rea.tools/zh-TW/contributors/",
+      "status": 200,
+      "title": "貢獻者 · REA",
+      "h1": "一起打造。",
+      "dom_sha256": "c091c15efbec11229c9874874ecd153ff8fad9dd196d5f17ea20ca84ce288926",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/examples/dino-lab/",
+      "url": "https://rea.tools/zh-TW/examples/dino-lab/",
+      "status": 200,
+      "title": "Chrome恐龍游戲：重建其速度規則-REA",
+      "h1": "重建恐龍的速度規則。",
+      "dom_sha256": "4672c1350dcfb913ba4e1834b46fdd15cc3511b22c98685e89839d1ecaf34a2f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/faq/",
+      "url": "https://rea.tools/zh-TW/faq/",
+      "status": 200,
+      "title": "REA FAQ：安裝、更新與故障排查",
+      "h1": "REA 常見問題。",
+      "dom_sha256": "0e2f995d4b00586ce2da51063fa8a84593fd2420a019026d878b148fefa246da",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/first-investigation/",
+      "url": "https://rea.tools/zh-TW/first-investigation/",
+      "status": 200,
+      "title": "你的第一次逆向工程調查-REA",
+      "h1": "弄清楚匯出的筆記寫到哪裡。",
+      "dom_sha256": "5570a9df82e21de33891da234d006fa1d71e90fd2a654db7146be6b5bab75f5f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/get-started/",
+      "url": "https://rea.tools/zh-TW/get-started/",
+      "status": 200,
+      "title": "Install REA and Set Up Your Coding Agent",
+      "h1": "Set up REA.",
+      "dom_sha256": "3d25f47e3c129177ff3d4394241062ff589b3bce01a39e4dcbd60fb71678fd32",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/guides/browser/",
+      "url": "https://rea.tools/zh-TW/guides/browser/",
+      "status": 200,
+      "title": "瀏覽器和網路分析-REA",
+      "h1": "看看會發生什麼當你點選。",
+      "dom_sha256": "af445a091622bb7d6490aa172a3a0d0a1782a665c3d0023728a118f0ceb66b3c",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/guides/",
+      "url": "https://rea.tools/zh-TW/guides/",
+      "status": 200,
+      "title": "逆向工程指南-REA",
+      "h1": "REA 分析指南。",
+      "dom_sha256": "9e83b57ded7790e3e76771641ca94913c9211be1352c2fb04b884a479fd6252b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/guides/javascript/",
+      "url": "https://rea.tools/zh-TW/guides/javascript/",
+      "status": 200,
+      "title": "JavaScript and Electron Analysis — REA",
+      "h1": "Trace an ElectronCSV export.",
+      "dom_sha256": "e22b7c6984fae1db58181cab4caa4fc252566ca9315c3450732580db4f6d5f63",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/guides/native/",
+      "url": "https://rea.tools/zh-TW/guides/native/",
+      "status": 200,
+      "title": "Native Binary Analysis — REA",
+      "h1": "Recover DX-Ball'ssound-pan calculation.",
+      "dom_sha256": "7b55045067eaebecb3613bc49b7339a6cd6e57b89bea2e331b710b486e7f13f4",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/guides/rl-environments/",
+      "url": "https://rea.tools/zh-TW/guides/rl-environments/",
+      "status": 200,
+      "title": "Build RL environments with REA",
+      "h1": "Build RL environments.",
+      "dom_sha256": "19beab63cd70d9978c80cbe8b0a17912870522723e169c9e25a0e6185b70c940",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/",
+      "url": "https://rea.tools/zh-TW/",
+      "status": 200,
+      "title": "REA: 和程式設計助手一起做逆向工程",
+      "h1": "弄清楚軟體如何工作。",
+      "dom_sha256": "3d37d059a6bfc0d67adcf1fcfe84eacb959e643500fe20fd0fbdb719778c48b9",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/showcase/aegis/",
+      "url": "https://rea.tools/zh-TW/showcase/aegis/",
+      "status": 200,
+      "title": "Aegis APK Reverse Engineering: Login Codes — REA",
+      "h1": "How does an authenticatorgenerate a login code?",
+      "dom_sha256": "61aa0a4a4336df96bc9124de65476fe318e1748cfce1447abb893ebdfa21698b",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/showcase/ctf/",
+      "url": "https://rea.tools/zh-TW/showcase/ctf/",
+      "status": 200,
+      "title": "CTF逆向工程：DownUnderCTFflag 檢查器-REA",
+      "h1": "找到國旗一個CTF二進位制檔案。",
+      "dom_sha256": "510aa109cefa59f22da3ea4327c63547a6af82f72f6779fb60b084623b8b6390",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/showcase/dx-ball/",
+      "url": "https://rea.tools/zh-TW/showcase/dx-ball/",
+      "status": 200,
+      "title": "DX-Ball 逆向工程：聲像計算 — REA",
+      "h1": "從可執行檔案重建 DX-Ball。",
+      "dom_sha256": "2562d91bd14df2cfb6c74e92103d3403026ae61c74abc475888535a8b674097f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/showcase/",
+      "url": "https://rea.tools/zh-TW/showcase/",
+      "status": 200,
+      "title": "逆向工程案例研究-REA",
+      "h1": "REA 實際案例。",
+      "dom_sha256": "fa093651829962f69cdd07d242484bbd59140fb0c327ac7f95a2c05ca843c335",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/showcase/notion/",
+      "url": "https://rea.tools/zh-TW/showcase/notion/",
+      "status": 200,
+      "title": "Notion Electron逆向工程：Clipboard-REA",
+      "h1": "如何 Notion 複製文字和HTML。",
+      "dom_sha256": "29afd643e4fe2ee2edc13e19a25c49b1a6ea2830841656daa534cd80e29a048f",
+      "error": null,
+      "attempts": 1
+    },
+    {
+      "path": "/zh-TW/showcase/th04/",
+      "url": "https://rea.tools/zh-TW/showcase/th04/",
+      "status": 200,
+      "title": "TH04逆向工程：DOS子彈模式-REA",
+      "h1": "重建TH04子彈圖案。",
+      "dom_sha256": "45d54dddc64847df757252b7bf6fc35886094a4cf08a76a15acc08e89df598c6",
+      "error": null,
+      "attempts": 1
+    }
+  ],
+  "summary": {
+    "total": 482,
+    "ok": 482,
+    "failed": 0
+  }
+}

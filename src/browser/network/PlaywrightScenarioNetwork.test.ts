@@ -872,6 +872,34 @@ it("preserves read errors and does not turn unexposed or empty bytes into the sa
   expect(collector.limitations().length).toBeGreaterThan(0);
 });
 
+it("does not treat an absent request body as missing selected content", async () => {
+  const { collector, events } = harness();
+  const request = new RequestFixture("unused");
+  request.method = () => "GET";
+  request.postDataBuffer = () => null;
+  const response = new ResponseFixture(request, "reply");
+  collector.request(request);
+  collector.response(response);
+  collector.finished(request);
+  await collector.finish();
+
+  expect(events).toContainEqual(
+    expect.objectContaining({
+      kind: "network-content",
+      phase: "request",
+      body: { state: "not_exposed" },
+    }),
+  );
+  expect(events).toContainEqual(
+    expect.objectContaining({
+      kind: "network-content",
+      phase: "response",
+      body: expect.objectContaining({ state: "captured" }),
+    }),
+  );
+  expect(collector.limitations()).toEqual([]);
+});
+
 const quotedJsonType = 'application/json; note="one,two"';
 
 it.each([

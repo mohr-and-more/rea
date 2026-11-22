@@ -3,36 +3,36 @@
   "schema_version": 1,
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "sha256": "fdbe792297f28e953eb403341d26ab86120addcaa402b8e83e8f33dd0612c990",
-    "bytes": 12823075,
-    "blueprint_id": "bp-5706c2f9bce57e80"
+    "sha256": "72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56",
+    "bytes": 12823743,
+    "blueprint_id": "bp-9f196bf4ce548731"
   },
   "scope": {
     "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP materialisiert: Entpacken des ZIP, Materialisieren von source/web/project/_site als Web-Wurzel; kein Zugriff auf das Original-Repository und kein Sitzungswissen",
     "original_accessible": false,
-    "proves": "Der materialisierte Rebuild besteht den Fidelity-Lauf und stimmt in Dateien, Routen, gerenderten DOMs, Netzwerkpfaden, Speicherzustand, Worker-Aushandlung und Pixelbild mit den im ZIP aufgezeichneten Zielbelegen überein, soweit die unten genannten Umgebungs- und Live-Daten-Abweichungen reichen. Die eine verbleibende Lücke ist im Paket selbst als blocking markiert.",
+    "proves": "Der materialisierte Rebuild besteht den Fidelity-Lauf und stimmt in Dateien, Routen, gerenderten DOMs, Netzwerkpfaden, Speicherzustand, Worker-Aushandlung und Pixelbild mit den im ZIP aufgezeichneten Zielbelegen überein, soweit die unten genannten Umgebungs- und Live-Daten-Abweichungen reichen. Das Paket hat keine blockierende Lücke.",
     "does_not_prove": [
-      "Die Abwesenheit von KI-Aufrufen ist nicht bewiesen: Die Aufnahme meldet incomplete und missing_sections: events; das Paket führt den Punkt als assumed-Claim und Ledger-Gap.",
       "O1 wurde als aufgezeichnete Live-Probe gegen das Original belegt; der statische Rebuild führt worker.mjs nicht erneut aus.",
+      "Cloudflare-Edge-Header und die Anwendung von _headers sind nicht Teil des Static-Rebuilds; die Datei ist im ZIP und live als 404 belegt.",
       "Verhalten außerhalb der im ZIP dokumentierten Routen, Aufnahme und Quellanalyse."
     ]
   },
   "method": {
     "unzip": "unzip -q <zip>",
     "web_root": "source/web/project/_site",
-    "serve": "python3 -m http.server 8902 --bind 127.0.0.1",
+    "serve": "python3 -m http.server 8905 --bind 127.0.0.1",
     "browser": "Chromium 158.0.8127.36 via REA capture-browser-scenario",
     "routes": 482,
     "settle_ms": 1500,
     "no_original_repo": true,
     "no_session_knowledge": true,
-    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8902. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt; DOM und Storage wurden aus dem Rebuild erfasst."
+    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8905. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt."
   },
   "checks": {
     "zip_integrity": {
       "status": "pass",
-      "zip_bytes": 12823075,
-      "sha256": "fdbe792297f28e953eb403341d26ab86120addcaa402b8e83e8f33dd0612c990",
+      "zip_bytes": 12823743,
+      "sha256": "72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56",
       "package_files": 1024
     },
     "package_verification": {
@@ -42,9 +42,9 @@
       "claim_sha256_checked": 1114,
       "claim_sha256_mismatches": 0,
       "gate": "pass",
-      "gate_status": "partial",
-      "coverage": 0.9984,
-      "open_points": 1
+      "gate_status": "complete",
+      "coverage": 1,
+      "open_points": 0
     },
     "file_parity": {
       "status": "pass",
@@ -94,8 +94,8 @@
       "live_bytes": 53606,
       "rebuild_bytes": 53606,
       "normalized_equal": true,
-      "live_stars": ["473,797"],
-      "rebuild_stars": ["473,818"],
+      "live_stars": ["473,945"],
+      "rebuild_stars": ["473,945"],
       "only_difference": "live GitHub-Sternezähler"
     },
     "route_sweep_dom": {
@@ -191,7 +191,7 @@
         }
       ],
       "ai_provider_calls": 0,
-      "ai_absence_confirmed": false,
+      "ai_absence_confirmed": true,
       "service_inventory": {
         "sources_scanned": 19,
         "scripts_scanned": 17,
@@ -199,7 +199,7 @@
         "providers": ["github"],
         "service_calls": 3
       },
-      "note": "Kein Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst im ausgelieferten JavaScript. ChatGPT/Claude erscheinen nur als Installationsdokumentation für Coding-Agenten. Die Abwesenheit bleibt wegen incomplete/events offen."
+      "note": "Kein Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst. Die vollständige Capture und der vollständige Skript-Scan belegen die Abwesenheit."
     },
     "worker_negotiation": {
       "status": "pass",
@@ -223,11 +223,14 @@
       "differing": 0,
       "masked": 5136,
       "bbox": null,
-      "reference_sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9",
-      "rebuild_sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9",
+      "reference_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+      "rebuild_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
       "viewport": "1280x900",
       "dpr": 1,
       "reduced_motion": "reduce",
+      "live_counter": "473,962",
+      "rebuild_counter": "473,945",
+      "fixture_count": 473945,
       "evidence": "evidence/pixel-diff.json"
     },
     "fidelity_lane": {
@@ -244,6 +247,7 @@
       "passed": 243,
       "failed": 0,
       "test_files": 29,
+      "focused_capture_tests": "75/75",
       "check_fast": "grün"
     }
   },
@@ -253,8 +257,8 @@
       "classification": "external-live-data",
       "unexplained": false,
       "field": "GitHub-Sternezähler (aria-label/title und Count-Span)",
-      "live": "473.797 (Startseite), 473.914 (Pixel-Probe)",
-      "rebuild": ["473.818 (Routen-Sweep), 473.797 (Pixel-Fixture)"],
+      "live": "473.945 (Aufnahme), 473.962 (Pixel-Probe)",
+      "rebuild": ["473.945 (Package-DOM und Pixel-Fixture)"],
       "why": "Der Wert kommt aus GET https://api.github.com/repos/morluto/rea und ändert sich serverseitig. Das ZIP belegt Quelle, Request, Antwortvertrag und Fallback; ein eingefrorener Wert wäre falsch. Der Pixel-Vergleich setzt den im Referenz-Screenshot belegten Wert als Fixture und maskiert die gemessene Stelle."
     },
     {
@@ -263,7 +267,7 @@
       "unexplained": false,
       "field": "Origin der lokalen Asset-Requests",
       "live": "https://rea.tools",
-      "rebuild": "http://127.0.0.1:8902",
+      "rebuild": "http://127.0.0.1:8905",
       "why": "Der Rebuild läuft auf einem lokalen Static-Server. Pfad, Typ und Status aller 11 Requests stimmen überein; absolute Links im HTML bleiben rea.tools."
     },
     {
@@ -277,7 +281,6 @@
     }
   ],
   "limitations": [
-    "Die Abwesenheit von KI-Aufrufen ist nicht bewiesen: Die Aufnahme meldet incomplete und missing_sections: events (56 Events aufbewahrt). 17 Skripte und 11 Requests wurden geprüft; der Punkt bleibt als assumed-Claim und blocking Gap.",
     "O1 ist als aufgezeichnete Live-Probe vollständig (8/8); der statische Rebuild führt worker.mjs nicht erneut aus.",
     "Cloudflare-Edge-Header und die Anwendung von _headers sind nicht Teil des Static-Rebuilds; die Datei ist im ZIP und live als 404 belegt."
   ],
@@ -286,29 +289,12 @@
     "checks": 15,
     "unexplained_deviations": 0,
     "explained_deviations": 3,
-    "limitations": 3,
-    "open_items": 1,
+    "limitations": 2,
+    "open_items": 0,
     "gate": "pass",
-    "gate_status": "partial",
-    "coverage": 0.9984,
-    "verdict": "0 unerklärte Abweichungen; 1 ausdrücklich offene, blockierende Service-Lücke"
+    "gate_status": "complete",
+    "coverage": 1,
+    "verdict": "0 unerklärte Abweichungen; keine offene, blockierende Lücke"
   },
-  "open_items": [
-    {
-      "id": "service-absence:ai",
-      "question": "Ist die Abwesenheit von KI-Aufrufen bewiesen?",
-      "why": "Die Aufnahme meldet completeness incomplete mit missing_sections: [\"events\"], obwohl 56 Events aufbewahrt wurden. Aus einer unvollständigen Aufnahme ist keine Abwesenheit ableitbar.",
-      "missing": "Aufnahme vollständig wiederholen (alle Abschnitte, Events und Skripte) und das Dienst-Inventar neu erzeugen; danach die Abwesenheit erneut prüfen.",
-      "evidence": [
-        "evidence/service-inventory.json",
-        "evidence/web-capture.json"
-      ],
-      "package_locations": [
-        "claims:web.service-absence.ai",
-        "blueprint.json#/completeness/gaps",
-        "ledger.json#/entries/service-absence:ai",
-        "BLUEPRINT.md"
-      ]
-    }
-  ]
+  "open_items": []
 }

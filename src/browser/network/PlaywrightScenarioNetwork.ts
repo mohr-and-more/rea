@@ -721,11 +721,14 @@ export class PlaywrightScenarioNetwork {
         : { state: "not_requested" as const };
       // A recorded request failure is a terminal observation, not a missed
       // body read. Keep the unavailable body without invalidating event coverage.
+      // A null request body is also expected for GET/HEAD-like requests: the
+      // producer exposes no body because there is none to read. Only an
+      // unexposed response body means selected content is missing.
       if (
         retainedHeaders.state === "unavailable" ||
         (retainedBody.state === "unavailable" &&
           retainedBody.reason !== "request-failed") ||
-        retainedBody.state === "not_exposed"
+        (phase === "response" && retainedBody.state === "not_exposed")
       )
         this.gaps.add(
           "Some selected network content was unavailable; per-transaction content states retain the reason.",

@@ -12,26 +12,30 @@
     "platform": "web"
   },
   "produced_at": "2026-11-22T19:00:00.000Z",
-  "blueprint_id": "bp-5706c2f9bce57e80",
+  "blueprint_id": "bp-9f196bf4ce548731",
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "bytes": 12823075,
-    "sha256": "fdbe792297f28e953eb403341d26ab86120addcaa402b8e83e8f33dd0612c990",
+    "bytes": 12823743,
+    "sha256": "72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56",
     "files": 1024,
     "manifest_files": 1023,
     "source_files": 980,
     "evidence_files": 8,
-    "note": "Das ZIP enthält 1024 Einträge: 1023 im MANIFEST.json geführte Dateien plus MANIFEST.json selbst. Das ZIP zählt nicht mit."
+    "note": "Das ZIP enthält 1024 Einträge: 1023 im MANIFEST.json geführte Dateien plus MANIFEST.json selbst."
   },
   "capture": {
     "scenario": "capture-scenario.json",
     "url": "https://rea.tools/",
     "steps": 2,
     "events": 56,
+    "events_dropped": 0,
     "requests": 11,
+    "response_bodies": 11,
+    "response_bodies_captured": 11,
     "dom_bytes": 53606,
-    "completeness_status": "incomplete",
-    "missing_sections": ["events"],
+    "completeness_status": "complete",
+    "missing_sections": [],
+    "truncated_sections": [],
     "browser": {
       "mode": "launch",
       "process_ownership": "provider-owned",
@@ -49,7 +53,7 @@
     "locales": 24,
     "route_sweep": {
       "evidence": "evidence/route-sweep.json",
-      "base": "http://127.0.0.1:8901",
+      "base": "https://rea.tools",
       "summary": {
         "total": 482,
         "ok": 482,
@@ -94,8 +98,9 @@
     ],
     "service_calls": 3,
     "ai_calls": 0,
-    "absence_confirmed": false,
-    "absence_reason": "Die Aufnahme meldet Vollständigkeit \"incomplete\" und fehlende Abschnitte events; daraus ist keine Abwesenheit ableitbar."
+    "absence_confirmed": true,
+    "absence_reason": "Die vollständige Aufnahme und 17 gescannte Skript-/Quelldatei(en) enthalten keinen KI- oder Gateway-Aufruf.",
+    "root_cause": "PlaywrightScenarioNetwork behandelte das erwartbar leere Request-Body von GET-Anfragen (postDataBuffer() = null, not_exposed) als fehlenden ausgewählten Inhalt. Die Korrektur zählt not_exposed nur in der Response-Phase als Gap; ein Regressionstest hält das fest."
   },
   "worker_negotiation": {
     "evidence": "evidence/worker-negotiation.json",
@@ -118,8 +123,11 @@
     "viewport": "1280x900",
     "dpr": 1,
     "reduced_motion": "reduce",
-    "reference_sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9",
-    "rebuild_sha256": "10e01f19c86963189366d20152538fef4eaccf9c3a2e2d85cfefc83f3ea21fe9",
+    "reference_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+    "rebuild_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+    "live_counter": "473,962",
+    "rebuild_counter": "473,945",
+    "fixture_count": 473945,
     "differing": 0,
     "masked": 5136,
     "bbox": null,
@@ -127,19 +135,19 @@
   },
   "gate": {
     "ok": true,
-    "status": "partial",
-    "coverage": 0.9984,
+    "status": "complete",
+    "coverage": 1,
     "violations": 0
   },
   "closure": {
-    "covered": 638,
-    "gap": 1,
+    "covered": 639,
+    "gap": 0,
     "out_of_scope": 0,
-    "ratio": 0.9984
+    "ratio": 1
   },
   "coverage": {
-    "status": "teilweise",
-    "ratio": 0.9984,
+    "status": "vollständig",
+    "ratio": 1,
     "available": [
       "DOM und sichtbare Oberfläche",
       "Accessibility-Baum",
@@ -150,23 +158,24 @@
       "Event-Bindings aus DOM/JavaScript",
       "Speicherzustand",
       "Cloudflare-Worker-Aushandlung (Live-Proben)",
-      "Dienst-Inventar und Call-Sites"
+      "Dienst-Inventar und Call-Sites",
+      "Vollständige Capture ohne fehlende Abschnitte"
     ],
-    "open_points": 1
+    "open_points": 0
   },
   "completeness": {
-    "status": "partial",
+    "status": "complete",
     "score": 100,
     "passed": 25,
     "total": 25,
-    "gaps": 1,
-    "gap_ids": ["service-absence:ai"]
+    "gaps": 0,
+    "gap_ids": []
   },
   "claims": {
     "total": 639,
     "observed": 630,
-    "derived": 8,
-    "assumed": 1
+    "derived": 9,
+    "assumed": 0
   },
   "open_questions": [],
   "violations": [],
@@ -228,16 +237,16 @@
     "claim_sha256_checked": 1114,
     "claim_sha256_mismatches": 0,
     "gate": "pass",
-    "gate_status": "partial",
-    "coverage": 0.9984,
-    "open_points": 1,
+    "gate_status": "complete",
+    "coverage": 1,
+    "open_points": 0,
     "note": "Gegen das entpackte finale ZIP ausgeführt; 1024 Einträge und alle 35418 Referenzen geprüft."
   },
   "reproducibility": {
     "builds": 2,
     "byte_identical": true,
-    "zip_sha256": "fdbe792297f28e953eb403341d26ab86120addcaa402b8e83e8f33dd0612c990",
-    "zip_bytes": 12823075,
+    "zip_sha256": "72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56",
+    "zip_bytes": 12823743,
     "workspace": ".freebuff/worktrees/8a32b859/a183692902a284289f016c9cd71e7f05ca9eae122d0875b2"
   },
   "external_communication": {
@@ -270,8 +279,8 @@
       }
     ],
     "ai_provider_calls": 0,
-    "ai_absence_confirmed": false,
-    "note": "Der Scan der 17 ausführbaren Skripte und die 11 beobachteten Requests enthalten keinen KI-Anbieter-Aufruf. Die Abwesenheit ist wegen der unvollständigen Aufnahme (missing_sections: events) nicht bewiesen und bleibt als assumed-Claim plus Ledger-Gap markiert."
+    "ai_absence_confirmed": true,
+    "note": "Der Scan der 17 ausführbaren Skripte und die vollständige Aufnahme mit 11 Requests enthalten keinen KI-Anbieter-Aufruf. ChatGPT/Claude erscheinen nur als Installationsdokumentation."
   },
   "fidelity": {
     "report": "REBUILD-FIDELITY.json",
@@ -283,11 +292,10 @@
     "verdict": "pass"
   },
   "rebuild": {
-    "base": "http://127.0.0.1:8902",
+    "base": "http://127.0.0.1:8905",
     "routes": 482,
     "rendered": 482,
     "failed": 0,
-    "route_sweep": "evidence/rebuild-route-sweep.json",
     "unexplained_deviations": 0
   },
   "tests": {
@@ -295,12 +303,17 @@
     "passed": 243,
     "failed": 0,
     "test_files": 29,
+    "focused_capture_tests": {
+      "command": "npm run test:local -- src/browser/network/PlaywrightScenarioNetwork.test.ts src/browser/PlaywrightBrowserScenarioProvider.test.ts",
+      "passed": 75,
+      "failed": 0
+    },
     "check_fast": "grün (Typecheck, Lint, Architektur-Guards, test:blueprint-evidence, test:ui-runtime)",
     "corpus_check": {
       "command": "npm run blueprint:check",
       "sha256": "53e1a976a0f0ed047460f97fcfb75e47eb13c32205d4e25a504e48da0588ce5e",
       "result": "Identisch"
     },
-    "note": "Der finale Testlauf enthält die Service-, Worker-, Pixel- und Routen-Sweep-Tests."
+    "note": "Der Regressionstest für leere GET-Request-Bodies ist in den fokussierten Capture-Tests enthalten."
   }
 }

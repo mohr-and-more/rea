@@ -1,11 +1,11 @@
 {
-  "base": "http://127.0.0.1:8901",
-  "started_at": "2026-11-22T20:28:47.209Z",
-  "finished_at": "2026-11-22T20:33:07.134Z",
+  "base": "https://rea.tools",
+  "started_at": "2026-11-22T21:07:36.453Z",
+  "finished_at": "2026-11-22T21:12:06.877Z",
   "routes": [
     {
       "path": "/ar/blog/",
-      "url": "http://127.0.0.1:8901/ar/blog/",
+      "url": "https://rea.tools/ar/blog/",
       "status": 200,
       "title": "REA مدونة-أفكار حول الهندسة العكسية",
       "h1": "مدونة.",
@@ -15,7 +15,7 @@
     },
     {
       "path": "/ar/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/ar/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ar/blog/reverse-engineering-models/",
       "status": 200,
       "title": "هل تحتاج الهندسة العكسية إلى نموذج أكبر؟ | REA",
       "h1": "هل تحتاج الهندسة العكسية إلى نموذج أكبر؟",
@@ -25,7 +25,7 @@
     },
     {
       "path": "/ar/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/ar/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ar/blog/touhou-reconstruction/",
       "status": 200,
       "title": "الثورة الصناعية للهندسة العكسية — REA",
       "h1": "الثورة الصناعية في الهندسة العكسية.",
@@ -35,7 +35,7 @@
     },
     {
       "path": "/ar/contributors/",
-      "url": "http://127.0.0.1:8901/ar/contributors/",
+      "url": "https://rea.tools/ar/contributors/",
       "status": 200,
       "title": "المساهمون · REA",
       "h1": "نبنيه معًا.",
@@ -45,7 +45,7 @@
     },
     {
       "path": "/ar/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/ar/examples/dino-lab/",
+      "url": "https://rea.tools/ar/examples/dino-lab/",
       "status": 200,
       "title": "Chrome لعبة الديناصورات: إعادة بناء قاعدة السرعة — REA",
       "h1": "إعادة بناء قاعدة سرعة الديناصور.",
@@ -55,7 +55,7 @@
     },
     {
       "path": "/ar/faq/",
-      "url": "http://127.0.0.1:8901/ar/faq/",
+      "url": "https://rea.tools/ar/faq/",
       "status": 200,
       "title": "REA التعليمات: الإعداد والتحديثات واستكشاف الأخطاء وإصلاحها",
       "h1": "REA التعليمات.",
@@ -65,7 +65,7 @@
     },
     {
       "path": "/ar/first-investigation/",
-      "url": "http://127.0.0.1:8901/ar/first-investigation/",
+      "url": "https://rea.tools/ar/first-investigation/",
       "status": 200,
       "title": "أول تحقيق في الهندسة العكسية — REA",
       "h1": "اكتشف أينالملاحظات المصدرة تذهب.",
@@ -75,7 +75,7 @@
     },
     {
       "path": "/ar/get-started/",
-      "url": "http://127.0.0.1:8901/ar/get-started/",
+      "url": "https://rea.tools/ar/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -85,7 +85,7 @@
     },
     {
       "path": "/ar/guides/browser/",
-      "url": "http://127.0.0.1:8901/ar/guides/browser/",
+      "url": "https://rea.tools/ar/guides/browser/",
       "status": 200,
       "title": "تحليل المتصفح والشبكة — REA",
       "h1": "انظر ماذا سيحدثعند النقر فوق.",
@@ -95,7 +95,7 @@
     },
     {
       "path": "/ar/guides/",
-      "url": "http://127.0.0.1:8901/ar/guides/",
+      "url": "https://rea.tools/ar/guides/",
       "status": 200,
       "title": "أدلة الهندسة العكسية — REA",
       "h1": "REA أدلة.",
@@ -105,7 +105,7 @@
     },
     {
       "path": "/ar/guides/javascript/",
-      "url": "http://127.0.0.1:8901/ar/guides/javascript/",
+      "url": "https://rea.tools/ar/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -115,7 +115,7 @@
     },
     {
       "path": "/ar/guides/native/",
-      "url": "http://127.0.0.1:8901/ar/guides/native/",
+      "url": "https://rea.tools/ar/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -125,7 +125,7 @@
     },
     {
       "path": "/ar/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/ar/guides/rl-environments/",
+      "url": "https://rea.tools/ar/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -135,7 +135,7 @@
     },
     {
       "path": "/ar/",
-      "url": "http://127.0.0.1:8901/ar/",
+      "url": "https://rea.tools/ar/",
       "status": 200,
       "title": "REA - الهندسة العكسية لعامل الترميز الخاص بك",
       "h1": "اكتشف كيفتعمل البرامج.",
@@ -145,7 +145,7 @@
     },
     {
       "path": "/ar/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/ar/showcase/aegis/",
+      "url": "https://rea.tools/ar/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -155,7 +155,7 @@
     },
     {
       "path": "/ar/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/ar/showcase/ctf/",
+      "url": "https://rea.tools/ar/showcase/ctf/",
       "status": 200,
       "title": "كتف الهندسة العكسية: داونندركتف مدقق العلم — REA",
       "h1": "ابحث عن العلم فيثنائي كتف.",
@@ -165,7 +165,7 @@
     },
     {
       "path": "/ar/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/ar/showcase/dx-ball/",
+      "url": "https://rea.tools/ar/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball الهندسة العكسية: بالغسل الصوت — REA",
       "h1": "إعادة البناء DX-Ballمن قابل للتنفيذ.",
@@ -175,7 +175,7 @@
     },
     {
       "path": "/ar/showcase/",
-      "url": "http://127.0.0.1:8901/ar/showcase/",
+      "url": "https://rea.tools/ar/showcase/",
       "status": 200,
       "title": "دراسات حالة الهندسة العكسية — REA",
       "h1": "REA دراسات الحالة.",
@@ -185,7 +185,7 @@
     },
     {
       "path": "/ar/showcase/notion/",
-      "url": "http://127.0.0.1:8901/ar/showcase/notion/",
+      "url": "https://rea.tools/ar/showcase/notion/",
       "status": 200,
       "title": "Notion Electron الهندسة العكسية: الحافظة — REA",
       "h1": "كيف Notion نسخالنص و هتمل.",
@@ -195,7 +195,7 @@
     },
     {
       "path": "/ar/showcase/th04/",
-      "url": "http://127.0.0.1:8901/ar/showcase/th04/",
+      "url": "https://rea.tools/ar/showcase/th04/",
       "status": 200,
       "title": "TH04 الهندسة العكسية: أنماط رصاصة دوس — REA",
       "h1": "إعادة البناء TH04فيأنماط رصاصة.",
@@ -205,7 +205,7 @@
     },
     {
       "path": "/bg/blog/",
-      "url": "http://127.0.0.1:8901/bg/blog/",
+      "url": "https://rea.tools/bg/blog/",
       "status": 200,
       "title": "REA Blog — Thoughts on Reverse Engineering",
       "h1": "Blog.",
@@ -215,7 +215,7 @@
     },
     {
       "path": "/bg/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/bg/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/bg/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Does reverse engineering need a bigger model? | REA",
       "h1": "Does reverse engineering need a bigger model?",
@@ -225,7 +225,7 @@
     },
     {
       "path": "/bg/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/bg/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/bg/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Reverse Engineering’s Industrial Revolution — REA",
       "h1": "The industrial revolution in reverse engineering.",
@@ -235,7 +235,7 @@
     },
     {
       "path": "/bg/contributors/",
-      "url": "http://127.0.0.1:8901/bg/contributors/",
+      "url": "https://rea.tools/bg/contributors/",
       "status": 200,
       "title": "Contributors · REA",
       "h1": "Built together.",
@@ -245,7 +245,7 @@
     },
     {
       "path": "/bg/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/bg/examples/dino-lab/",
+      "url": "https://rea.tools/bg/examples/dino-lab/",
       "status": 200,
       "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
       "h1": "Rebuild the dinosaur’s speed rule.",
@@ -255,7 +255,7 @@
     },
     {
       "path": "/bg/faq/",
-      "url": "http://127.0.0.1:8901/bg/faq/",
+      "url": "https://rea.tools/bg/faq/",
       "status": 200,
       "title": "REA FAQ: Setup, Updates and Troubleshooting",
       "h1": "REA FAQ.",
@@ -265,7 +265,7 @@
     },
     {
       "path": "/bg/first-investigation/",
-      "url": "http://127.0.0.1:8901/bg/first-investigation/",
+      "url": "https://rea.tools/bg/first-investigation/",
       "status": 200,
       "title": "Your First Reverse Engineering Investigation — REA",
       "h1": "Find out whereexported notes go.",
@@ -275,7 +275,7 @@
     },
     {
       "path": "/bg/get-started/",
-      "url": "http://127.0.0.1:8901/bg/get-started/",
+      "url": "https://rea.tools/bg/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -285,7 +285,7 @@
     },
     {
       "path": "/bg/guides/browser/",
-      "url": "http://127.0.0.1:8901/bg/guides/browser/",
+      "url": "https://rea.tools/bg/guides/browser/",
       "status": 200,
       "title": "Browser and Network Analysis — REA",
       "h1": "See what happenswhen you click.",
@@ -295,7 +295,7 @@
     },
     {
       "path": "/bg/guides/",
-      "url": "http://127.0.0.1:8901/bg/guides/",
+      "url": "https://rea.tools/bg/guides/",
       "status": 200,
       "title": "Reverse Engineering Guides — REA",
       "h1": "REA guides.",
@@ -305,7 +305,7 @@
     },
     {
       "path": "/bg/guides/javascript/",
-      "url": "http://127.0.0.1:8901/bg/guides/javascript/",
+      "url": "https://rea.tools/bg/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -315,7 +315,7 @@
     },
     {
       "path": "/bg/guides/native/",
-      "url": "http://127.0.0.1:8901/bg/guides/native/",
+      "url": "https://rea.tools/bg/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -325,7 +325,7 @@
     },
     {
       "path": "/bg/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/bg/guides/rl-environments/",
+      "url": "https://rea.tools/bg/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -335,7 +335,7 @@
     },
     {
       "path": "/bg/",
-      "url": "http://127.0.0.1:8901/bg/",
+      "url": "https://rea.tools/bg/",
       "status": 200,
       "title": "REA: Reverse Engineering for Your Coding Agent",
       "h1": "Find out howsoftware works.",
@@ -345,7 +345,7 @@
     },
     {
       "path": "/bg/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/bg/showcase/aegis/",
+      "url": "https://rea.tools/bg/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -355,7 +355,7 @@
     },
     {
       "path": "/bg/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/bg/showcase/ctf/",
+      "url": "https://rea.tools/bg/showcase/ctf/",
       "status": 200,
       "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
       "h1": "Find the flag ina CTF binary.",
@@ -365,7 +365,7 @@
     },
     {
       "path": "/bg/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/bg/showcase/dx-ball/",
+      "url": "https://rea.tools/bg/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
       "h1": "Rebuilding DX-Ballfrom its executable.",
@@ -375,7 +375,7 @@
     },
     {
       "path": "/bg/showcase/",
-      "url": "http://127.0.0.1:8901/bg/showcase/",
+      "url": "https://rea.tools/bg/showcase/",
       "status": 200,
       "title": "Reverse Engineering Case Studies — REA",
       "h1": "REA case studies.",
@@ -385,7 +385,7 @@
     },
     {
       "path": "/bg/showcase/notion/",
-      "url": "http://127.0.0.1:8901/bg/showcase/notion/",
+      "url": "https://rea.tools/bg/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Reverse Engineering: Clipboard — REA",
       "h1": "How Notion copiestext and HTML.",
@@ -395,7 +395,7 @@
     },
     {
       "path": "/bg/showcase/th04/",
-      "url": "http://127.0.0.1:8901/bg/showcase/th04/",
+      "url": "https://rea.tools/bg/showcase/th04/",
       "status": 200,
       "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
       "h1": "Reconstructing TH04'sbullet patterns.",
@@ -405,7 +405,7 @@
     },
     {
       "path": "/blog/",
-      "url": "http://127.0.0.1:8901/blog/",
+      "url": "https://rea.tools/blog/",
       "status": 200,
       "title": "REA Blog — Thoughts on Reverse Engineering",
       "h1": "Blog.",
@@ -415,7 +415,7 @@
     },
     {
       "path": "/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Does reverse engineering need a bigger model? | REA",
       "h1": "Does reverse engineering need a bigger model?",
@@ -425,7 +425,7 @@
     },
     {
       "path": "/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Reverse Engineering’s Industrial Revolution — REA",
       "h1": "The industrial revolution in reverse engineering.",
@@ -435,7 +435,7 @@
     },
     {
       "path": "/contributors/",
-      "url": "http://127.0.0.1:8901/contributors/",
+      "url": "https://rea.tools/contributors/",
       "status": 200,
       "title": "Contributors · REA",
       "h1": "Built together.",
@@ -445,7 +445,7 @@
     },
     {
       "path": "/de/blog/",
-      "url": "http://127.0.0.1:8901/de/blog/",
+      "url": "https://rea.tools/de/blog/",
       "status": 200,
       "title": "REA Blog - Gedanken zum Reverse Engineering",
       "h1": "Blog.",
@@ -455,7 +455,7 @@
     },
     {
       "path": "/de/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/de/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/de/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Braucht Reverse Engineering ein größeres Modell? | REA",
       "h1": "Braucht Reverse Engineering ein größeres Modell?",
@@ -465,7 +465,7 @@
     },
     {
       "path": "/de/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/de/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/de/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Die industrielle Revolution des Reverse Engineerings - REA",
       "h1": "Die industrielle Revolution im Reverse Engineering.",
@@ -475,7 +475,7 @@
     },
     {
       "path": "/de/contributors/",
-      "url": "http://127.0.0.1:8901/de/contributors/",
+      "url": "https://rea.tools/de/contributors/",
       "status": 200,
       "title": "Mitwirkende · REA",
       "h1": "Gemeinsam entwickelt.",
@@ -485,7 +485,7 @@
     },
     {
       "path": "/de/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/de/examples/dino-lab/",
+      "url": "https://rea.tools/de/examples/dino-lab/",
       "status": 200,
       "title": "Chrome Dinosaurier-Spiel: Bauen Sie seine Geschwindigkeitsregel wieder auf - REA",
       "h1": "Baue die Geschwindigkeitsregel des Dinosauriers wieder auf.",
@@ -495,7 +495,7 @@
     },
     {
       "path": "/de/faq/",
-      "url": "http://127.0.0.1:8901/de/faq/",
+      "url": "https://rea.tools/de/faq/",
       "status": 200,
       "title": "REA FAQ: Einrichtung, Updates und Fehlerbehebung",
       "h1": "REA HÄUFIG GESTELLTE FRAGEN.",
@@ -505,7 +505,7 @@
     },
     {
       "path": "/de/first-investigation/",
-      "url": "http://127.0.0.1:8901/de/first-investigation/",
+      "url": "https://rea.tools/de/first-investigation/",
       "status": 200,
       "title": "Ihre erste Reverse Engineering Untersuchung - REA",
       "h1": "Finden Sie heraus, woexportierte Notizen gehen.",
@@ -515,7 +515,7 @@
     },
     {
       "path": "/de/get-started/",
-      "url": "http://127.0.0.1:8901/de/get-started/",
+      "url": "https://rea.tools/de/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -525,7 +525,7 @@
     },
     {
       "path": "/de/guides/browser/",
-      "url": "http://127.0.0.1:8901/de/guides/browser/",
+      "url": "https://rea.tools/de/guides/browser/",
       "status": 200,
       "title": "Browser- und Netzwerkanalyse - REA",
       "h1": "Sehen Sie, was passiertwenn Sie klicken.",
@@ -535,7 +535,7 @@
     },
     {
       "path": "/de/guides/",
-      "url": "http://127.0.0.1:8901/de/guides/",
+      "url": "https://rea.tools/de/guides/",
       "status": 200,
       "title": "Anleitungen zum Reverse Engineering - REA",
       "h1": "REA Anleitungen.",
@@ -545,7 +545,7 @@
     },
     {
       "path": "/de/guides/javascript/",
-      "url": "http://127.0.0.1:8901/de/guides/javascript/",
+      "url": "https://rea.tools/de/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -555,7 +555,7 @@
     },
     {
       "path": "/de/guides/native/",
-      "url": "http://127.0.0.1:8901/de/guides/native/",
+      "url": "https://rea.tools/de/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -565,7 +565,7 @@
     },
     {
       "path": "/de/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/de/guides/rl-environments/",
+      "url": "https://rea.tools/de/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -575,7 +575,7 @@
     },
     {
       "path": "/de/",
-      "url": "http://127.0.0.1:8901/de/",
+      "url": "https://rea.tools/de/",
       "status": 200,
       "title": "REA - Reverse Engineering für Ihr Codiermittel",
       "h1": "Finde heraus,wie Software funktioniert.",
@@ -585,7 +585,7 @@
     },
     {
       "path": "/de/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/de/showcase/aegis/",
+      "url": "https://rea.tools/de/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -595,7 +595,7 @@
     },
     {
       "path": "/de/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/de/showcase/ctf/",
+      "url": "https://rea.tools/de/showcase/ctf/",
       "status": 200,
       "title": "CTF-Rückentwicklung: DownUnderCTF-Flaggenprüfer - REA",
       "h1": "Finde die Flagge ineine CTF-Binärdatei.",
@@ -605,7 +605,7 @@
     },
     {
       "path": "/de/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/de/showcase/dx-ball/",
+      "url": "https://rea.tools/de/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Rückentwicklung: Tonschwenken - REA",
       "h1": "Umbau DX-Ball von seiner ausführbaren Datei.",
@@ -615,7 +615,7 @@
     },
     {
       "path": "/de/showcase/",
-      "url": "http://127.0.0.1:8901/de/showcase/",
+      "url": "https://rea.tools/de/showcase/",
       "status": 200,
       "title": "Fallstudien zum Reverse Engineering - REA",
       "h1": "REA Fallstudien.",
@@ -625,7 +625,7 @@
     },
     {
       "path": "/de/showcase/notion/",
-      "url": "http://127.0.0.1:8901/de/showcase/notion/",
+      "url": "https://rea.tools/de/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Rückentwicklung: Zwischenablage - REA",
       "h1": "Wie Notion kopierttext und HTML.",
@@ -635,7 +635,7 @@
     },
     {
       "path": "/de/showcase/th04/",
-      "url": "http://127.0.0.1:8901/de/showcase/th04/",
+      "url": "https://rea.tools/de/showcase/th04/",
       "status": 200,
       "title": "TH04 Rückentwicklung: DOS-Bullet-Muster - REA",
       "h1": "Rekonstruktion des TH04aufzählungsmuster.",
@@ -645,7 +645,7 @@
     },
     {
       "path": "/el/blog/",
-      "url": "http://127.0.0.1:8901/el/blog/",
+      "url": "https://rea.tools/el/blog/",
       "status": 200,
       "title": "Ιστολόγιο REA — Σκέψεις για την αντίστροφη μηχανική",
       "h1": "Ιστολόγιο.",
@@ -655,7 +655,7 @@
     },
     {
       "path": "/el/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/el/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/el/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Χρειάζεται η αντίστροφη μηχανική μεγαλύτερο μοντέλο; | REA",
       "h1": "Χρειάζεται η αντίστροφη μηχανική μεγαλύτερο μοντέλο;",
@@ -665,7 +665,7 @@
     },
     {
       "path": "/el/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/el/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/el/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Η βιομηχανική επανάσταση της αντίστροφης μηχανικής — REA",
       "h1": "Η βιομηχανική επανάσταση στην αντίστροφη μηχανική.",
@@ -675,7 +675,7 @@
     },
     {
       "path": "/el/contributors/",
-      "url": "http://127.0.0.1:8901/el/contributors/",
+      "url": "https://rea.tools/el/contributors/",
       "status": 200,
       "title": "Συνεισφέροντες · REA",
       "h1": "Το φτιάχνουμε μαζί.",
@@ -685,7 +685,7 @@
     },
     {
       "path": "/el/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/el/examples/dino-lab/",
+      "url": "https://rea.tools/el/examples/dino-lab/",
       "status": 200,
       "title": "Παιχνίδι δεινοσαύρου του Chrome: ανακατασκευάστε τον κανόνα ταχύτητας — REA",
       "h1": "Ανακατασκευάστε τον κανόνα ταχύτητας του δεινοσαύρου.",
@@ -695,7 +695,7 @@
     },
     {
       "path": "/el/faq/",
-      "url": "http://127.0.0.1:8901/el/faq/",
+      "url": "https://rea.tools/el/faq/",
       "status": 200,
       "title": "Συχνές ερωτήσεις για το REA: Ρύθμιση, ενημερώσεις και αντιμετώπιση προβλημάτων",
       "h1": "Συχνές ερωτήσεις για το REA.",
@@ -705,7 +705,7 @@
     },
     {
       "path": "/el/first-investigation/",
-      "url": "http://127.0.0.1:8901/el/first-investigation/",
+      "url": "https://rea.tools/el/first-investigation/",
       "status": 200,
       "title": "Η πρώτη σας διερεύνηση αντίστροφης μηχανικής — REA",
       "h1": "Μάθετε πού καταλήγουνοι εξαγόμενες σημειώσεις.",
@@ -715,7 +715,7 @@
     },
     {
       "path": "/el/get-started/",
-      "url": "http://127.0.0.1:8901/el/get-started/",
+      "url": "https://rea.tools/el/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -725,7 +725,7 @@
     },
     {
       "path": "/el/guides/browser/",
-      "url": "http://127.0.0.1:8901/el/guides/browser/",
+      "url": "https://rea.tools/el/guides/browser/",
       "status": 200,
       "title": "Ανάλυση browser και δικτύου — REA",
       "h1": "Δείτε τι συμβαίνειόταν κάνετε κλικ.",
@@ -735,7 +735,7 @@
     },
     {
       "path": "/el/guides/",
-      "url": "http://127.0.0.1:8901/el/guides/",
+      "url": "https://rea.tools/el/guides/",
       "status": 200,
       "title": "Οδηγοί αντίστροφης μηχανικής — REA",
       "h1": "Οδηγοί REA.",
@@ -745,7 +745,7 @@
     },
     {
       "path": "/el/guides/javascript/",
-      "url": "http://127.0.0.1:8901/el/guides/javascript/",
+      "url": "https://rea.tools/el/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -755,7 +755,7 @@
     },
     {
       "path": "/el/guides/native/",
-      "url": "http://127.0.0.1:8901/el/guides/native/",
+      "url": "https://rea.tools/el/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -765,7 +765,7 @@
     },
     {
       "path": "/el/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/el/guides/rl-environments/",
+      "url": "https://rea.tools/el/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -775,7 +775,7 @@
     },
     {
       "path": "/el/",
-      "url": "http://127.0.0.1:8901/el/",
+      "url": "https://rea.tools/el/",
       "status": 200,
       "title": "REA: Αντίστροφη μηχανική για τον βοηθό προγραμματισμού σας",
       "h1": "Μάθετε πώςλειτουργεί το λογισμικό.",
@@ -785,7 +785,7 @@
     },
     {
       "path": "/el/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/el/showcase/aegis/",
+      "url": "https://rea.tools/el/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -795,7 +795,7 @@
     },
     {
       "path": "/el/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/el/showcase/ctf/",
+      "url": "https://rea.tools/el/showcase/ctf/",
       "status": 200,
       "title": "Αντίστροφη μηχανική CTF: Πρόγραμμα ελέγχου σημαίας DownUnderCTF — REA",
       "h1": "Βρείτε τη σημαία σεένα δυαδικό αρχείο CTF.",
@@ -805,7 +805,7 @@
     },
     {
       "path": "/el/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/el/showcase/dx-ball/",
+      "url": "https://rea.tools/el/showcase/dx-ball/",
       "status": 200,
       "title": "Αντίστροφη μηχανική του DX-Ball: Στερεοφωνική θέση του ήχου — REA",
       "h1": "Ανακατασκευή του DX-Ballαπό το εκτελέσιμό του.",
@@ -815,7 +815,7 @@
     },
     {
       "path": "/el/showcase/",
-      "url": "http://127.0.0.1:8901/el/showcase/",
+      "url": "https://rea.tools/el/showcase/",
       "status": 200,
       "title": "Μελέτες αντίστροφης μηχανικής — REA",
       "h1": "Μελέτες REA.",
@@ -825,7 +825,7 @@
     },
     {
       "path": "/el/showcase/notion/",
-      "url": "http://127.0.0.1:8901/el/showcase/notion/",
+      "url": "https://rea.tools/el/showcase/notion/",
       "status": 200,
       "title": "Αντίστροφη μηχανική του Notion Electron: Πρόχειρο — REA",
       "h1": "Πώς το Notion αντιγράφεικείμενο και HTML.",
@@ -835,7 +835,7 @@
     },
     {
       "path": "/el/showcase/th04/",
-      "url": "http://127.0.0.1:8901/el/showcase/th04/",
+      "url": "https://rea.tools/el/showcase/th04/",
       "status": 200,
       "title": "Αντίστροφη μηχανική του TH04: Σχηματισμοί βολίδων DOS — REA",
       "h1": "Ανακατασκευή των σχηματισμώνβολίδων του TH04.",
@@ -845,7 +845,7 @@
     },
     {
       "path": "/es/blog/",
-      "url": "http://127.0.0.1:8901/es/blog/",
+      "url": "https://rea.tools/es/blog/",
       "status": 200,
       "title": "Blog de REA — Reflexiones sobre ingeniería inversa",
       "h1": "Blog.",
@@ -855,7 +855,7 @@
     },
     {
       "path": "/es/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/es/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/es/blog/reverse-engineering-models/",
       "status": 200,
       "title": "¿Necesita la ingeniería inversa un modelo más grande? | REA",
       "h1": "¿Necesita la ingeniería inversa un modelo más grande?",
@@ -865,7 +865,7 @@
     },
     {
       "path": "/es/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/es/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/es/blog/touhou-reconstruction/",
       "status": 200,
       "title": "La revolución industrial de la ingeniería inversa — REA",
       "h1": "La revolución industrial de la ingeniería inversa.",
@@ -875,7 +875,7 @@
     },
     {
       "path": "/es/contributors/",
-      "url": "http://127.0.0.1:8901/es/contributors/",
+      "url": "https://rea.tools/es/contributors/",
       "status": 200,
       "title": "Colaboradores · REA",
       "h1": "Lo construimos juntos.",
@@ -885,7 +885,7 @@
     },
     {
       "path": "/es/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/es/examples/dino-lab/",
+      "url": "https://rea.tools/es/examples/dino-lab/",
       "status": 200,
       "title": "El juego del dinosaurio de Chrome: recrea su regla de velocidad — REA",
       "h1": "Reconstruye la regla de velocidad del dinosaurio.",
@@ -895,7 +895,7 @@
     },
     {
       "path": "/es/faq/",
-      "url": "http://127.0.0.1:8901/es/faq/",
+      "url": "https://rea.tools/es/faq/",
       "status": 200,
       "title": "Preguntas frecuentes sobre REA: configuración, actualizaciones y solución de problemas",
       "h1": "Preguntas frecuentes sobre REA.",
@@ -905,7 +905,7 @@
     },
     {
       "path": "/es/first-investigation/",
-      "url": "http://127.0.0.1:8901/es/first-investigation/",
+      "url": "https://rea.tools/es/first-investigation/",
       "status": 200,
       "title": "Tu primera investigación de ingeniería inversa — REA",
       "h1": "Averigua adóndevan las notas exportadas.",
@@ -915,7 +915,7 @@
     },
     {
       "path": "/es/get-started/",
-      "url": "http://127.0.0.1:8901/es/get-started/",
+      "url": "https://rea.tools/es/get-started/",
       "status": 200,
       "title": "Instala REA y configura tu agente de programación",
       "h1": "Configura REA.",
@@ -925,7 +925,7 @@
     },
     {
       "path": "/es/guides/browser/",
-      "url": "http://127.0.0.1:8901/es/guides/browser/",
+      "url": "https://rea.tools/es/guides/browser/",
       "status": 200,
       "title": "Análisis del navegador y de la red — REA",
       "h1": "Mira qué ocurrecuando haces clic.",
@@ -935,7 +935,7 @@
     },
     {
       "path": "/es/guides/",
-      "url": "http://127.0.0.1:8901/es/guides/",
+      "url": "https://rea.tools/es/guides/",
       "status": 200,
       "title": "Guías de ingeniería inversa — REA",
       "h1": "Guías de REA.",
@@ -945,7 +945,7 @@
     },
     {
       "path": "/es/guides/javascript/",
-      "url": "http://127.0.0.1:8901/es/guides/javascript/",
+      "url": "https://rea.tools/es/guides/javascript/",
       "status": 200,
       "title": "Análisis de JavaScript y Electron — REA",
       "h1": "Sigue una exportacióna CSV en Electron.",
@@ -955,7 +955,7 @@
     },
     {
       "path": "/es/guides/native/",
-      "url": "http://127.0.0.1:8901/es/guides/native/",
+      "url": "https://rea.tools/es/guides/native/",
       "status": 200,
       "title": "Análisis de binarios nativos — REA",
       "h1": "Recupera el cálculo de laposición estéreo del sonido en DX-Ball.",
@@ -965,7 +965,7 @@
     },
     {
       "path": "/es/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/es/guides/rl-environments/",
+      "url": "https://rea.tools/es/guides/rl-environments/",
       "status": 200,
       "title": "Crea entornos de RL con REA",
       "h1": "Crea entornos de RL.",
@@ -975,7 +975,7 @@
     },
     {
       "path": "/es/",
-      "url": "http://127.0.0.1:8901/es/",
+      "url": "https://rea.tools/es/",
       "status": 200,
       "title": "REA: ingeniería inversa para tu agente de programación",
       "h1": "Descubre cómofunciona el software.",
@@ -985,7 +985,7 @@
     },
     {
       "path": "/es/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/es/showcase/aegis/",
+      "url": "https://rea.tools/es/showcase/aegis/",
       "status": 200,
       "title": "Ingeniería inversa del APK de Aegis: códigos de acceso — REA",
       "h1": "¿Cómo genera un autenticadorun código de acceso?",
@@ -995,7 +995,7 @@
     },
     {
       "path": "/es/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/es/showcase/ctf/",
+      "url": "https://rea.tools/es/showcase/ctf/",
       "status": 200,
       "title": "Ingeniería inversa en CTF: el comprobador de banderas de DownUnderCTF — REA",
       "h1": "Encuentra la bandera enun binario de CTF.",
@@ -1005,7 +1005,7 @@
     },
     {
       "path": "/es/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/es/showcase/dx-ball/",
+      "url": "https://rea.tools/es/showcase/dx-ball/",
       "status": 200,
       "title": "Ingeniería inversa de DX-Ball: posición estéreo del sonido — REA",
       "h1": "Reconstruir DX-Balla partir de su ejecutable.",
@@ -1015,7 +1015,7 @@
     },
     {
       "path": "/es/showcase/",
-      "url": "http://127.0.0.1:8901/es/showcase/",
+      "url": "https://rea.tools/es/showcase/",
       "status": 200,
       "title": "Casos prácticos de ingeniería inversa — REA",
       "h1": "Casos prácticos de REA.",
@@ -1025,7 +1025,7 @@
     },
     {
       "path": "/es/showcase/notion/",
-      "url": "http://127.0.0.1:8901/es/showcase/notion/",
+      "url": "https://rea.tools/es/showcase/notion/",
       "status": 200,
       "title": "Ingeniería inversa de Notion en Electron: el portapapeles — REA",
       "h1": "Cómo copia Notiontexto y HTML.",
@@ -1035,7 +1035,7 @@
     },
     {
       "path": "/es/showcase/th04/",
-      "url": "http://127.0.0.1:8901/es/showcase/th04/",
+      "url": "https://rea.tools/es/showcase/th04/",
       "status": 200,
       "title": "Ingeniería inversa de TH04: patrones de balas en DOS — REA",
       "h1": "Reconstruir los patronesde balas de TH04.",
@@ -1045,7 +1045,7 @@
     },
     {
       "path": "/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/examples/dino-lab/",
+      "url": "https://rea.tools/examples/dino-lab/",
       "status": 200,
       "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
       "h1": "Rebuild the dinosaur’s speed rule.",
@@ -1055,7 +1055,7 @@
     },
     {
       "path": "/examples/notes-electron/",
-      "url": "http://127.0.0.1:8901/examples/notes-electron/",
+      "url": "https://rea.tools/examples/notes-electron/",
       "status": 200,
       "title": "Notes — Electron analysis example",
       "h1": "Notes",
@@ -1065,7 +1065,7 @@
     },
     {
       "path": "/examples/notes-web/",
-      "url": "http://127.0.0.1:8901/examples/notes-web/",
+      "url": "https://rea.tools/examples/notes-web/",
       "status": 200,
       "title": "Notes — REA browser example",
       "h1": "Notes",
@@ -1075,7 +1075,7 @@
     },
     {
       "path": "/fa/blog/",
-      "url": "http://127.0.0.1:8901/fa/blog/",
+      "url": "https://rea.tools/fa/blog/",
       "status": 200,
       "title": "وبلاگ REA-افکار در مهندسی معکوس",
       "h1": "وبلاگ.",
@@ -1085,7 +1085,7 @@
     },
     {
       "path": "/fa/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/fa/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/fa/blog/reverse-engineering-models/",
       "status": 200,
       "title": "آیا مهندسی معکوس به مدل بزرگتری نیاز دارد؟ | REA",
       "h1": "آیا مهندسی معکوس به مدل بزرگتری نیاز دارد؟",
@@ -1095,7 +1095,7 @@
     },
     {
       "path": "/fa/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/fa/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/fa/blog/touhou-reconstruction/",
       "status": 200,
       "title": "انقلاب صنعتی مهندسی معکوس-REA",
       "h1": "انقلاب صنعتی در مهندسی معکوس",
@@ -1105,7 +1105,7 @@
     },
     {
       "path": "/fa/contributors/",
-      "url": "http://127.0.0.1:8901/fa/contributors/",
+      "url": "https://rea.tools/fa/contributors/",
       "status": 200,
       "title": "مشارکت‌کنندگان · REA",
       "h1": "با هم می‌سازیم.",
@@ -1115,7 +1115,7 @@
     },
     {
       "path": "/fa/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/fa/examples/dino-lab/",
+      "url": "https://rea.tools/fa/examples/dino-lab/",
       "status": 200,
       "title": "بازی دایناسور Chrome: قانون سرعت خود را بازسازی کنید-REA",
       "h1": "قانون سرعت دایناسور رو دوباره بساز",
@@ -1125,7 +1125,7 @@
     },
     {
       "path": "/fa/faq/",
-      "url": "http://127.0.0.1:8901/fa/faq/",
+      "url": "https://rea.tools/fa/faq/",
       "status": 200,
       "title": "REA سوالات متداول: راه اندازی ، به روز رسانی و عیب یابی",
       "h1": "REA سوالات متداول.",
@@ -1135,7 +1135,7 @@
     },
     {
       "path": "/fa/first-investigation/",
-      "url": "http://127.0.0.1:8901/fa/first-investigation/",
+      "url": "https://rea.tools/fa/first-investigation/",
       "status": 200,
       "title": "اولین تحقیق مهندسی معکوس شما-REA",
       "h1": "پیدا کردن که در آناسکناس های صادر شده می روند.",
@@ -1145,7 +1145,7 @@
     },
     {
       "path": "/fa/get-started/",
-      "url": "http://127.0.0.1:8901/fa/get-started/",
+      "url": "https://rea.tools/fa/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -1155,7 +1155,7 @@
     },
     {
       "path": "/fa/guides/browser/",
-      "url": "http://127.0.0.1:8901/fa/guides/browser/",
+      "url": "https://rea.tools/fa/guides/browser/",
       "status": 200,
       "title": "تجزیه و تحلیل مرورگر و شبکه-REA",
       "h1": "ببینید چه اتفاقی می افتدوقتی کلیک می کنید.",
@@ -1165,7 +1165,7 @@
     },
     {
       "path": "/fa/guides/",
-      "url": "http://127.0.0.1:8901/fa/guides/",
+      "url": "https://rea.tools/fa/guides/",
       "status": 200,
       "title": "راهنماهای مهندسی معکوس-REA",
       "h1": "راهنماهای REA.",
@@ -1175,7 +1175,7 @@
     },
     {
       "path": "/fa/guides/javascript/",
-      "url": "http://127.0.0.1:8901/fa/guides/javascript/",
+      "url": "https://rea.tools/fa/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -1185,7 +1185,7 @@
     },
     {
       "path": "/fa/guides/native/",
-      "url": "http://127.0.0.1:8901/fa/guides/native/",
+      "url": "https://rea.tools/fa/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -1195,7 +1195,7 @@
     },
     {
       "path": "/fa/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/fa/guides/rl-environments/",
+      "url": "https://rea.tools/fa/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -1205,7 +1205,7 @@
     },
     {
       "path": "/fa/",
-      "url": "http://127.0.0.1:8901/fa/",
+      "url": "https://rea.tools/fa/",
       "status": 200,
       "title": "REA-مهندسی معکوس برای عامل برنامه نویسی شما",
       "h1": "بفهمید نرم‌افزارچطور کار می‌کند.",
@@ -1215,7 +1215,7 @@
     },
     {
       "path": "/fa/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/fa/showcase/aegis/",
+      "url": "https://rea.tools/fa/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -1225,7 +1225,7 @@
     },
     {
       "path": "/fa/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/fa/showcase/ctf/",
+      "url": "https://rea.tools/fa/showcase/ctf/",
       "status": 200,
       "title": "مهندسی معکوس CTF: چک کننده پرچم DownUnderCTF-REA",
       "h1": "پرچم را دریک باینری CTF.",
@@ -1235,7 +1235,7 @@
     },
     {
       "path": "/fa/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/fa/showcase/dx-ball/",
+      "url": "https://rea.tools/fa/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball مهندسی معکوس: پانینگ صدا-REA",
       "h1": "بازسازی DX-Ball از فایل اجرایی آن.",
@@ -1245,7 +1245,7 @@
     },
     {
       "path": "/fa/showcase/",
-      "url": "http://127.0.0.1:8901/fa/showcase/",
+      "url": "https://rea.tools/fa/showcase/",
       "status": 200,
       "title": "مطالعات موردی مهندسی معکوس-REA",
       "h1": "مطالعات موردی REA.",
@@ -1255,7 +1255,7 @@
     },
     {
       "path": "/fa/showcase/notion/",
-      "url": "http://127.0.0.1:8901/fa/showcase/notion/",
+      "url": "https://rea.tools/fa/showcase/notion/",
       "status": 200,
       "title": "Notion Electron مهندسی معکوس: کلیپ بورد-REA",
       "h1": "چگونه Notion کپیمتن و HTML.",
@@ -1265,7 +1265,7 @@
     },
     {
       "path": "/fa/showcase/th04/",
-      "url": "http://127.0.0.1:8901/fa/showcase/th04/",
+      "url": "https://rea.tools/fa/showcase/th04/",
       "status": 200,
       "title": "TH04 مهندسی معکوس: الگوهای گلوله DOS-REA",
       "h1": "بازسازی TH04الگوهای گلوله.",
@@ -1275,7 +1275,7 @@
     },
     {
       "path": "/faq/",
-      "url": "http://127.0.0.1:8901/faq/",
+      "url": "https://rea.tools/faq/",
       "status": 200,
       "title": "REA FAQ: Setup, Updates and Troubleshooting",
       "h1": "REA FAQ.",
@@ -1285,7 +1285,7 @@
     },
     {
       "path": "/first-investigation/",
-      "url": "http://127.0.0.1:8901/first-investigation/",
+      "url": "https://rea.tools/first-investigation/",
       "status": 200,
       "title": "Your First Reverse Engineering Investigation — REA",
       "h1": "Find out whereexported notes go.",
@@ -1295,7 +1295,7 @@
     },
     {
       "path": "/fr/blog/",
-      "url": "http://127.0.0.1:8901/fr/blog/",
+      "url": "https://rea.tools/fr/blog/",
       "status": 200,
       "title": "Blog REA-Réflexions sur l'ingénierie inverse",
       "h1": "Blogue.",
@@ -1305,7 +1305,7 @@
     },
     {
       "path": "/fr/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/fr/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/fr/blog/reverse-engineering-models/",
       "status": 200,
       "title": "L'ingénierie inverse nécessite-t-elle un modèle plus grand ? | REA",
       "h1": "L'ingénierie inverse nécessite-t-elle un modèle plus grand ?",
@@ -1315,7 +1315,7 @@
     },
     {
       "path": "/fr/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/fr/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/fr/blog/touhou-reconstruction/",
       "status": 200,
       "title": "La Révolution industrielle de la Rétro-Ingénierie-REA",
       "h1": "La révolution industrielle dans l'ingénierie inverse.",
@@ -1325,7 +1325,7 @@
     },
     {
       "path": "/fr/contributors/",
-      "url": "http://127.0.0.1:8901/fr/contributors/",
+      "url": "https://rea.tools/fr/contributors/",
       "status": 200,
       "title": "Contributeurs · REA",
       "h1": "Construit ensemble.",
@@ -1335,7 +1335,7 @@
     },
     {
       "path": "/fr/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/fr/examples/dino-lab/",
+      "url": "https://rea.tools/fr/examples/dino-lab/",
       "status": 200,
       "title": "Jeu de Dinosaure Chrome: Reconstruisez Sa Règle de Vitesse-REA",
       "h1": "Reconstruisez la règle de vitesse du dinosaure.",
@@ -1345,7 +1345,7 @@
     },
     {
       "path": "/fr/faq/",
-      "url": "http://127.0.0.1:8901/fr/faq/",
+      "url": "https://rea.tools/fr/faq/",
       "status": 200,
       "title": "FAQ REA: Configuration, mises à jour et dépannage",
       "h1": "FOIRE aux questions sur REA.",
@@ -1355,7 +1355,7 @@
     },
     {
       "path": "/fr/first-investigation/",
-      "url": "http://127.0.0.1:8901/fr/first-investigation/",
+      "url": "https://rea.tools/fr/first-investigation/",
       "status": 200,
       "title": "Votre Première Enquête d'Ingénierie Inverse-REA",
       "h1": "Découvrez oùles notes exportées disparaissent.",
@@ -1365,7 +1365,7 @@
     },
     {
       "path": "/fr/get-started/",
-      "url": "http://127.0.0.1:8901/fr/get-started/",
+      "url": "https://rea.tools/fr/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -1375,7 +1375,7 @@
     },
     {
       "path": "/fr/guides/browser/",
-      "url": "http://127.0.0.1:8901/fr/guides/browser/",
+      "url": "https://rea.tools/fr/guides/browser/",
       "status": 200,
       "title": "Analyse du navigateur et du réseau-REA",
       "h1": "Voyez ce qui se passelorsque vous cliquez.",
@@ -1385,7 +1385,7 @@
     },
     {
       "path": "/fr/guides/",
-      "url": "http://127.0.0.1:8901/fr/guides/",
+      "url": "https://rea.tools/fr/guides/",
       "status": 200,
       "title": "Guides d'ingénierie inverse-REA",
       "h1": "Guides d'utilisation REA.",
@@ -1395,7 +1395,7 @@
     },
     {
       "path": "/fr/guides/javascript/",
-      "url": "http://127.0.0.1:8901/fr/guides/javascript/",
+      "url": "https://rea.tools/fr/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -1405,7 +1405,7 @@
     },
     {
       "path": "/fr/guides/native/",
-      "url": "http://127.0.0.1:8901/fr/guides/native/",
+      "url": "https://rea.tools/fr/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -1415,7 +1415,7 @@
     },
     {
       "path": "/fr/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/fr/guides/rl-environments/",
+      "url": "https://rea.tools/fr/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -1425,7 +1425,7 @@
     },
     {
       "path": "/fr/",
-      "url": "http://127.0.0.1:8901/fr/",
+      "url": "https://rea.tools/fr/",
       "status": 200,
       "title": "REA-Ingénierie inverse pour Votre Agent de codage",
       "h1": "Découvrez commentfonctionne un logiciel.",
@@ -1435,7 +1435,7 @@
     },
     {
       "path": "/fr/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/fr/showcase/aegis/",
+      "url": "https://rea.tools/fr/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -1445,7 +1445,7 @@
     },
     {
       "path": "/fr/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/fr/showcase/ctf/",
+      "url": "https://rea.tools/fr/showcase/ctf/",
       "status": 200,
       "title": "Ingénierie inverse CTF: Vérificateur de drapeau DownUnderCTF-REA",
       "h1": "Trouvez le drapeau dansun binaire CTF.",
@@ -1455,7 +1455,7 @@
     },
     {
       "path": "/fr/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/fr/showcase/dx-ball/",
+      "url": "https://rea.tools/fr/showcase/dx-ball/",
       "status": 200,
       "title": "Ingénierie inverse DX-Ball: Panoramique du son — REA",
       "h1": "Reconstruction DX-Ballde son exécutable.",
@@ -1465,7 +1465,7 @@
     },
     {
       "path": "/fr/showcase/",
-      "url": "http://127.0.0.1:8901/fr/showcase/",
+      "url": "https://rea.tools/fr/showcase/",
       "status": 200,
       "title": "Études de cas d'Ingénierie Inverse-REA",
       "h1": "Études de cas REA.",
@@ -1475,7 +1475,7 @@
     },
     {
       "path": "/fr/showcase/notion/",
-      "url": "http://127.0.0.1:8901/fr/showcase/notion/",
+      "url": "https://rea.tools/fr/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Ingénierie inverse: Presse-papiers — REA",
       "h1": "Comment se copie Notiontexte et HTML.",
@@ -1485,7 +1485,7 @@
     },
     {
       "path": "/fr/showcase/th04/",
-      "url": "http://127.0.0.1:8901/fr/showcase/th04/",
+      "url": "https://rea.tools/fr/showcase/th04/",
       "status": 200,
       "title": "Ingénierie inverse TH04: Modèles de puces DOS-REA",
       "h1": "Reconstruction TH04'smotifs de balles.",
@@ -1495,7 +1495,7 @@
     },
     {
       "path": "/get-started/",
-      "url": "http://127.0.0.1:8901/get-started/",
+      "url": "https://rea.tools/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -1505,7 +1505,7 @@
     },
     {
       "path": "/guides/browser/",
-      "url": "http://127.0.0.1:8901/guides/browser/",
+      "url": "https://rea.tools/guides/browser/",
       "status": 200,
       "title": "Browser and Network Analysis — REA",
       "h1": "See what happenswhen you click.",
@@ -1515,7 +1515,7 @@
     },
     {
       "path": "/guides/",
-      "url": "http://127.0.0.1:8901/guides/",
+      "url": "https://rea.tools/guides/",
       "status": 200,
       "title": "Reverse Engineering Guides — REA",
       "h1": "REA guides.",
@@ -1525,7 +1525,7 @@
     },
     {
       "path": "/guides/javascript/",
-      "url": "http://127.0.0.1:8901/guides/javascript/",
+      "url": "https://rea.tools/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -1535,7 +1535,7 @@
     },
     {
       "path": "/guides/native/",
-      "url": "http://127.0.0.1:8901/guides/native/",
+      "url": "https://rea.tools/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -1545,7 +1545,7 @@
     },
     {
       "path": "/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/guides/rl-environments/",
+      "url": "https://rea.tools/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -1555,7 +1555,7 @@
     },
     {
       "path": "/id/blog/",
-      "url": "http://127.0.0.1:8901/id/blog/",
+      "url": "https://rea.tools/id/blog/",
       "status": 200,
       "title": "Blog REA-Pemikiran tentang Rekayasa Balik",
       "h1": "Blog.",
@@ -1565,7 +1565,7 @@
     },
     {
       "path": "/id/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/id/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/id/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Apakah rekayasa balik memerlukan model yang lebih besar? | REA",
       "h1": "Apakah rekayasa balik memerlukan model yang lebih besar?",
@@ -1575,7 +1575,7 @@
     },
     {
       "path": "/id/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/id/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/id/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Revolusi Industri Rekayasa Balik — REA",
       "h1": "Revolusi industri dalam rekayasa terbalik.",
@@ -1585,7 +1585,7 @@
     },
     {
       "path": "/id/contributors/",
-      "url": "http://127.0.0.1:8901/id/contributors/",
+      "url": "https://rea.tools/id/contributors/",
       "status": 200,
       "title": "Kontributor · REA",
       "h1": "Dibangun bersama.",
@@ -1595,7 +1595,7 @@
     },
     {
       "path": "/id/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/id/examples/dino-lab/",
+      "url": "https://rea.tools/id/examples/dino-lab/",
       "status": 200,
       "title": "Game Dinosaurus Chrome: Bangun Kembali Aturan Kecepatannya-REA",
       "h1": "Bangun kembali aturan kecepatan dinosaurus.",
@@ -1605,7 +1605,7 @@
     },
     {
       "path": "/id/faq/",
-      "url": "http://127.0.0.1:8901/id/faq/",
+      "url": "https://rea.tools/id/faq/",
       "status": 200,
       "title": "FAQ REA: Penyiapan, Pembaruan, dan Pemecahan Masalah",
       "h1": "FAQ REA.",
@@ -1615,7 +1615,7 @@
     },
     {
       "path": "/id/first-investigation/",
-      "url": "http://127.0.0.1:8901/id/first-investigation/",
+      "url": "https://rea.tools/id/first-investigation/",
       "status": 200,
       "title": "Investigasi Rekayasa Balik Pertama Anda-REA",
       "h1": "Cari tahu di manacatatan yang diekspor pergi.",
@@ -1625,7 +1625,7 @@
     },
     {
       "path": "/id/get-started/",
-      "url": "http://127.0.0.1:8901/id/get-started/",
+      "url": "https://rea.tools/id/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -1635,7 +1635,7 @@
     },
     {
       "path": "/id/guides/browser/",
-      "url": "http://127.0.0.1:8901/id/guides/browser/",
+      "url": "https://rea.tools/id/guides/browser/",
       "status": 200,
       "title": "Analisis Peramban dan Jaringan-REA",
       "h1": "Lihat apa yang terjadisaat Anda mengklik.",
@@ -1645,7 +1645,7 @@
     },
     {
       "path": "/id/guides/",
-      "url": "http://127.0.0.1:8901/id/guides/",
+      "url": "https://rea.tools/id/guides/",
       "status": 200,
       "title": "Panduan Rekayasa Terbalik-REA",
       "h1": "Panduan REA.",
@@ -1655,7 +1655,7 @@
     },
     {
       "path": "/id/guides/javascript/",
-      "url": "http://127.0.0.1:8901/id/guides/javascript/",
+      "url": "https://rea.tools/id/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -1665,7 +1665,7 @@
     },
     {
       "path": "/id/guides/native/",
-      "url": "http://127.0.0.1:8901/id/guides/native/",
+      "url": "https://rea.tools/id/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -1675,7 +1675,7 @@
     },
     {
       "path": "/id/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/id/guides/rl-environments/",
+      "url": "https://rea.tools/id/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -1685,7 +1685,7 @@
     },
     {
       "path": "/id/",
-      "url": "http://127.0.0.1:8901/id/",
+      "url": "https://rea.tools/id/",
       "status": 200,
       "title": "REA-Rekayasa Balik untuk Agen Pengkodean Anda",
       "h1": "Cari tahu bagaimanaperangkat lunak bekerja.",
@@ -1695,7 +1695,7 @@
     },
     {
       "path": "/id/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/id/showcase/aegis/",
+      "url": "https://rea.tools/id/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -1705,7 +1705,7 @@
     },
     {
       "path": "/id/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/id/showcase/ctf/",
+      "url": "https://rea.tools/id/showcase/ctf/",
       "status": 200,
       "title": "Rekayasa Balik KKP: Pemeriksa Bendera DownUnderCTF-REA",
       "h1": "Temukan bendera dibiner KKP.",
@@ -1715,7 +1715,7 @@
     },
     {
       "path": "/id/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/id/showcase/dx-ball/",
+      "url": "https://rea.tools/id/showcase/dx-ball/",
       "status": 200,
       "title": "Rekayasa Balik DX-Ball: Panning Suara-REA",
       "h1": "Membangun kembali DX-Ball dari executable-nya.",
@@ -1725,7 +1725,7 @@
     },
     {
       "path": "/id/showcase/",
-      "url": "http://127.0.0.1:8901/id/showcase/",
+      "url": "https://rea.tools/id/showcase/",
       "status": 200,
       "title": "Studi Kasus Rekayasa Terbalik-REA",
       "h1": "Studi kasus REA.",
@@ -1735,7 +1735,7 @@
     },
     {
       "path": "/id/showcase/notion/",
-      "url": "http://127.0.0.1:8901/id/showcase/notion/",
+      "url": "https://rea.tools/id/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Rekayasa Balik: Papan Klip-REA",
       "h1": "Bagaimana salinan Notionteks dan HTML.",
@@ -1745,7 +1745,7 @@
     },
     {
       "path": "/id/showcase/th04/",
-      "url": "http://127.0.0.1:8901/id/showcase/th04/",
+      "url": "https://rea.tools/id/showcase/th04/",
       "status": 200,
       "title": "Rekayasa Balik TH04: Pola Peluru DOS-REA",
       "h1": "Merekonstruksi TH04pola peluru.",
@@ -1755,7 +1755,7 @@
     },
     {
       "path": "/",
-      "url": "http://127.0.0.1:8901/",
+      "url": "https://rea.tools/",
       "status": 200,
       "title": "REA: Reverse Engineering for Your Coding Agent",
       "h1": "Find out howsoftware works.",
@@ -1765,7 +1765,7 @@
     },
     {
       "path": "/it/blog/",
-      "url": "http://127.0.0.1:8901/it/blog/",
+      "url": "https://rea.tools/it/blog/",
       "status": 200,
       "title": "REA Blog-Pensieri sul Reverse Engineering",
       "h1": "Blog.",
@@ -1775,7 +1775,7 @@
     },
     {
       "path": "/it/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/it/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/it/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Il reverse engineering necessita di un modello più grande? | REA",
       "h1": "Il reverse engineering necessita di un modello più grande?",
@@ -1785,7 +1785,7 @@
     },
     {
       "path": "/it/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/it/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/it/blog/touhou-reconstruction/",
       "status": 200,
       "title": "La rivoluzione industriale del Reverse Engineering-REA",
       "h1": "La rivoluzione industriale nel reverse engineering.",
@@ -1795,7 +1795,7 @@
     },
     {
       "path": "/it/contributors/",
-      "url": "http://127.0.0.1:8901/it/contributors/",
+      "url": "https://rea.tools/it/contributors/",
       "status": 200,
       "title": "Collaboratori · REA",
       "h1": "Lo costruiamo insieme.",
@@ -1805,7 +1805,7 @@
     },
     {
       "path": "/it/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/it/examples/dino-lab/",
+      "url": "https://rea.tools/it/examples/dino-lab/",
       "status": 200,
       "title": "Chrome Dinosaur Game: ricostruisci la sua regola di velocità-REA",
       "h1": "Ricostruisci la regola della velocità del dinosauro.",
@@ -1815,7 +1815,7 @@
     },
     {
       "path": "/it/faq/",
-      "url": "http://127.0.0.1:8901/it/faq/",
+      "url": "https://rea.tools/it/faq/",
       "status": 200,
       "title": "REA FAQ: Configurazione, aggiornamenti e risoluzione dei problemi",
       "h1": "Domande FREQUENTI SU REA.",
@@ -1825,7 +1825,7 @@
     },
     {
       "path": "/it/first-investigation/",
-      "url": "http://127.0.0.1:8901/it/first-investigation/",
+      "url": "https://rea.tools/it/first-investigation/",
       "status": 200,
       "title": "La tua prima indagine di Reverse engineering-REA",
       "h1": "Scopri dovele note esportate vanno.",
@@ -1835,7 +1835,7 @@
     },
     {
       "path": "/it/get-started/",
-      "url": "http://127.0.0.1:8901/it/get-started/",
+      "url": "https://rea.tools/it/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -1845,7 +1845,7 @@
     },
     {
       "path": "/it/guides/browser/",
-      "url": "http://127.0.0.1:8901/it/guides/browser/",
+      "url": "https://rea.tools/it/guides/browser/",
       "status": 200,
       "title": "Analisi del browser e della rete-REA",
       "h1": "Vedi cosa succedequando si fa clic.",
@@ -1855,7 +1855,7 @@
     },
     {
       "path": "/it/guides/",
-      "url": "http://127.0.0.1:8901/it/guides/",
+      "url": "https://rea.tools/it/guides/",
       "status": 200,
       "title": "Guida al reverse engineering-REA",
       "h1": "Guide REA.",
@@ -1865,7 +1865,7 @@
     },
     {
       "path": "/it/guides/javascript/",
-      "url": "http://127.0.0.1:8901/it/guides/javascript/",
+      "url": "https://rea.tools/it/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -1875,7 +1875,7 @@
     },
     {
       "path": "/it/guides/native/",
-      "url": "http://127.0.0.1:8901/it/guides/native/",
+      "url": "https://rea.tools/it/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -1885,7 +1885,7 @@
     },
     {
       "path": "/it/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/it/guides/rl-environments/",
+      "url": "https://rea.tools/it/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -1895,7 +1895,7 @@
     },
     {
       "path": "/it/",
-      "url": "http://127.0.0.1:8901/it/",
+      "url": "https://rea.tools/it/",
       "status": 200,
       "title": "REA-Reverse Engineering per il tuo agente di codifica",
       "h1": "Scopri comefunziona il software.",
@@ -1905,7 +1905,7 @@
     },
     {
       "path": "/it/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/it/showcase/aegis/",
+      "url": "https://rea.tools/it/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -1915,7 +1915,7 @@
     },
     {
       "path": "/it/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/it/showcase/ctf/",
+      "url": "https://rea.tools/it/showcase/ctf/",
       "status": 200,
       "title": "Reverse Engineering CTF: Controllo bandiera DownUnderCTF-REA",
       "h1": "Trova la bandiera inun binario CTF.",
@@ -1925,7 +1925,7 @@
     },
     {
       "path": "/it/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/it/showcase/dx-ball/",
+      "url": "https://rea.tools/it/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Reverse Engineering: Panning del suono-REA",
       "h1": "Ricostruzione DX-Ball dal suo eseguibile.",
@@ -1935,7 +1935,7 @@
     },
     {
       "path": "/it/showcase/",
-      "url": "http://127.0.0.1:8901/it/showcase/",
+      "url": "https://rea.tools/it/showcase/",
       "status": 200,
       "title": "Studi di casi di reverse engineering-REA",
       "h1": "Studi di casi REA.",
@@ -1945,7 +1945,7 @@
     },
     {
       "path": "/it/showcase/notion/",
-      "url": "http://127.0.0.1:8901/it/showcase/notion/",
+      "url": "https://rea.tools/it/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Reverse Engineering: Appunti-REA",
       "h1": "Come copie Notiontesto e HTML.",
@@ -1955,7 +1955,7 @@
     },
     {
       "path": "/it/showcase/th04/",
-      "url": "http://127.0.0.1:8901/it/showcase/th04/",
+      "url": "https://rea.tools/it/showcase/th04/",
       "status": 200,
       "title": "TH04 Reverse Engineering: modelli di proiettile DOS-REA",
       "h1": "Ricostruzione di TH04modelli di proiettile.",
@@ -1965,7 +1965,7 @@
     },
     {
       "path": "/ja/blog/",
-      "url": "http://127.0.0.1:8901/ja/blog/",
+      "url": "https://rea.tools/ja/blog/",
       "status": 200,
       "title": "REAブログ-リバースエンジニアリングに関する考え",
       "h1": "ブログ。",
@@ -1975,7 +1975,7 @@
     },
     {
       "path": "/ja/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/ja/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ja/blog/reverse-engineering-models/",
       "status": 200,
       "title": "リバースエンジニアリングに、より大きなモデルは必要か？ | REA",
       "h1": "リバースエンジニアリングに、より大きなモデルは必要か？",
@@ -1985,7 +1985,7 @@
     },
     {
       "path": "/ja/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/ja/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ja/blog/touhou-reconstruction/",
       "status": 200,
       "title": "リバースエンジニアリングの産業革命-REA",
       "h1": "リバースエンジニアリングにおける産業革命。",
@@ -1995,7 +1995,7 @@
     },
     {
       "path": "/ja/contributors/",
-      "url": "http://127.0.0.1:8901/ja/contributors/",
+      "url": "https://rea.tools/ja/contributors/",
       "status": 200,
       "title": "貢献者 · REA",
       "h1": "みんなで作る。",
@@ -2005,7 +2005,7 @@
     },
     {
       "path": "/ja/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/ja/examples/dino-lab/",
+      "url": "https://rea.tools/ja/examples/dino-lab/",
       "status": 200,
       "title": "Chrome恐竜ゲーム：その速度ルールを再構築-REA",
       "h1": "恐竜のスピードルールを再構築します。",
@@ -2015,7 +2015,7 @@
     },
     {
       "path": "/ja/faq/",
-      "url": "http://127.0.0.1:8901/ja/faq/",
+      "url": "https://rea.tools/ja/faq/",
       "status": 200,
       "title": "REA FAQ:セットアップ、アップデート、およびトラブルシューティング",
       "h1": "REAよくある質問。",
@@ -2025,7 +2025,7 @@
     },
     {
       "path": "/ja/first-investigation/",
-      "url": "http://127.0.0.1:8901/ja/first-investigation/",
+      "url": "https://rea.tools/ja/first-investigation/",
       "status": 200,
       "title": "あなたの最初のリバースエンジニアリング調査-REA",
       "h1": "どこを見つけるエクスポートされたノートは行きます。",
@@ -2035,7 +2035,7 @@
     },
     {
       "path": "/ja/get-started/",
-      "url": "http://127.0.0.1:8901/ja/get-started/",
+      "url": "https://rea.tools/ja/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -2045,7 +2045,7 @@
     },
     {
       "path": "/ja/guides/browser/",
-      "url": "http://127.0.0.1:8901/ja/guides/browser/",
+      "url": "https://rea.tools/ja/guides/browser/",
       "status": 200,
       "title": "ブラウザとネットワーク分析-REA",
       "h1": "何が起こるか見てくださいあなたがクリックすると。",
@@ -2055,7 +2055,7 @@
     },
     {
       "path": "/ja/guides/",
-      "url": "http://127.0.0.1:8901/ja/guides/",
+      "url": "https://rea.tools/ja/guides/",
       "status": 200,
       "title": "リバースエンジニアリングガイド-REA",
       "h1": "REAガイド.",
@@ -2065,7 +2065,7 @@
     },
     {
       "path": "/ja/guides/javascript/",
-      "url": "http://127.0.0.1:8901/ja/guides/javascript/",
+      "url": "https://rea.tools/ja/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -2075,7 +2075,7 @@
     },
     {
       "path": "/ja/guides/native/",
-      "url": "http://127.0.0.1:8901/ja/guides/native/",
+      "url": "https://rea.tools/ja/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -2085,7 +2085,7 @@
     },
     {
       "path": "/ja/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/ja/guides/rl-environments/",
+      "url": "https://rea.tools/ja/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -2095,7 +2095,7 @@
     },
     {
       "path": "/ja/",
-      "url": "http://127.0.0.1:8901/ja/",
+      "url": "https://rea.tools/ja/",
       "status": 200,
       "title": "REA-コーディングエージェントのリバースエンジニアリング",
       "h1": "ソフトウェアの仕組みを知ろう。",
@@ -2105,7 +2105,7 @@
     },
     {
       "path": "/ja/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/ja/showcase/aegis/",
+      "url": "https://rea.tools/ja/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -2115,7 +2115,7 @@
     },
     {
       "path": "/ja/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/ja/showcase/ctf/",
+      "url": "https://rea.tools/ja/showcase/ctf/",
       "status": 200,
       "title": "CTFリバースエンジニアリング:DownUnderCTFフラグチェッカー-REA",
       "h1": "で旗を見つけるCTFバイナリ。",
@@ -2125,7 +2125,7 @@
     },
     {
       "path": "/ja/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/ja/showcase/dx-ball/",
+      "url": "https://rea.tools/ja/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ballリバースエンジニアリング:サウンドパン—REA",
       "h1": "DX-Ballの再構築 その実行可能ファイルから。",
@@ -2135,7 +2135,7 @@
     },
     {
       "path": "/ja/showcase/",
-      "url": "http://127.0.0.1:8901/ja/showcase/",
+      "url": "https://rea.tools/ja/showcase/",
       "status": 200,
       "title": "リバースエンジニアリングのケーススタディ-REA",
       "h1": "REAケーススタディ.",
@@ -2145,7 +2145,7 @@
     },
     {
       "path": "/ja/showcase/notion/",
-      "url": "http://127.0.0.1:8901/ja/showcase/notion/",
+      "url": "https://rea.tools/ja/showcase/notion/",
       "status": 200,
       "title": "Notion Electronリバースエンジニアリング:クリップボード-REA",
       "h1": "どのようにNotionコピーテキストとHTML。",
@@ -2155,7 +2155,7 @@
     },
     {
       "path": "/ja/showcase/th04/",
-      "url": "http://127.0.0.1:8901/ja/showcase/th04/",
+      "url": "https://rea.tools/ja/showcase/th04/",
       "status": 200,
       "title": "TH04リバースエンジニアリング:DOS弾丸パターン-REA",
       "h1": "TH04の再構築弾丸のパターン。",
@@ -2165,7 +2165,7 @@
     },
     {
       "path": "/ko/blog/",
-      "url": "http://127.0.0.1:8901/ko/blog/",
+      "url": "https://rea.tools/ko/blog/",
       "status": 200,
       "title": "REA 블로그 — 리버스 엔지니어링에 대한 생각",
       "h1": "블로그",
@@ -2175,7 +2175,7 @@
     },
     {
       "path": "/ko/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/ko/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ko/blog/reverse-engineering-models/",
       "status": 200,
       "title": "리버스 엔지니어링에 더 큰 모델이 필요할까? | REA",
       "h1": "리버스 엔지니어링에 더 큰 모델이 필요할까?",
@@ -2185,7 +2185,7 @@
     },
     {
       "path": "/ko/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/ko/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ko/blog/touhou-reconstruction/",
       "status": 200,
       "title": "리버스 엔지니어링의 산업 혁명—REA",
       "h1": "리버스 엔지니어링의 산업 혁명",
@@ -2195,7 +2195,7 @@
     },
     {
       "path": "/ko/contributors/",
-      "url": "http://127.0.0.1:8901/ko/contributors/",
+      "url": "https://rea.tools/ko/contributors/",
       "status": 200,
       "title": "기여자 · REA",
       "h1": "함께 만듭니다",
@@ -2205,7 +2205,7 @@
     },
     {
       "path": "/ko/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/ko/examples/dino-lab/",
+      "url": "https://rea.tools/ko/examples/dino-lab/",
       "status": 200,
       "title": "Chrome 공룡 게임: 속도 규칙 재현 — REA",
       "h1": "공룡 게임의 속도 규칙을 재현해 보세요",
@@ -2215,7 +2215,7 @@
     },
     {
       "path": "/ko/faq/",
-      "url": "http://127.0.0.1:8901/ko/faq/",
+      "url": "https://rea.tools/ko/faq/",
       "status": 200,
       "title": "REA 자주 묻는 질문: 설정, 업데이트, 문제 해결",
       "h1": "REA 자주 묻는 질문",
@@ -2225,7 +2225,7 @@
     },
     {
       "path": "/ko/first-investigation/",
-      "url": "http://127.0.0.1:8901/ko/first-investigation/",
+      "url": "https://rea.tools/ko/first-investigation/",
       "status": 200,
       "title": "첫 리버스 엔지니어링 조사 — REA",
       "h1": "내보낸 메모가어디로 가는지 알아보세요",
@@ -2235,7 +2235,7 @@
     },
     {
       "path": "/ko/get-started/",
-      "url": "http://127.0.0.1:8901/ko/get-started/",
+      "url": "https://rea.tools/ko/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -2245,7 +2245,7 @@
     },
     {
       "path": "/ko/guides/browser/",
-      "url": "http://127.0.0.1:8901/ko/guides/browser/",
+      "url": "https://rea.tools/ko/guides/browser/",
       "status": 200,
       "title": "브라우저와 네트워크 분석—REA",
       "h1": "클릭하면 어떤 일이일어나는지 살펴보세요",
@@ -2255,7 +2255,7 @@
     },
     {
       "path": "/ko/guides/",
-      "url": "http://127.0.0.1:8901/ko/guides/",
+      "url": "https://rea.tools/ko/guides/",
       "status": 200,
       "title": "리버스 엔지니어링 가이드 — REA",
       "h1": "REA 가이드",
@@ -2265,7 +2265,7 @@
     },
     {
       "path": "/ko/guides/javascript/",
-      "url": "http://127.0.0.1:8901/ko/guides/javascript/",
+      "url": "https://rea.tools/ko/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -2275,7 +2275,7 @@
     },
     {
       "path": "/ko/guides/native/",
-      "url": "http://127.0.0.1:8901/ko/guides/native/",
+      "url": "https://rea.tools/ko/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -2285,7 +2285,7 @@
     },
     {
       "path": "/ko/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/ko/guides/rl-environments/",
+      "url": "https://rea.tools/ko/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -2295,7 +2295,7 @@
     },
     {
       "path": "/ko/",
-      "url": "http://127.0.0.1:8901/ko/",
+      "url": "https://rea.tools/ko/",
       "status": 200,
       "title": "REA: 코딩 에이전트를 위한 리버스 엔지니어링",
       "h1": "소프트웨어가어떻게 작동하는지 알아보세요",
@@ -2305,7 +2305,7 @@
     },
     {
       "path": "/ko/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/ko/showcase/aegis/",
+      "url": "https://rea.tools/ko/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -2315,7 +2315,7 @@
     },
     {
       "path": "/ko/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/ko/showcase/ctf/",
+      "url": "https://rea.tools/ko/showcase/ctf/",
       "status": 200,
       "title": "CTF 리버스 엔지니어링: DownUnderCTF 플래그 검사기 — REA",
       "h1": "CTF 바이너리에서플래그를 찾으세요",
@@ -2325,7 +2325,7 @@
     },
     {
       "path": "/ko/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/ko/showcase/dx-ball/",
+      "url": "https://rea.tools/ko/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball 리버스 엔지니어링: 사운드 패닝 — REA",
       "h1": "실행 파일로부터DX-Ball 재구성하기",
@@ -2335,7 +2335,7 @@
     },
     {
       "path": "/ko/showcase/",
-      "url": "http://127.0.0.1:8901/ko/showcase/",
+      "url": "https://rea.tools/ko/showcase/",
       "status": 200,
       "title": "리버스 엔지니어링 사례 연구—REA",
       "h1": "REA 사례 연구",
@@ -2345,7 +2345,7 @@
     },
     {
       "path": "/ko/showcase/notion/",
-      "url": "http://127.0.0.1:8901/ko/showcase/notion/",
+      "url": "https://rea.tools/ko/showcase/notion/",
       "status": 200,
       "title": "Notion Electron 리버스 엔지니어링: 클립보드 — REA",
       "h1": "Notion이텍스트와 HTML을 복사하는 방법.",
@@ -2355,7 +2355,7 @@
     },
     {
       "path": "/ko/showcase/th04/",
-      "url": "http://127.0.0.1:8901/ko/showcase/th04/",
+      "url": "https://rea.tools/ko/showcase/th04/",
       "status": 200,
       "title": "TH04 리버스 엔지니어링: DOS 탄막 패턴 — REA",
       "h1": "TH04의 탄막 패턴재구성하기",
@@ -2365,7 +2365,7 @@
     },
     {
       "path": "/ml/blog/",
-      "url": "http://127.0.0.1:8901/ml/blog/",
+      "url": "https://rea.tools/ml/blog/",
       "status": 200,
       "title": "REA Blog — Thoughts on Reverse Engineering",
       "h1": "Blog.",
@@ -2375,7 +2375,7 @@
     },
     {
       "path": "/ml/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/ml/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ml/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Does reverse engineering need a bigger model? | REA",
       "h1": "Does reverse engineering need a bigger model?",
@@ -2385,7 +2385,7 @@
     },
     {
       "path": "/ml/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/ml/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ml/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Reverse Engineering’s Industrial Revolution — REA",
       "h1": "The industrial revolution in reverse engineering.",
@@ -2395,7 +2395,7 @@
     },
     {
       "path": "/ml/contributors/",
-      "url": "http://127.0.0.1:8901/ml/contributors/",
+      "url": "https://rea.tools/ml/contributors/",
       "status": 200,
       "title": "Contributors · REA",
       "h1": "Built together.",
@@ -2405,7 +2405,7 @@
     },
     {
       "path": "/ml/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/ml/examples/dino-lab/",
+      "url": "https://rea.tools/ml/examples/dino-lab/",
       "status": 200,
       "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
       "h1": "Rebuild the dinosaur’s speed rule.",
@@ -2415,7 +2415,7 @@
     },
     {
       "path": "/ml/faq/",
-      "url": "http://127.0.0.1:8901/ml/faq/",
+      "url": "https://rea.tools/ml/faq/",
       "status": 200,
       "title": "REA FAQ: Setup, Updates and Troubleshooting",
       "h1": "REA FAQ.",
@@ -2425,7 +2425,7 @@
     },
     {
       "path": "/ml/first-investigation/",
-      "url": "http://127.0.0.1:8901/ml/first-investigation/",
+      "url": "https://rea.tools/ml/first-investigation/",
       "status": 200,
       "title": "Your First Reverse Engineering Investigation — REA",
       "h1": "Find out whereexported notes go.",
@@ -2435,7 +2435,7 @@
     },
     {
       "path": "/ml/get-started/",
-      "url": "http://127.0.0.1:8901/ml/get-started/",
+      "url": "https://rea.tools/ml/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -2445,7 +2445,7 @@
     },
     {
       "path": "/ml/guides/browser/",
-      "url": "http://127.0.0.1:8901/ml/guides/browser/",
+      "url": "https://rea.tools/ml/guides/browser/",
       "status": 200,
       "title": "Browser and Network Analysis — REA",
       "h1": "See what happenswhen you click.",
@@ -2455,7 +2455,7 @@
     },
     {
       "path": "/ml/guides/",
-      "url": "http://127.0.0.1:8901/ml/guides/",
+      "url": "https://rea.tools/ml/guides/",
       "status": 200,
       "title": "Reverse Engineering Guides — REA",
       "h1": "REA guides.",
@@ -2465,7 +2465,7 @@
     },
     {
       "path": "/ml/guides/javascript/",
-      "url": "http://127.0.0.1:8901/ml/guides/javascript/",
+      "url": "https://rea.tools/ml/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -2475,7 +2475,7 @@
     },
     {
       "path": "/ml/guides/native/",
-      "url": "http://127.0.0.1:8901/ml/guides/native/",
+      "url": "https://rea.tools/ml/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -2485,7 +2485,7 @@
     },
     {
       "path": "/ml/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/ml/guides/rl-environments/",
+      "url": "https://rea.tools/ml/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -2495,7 +2495,7 @@
     },
     {
       "path": "/ml/",
-      "url": "http://127.0.0.1:8901/ml/",
+      "url": "https://rea.tools/ml/",
       "status": 200,
       "title": "REA: Reverse Engineering for Your Coding Agent",
       "h1": "Find out howsoftware works.",
@@ -2505,7 +2505,7 @@
     },
     {
       "path": "/ml/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/ml/showcase/aegis/",
+      "url": "https://rea.tools/ml/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -2515,7 +2515,7 @@
     },
     {
       "path": "/ml/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/ml/showcase/ctf/",
+      "url": "https://rea.tools/ml/showcase/ctf/",
       "status": 200,
       "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
       "h1": "Find the flag ina CTF binary.",
@@ -2525,7 +2525,7 @@
     },
     {
       "path": "/ml/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/ml/showcase/dx-ball/",
+      "url": "https://rea.tools/ml/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
       "h1": "Rebuilding DX-Ballfrom its executable.",
@@ -2535,7 +2535,7 @@
     },
     {
       "path": "/ml/showcase/",
-      "url": "http://127.0.0.1:8901/ml/showcase/",
+      "url": "https://rea.tools/ml/showcase/",
       "status": 200,
       "title": "Reverse Engineering Case Studies — REA",
       "h1": "REA case studies.",
@@ -2545,7 +2545,7 @@
     },
     {
       "path": "/ml/showcase/notion/",
-      "url": "http://127.0.0.1:8901/ml/showcase/notion/",
+      "url": "https://rea.tools/ml/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Reverse Engineering: Clipboard — REA",
       "h1": "How Notion copiestext and HTML.",
@@ -2555,7 +2555,7 @@
     },
     {
       "path": "/ml/showcase/th04/",
-      "url": "http://127.0.0.1:8901/ml/showcase/th04/",
+      "url": "https://rea.tools/ml/showcase/th04/",
       "status": 200,
       "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
       "h1": "Reconstructing TH04'sbullet patterns.",
@@ -2565,7 +2565,7 @@
     },
     {
       "path": "/pl/blog/",
-      "url": "http://127.0.0.1:8901/pl/blog/",
+      "url": "https://rea.tools/pl/blog/",
       "status": 200,
       "title": "REA Blog-przemyślenia na temat inżynierii odwrotnej",
       "h1": "Blog.",
@@ -2575,7 +2575,7 @@
     },
     {
       "path": "/pl/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/pl/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/pl/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Czy inżynieria odwrotna potrzebuje większego modelu? | REA",
       "h1": "Czy inżynieria odwrotna potrzebuje większego modelu?",
@@ -2585,7 +2585,7 @@
     },
     {
       "path": "/pl/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/pl/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/pl/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Rewolucja przemysłowa inżynierii odwrotnej-REA",
       "h1": "Rewolucja przemysłowa w inżynierii odwrotnej.",
@@ -2595,7 +2595,7 @@
     },
     {
       "path": "/pl/contributors/",
-      "url": "http://127.0.0.1:8901/pl/contributors/",
+      "url": "https://rea.tools/pl/contributors/",
       "status": 200,
       "title": "Współtwórcy · REA",
       "h1": "Tworzymy razem.",
@@ -2605,7 +2605,7 @@
     },
     {
       "path": "/pl/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/pl/examples/dino-lab/",
+      "url": "https://rea.tools/pl/examples/dino-lab/",
       "status": 200,
       "title": "Gra dinozaurów Chrome: Odbuduj regułę prędkości-REA",
       "h1": "Odbuduj zasadę prędkości dinozaura.",
@@ -2615,7 +2615,7 @@
     },
     {
       "path": "/pl/faq/",
-      "url": "http://127.0.0.1:8901/pl/faq/",
+      "url": "https://rea.tools/pl/faq/",
       "status": 200,
       "title": "REA FAQ: Konfiguracja, aktualizacje i rozwiązywanie problemów",
       "h1": "REA FAQ.",
@@ -2625,7 +2625,7 @@
     },
     {
       "path": "/pl/first-investigation/",
-      "url": "http://127.0.0.1:8901/pl/first-investigation/",
+      "url": "https://rea.tools/pl/first-investigation/",
       "status": 200,
       "title": "Twoje pierwsze badanie inżynierii odwrotnej-REA",
       "h1": "Dowiedz się, gdzieeksportowane notatki go.",
@@ -2635,7 +2635,7 @@
     },
     {
       "path": "/pl/get-started/",
-      "url": "http://127.0.0.1:8901/pl/get-started/",
+      "url": "https://rea.tools/pl/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -2645,7 +2645,7 @@
     },
     {
       "path": "/pl/guides/browser/",
-      "url": "http://127.0.0.1:8901/pl/guides/browser/",
+      "url": "https://rea.tools/pl/guides/browser/",
       "status": 200,
       "title": "Analiza przeglądarek i sieci — REA",
       "h1": "Zobacz, co się staniepo kliknięciu.",
@@ -2655,7 +2655,7 @@
     },
     {
       "path": "/pl/guides/",
-      "url": "http://127.0.0.1:8901/pl/guides/",
+      "url": "https://rea.tools/pl/guides/",
       "status": 200,
       "title": "Reverse Engineering Guides-REA",
       "h1": "Przewodniki REA.",
@@ -2665,7 +2665,7 @@
     },
     {
       "path": "/pl/guides/javascript/",
-      "url": "http://127.0.0.1:8901/pl/guides/javascript/",
+      "url": "https://rea.tools/pl/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -2675,7 +2675,7 @@
     },
     {
       "path": "/pl/guides/native/",
-      "url": "http://127.0.0.1:8901/pl/guides/native/",
+      "url": "https://rea.tools/pl/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -2685,7 +2685,7 @@
     },
     {
       "path": "/pl/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/pl/guides/rl-environments/",
+      "url": "https://rea.tools/pl/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -2695,7 +2695,7 @@
     },
     {
       "path": "/pl/",
-      "url": "http://127.0.0.1:8901/pl/",
+      "url": "https://rea.tools/pl/",
       "status": 200,
       "title": "REA - inżynieria odwrotna dla Twojego agenta kodującego",
       "h1": "Dowiedz się,jak działa oprogramowanie.",
@@ -2705,7 +2705,7 @@
     },
     {
       "path": "/pl/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/pl/showcase/aegis/",
+      "url": "https://rea.tools/pl/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -2715,7 +2715,7 @@
     },
     {
       "path": "/pl/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/pl/showcase/ctf/",
+      "url": "https://rea.tools/pl/showcase/ctf/",
       "status": 200,
       "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker-REA",
       "h1": "Znajdź flagę wbinarny CTF.",
@@ -2725,7 +2725,7 @@
     },
     {
       "path": "/pl/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/pl/showcase/dx-ball/",
+      "url": "https://rea.tools/pl/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball inżynieria odwrotna: panoramowanie dźwięku-REA",
       "h1": "Przebudowa DX-Ball z jego pliku wykonywalnego.",
@@ -2735,7 +2735,7 @@
     },
     {
       "path": "/pl/showcase/",
-      "url": "http://127.0.0.1:8901/pl/showcase/",
+      "url": "https://rea.tools/pl/showcase/",
       "status": 200,
       "title": "Studia przypadków inżynierii odwrotnej-REA",
       "h1": "REA case studies.",
@@ -2745,7 +2745,7 @@
     },
     {
       "path": "/pl/showcase/notion/",
-      "url": "http://127.0.0.1:8901/pl/showcase/notion/",
+      "url": "https://rea.tools/pl/showcase/notion/",
       "status": 200,
       "title": "Notion Electron inżynieria odwrotna: Schowek-REA",
       "h1": "Jak kopie Notiontekst i HTML.",
@@ -2755,7 +2755,7 @@
     },
     {
       "path": "/pl/showcase/th04/",
-      "url": "http://127.0.0.1:8901/pl/showcase/th04/",
+      "url": "https://rea.tools/pl/showcase/th04/",
       "status": 200,
       "title": "TH04 inżynieria odwrotna: wzory pocisków dos-REA",
       "h1": "Rekonstrukcja TH04wzory pocisków.",
@@ -2765,7 +2765,7 @@
     },
     {
       "path": "/pt-BR/blog/",
-      "url": "http://127.0.0.1:8901/pt-BR/blog/",
+      "url": "https://rea.tools/pt-BR/blog/",
       "status": 200,
       "title": "REA Blog-reflexões sobre engenharia reversa",
       "h1": "Blog.",
@@ -2775,7 +2775,7 @@
     },
     {
       "path": "/pt-BR/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/pt-BR/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/pt-BR/blog/reverse-engineering-models/",
       "status": 200,
       "title": "A engenharia reversa precisa de um modelo maior? | REA",
       "h1": "A engenharia reversa precisa de um modelo maior?",
@@ -2785,7 +2785,7 @@
     },
     {
       "path": "/pt-BR/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/pt-BR/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/pt-BR/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Revolução Industrial da engenharia reversa-REA",
       "h1": "A Revolução industrial na engenharia reversa.",
@@ -2795,7 +2795,7 @@
     },
     {
       "path": "/pt-BR/contributors/",
-      "url": "http://127.0.0.1:8901/pt-BR/contributors/",
+      "url": "https://rea.tools/pt-BR/contributors/",
       "status": 200,
       "title": "Colaboradores · REA",
       "h1": "Construído em conjunto.",
@@ -2805,7 +2805,7 @@
     },
     {
       "path": "/pt-BR/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/pt-BR/examples/dino-lab/",
+      "url": "https://rea.tools/pt-BR/examples/dino-lab/",
       "status": 200,
       "title": "Jogo Do Dinossauro de Chrome: reconstrua sua regra da velocidade-REA",
       "h1": "Reconstrua a regra da velocidade do dinossauro.",
@@ -2815,7 +2815,7 @@
     },
     {
       "path": "/pt-BR/faq/",
-      "url": "http://127.0.0.1:8901/pt-BR/faq/",
+      "url": "https://rea.tools/pt-BR/faq/",
       "status": 200,
       "title": "REA FAQ: configuração, atualizações e resolução de problemas",
       "h1": "REA FAQ.",
@@ -2825,7 +2825,7 @@
     },
     {
       "path": "/pt-BR/first-investigation/",
-      "url": "http://127.0.0.1:8901/pt-BR/first-investigation/",
+      "url": "https://rea.tools/pt-BR/first-investigation/",
       "status": 200,
       "title": "Sua primeira investigação de engenharia reversa-REA",
       "h1": "Descubra ondenotas exportadas vão.",
@@ -2835,7 +2835,7 @@
     },
     {
       "path": "/pt-BR/get-started/",
-      "url": "http://127.0.0.1:8901/pt-BR/get-started/",
+      "url": "https://rea.tools/pt-BR/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -2845,7 +2845,7 @@
     },
     {
       "path": "/pt-BR/guides/browser/",
-      "url": "http://127.0.0.1:8901/pt-BR/guides/browser/",
+      "url": "https://rea.tools/pt-BR/guides/browser/",
       "status": 200,
       "title": "Análise de navegador e rede-REA",
       "h1": "Veja o que acontecequando você clica.",
@@ -2855,7 +2855,7 @@
     },
     {
       "path": "/pt-BR/guides/",
-      "url": "http://127.0.0.1:8901/pt-BR/guides/",
+      "url": "https://rea.tools/pt-BR/guides/",
       "status": 200,
       "title": "Guias de engenharia reversa-REA",
       "h1": "Guias REA.",
@@ -2865,7 +2865,7 @@
     },
     {
       "path": "/pt-BR/guides/javascript/",
-      "url": "http://127.0.0.1:8901/pt-BR/guides/javascript/",
+      "url": "https://rea.tools/pt-BR/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -2875,7 +2875,7 @@
     },
     {
       "path": "/pt-BR/guides/native/",
-      "url": "http://127.0.0.1:8901/pt-BR/guides/native/",
+      "url": "https://rea.tools/pt-BR/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -2885,7 +2885,7 @@
     },
     {
       "path": "/pt-BR/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/pt-BR/guides/rl-environments/",
+      "url": "https://rea.tools/pt-BR/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -2895,7 +2895,7 @@
     },
     {
       "path": "/pt-BR/",
-      "url": "http://127.0.0.1:8901/pt-BR/",
+      "url": "https://rea.tools/pt-BR/",
       "status": 200,
       "title": "REA-engenharia reversa para o seu agente de codificação",
       "h1": "Descubra comoo software funciona.",
@@ -2905,7 +2905,7 @@
     },
     {
       "path": "/pt-BR/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/pt-BR/showcase/aegis/",
+      "url": "https://rea.tools/pt-BR/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -2915,7 +2915,7 @@
     },
     {
       "path": "/pt-BR/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/pt-BR/showcase/ctf/",
+      "url": "https://rea.tools/pt-BR/showcase/ctf/",
       "status": 200,
       "title": "Engenharia reversa de CTF: Verificador Da Bandeira de DownUnderCTF-REA",
       "h1": "Encontre a bandeira emum binário CTF.",
@@ -2925,7 +2925,7 @@
     },
     {
       "path": "/pt-BR/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/pt-BR/showcase/dx-ball/",
+      "url": "https://rea.tools/pt-BR/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball engenharia reversa: panorâmica sonora-REA",
       "h1": "Reconstrução DX-Ball do seu executável.",
@@ -2935,7 +2935,7 @@
     },
     {
       "path": "/pt-BR/showcase/",
-      "url": "http://127.0.0.1:8901/pt-BR/showcase/",
+      "url": "https://rea.tools/pt-BR/showcase/",
       "status": 200,
       "title": "Estudos de caso de engenharia reversa-REA",
       "h1": "REA estudos de caso.",
@@ -2945,7 +2945,7 @@
     },
     {
       "path": "/pt-BR/showcase/notion/",
-      "url": "http://127.0.0.1:8901/pt-BR/showcase/notion/",
+      "url": "https://rea.tools/pt-BR/showcase/notion/",
       "status": 200,
       "title": "Notion Electron engenharia reversa: prancheta-REA",
       "h1": "Como cópias Notiontexto e HTML.",
@@ -2955,7 +2955,7 @@
     },
     {
       "path": "/pt-BR/showcase/th04/",
-      "url": "http://127.0.0.1:8901/pt-BR/showcase/th04/",
+      "url": "https://rea.tools/pt-BR/showcase/th04/",
       "status": 200,
       "title": "Engenharia reversa de TH04: testes padrões da bala do DOS-REA",
       "h1": "Reconstrução de TH04padrões de bala.",
@@ -2965,7 +2965,7 @@
     },
     {
       "path": "/ro/blog/",
-      "url": "http://127.0.0.1:8901/ro/blog/",
+      "url": "https://rea.tools/ro/blog/",
       "status": 200,
       "title": "REA Blog — Thoughts on Reverse Engineering",
       "h1": "Blog.",
@@ -2975,7 +2975,7 @@
     },
     {
       "path": "/ro/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/ro/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ro/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Does reverse engineering need a bigger model? | REA",
       "h1": "Does reverse engineering need a bigger model?",
@@ -2985,7 +2985,7 @@
     },
     {
       "path": "/ro/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/ro/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ro/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Reverse Engineering’s Industrial Revolution — REA",
       "h1": "The industrial revolution in reverse engineering.",
@@ -2995,7 +2995,7 @@
     },
     {
       "path": "/ro/contributors/",
-      "url": "http://127.0.0.1:8901/ro/contributors/",
+      "url": "https://rea.tools/ro/contributors/",
       "status": 200,
       "title": "Contributors · REA",
       "h1": "Built together.",
@@ -3005,7 +3005,7 @@
     },
     {
       "path": "/ro/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/ro/examples/dino-lab/",
+      "url": "https://rea.tools/ro/examples/dino-lab/",
       "status": 200,
       "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
       "h1": "Rebuild the dinosaur’s speed rule.",
@@ -3015,7 +3015,7 @@
     },
     {
       "path": "/ro/faq/",
-      "url": "http://127.0.0.1:8901/ro/faq/",
+      "url": "https://rea.tools/ro/faq/",
       "status": 200,
       "title": "REA FAQ: Setup, Updates and Troubleshooting",
       "h1": "REA FAQ.",
@@ -3025,7 +3025,7 @@
     },
     {
       "path": "/ro/first-investigation/",
-      "url": "http://127.0.0.1:8901/ro/first-investigation/",
+      "url": "https://rea.tools/ro/first-investigation/",
       "status": 200,
       "title": "Your First Reverse Engineering Investigation — REA",
       "h1": "Find out whereexported notes go.",
@@ -3035,7 +3035,7 @@
     },
     {
       "path": "/ro/get-started/",
-      "url": "http://127.0.0.1:8901/ro/get-started/",
+      "url": "https://rea.tools/ro/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -3045,7 +3045,7 @@
     },
     {
       "path": "/ro/guides/browser/",
-      "url": "http://127.0.0.1:8901/ro/guides/browser/",
+      "url": "https://rea.tools/ro/guides/browser/",
       "status": 200,
       "title": "Browser and Network Analysis — REA",
       "h1": "See what happenswhen you click.",
@@ -3055,7 +3055,7 @@
     },
     {
       "path": "/ro/guides/",
-      "url": "http://127.0.0.1:8901/ro/guides/",
+      "url": "https://rea.tools/ro/guides/",
       "status": 200,
       "title": "Reverse Engineering Guides — REA",
       "h1": "REA guides.",
@@ -3065,7 +3065,7 @@
     },
     {
       "path": "/ro/guides/javascript/",
-      "url": "http://127.0.0.1:8901/ro/guides/javascript/",
+      "url": "https://rea.tools/ro/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -3075,7 +3075,7 @@
     },
     {
       "path": "/ro/guides/native/",
-      "url": "http://127.0.0.1:8901/ro/guides/native/",
+      "url": "https://rea.tools/ro/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -3085,7 +3085,7 @@
     },
     {
       "path": "/ro/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/ro/guides/rl-environments/",
+      "url": "https://rea.tools/ro/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -3095,7 +3095,7 @@
     },
     {
       "path": "/ro/",
-      "url": "http://127.0.0.1:8901/ro/",
+      "url": "https://rea.tools/ro/",
       "status": 200,
       "title": "REA: Reverse Engineering for Your Coding Agent",
       "h1": "Find out howsoftware works.",
@@ -3105,7 +3105,7 @@
     },
     {
       "path": "/ro/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/ro/showcase/aegis/",
+      "url": "https://rea.tools/ro/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -3115,7 +3115,7 @@
     },
     {
       "path": "/ro/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/ro/showcase/ctf/",
+      "url": "https://rea.tools/ro/showcase/ctf/",
       "status": 200,
       "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
       "h1": "Find the flag ina CTF binary.",
@@ -3125,7 +3125,7 @@
     },
     {
       "path": "/ro/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/ro/showcase/dx-ball/",
+      "url": "https://rea.tools/ro/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
       "h1": "Rebuilding DX-Ballfrom its executable.",
@@ -3135,7 +3135,7 @@
     },
     {
       "path": "/ro/showcase/",
-      "url": "http://127.0.0.1:8901/ro/showcase/",
+      "url": "https://rea.tools/ro/showcase/",
       "status": 200,
       "title": "Reverse Engineering Case Studies — REA",
       "h1": "REA case studies.",
@@ -3145,7 +3145,7 @@
     },
     {
       "path": "/ro/showcase/notion/",
-      "url": "http://127.0.0.1:8901/ro/showcase/notion/",
+      "url": "https://rea.tools/ro/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Reverse Engineering: Clipboard — REA",
       "h1": "How Notion copiestext and HTML.",
@@ -3155,7 +3155,7 @@
     },
     {
       "path": "/ro/showcase/th04/",
-      "url": "http://127.0.0.1:8901/ro/showcase/th04/",
+      "url": "https://rea.tools/ro/showcase/th04/",
       "status": 200,
       "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
       "h1": "Reconstructing TH04'sbullet patterns.",
@@ -3165,7 +3165,7 @@
     },
     {
       "path": "/ru/blog/",
-      "url": "http://127.0.0.1:8901/ru/blog/",
+      "url": "https://rea.tools/ru/blog/",
       "status": 200,
       "title": "Блог REA — Мысли о реверс-инжиниринге",
       "h1": "Блог.",
@@ -3175,7 +3175,7 @@
     },
     {
       "path": "/ru/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/ru/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ru/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Нужна ли реверс-инжинирингу модель большего размера? | REA",
       "h1": "Нужна ли реверс-инжинирингу модель большего размера?",
@@ -3185,7 +3185,7 @@
     },
     {
       "path": "/ru/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/ru/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ru/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Промышленная революция в области реверс—инжиниринга - REA",
       "h1": "Промышленная революция в области реверс-инжиниринга.",
@@ -3195,7 +3195,7 @@
     },
     {
       "path": "/ru/contributors/",
-      "url": "http://127.0.0.1:8901/ru/contributors/",
+      "url": "https://rea.tools/ru/contributors/",
       "status": 200,
       "title": "Участники · REA",
       "h1": "Создаём вместе.",
@@ -3205,7 +3205,7 @@
     },
     {
       "path": "/ru/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/ru/examples/dino-lab/",
+      "url": "https://rea.tools/ru/examples/dino-lab/",
       "status": 200,
       "title": "Chrome Игра про динозавров: перестроить правила скорости — REA",
       "h1": "Восстановите скоростное правило динозавра.",
@@ -3215,7 +3215,7 @@
     },
     {
       "path": "/ru/faq/",
-      "url": "http://127.0.0.1:8901/ru/faq/",
+      "url": "https://rea.tools/ru/faq/",
       "status": 200,
       "title": "Часто задаваемые вопросы по REA: Настройка, обновления и устранение неполадок",
       "h1": "ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ по REA.",
@@ -3225,7 +3225,7 @@
     },
     {
       "path": "/ru/first-investigation/",
-      "url": "http://127.0.0.1:8901/ru/first-investigation/",
+      "url": "https://rea.tools/ru/first-investigation/",
       "status": 200,
       "title": "Ваше первое исследование в области реверс—инжиниринга - REA",
       "h1": "Узнайте, куда отправляютсяэкспортированные заметки.",
@@ -3235,7 +3235,7 @@
     },
     {
       "path": "/ru/get-started/",
-      "url": "http://127.0.0.1:8901/ru/get-started/",
+      "url": "https://rea.tools/ru/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -3245,7 +3245,7 @@
     },
     {
       "path": "/ru/guides/browser/",
-      "url": "http://127.0.0.1:8901/ru/guides/browser/",
+      "url": "https://rea.tools/ru/guides/browser/",
       "status": 200,
       "title": "Анализ браузера и сети — REA",
       "h1": "Посмотрим, что произойдеткогда вы нажмете.",
@@ -3255,7 +3255,7 @@
     },
     {
       "path": "/ru/guides/",
-      "url": "http://127.0.0.1:8901/ru/guides/",
+      "url": "https://rea.tools/ru/guides/",
       "status": 200,
       "title": "Руководства по реверс—инжинирингу - REA",
       "h1": "Направляющие REA.",
@@ -3265,7 +3265,7 @@
     },
     {
       "path": "/ru/guides/javascript/",
-      "url": "http://127.0.0.1:8901/ru/guides/javascript/",
+      "url": "https://rea.tools/ru/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -3275,7 +3275,7 @@
     },
     {
       "path": "/ru/guides/native/",
-      "url": "http://127.0.0.1:8901/ru/guides/native/",
+      "url": "https://rea.tools/ru/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -3285,7 +3285,7 @@
     },
     {
       "path": "/ru/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/ru/guides/rl-environments/",
+      "url": "https://rea.tools/ru/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -3295,7 +3295,7 @@
     },
     {
       "path": "/ru/",
-      "url": "http://127.0.0.1:8901/ru/",
+      "url": "https://rea.tools/ru/",
       "status": 200,
       "title": "REA: Реверс-инжиниринг с вашим ИИ-помощником для программирования",
       "h1": "Узнайте, какработает программа.",
@@ -3305,7 +3305,7 @@
     },
     {
       "path": "/ru/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/ru/showcase/aegis/",
+      "url": "https://rea.tools/ru/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -3315,7 +3315,7 @@
     },
     {
       "path": "/ru/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/ru/showcase/ctf/",
+      "url": "https://rea.tools/ru/showcase/ctf/",
       "status": 200,
       "title": "Обратный инжиниринг CTF: проверка флага DownUnderCTF — REA",
       "h1": "Найдите флаг вдвоичном формате CTF.",
@@ -3325,7 +3325,7 @@
     },
     {
       "path": "/ru/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/ru/showcase/dx-ball/",
+      "url": "https://rea.tools/ru/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Обратный инжиниринг: Панорамирование звука — REA",
       "h1": "Восстанавливаем DX-Ball из его исполняемого файла.",
@@ -3335,7 +3335,7 @@
     },
     {
       "path": "/ru/showcase/",
-      "url": "http://127.0.0.1:8901/ru/showcase/",
+      "url": "https://rea.tools/ru/showcase/",
       "status": 200,
       "title": "Тематические исследования по реверс—инжинирингу - REA",
       "h1": "Тематические исследования REA.",
@@ -3345,7 +3345,7 @@
     },
     {
       "path": "/ru/showcase/notion/",
-      "url": "http://127.0.0.1:8901/ru/showcase/notion/",
+      "url": "https://rea.tools/ru/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Обратный инжиниринг: Буфер обмена — REA",
       "h1": "Как Notion копируеттекст и HTML.",
@@ -3355,7 +3355,7 @@
     },
     {
       "path": "/ru/showcase/th04/",
-      "url": "http://127.0.0.1:8901/ru/showcase/th04/",
+      "url": "https://rea.tools/ru/showcase/th04/",
       "status": 200,
       "title": "TH04 Обратный инжиниринг: шаблоны маркеров DOS — REA",
       "h1": "Реконструкции TH04 сузоры пули.",
@@ -3365,7 +3365,7 @@
     },
     {
       "path": "/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/showcase/aegis/",
+      "url": "https://rea.tools/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -3375,7 +3375,7 @@
     },
     {
       "path": "/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/showcase/ctf/",
+      "url": "https://rea.tools/showcase/ctf/",
       "status": 200,
       "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
       "h1": "Find the flag ina CTF binary.",
@@ -3385,7 +3385,7 @@
     },
     {
       "path": "/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/showcase/dx-ball/",
+      "url": "https://rea.tools/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
       "h1": "Rebuilding DX-Ballfrom its executable.",
@@ -3395,7 +3395,7 @@
     },
     {
       "path": "/showcase/",
-      "url": "http://127.0.0.1:8901/showcase/",
+      "url": "https://rea.tools/showcase/",
       "status": 200,
       "title": "Reverse Engineering Case Studies — REA",
       "h1": "REA case studies.",
@@ -3405,7 +3405,7 @@
     },
     {
       "path": "/showcase/notion/",
-      "url": "http://127.0.0.1:8901/showcase/notion/",
+      "url": "https://rea.tools/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Reverse Engineering: Clipboard — REA",
       "h1": "How Notion copiestext and HTML.",
@@ -3415,7 +3415,7 @@
     },
     {
       "path": "/showcase/th04/",
-      "url": "http://127.0.0.1:8901/showcase/th04/",
+      "url": "https://rea.tools/showcase/th04/",
       "status": 200,
       "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
       "h1": "Reconstructing TH04'sbullet patterns.",
@@ -3425,7 +3425,7 @@
     },
     {
       "path": "/th/blog/",
-      "url": "http://127.0.0.1:8901/th/blog/",
+      "url": "https://rea.tools/th/blog/",
       "status": 200,
       "title": "REA บล็อก-ความคิดเกี่ยวกับวิศวกรรมย้อนกลับ",
       "h1": "บล็อก",
@@ -3435,7 +3435,7 @@
     },
     {
       "path": "/th/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/th/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/th/blog/reverse-engineering-models/",
       "status": 200,
       "title": "วิศวกรรมย้อนกลับจำเป็นต้องมีโมเดลที่ใหญ่กว่านี้หรือไม่? | REA",
       "h1": "วิศวกรรมย้อนกลับจำเป็นต้องมีโมเดลที่ใหญ่กว่านี้หรือไม่?",
@@ -3445,7 +3445,7 @@
     },
     {
       "path": "/th/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/th/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/th/blog/touhou-reconstruction/",
       "status": 200,
       "title": "การปฏิวัติอุตสาหกรรมของวิศวกรรมย้อนกลับ — REA",
       "h1": "การปฏิวัติอุตสาหกรรมในวิศวกรรมย้อนกลับ",
@@ -3455,7 +3455,7 @@
     },
     {
       "path": "/th/contributors/",
-      "url": "http://127.0.0.1:8901/th/contributors/",
+      "url": "https://rea.tools/th/contributors/",
       "status": 200,
       "title": "ผู้มีส่วนร่วม · REA",
       "h1": "ร่วมกันสร้าง REA",
@@ -3465,7 +3465,7 @@
     },
     {
       "path": "/th/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/th/examples/dino-lab/",
+      "url": "https://rea.tools/th/examples/dino-lab/",
       "status": 200,
       "title": "Chrome เกมไดโนเสาร์:สร้างกฎความเร็ว — REA",
       "h1": "สร้างกฎความเร็วของไดโนเสาร์",
@@ -3475,7 +3475,7 @@
     },
     {
       "path": "/th/faq/",
-      "url": "http://127.0.0.1:8901/th/faq/",
+      "url": "https://rea.tools/th/faq/",
       "status": 200,
       "title": "REAคำถามที่พบบ่อย:การติดตั้งการปรับปรุงและการแก้ไขปัญหา",
       "h1": "REAคำถามที่พบบ่อย",
@@ -3485,7 +3485,7 @@
     },
     {
       "path": "/th/first-investigation/",
-      "url": "http://127.0.0.1:8901/th/first-investigation/",
+      "url": "https://rea.tools/th/first-investigation/",
       "status": 200,
       "title": "การสืบสวนวิศวกรรมย้อนกลับครั้งแรกของคุณ — REA",
       "h1": "หาที่บันทึกการส่งออกไป",
@@ -3495,7 +3495,7 @@
     },
     {
       "path": "/th/get-started/",
-      "url": "http://127.0.0.1:8901/th/get-started/",
+      "url": "https://rea.tools/th/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -3505,7 +3505,7 @@
     },
     {
       "path": "/th/guides/browser/",
-      "url": "http://127.0.0.1:8901/th/guides/browser/",
+      "url": "https://rea.tools/th/guides/browser/",
       "status": 200,
       "title": "เบราว์เซอร์และการวิเคราะห์เครือข่าย — REA",
       "h1": "ดูว่าเกิดอะไรขึ้นเมื่อคุณคลิก",
@@ -3515,7 +3515,7 @@
     },
     {
       "path": "/th/guides/",
-      "url": "http://127.0.0.1:8901/th/guides/",
+      "url": "https://rea.tools/th/guides/",
       "status": 200,
       "title": "คู่มือวิศวกรรมย้อนกลับ — REA",
       "h1": "REA กเขา",
@@ -3525,7 +3525,7 @@
     },
     {
       "path": "/th/guides/javascript/",
-      "url": "http://127.0.0.1:8901/th/guides/javascript/",
+      "url": "https://rea.tools/th/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -3535,7 +3535,7 @@
     },
     {
       "path": "/th/guides/native/",
-      "url": "http://127.0.0.1:8901/th/guides/native/",
+      "url": "https://rea.tools/th/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -3545,7 +3545,7 @@
     },
     {
       "path": "/th/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/th/guides/rl-environments/",
+      "url": "https://rea.tools/th/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -3555,7 +3555,7 @@
     },
     {
       "path": "/th/",
-      "url": "http://127.0.0.1:8901/th/",
+      "url": "https://rea.tools/th/",
       "status": 200,
       "title": "REA-วิศวกรรมย้อนกลับสำหรับตัวแทนการเข้ารหัสของคุณ",
       "h1": "เรียนรู้ว่าซอฟต์แวร์ทำงานอย่างไร",
@@ -3565,7 +3565,7 @@
     },
     {
       "path": "/th/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/th/showcase/aegis/",
+      "url": "https://rea.tools/th/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -3575,7 +3575,7 @@
     },
     {
       "path": "/th/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/th/showcase/ctf/",
+      "url": "https://rea.tools/th/showcase/ctf/",
       "status": 200,
       "title": "การควบคุมการสั่นสะเทือนและการสั่นสะเทือน — REA",
       "h1": "หาธงในไบนารีซีทีเอฟ",
@@ -3585,7 +3585,7 @@
     },
     {
       "path": "/th/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/th/showcase/dx-ball/",
+      "url": "https://rea.tools/th/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball วิศวกรรมย้อนกลับ:เสียงแพน — REA",
       "h1": "การฟื้นฟู DX-Ballจากปฏิบัติการของ",
@@ -3595,7 +3595,7 @@
     },
     {
       "path": "/th/showcase/",
-      "url": "http://127.0.0.1:8901/th/showcase/",
+      "url": "https://rea.tools/th/showcase/",
       "status": 200,
       "title": "กรณีศึกษาวิศวกรรมย้อนกลับ — REA",
       "h1": "REA กรณีศึกษา",
@@ -3605,7 +3605,7 @@
     },
     {
       "path": "/th/showcase/notion/",
-      "url": "http://127.0.0.1:8901/th/showcase/notion/",
+      "url": "https://rea.tools/th/showcase/notion/",
       "status": 200,
       "title": "Notion Electron วิศวกรรมย้อนกลับ:คลิปบอร์ด — REA",
       "h1": "ยังไง Notion สำเนาข้อความและเอชทีเอ็ม",
@@ -3615,7 +3615,7 @@
     },
     {
       "path": "/th/showcase/th04/",
-      "url": "http://127.0.0.1:8901/th/showcase/th04/",
+      "url": "https://rea.tools/th/showcase/th04/",
       "status": 200,
       "title": "TH04 การวิเคราะห์ทางวิทยาศาสตร์ — REA",
       "h1": "การฟื้นฟู TH04ของรูปแบบกระสุน",
@@ -3625,7 +3625,7 @@
     },
     {
       "path": "/tr/blog/",
-      "url": "http://127.0.0.1:8901/tr/blog/",
+      "url": "https://rea.tools/tr/blog/",
       "status": 200,
       "title": "REA Blog - Tersine Mühendislik Üzerine Düşünceler",
       "h1": "Blog.",
@@ -3635,7 +3635,7 @@
     },
     {
       "path": "/tr/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/tr/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/tr/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Tersine mühendisliğin daha büyük bir modele ihtiyacı var mı? | REA",
       "h1": "Tersine mühendisliğin daha büyük bir modele ihtiyacı var mı?",
@@ -3645,7 +3645,7 @@
     },
     {
       "path": "/tr/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/tr/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/tr/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Tersine Mühendisliğin Endüstri Devrimi - REA",
       "h1": "Tersine mühendislikte sanayi devrimi.",
@@ -3655,7 +3655,7 @@
     },
     {
       "path": "/tr/contributors/",
-      "url": "http://127.0.0.1:8901/tr/contributors/",
+      "url": "https://rea.tools/tr/contributors/",
       "status": 200,
       "title": "Katkıda bulunanlar · REA",
       "h1": "Birlikte geliştiriyoruz.",
@@ -3665,7 +3665,7 @@
     },
     {
       "path": "/tr/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/tr/examples/dino-lab/",
+      "url": "https://rea.tools/tr/examples/dino-lab/",
       "status": 200,
       "title": "Chrome Dinozor Oyunu: Hız Kuralını Yeniden Oluşturun - REA",
       "h1": "Dinozorun hız kuralını yeniden oluşturun.",
@@ -3675,7 +3675,7 @@
     },
     {
       "path": "/tr/faq/",
-      "url": "http://127.0.0.1:8901/tr/faq/",
+      "url": "https://rea.tools/tr/faq/",
       "status": 200,
       "title": "REA SSS: Kurulum, Güncellemeler ve Sorun Giderme",
       "h1": "REA SSS.",
@@ -3685,7 +3685,7 @@
     },
     {
       "path": "/tr/first-investigation/",
-      "url": "http://127.0.0.1:8901/tr/first-investigation/",
+      "url": "https://rea.tools/tr/first-investigation/",
       "status": 200,
       "title": "İlk Tersine Mühendislik Araştırmanız - REA",
       "h1": "Dışa aktarılan notlarınnereye gittiğini öğrenin.",
@@ -3695,7 +3695,7 @@
     },
     {
       "path": "/tr/get-started/",
-      "url": "http://127.0.0.1:8901/tr/get-started/",
+      "url": "https://rea.tools/tr/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -3705,7 +3705,7 @@
     },
     {
       "path": "/tr/guides/browser/",
-      "url": "http://127.0.0.1:8901/tr/guides/browser/",
+      "url": "https://rea.tools/tr/guides/browser/",
       "status": 200,
       "title": "Tarayıcı ve Ağ Analizi - REA",
       "h1": "Tıkladığınızdane olduğunu görün.",
@@ -3715,7 +3715,7 @@
     },
     {
       "path": "/tr/guides/",
-      "url": "http://127.0.0.1:8901/tr/guides/",
+      "url": "https://rea.tools/tr/guides/",
       "status": 200,
       "title": "Tersine Mühendislik Kılavuzları - REA",
       "h1": "REA kılavuzları.",
@@ -3725,7 +3725,7 @@
     },
     {
       "path": "/tr/guides/javascript/",
-      "url": "http://127.0.0.1:8901/tr/guides/javascript/",
+      "url": "https://rea.tools/tr/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -3735,7 +3735,7 @@
     },
     {
       "path": "/tr/guides/native/",
-      "url": "http://127.0.0.1:8901/tr/guides/native/",
+      "url": "https://rea.tools/tr/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -3745,7 +3745,7 @@
     },
     {
       "path": "/tr/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/tr/guides/rl-environments/",
+      "url": "https://rea.tools/tr/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -3755,7 +3755,7 @@
     },
     {
       "path": "/tr/",
-      "url": "http://127.0.0.1:8901/tr/",
+      "url": "https://rea.tools/tr/",
       "status": 200,
       "title": "REA - Kodlama Aracınız için Tersine Mühendislik",
       "h1": "Yazılımın nasılçalıştığını öğrenin.",
@@ -3765,7 +3765,7 @@
     },
     {
       "path": "/tr/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/tr/showcase/aegis/",
+      "url": "https://rea.tools/tr/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -3775,7 +3775,7 @@
     },
     {
       "path": "/tr/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/tr/showcase/ctf/",
+      "url": "https://rea.tools/tr/showcase/ctf/",
       "status": 200,
       "title": "CTF Tersine Mühendislik: DownUnderCTF Bayrak Denetleyicisi - REA",
       "h1": "Bayrağı bulunbir CTF ikilisi.",
@@ -3785,7 +3785,7 @@
     },
     {
       "path": "/tr/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/tr/showcase/dx-ball/",
+      "url": "https://rea.tools/tr/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Tersine Mühendislik: Ses Kaydırma - REA",
       "h1": "DX-Ball'YU yeniden oluşturma yürütülebilir dosyasından.",
@@ -3795,7 +3795,7 @@
     },
     {
       "path": "/tr/showcase/",
-      "url": "http://127.0.0.1:8901/tr/showcase/",
+      "url": "https://rea.tools/tr/showcase/",
       "status": 200,
       "title": "Tersine Mühendislik Vaka Çalışmaları - REA",
       "h1": "REA vaka çalışmaları.",
@@ -3805,7 +3805,7 @@
     },
     {
       "path": "/tr/showcase/notion/",
-      "url": "http://127.0.0.1:8901/tr/showcase/notion/",
+      "url": "https://rea.tools/tr/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Tersine Mühendislik: Pano - REA",
       "h1": "Notion nasıl kopyalanırmetin ve HTML.",
@@ -3815,7 +3815,7 @@
     },
     {
       "path": "/tr/showcase/th04/",
-      "url": "http://127.0.0.1:8901/tr/showcase/th04/",
+      "url": "https://rea.tools/tr/showcase/th04/",
       "status": 200,
       "title": "TH04 Tersine Mühendislik: DOS Mermi Modelleri - REA",
       "h1": "TH04’ün yeniden yapılandırılmasıkurşun izleri.",
@@ -3825,7 +3825,7 @@
     },
     {
       "path": "/uk/blog/",
-      "url": "http://127.0.0.1:8901/uk/blog/",
+      "url": "https://rea.tools/uk/blog/",
       "status": 200,
       "title": "Блог REA - думки про реверс-інжиніринг",
       "h1": "Блог.",
@@ -3835,7 +3835,7 @@
     },
     {
       "path": "/uk/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/uk/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/uk/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Чи потрібна для зворотного проектування більша модель? | REA",
       "h1": "Чи потрібна для зворотного проектування більша модель?",
@@ -3845,7 +3845,7 @@
     },
     {
       "path": "/uk/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/uk/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/uk/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Промислова революція в галузі реверс-інжинірингу-REA",
       "h1": "Промислова революція в області реверс-інжинірингу.",
@@ -3855,7 +3855,7 @@
     },
     {
       "path": "/uk/contributors/",
-      "url": "http://127.0.0.1:8901/uk/contributors/",
+      "url": "https://rea.tools/uk/contributors/",
       "status": 200,
       "title": "Учасники · REA",
       "h1": "Створюємо разом.",
@@ -3865,7 +3865,7 @@
     },
     {
       "path": "/uk/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/uk/examples/dino-lab/",
+      "url": "https://rea.tools/uk/examples/dino-lab/",
       "status": 200,
       "title": "Chrome гра про динозаврів: перебудувати правила швидкості-REA",
       "h1": "Відновіть правило швидкості динозавра.",
@@ -3875,7 +3875,7 @@
     },
     {
       "path": "/uk/faq/",
-      "url": "http://127.0.0.1:8901/uk/faq/",
+      "url": "https://rea.tools/uk/faq/",
       "status": 200,
       "title": "Поширені запитання щодо REA: Налаштування, Оновлення та усунення несправностей",
       "h1": "Поширені запитання щодо REA.",
@@ -3885,7 +3885,7 @@
     },
     {
       "path": "/uk/first-investigation/",
-      "url": "http://127.0.0.1:8901/uk/first-investigation/",
+      "url": "https://rea.tools/uk/first-investigation/",
       "status": 200,
       "title": "Ваше перше дослідження в області реверс-інжинірингу-REA",
       "h1": "Дізнайтеся, куди відправляютьсяекспортовані нотатки.",
@@ -3895,7 +3895,7 @@
     },
     {
       "path": "/uk/get-started/",
-      "url": "http://127.0.0.1:8901/uk/get-started/",
+      "url": "https://rea.tools/uk/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -3905,7 +3905,7 @@
     },
     {
       "path": "/uk/guides/browser/",
-      "url": "http://127.0.0.1:8901/uk/guides/browser/",
+      "url": "https://rea.tools/uk/guides/browser/",
       "status": 200,
       "title": "Аналіз браузера та мережі-REA",
       "h1": "Подивимося, що станетьсяколи ви натиснете.",
@@ -3915,7 +3915,7 @@
     },
     {
       "path": "/uk/guides/",
-      "url": "http://127.0.0.1:8901/uk/guides/",
+      "url": "https://rea.tools/uk/guides/",
       "status": 200,
       "title": "Посібники з реверс-інжинірингу-REA",
       "h1": "Напрямні REA.",
@@ -3925,7 +3925,7 @@
     },
     {
       "path": "/uk/guides/javascript/",
-      "url": "http://127.0.0.1:8901/uk/guides/javascript/",
+      "url": "https://rea.tools/uk/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -3935,7 +3935,7 @@
     },
     {
       "path": "/uk/guides/native/",
-      "url": "http://127.0.0.1:8901/uk/guides/native/",
+      "url": "https://rea.tools/uk/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -3945,7 +3945,7 @@
     },
     {
       "path": "/uk/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/uk/guides/rl-environments/",
+      "url": "https://rea.tools/uk/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -3955,7 +3955,7 @@
     },
     {
       "path": "/uk/",
-      "url": "http://127.0.0.1:8901/uk/",
+      "url": "https://rea.tools/uk/",
       "status": 200,
       "title": "REA: Реверс-інжиніринг з вашим ШІ-помічником для програмування",
       "h1": "Дізнайтеся, якпрацює програма.",
@@ -3965,7 +3965,7 @@
     },
     {
       "path": "/uk/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/uk/showcase/aegis/",
+      "url": "https://rea.tools/uk/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -3975,7 +3975,7 @@
     },
     {
       "path": "/uk/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/uk/showcase/ctf/",
+      "url": "https://rea.tools/uk/showcase/ctf/",
       "status": 200,
       "title": "Зворотна інженерія CTF: перевірка прапора DownUnderCTF-REA",
       "h1": "Знайдіть прапор удвійковому форматі CTF.",
@@ -3985,7 +3985,7 @@
     },
     {
       "path": "/uk/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/uk/showcase/dx-ball/",
+      "url": "https://rea.tools/uk/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball зворотний інжиніринг: панорамування звуку-REA",
       "h1": "Відновлюємо DX-Ball з його виконуваного файлу.",
@@ -3995,7 +3995,7 @@
     },
     {
       "path": "/uk/showcase/",
-      "url": "http://127.0.0.1:8901/uk/showcase/",
+      "url": "https://rea.tools/uk/showcase/",
       "status": 200,
       "title": "Тематичні дослідження з реверс-інжинірингу-REA",
       "h1": "Тематичні дослідження REA.",
@@ -4005,7 +4005,7 @@
     },
     {
       "path": "/uk/showcase/notion/",
-      "url": "http://127.0.0.1:8901/uk/showcase/notion/",
+      "url": "https://rea.tools/uk/showcase/notion/",
       "status": 200,
       "title": "Notion Electron зворотна інженерія: Буфер обміну-REA",
       "h1": "Як Notion копіюєтекст і HTML.",
@@ -4015,7 +4015,7 @@
     },
     {
       "path": "/uk/showcase/th04/",
-      "url": "http://127.0.0.1:8901/uk/showcase/th04/",
+      "url": "https://rea.tools/uk/showcase/th04/",
       "status": 200,
       "title": "TH04 зворотний інжиніринг: шаблони маркерів DOS-REA",
       "h1": "Реконструкції TH04 звізерунки кулі.",
@@ -4025,7 +4025,7 @@
     },
     {
       "path": "/ur-Latn/blog/",
-      "url": "http://127.0.0.1:8901/ur-Latn/blog/",
+      "url": "https://rea.tools/ur-Latn/blog/",
       "status": 200,
       "title": "REA Blog — Thoughts on Reverse Engineering",
       "h1": "Blog.",
@@ -4035,7 +4035,7 @@
     },
     {
       "path": "/ur-Latn/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/ur-Latn/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/ur-Latn/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Does reverse engineering need a bigger model? | REA",
       "h1": "Does reverse engineering need a bigger model?",
@@ -4045,7 +4045,7 @@
     },
     {
       "path": "/ur-Latn/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/ur-Latn/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/ur-Latn/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Reverse Engineering’s Industrial Revolution — REA",
       "h1": "The industrial revolution in reverse engineering.",
@@ -4055,7 +4055,7 @@
     },
     {
       "path": "/ur-Latn/contributors/",
-      "url": "http://127.0.0.1:8901/ur-Latn/contributors/",
+      "url": "https://rea.tools/ur-Latn/contributors/",
       "status": 200,
       "title": "Contributors · REA",
       "h1": "Built together.",
@@ -4065,7 +4065,7 @@
     },
     {
       "path": "/ur-Latn/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/ur-Latn/examples/dino-lab/",
+      "url": "https://rea.tools/ur-Latn/examples/dino-lab/",
       "status": 200,
       "title": "Chrome Dinosaur Game: Rebuild Its Speed Rule — REA",
       "h1": "Rebuild the dinosaur’s speed rule.",
@@ -4075,7 +4075,7 @@
     },
     {
       "path": "/ur-Latn/faq/",
-      "url": "http://127.0.0.1:8901/ur-Latn/faq/",
+      "url": "https://rea.tools/ur-Latn/faq/",
       "status": 200,
       "title": "REA FAQ: Setup, Updates and Troubleshooting",
       "h1": "REA FAQ.",
@@ -4085,7 +4085,7 @@
     },
     {
       "path": "/ur-Latn/first-investigation/",
-      "url": "http://127.0.0.1:8901/ur-Latn/first-investigation/",
+      "url": "https://rea.tools/ur-Latn/first-investigation/",
       "status": 200,
       "title": "Your First Reverse Engineering Investigation — REA",
       "h1": "Find out whereexported notes go.",
@@ -4095,7 +4095,7 @@
     },
     {
       "path": "/ur-Latn/get-started/",
-      "url": "http://127.0.0.1:8901/ur-Latn/get-started/",
+      "url": "https://rea.tools/ur-Latn/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -4105,7 +4105,7 @@
     },
     {
       "path": "/ur-Latn/guides/browser/",
-      "url": "http://127.0.0.1:8901/ur-Latn/guides/browser/",
+      "url": "https://rea.tools/ur-Latn/guides/browser/",
       "status": 200,
       "title": "Browser and Network Analysis — REA",
       "h1": "See what happenswhen you click.",
@@ -4115,7 +4115,7 @@
     },
     {
       "path": "/ur-Latn/guides/",
-      "url": "http://127.0.0.1:8901/ur-Latn/guides/",
+      "url": "https://rea.tools/ur-Latn/guides/",
       "status": 200,
       "title": "Reverse Engineering Guides — REA",
       "h1": "REA guides.",
@@ -4125,7 +4125,7 @@
     },
     {
       "path": "/ur-Latn/guides/javascript/",
-      "url": "http://127.0.0.1:8901/ur-Latn/guides/javascript/",
+      "url": "https://rea.tools/ur-Latn/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -4135,7 +4135,7 @@
     },
     {
       "path": "/ur-Latn/guides/native/",
-      "url": "http://127.0.0.1:8901/ur-Latn/guides/native/",
+      "url": "https://rea.tools/ur-Latn/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -4145,7 +4145,7 @@
     },
     {
       "path": "/ur-Latn/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/ur-Latn/guides/rl-environments/",
+      "url": "https://rea.tools/ur-Latn/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -4155,7 +4155,7 @@
     },
     {
       "path": "/ur-Latn/",
-      "url": "http://127.0.0.1:8901/ur-Latn/",
+      "url": "https://rea.tools/ur-Latn/",
       "status": 200,
       "title": "REA: Reverse Engineering for Your Coding Agent",
       "h1": "Find out howsoftware works.",
@@ -4165,7 +4165,7 @@
     },
     {
       "path": "/ur-Latn/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/ur-Latn/showcase/aegis/",
+      "url": "https://rea.tools/ur-Latn/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -4175,7 +4175,7 @@
     },
     {
       "path": "/ur-Latn/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/ur-Latn/showcase/ctf/",
+      "url": "https://rea.tools/ur-Latn/showcase/ctf/",
       "status": 200,
       "title": "CTF Reverse Engineering: DownUnderCTF Flag Checker — REA",
       "h1": "Find the flag ina CTF binary.",
@@ -4185,7 +4185,7 @@
     },
     {
       "path": "/ur-Latn/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/ur-Latn/showcase/dx-ball/",
+      "url": "https://rea.tools/ur-Latn/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Reverse Engineering: Sound Panning — REA",
       "h1": "Rebuilding DX-Ballfrom its executable.",
@@ -4195,7 +4195,7 @@
     },
     {
       "path": "/ur-Latn/showcase/",
-      "url": "http://127.0.0.1:8901/ur-Latn/showcase/",
+      "url": "https://rea.tools/ur-Latn/showcase/",
       "status": 200,
       "title": "Reverse Engineering Case Studies — REA",
       "h1": "REA case studies.",
@@ -4205,7 +4205,7 @@
     },
     {
       "path": "/ur-Latn/showcase/notion/",
-      "url": "http://127.0.0.1:8901/ur-Latn/showcase/notion/",
+      "url": "https://rea.tools/ur-Latn/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Reverse Engineering: Clipboard — REA",
       "h1": "How Notion copiestext and HTML.",
@@ -4215,7 +4215,7 @@
     },
     {
       "path": "/ur-Latn/showcase/th04/",
-      "url": "http://127.0.0.1:8901/ur-Latn/showcase/th04/",
+      "url": "https://rea.tools/ur-Latn/showcase/th04/",
       "status": 200,
       "title": "TH04 Reverse Engineering: DOS Bullet Patterns — REA",
       "h1": "Reconstructing TH04'sbullet patterns.",
@@ -4225,7 +4225,7 @@
     },
     {
       "path": "/vi/blog/",
-      "url": "http://127.0.0.1:8901/vi/blog/",
+      "url": "https://rea.tools/vi/blog/",
       "status": 200,
       "title": "REA Blog-Suy Nghĩ Về Kỹ Thuật Đảo Ngược",
       "h1": "Blog.",
@@ -4235,7 +4235,7 @@
     },
     {
       "path": "/vi/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/vi/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/vi/blog/reverse-engineering-models/",
       "status": 200,
       "title": "Kỹ thuật đảo ngược có cần một mô hình lớn hơn không? | REA",
       "h1": "Kỹ thuật đảo ngược có cần một mô hình lớn hơn không?",
@@ -4245,7 +4245,7 @@
     },
     {
       "path": "/vi/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/vi/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/vi/blog/touhou-reconstruction/",
       "status": 200,
       "title": "Cuộc Cách mạng công nghiệp của Reverse Engineering-REA",
       "h1": "Cuộc cách mạng công nghiệp trong kỹ thuật đảo ngược.",
@@ -4255,7 +4255,7 @@
     },
     {
       "path": "/vi/contributors/",
-      "url": "http://127.0.0.1:8901/vi/contributors/",
+      "url": "https://rea.tools/vi/contributors/",
       "status": 200,
       "title": "Người đóng góp · REA",
       "h1": "Cùng nhau xây dựng.",
@@ -4265,7 +4265,7 @@
     },
     {
       "path": "/vi/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/vi/examples/dino-lab/",
+      "url": "https://rea.tools/vi/examples/dino-lab/",
       "status": 200,
       "title": "TRÒ Chơi Khủng Long Chrome: Xây Dựng Lại Quy tắc Tốc độ của Nó — REA",
       "h1": "Xây dựng lại quy tắc tốc độ của khủng long.",
@@ -4275,7 +4275,7 @@
     },
     {
       "path": "/vi/faq/",
-      "url": "http://127.0.0.1:8901/vi/faq/",
+      "url": "https://rea.tools/vi/faq/",
       "status": 200,
       "title": "REA FAQ: Thiết Lập, Cập nhật Và Khắc phục Sự Cố",
       "h1": "REA CÂU HỎI THƯỜNG GẶP.",
@@ -4285,7 +4285,7 @@
     },
     {
       "path": "/vi/first-investigation/",
-      "url": "http://127.0.0.1:8901/vi/first-investigation/",
+      "url": "https://rea.tools/vi/first-investigation/",
       "status": 200,
       "title": "Điều Tra Kỹ Thuật Đảo Ngược Đầu tiên của bạn-REA",
       "h1": "Tìm ra nơixuất khẩu ghi chú đi.",
@@ -4295,7 +4295,7 @@
     },
     {
       "path": "/vi/get-started/",
-      "url": "http://127.0.0.1:8901/vi/get-started/",
+      "url": "https://rea.tools/vi/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -4305,7 +4305,7 @@
     },
     {
       "path": "/vi/guides/browser/",
-      "url": "http://127.0.0.1:8901/vi/guides/browser/",
+      "url": "https://rea.tools/vi/guides/browser/",
       "status": 200,
       "title": "Phân tích Trình duyệt Và Mạng-REA",
       "h1": "Xem những gì xảy rakhi bạn nhấp vào.",
@@ -4315,7 +4315,7 @@
     },
     {
       "path": "/vi/guides/",
-      "url": "http://127.0.0.1:8901/vi/guides/",
+      "url": "https://rea.tools/vi/guides/",
       "status": 200,
       "title": "Hướng Dẫn kỹ thuật đảo ngược-REA",
       "h1": "REA hướng dẫn.",
@@ -4325,7 +4325,7 @@
     },
     {
       "path": "/vi/guides/javascript/",
-      "url": "http://127.0.0.1:8901/vi/guides/javascript/",
+      "url": "https://rea.tools/vi/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -4335,7 +4335,7 @@
     },
     {
       "path": "/vi/guides/native/",
-      "url": "http://127.0.0.1:8901/vi/guides/native/",
+      "url": "https://rea.tools/vi/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -4345,7 +4345,7 @@
     },
     {
       "path": "/vi/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/vi/guides/rl-environments/",
+      "url": "https://rea.tools/vi/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -4355,7 +4355,7 @@
     },
     {
       "path": "/vi/",
-      "url": "http://127.0.0.1:8901/vi/",
+      "url": "https://rea.tools/vi/",
       "status": 200,
       "title": "REA-Kỹ Thuật Đảo ngược Cho Đại Lý Mã Hóa Của Bạn",
       "h1": "Tìm hiểu cáchphần mềm hoạt động.",
@@ -4365,7 +4365,7 @@
     },
     {
       "path": "/vi/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/vi/showcase/aegis/",
+      "url": "https://rea.tools/vi/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -4375,7 +4375,7 @@
     },
     {
       "path": "/vi/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/vi/showcase/ctf/",
+      "url": "https://rea.tools/vi/showcase/ctf/",
       "status": 200,
       "title": "CTF Kỹ Thuật Đảo Ngược: DownUnderCTF Cờ Checker-REA",
       "h1": "Tìm cờ trongMỘT NHỊ phân CTF.",
@@ -4385,7 +4385,7 @@
     },
     {
       "path": "/vi/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/vi/showcase/dx-ball/",
+      "url": "https://rea.tools/vi/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball Kỹ Thuật Đảo Ngược: Âm Thanh Panning-REA",
       "h1": "XÂY DỰNG LẠI DX-Ball từ thực thi của nó.",
@@ -4395,7 +4395,7 @@
     },
     {
       "path": "/vi/showcase/",
-      "url": "http://127.0.0.1:8901/vi/showcase/",
+      "url": "https://rea.tools/vi/showcase/",
       "status": 200,
       "title": "Nghiên cứu Trường hợp kỹ thuật đảo ngược-REA",
       "h1": "REA nghiên cứu trường hợp.",
@@ -4405,7 +4405,7 @@
     },
     {
       "path": "/vi/showcase/notion/",
-      "url": "http://127.0.0.1:8901/vi/showcase/notion/",
+      "url": "https://rea.tools/vi/showcase/notion/",
       "status": 200,
       "title": "Notion Electron Kỹ Thuật Đảo Ngược: Clipboard-REA",
       "h1": "Notion sao CHÉP như THẾ NÀOvăn bản VÀ HTML.",
@@ -4415,7 +4415,7 @@
     },
     {
       "path": "/vi/showcase/th04/",
-      "url": "http://127.0.0.1:8901/vi/showcase/th04/",
+      "url": "https://rea.tools/vi/showcase/th04/",
       "status": 200,
       "title": "TH04 Kỹ Thuật Đảo ngược: Dos Bullet Patterns-REA",
       "h1": "XÂY DỰNG LẠI TH04 ' smẫu đạn.",
@@ -4425,7 +4425,7 @@
     },
     {
       "path": "/zh-CN/blog/",
-      "url": "http://127.0.0.1:8901/zh-CN/blog/",
+      "url": "https://rea.tools/zh-CN/blog/",
       "status": 200,
       "title": "REA博客-逆向工程的思考",
       "h1": "博客。",
@@ -4435,7 +4435,7 @@
     },
     {
       "path": "/zh-CN/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/zh-CN/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/zh-CN/blog/reverse-engineering-models/",
       "status": 200,
       "title": "逆向工程需要更大的模型吗？ | REA",
       "h1": "逆向工程需要更大的模型吗？",
@@ -4445,7 +4445,7 @@
     },
     {
       "path": "/zh-CN/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/zh-CN/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/zh-CN/blog/touhou-reconstruction/",
       "status": 200,
       "title": "逆向工程的工业革命-REA",
       "h1": "逆向工程的工业革命。",
@@ -4455,7 +4455,7 @@
     },
     {
       "path": "/zh-CN/contributors/",
-      "url": "http://127.0.0.1:8901/zh-CN/contributors/",
+      "url": "https://rea.tools/zh-CN/contributors/",
       "status": 200,
       "title": "贡献者 · REA",
       "h1": "共同打造。",
@@ -4465,7 +4465,7 @@
     },
     {
       "path": "/zh-CN/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/zh-CN/examples/dino-lab/",
+      "url": "https://rea.tools/zh-CN/examples/dino-lab/",
       "status": 200,
       "title": "Chrome恐龙游戏：重建其速度规则-REA",
       "h1": "重建恐龙的速度规则。",
@@ -4475,7 +4475,7 @@
     },
     {
       "path": "/zh-CN/faq/",
-      "url": "http://127.0.0.1:8901/zh-CN/faq/",
+      "url": "https://rea.tools/zh-CN/faq/",
       "status": 200,
       "title": "REA FAQ：安装、更新与故障排查",
       "h1": "REA 常见问题。",
@@ -4485,7 +4485,7 @@
     },
     {
       "path": "/zh-CN/first-investigation/",
-      "url": "http://127.0.0.1:8901/zh-CN/first-investigation/",
+      "url": "https://rea.tools/zh-CN/first-investigation/",
       "status": 200,
       "title": "你的第一次逆向工程调查-REA",
       "h1": "弄清楚导出的笔记写到哪里。",
@@ -4495,7 +4495,7 @@
     },
     {
       "path": "/zh-CN/get-started/",
-      "url": "http://127.0.0.1:8901/zh-CN/get-started/",
+      "url": "https://rea.tools/zh-CN/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -4505,7 +4505,7 @@
     },
     {
       "path": "/zh-CN/guides/browser/",
-      "url": "http://127.0.0.1:8901/zh-CN/guides/browser/",
+      "url": "https://rea.tools/zh-CN/guides/browser/",
       "status": 200,
       "title": "浏览器和网络分析-REA",
       "h1": "看看会发生什么当你点击。",
@@ -4515,7 +4515,7 @@
     },
     {
       "path": "/zh-CN/guides/",
-      "url": "http://127.0.0.1:8901/zh-CN/guides/",
+      "url": "https://rea.tools/zh-CN/guides/",
       "status": 200,
       "title": "逆向工程指南-REA",
       "h1": "REA 分析指南。",
@@ -4525,7 +4525,7 @@
     },
     {
       "path": "/zh-CN/guides/javascript/",
-      "url": "http://127.0.0.1:8901/zh-CN/guides/javascript/",
+      "url": "https://rea.tools/zh-CN/guides/javascript/",
       "status": 200,
       "title": "JavaScript和Electron分析-REA",
       "h1": "追踪 Electron 应用的CSV 导出流程。",
@@ -4535,7 +4535,7 @@
     },
     {
       "path": "/zh-CN/guides/native/",
-      "url": "http://127.0.0.1:8901/zh-CN/guides/native/",
+      "url": "https://rea.tools/zh-CN/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -4545,7 +4545,7 @@
     },
     {
       "path": "/zh-CN/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/zh-CN/guides/rl-environments/",
+      "url": "https://rea.tools/zh-CN/guides/rl-environments/",
       "status": 200,
       "title": "用 REA 构建 RL 环境",
       "h1": "构建 RL 环境。",
@@ -4555,7 +4555,7 @@
     },
     {
       "path": "/zh-CN/",
-      "url": "http://127.0.0.1:8901/zh-CN/",
+      "url": "https://rea.tools/zh-CN/",
       "status": 200,
       "title": "REA: 和编程助手一起做逆向工程",
       "h1": "弄清楚软件如何工作。",
@@ -4565,7 +4565,7 @@
     },
     {
       "path": "/zh-CN/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/zh-CN/showcase/aegis/",
+      "url": "https://rea.tools/zh-CN/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK逆向工程：登录代码-REA",
       "h1": "身份验证器如何生成登录代码？",
@@ -4575,7 +4575,7 @@
     },
     {
       "path": "/zh-CN/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/zh-CN/showcase/ctf/",
+      "url": "https://rea.tools/zh-CN/showcase/ctf/",
       "status": 200,
       "title": "CTF 逆向工程：DownUnderCTF flag 检查器 — REA",
       "h1": "在一个 CTF 二进制文件中找到 flag。",
@@ -4585,7 +4585,7 @@
     },
     {
       "path": "/zh-CN/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/zh-CN/showcase/dx-ball/",
+      "url": "https://rea.tools/zh-CN/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball 逆向工程：声像计算 — REA",
       "h1": "从可执行文件重建 DX-Ball。",
@@ -4595,7 +4595,7 @@
     },
     {
       "path": "/zh-CN/showcase/",
-      "url": "http://127.0.0.1:8901/zh-CN/showcase/",
+      "url": "https://rea.tools/zh-CN/showcase/",
       "status": 200,
       "title": "逆向工程案例研究-REA",
       "h1": "REA 实际案例。",
@@ -4605,7 +4605,7 @@
     },
     {
       "path": "/zh-CN/showcase/notion/",
-      "url": "http://127.0.0.1:8901/zh-CN/showcase/notion/",
+      "url": "https://rea.tools/zh-CN/showcase/notion/",
       "status": 200,
       "title": "Notion Electron 逆向工程：剪贴板 — REA",
       "h1": "如何 Notion 复制文本和HTML。",
@@ -4615,7 +4615,7 @@
     },
     {
       "path": "/zh-CN/showcase/th04/",
-      "url": "http://127.0.0.1:8901/zh-CN/showcase/th04/",
+      "url": "https://rea.tools/zh-CN/showcase/th04/",
       "status": 200,
       "title": "TH04 逆向工程：DOS 弹幕图案 — REA",
       "h1": "重建TH04子弹图案。",
@@ -4625,7 +4625,7 @@
     },
     {
       "path": "/zh-TW/blog/",
-      "url": "http://127.0.0.1:8901/zh-TW/blog/",
+      "url": "https://rea.tools/zh-TW/blog/",
       "status": 200,
       "title": "REA部落格-逆向工程的思考",
       "h1": "部落格。",
@@ -4635,7 +4635,7 @@
     },
     {
       "path": "/zh-TW/blog/reverse-engineering-models/",
-      "url": "http://127.0.0.1:8901/zh-TW/blog/reverse-engineering-models/",
+      "url": "https://rea.tools/zh-TW/blog/reverse-engineering-models/",
       "status": 200,
       "title": "逆向工程需要更大的模型嗎？ | REA",
       "h1": "逆向工程需要更大的模型嗎？",
@@ -4645,7 +4645,7 @@
     },
     {
       "path": "/zh-TW/blog/touhou-reconstruction/",
-      "url": "http://127.0.0.1:8901/zh-TW/blog/touhou-reconstruction/",
+      "url": "https://rea.tools/zh-TW/blog/touhou-reconstruction/",
       "status": 200,
       "title": "逆向工程的工業革命-REA",
       "h1": "逆向工程的工業革命。",
@@ -4655,7 +4655,7 @@
     },
     {
       "path": "/zh-TW/contributors/",
-      "url": "http://127.0.0.1:8901/zh-TW/contributors/",
+      "url": "https://rea.tools/zh-TW/contributors/",
       "status": 200,
       "title": "貢獻者 · REA",
       "h1": "一起打造。",
@@ -4665,7 +4665,7 @@
     },
     {
       "path": "/zh-TW/examples/dino-lab/",
-      "url": "http://127.0.0.1:8901/zh-TW/examples/dino-lab/",
+      "url": "https://rea.tools/zh-TW/examples/dino-lab/",
       "status": 200,
       "title": "Chrome恐龍游戲：重建其速度規則-REA",
       "h1": "重建恐龍的速度規則。",
@@ -4675,7 +4675,7 @@
     },
     {
       "path": "/zh-TW/faq/",
-      "url": "http://127.0.0.1:8901/zh-TW/faq/",
+      "url": "https://rea.tools/zh-TW/faq/",
       "status": 200,
       "title": "REA FAQ：安裝、更新與故障排查",
       "h1": "REA 常見問題。",
@@ -4685,7 +4685,7 @@
     },
     {
       "path": "/zh-TW/first-investigation/",
-      "url": "http://127.0.0.1:8901/zh-TW/first-investigation/",
+      "url": "https://rea.tools/zh-TW/first-investigation/",
       "status": 200,
       "title": "你的第一次逆向工程調查-REA",
       "h1": "弄清楚匯出的筆記寫到哪裡。",
@@ -4695,7 +4695,7 @@
     },
     {
       "path": "/zh-TW/get-started/",
-      "url": "http://127.0.0.1:8901/zh-TW/get-started/",
+      "url": "https://rea.tools/zh-TW/get-started/",
       "status": 200,
       "title": "Install REA and Set Up Your Coding Agent",
       "h1": "Set up REA.",
@@ -4705,7 +4705,7 @@
     },
     {
       "path": "/zh-TW/guides/browser/",
-      "url": "http://127.0.0.1:8901/zh-TW/guides/browser/",
+      "url": "https://rea.tools/zh-TW/guides/browser/",
       "status": 200,
       "title": "瀏覽器和網路分析-REA",
       "h1": "看看會發生什麼當你點選。",
@@ -4715,7 +4715,7 @@
     },
     {
       "path": "/zh-TW/guides/",
-      "url": "http://127.0.0.1:8901/zh-TW/guides/",
+      "url": "https://rea.tools/zh-TW/guides/",
       "status": 200,
       "title": "逆向工程指南-REA",
       "h1": "REA 分析指南。",
@@ -4725,7 +4725,7 @@
     },
     {
       "path": "/zh-TW/guides/javascript/",
-      "url": "http://127.0.0.1:8901/zh-TW/guides/javascript/",
+      "url": "https://rea.tools/zh-TW/guides/javascript/",
       "status": 200,
       "title": "JavaScript and Electron Analysis — REA",
       "h1": "Trace an ElectronCSV export.",
@@ -4735,7 +4735,7 @@
     },
     {
       "path": "/zh-TW/guides/native/",
-      "url": "http://127.0.0.1:8901/zh-TW/guides/native/",
+      "url": "https://rea.tools/zh-TW/guides/native/",
       "status": 200,
       "title": "Native Binary Analysis — REA",
       "h1": "Recover DX-Ball'ssound-pan calculation.",
@@ -4745,7 +4745,7 @@
     },
     {
       "path": "/zh-TW/guides/rl-environments/",
-      "url": "http://127.0.0.1:8901/zh-TW/guides/rl-environments/",
+      "url": "https://rea.tools/zh-TW/guides/rl-environments/",
       "status": 200,
       "title": "Build RL environments with REA",
       "h1": "Build RL environments.",
@@ -4755,7 +4755,7 @@
     },
     {
       "path": "/zh-TW/",
-      "url": "http://127.0.0.1:8901/zh-TW/",
+      "url": "https://rea.tools/zh-TW/",
       "status": 200,
       "title": "REA: 和程式設計助手一起做逆向工程",
       "h1": "弄清楚軟體如何工作。",
@@ -4765,7 +4765,7 @@
     },
     {
       "path": "/zh-TW/showcase/aegis/",
-      "url": "http://127.0.0.1:8901/zh-TW/showcase/aegis/",
+      "url": "https://rea.tools/zh-TW/showcase/aegis/",
       "status": 200,
       "title": "Aegis APK Reverse Engineering: Login Codes — REA",
       "h1": "How does an authenticatorgenerate a login code?",
@@ -4775,7 +4775,7 @@
     },
     {
       "path": "/zh-TW/showcase/ctf/",
-      "url": "http://127.0.0.1:8901/zh-TW/showcase/ctf/",
+      "url": "https://rea.tools/zh-TW/showcase/ctf/",
       "status": 200,
       "title": "CTF逆向工程：DownUnderCTFflag 檢查器-REA",
       "h1": "找到國旗一個CTF二進位制檔案。",
@@ -4785,7 +4785,7 @@
     },
     {
       "path": "/zh-TW/showcase/dx-ball/",
-      "url": "http://127.0.0.1:8901/zh-TW/showcase/dx-ball/",
+      "url": "https://rea.tools/zh-TW/showcase/dx-ball/",
       "status": 200,
       "title": "DX-Ball 逆向工程：聲像計算 — REA",
       "h1": "從可執行檔案重建 DX-Ball。",
@@ -4795,7 +4795,7 @@
     },
     {
       "path": "/zh-TW/showcase/",
-      "url": "http://127.0.0.1:8901/zh-TW/showcase/",
+      "url": "https://rea.tools/zh-TW/showcase/",
       "status": 200,
       "title": "逆向工程案例研究-REA",
       "h1": "REA 實際案例。",
@@ -4805,7 +4805,7 @@
     },
     {
       "path": "/zh-TW/showcase/notion/",
-      "url": "http://127.0.0.1:8901/zh-TW/showcase/notion/",
+      "url": "https://rea.tools/zh-TW/showcase/notion/",
       "status": 200,
       "title": "Notion Electron逆向工程：Clipboard-REA",
       "h1": "如何 Notion 複製文字和HTML。",
@@ -4815,7 +4815,7 @@
     },
     {
       "path": "/zh-TW/showcase/th04/",
-      "url": "http://127.0.0.1:8901/zh-TW/showcase/th04/",
+      "url": "https://rea.tools/zh-TW/showcase/th04/",
       "status": 200,
       "title": "TH04逆向工程：DOS子彈模式-REA",
       "h1": "重建TH04子彈圖案。",
