@@ -99,7 +99,7 @@ dem ZIP erzeugt:
 
 1. ZIP entpacken.
 2. `source/web/project/_site/` als Web-Wurzel ausliefern
-   (`python3 -m http.server 8910 --bind 127.0.0.1`).
+   (`python3 -m http.server 8915 --bind 127.0.0.1`).
 3. Alle 482 Routen mit Chromium rendern; nach jeder Navigation 1,5 s settlen.
 4. Dateien, Routen, DOM, Netzwerk, Speicher, O1/O2-Belege und die
    Fidelity-Lane vergleichen.
@@ -122,16 +122,28 @@ Ergebnis:
 | Tests                  | `npm run test:blueprint-evidence`: 243 / 243 in 29 Dateien; fokussierte Capture-Tests 75 / 75                |
 | Schnelle Abnahme       | `npm run check:fast`: grün (Typecheck, Lint, Architektur-Guards, Evidence- und UI-Runtime-Tests)             |
 
-### Externer Blindlauf (frisches Verzeichnis außerhalb des Repos)
 
-Der abschließende Beweis lief in `/tmp/rea-external-agent-final` — ohne
+### Frischer Build und Repo-ZIP
+
+Das ausgelieferte ZIP wurde nach dem letzten Quellstand zweimal mit
+`scripts/blueprint-build-target.mjs` gebaut. Beide Builds sind byte-identisch
+zum Repo-Artefakt: **12.839.059 Bytes, SHA-256 `8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0`**.
+Zusätzlich wurde ein Replay ausschließlich aus den im ZIP/Repo liegenden
+Quell- und Evidence-Dateien gebaut; es ergibt dieselbe SHA-256. Die
+verwendeten Capture-/Sweep-/Worker-/Pixel-Belege liegen unter
+`artifacts/captures/rea-tools/`; die Zielquelle und Analyse liegen im ZIP.
+
+### Externer Blindlauf aus dem finalen ZIP
+
+
+Der abschließende Beweis lief in `/tmp/rea-proof-final-clean` — ohne
 Repository, ohne Originalquelle und ohne Env-Dateien. Die ZIP-eigenen Skripte
 `audit/scripts/blueprint-verify.mjs`, `snapshot-home.mjs`, `sweep-routes.mjs`
 und `verify-rebuild.mjs` wurden dort aus dem entpackten Paket ausgeführt:
 
 - **Paketprüfung:** 1.029 Dateien, 35.453/35.453 Referenzen, 1.114 Hashes,
   Gate `pass`, Status `complete`, 0 Violations.
-- **Lokale Instanz:** `python3 -m http.server 8910` mit
+- **Lokale Instanz:** `python3 -m http.server 8915` mit
   `source/web/project/_site`; Startseite HTTP 200.
 - **Routen:** 482/482 gerendert, 0 fehlgeschlagen.
 - **DOM:** im Browser gerendert (nicht rohes HTML); 140/140 Basiskriterien
@@ -152,7 +164,7 @@ Drei Differenzen sind erklärt und keine Blaupausen-Defekte:
   den Pixel-Vergleich wurde der im Referenz-Screenshot belegte Wert 473.945
   als Fixture gesetzt und die gemessene Maske angewendet. Ein eingefrorener
   Wert wäre sonst falsch.
-- **Origin**: live `https://rea.tools`, Rebuild `http://127.0.0.1:8910`.
+- **Origin**: live `https://rea.tools`, Rebuild `http://127.0.0.1:8915`.
   Alle Pfade, Typen und Status sind gleich; absolute Links im HTML bleiben
   `rea.tools`.
 - **Cloudflare-Header und `_headers`**: der lokale Static-Server wendet

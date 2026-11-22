@@ -9,7 +9,7 @@
     "files": 1029
   },
   "scope": {
-    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-external-agent-final materialisiert: Entpacken des ZIP, source/web/project/_site als Web-Wurzel, keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
+    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-proof-final-clean materialisiert: Entpacken des ZIP, source/web/project/_site als Web-Wurzel, keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
     "original_accessible": false,
     "proves": "Der materialisierte Rebuild besteht den Fidelity-Lauf und stimmt in Dateien, Routen, gerenderten DOMs, Netzwerkpfaden, Speicherzustand, Worker-Aushandlung und Pixelbild mit den im ZIP aufgezeichneten Zielbelegen überein, soweit die unten genannten Umgebungs- und Live-Daten-Abweichungen reichen. Das Paket hat keine blockierende Lücke.",
     "does_not_prove": [
@@ -21,15 +21,15 @@
   "method": {
     "unzip": "unzip -q <zip>",
     "web_root": "source/web/project/_site",
-    "serve": "python3 -m http.server 8910 --bind 127.0.0.1",
+    "serve": "python3 -m http.server 8915 --bind 127.0.0.1",
     "browser": "Chromium 158.0.8127.36 via REA capture-browser-scenario",
     "routes": 482,
     "settle_ms": 1500,
     "no_original_repo": true,
     "no_session_knowledge": true,
-    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8910. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt.",
-    "snapshot": "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8910/ <out-dir>",
-    "sweep": "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8910/ <sweep.json> --package .",
+    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8915. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt.",
+    "snapshot": "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8915/ <out-dir>",
+    "sweep": "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8915/ <sweep.json> --package .",
     "verify": "node audit/scripts/verify-rebuild.mjs . source/web/project/_site --dom <out-dir>/rendered-home.html --route-sweep <sweep.json>",
     "playwright": "playwright-core@1.55.0"
   },
@@ -99,8 +99,12 @@
       "live_bytes": 53606,
       "rebuild_bytes": 53606,
       "normalized_equal": true,
-      "live_stars": ["473,945"],
-      "rebuild_stars": ["473,945"],
+      "live_stars": [
+        "473,945"
+      ],
+      "rebuild_stars": [
+        "473,945"
+      ],
       "only_difference": "live GitHub-Sternezähler"
     },
     "route_sweep_dom": {
@@ -206,7 +210,9 @@
         "sources_scanned": 19,
         "scripts_scanned": 17,
         "bytes_scanned": 152963,
-        "providers": ["github"],
+        "providers": [
+          "github"
+        ],
         "service_calls": 3
       },
       "note": "Kein Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst. Die vollständige Capture und der vollständige Skript-Scan belegen die Abwesenheit."
@@ -275,7 +281,9 @@
       "unexplained": false,
       "field": "GitHub-Sternezähler (aria-label/title und Count-Span)",
       "live": "473.945 (Aufnahme), 473.962 (Pixel-Probe)",
-      "rebuild": ["473.945 (Package-DOM und Pixel-Fixture)"],
+      "rebuild": [
+        "473.945 (Package-DOM und Pixel-Fixture)"
+      ],
       "why": "Der Wert kommt aus GET https://api.github.com/repos/morluto/rea und ändert sich serverseitig. Das ZIP belegt Quelle, Request, Antwortvertrag und Fallback; ein eingefrorener Wert wäre falsch. Der Pixel-Vergleich setzt den im Referenz-Screenshot belegten Wert als Fixture und maskiert die gemessene Stelle."
     },
     {
@@ -284,7 +292,7 @@
       "unexplained": false,
       "field": "Origin der lokalen Asset-Requests",
       "live": "https://rea.tools",
-      "rebuild": "http://127.0.0.1:8910",
+      "rebuild": "http://127.0.0.1:8915",
       "why": "Der Rebuild läuft auf einem lokalen Static-Server. Pfad, Typ und Status aller 11 Requests stimmen überein; absolute Links im HTML bleiben rea.tools."
     },
     {
@@ -316,7 +324,8 @@
   "open_items": [],
   "external_proof": {
     "status": "pass",
-    "independent_root": "/tmp/rea-external-agent-final",
+    "independent_root": "/tmp/rea-proof-final-clean",
+    "package_verifier": "1029/1029, 35453/35453, 1114 hashes",
     "route_sweep": {
       "routes": 482,
       "ok": 482,
@@ -324,6 +333,6 @@
     },
     "fidelity": "141/141",
     "screenshot": "byte-identical",
-    "package_verifier": "1029/1029, 35453/35453, 1114 hashes"
+    "server_port": 8915
   }
 }

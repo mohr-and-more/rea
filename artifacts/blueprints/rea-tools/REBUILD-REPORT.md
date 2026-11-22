@@ -8,7 +8,7 @@ Punkte:** 0 · **Unerklärte Abweichungen:** 0
 - **SHA-256:** `8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0`
 - **Größe:** 12.839.059 Bytes
 - **Rebuild:** ausschließlich aus dem ZIP materialisiert; Web-Wurzel
-  `source/web/project/_site`, Static-Server `http://127.0.0.1:8910`
+  `source/web/project/_site`, Static-Server `http://127.0.0.1:8915`
 
 ## Prüfergebnis
 
@@ -37,7 +37,7 @@ Punkte:** 0 · **Unerklärte Abweichungen:** 0
    GitHub-API; Quelle, Request, Antwortvertrag und Fallback sind im ZIP. Der
    Pixel-Vergleich nutzt den Referenzwert 473.945 als Fixture und die aus dem
    DOM gemessene Maske. Das ist externe Live-Dynamik, kein Blaupausen-Defekt.
-2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8910`.
+2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8915`.
    Pfad, Typ und Status aller Requests sind gleich; absolute Links bleiben
    `rea.tools`.
 3. **Cloudflare-Header und `_headers`:** Der Static-Server wendet die
