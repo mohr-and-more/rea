@@ -312,6 +312,33 @@ test("the agent prompt repeats every open point with reason and closure", () => 
   );
 });
 
+test("the agent prompt lists gaps and open questions once", () => {
+  // A gap list is emitted by the completeness section; the evidence section
+  // must not repeat the same records.
+  const base = compiled();
+  const withGap = {
+    ...base,
+    blueprint: {
+      ...base.blueprint,
+      completeness: {
+        ...base.blueprint.completeness,
+        gaps: [
+          {
+            id: "asset:missing",
+            label: "Assets",
+            why: "Keine Assets beobachtet.",
+            action: "Assets erfassen.",
+          },
+        ],
+      },
+    },
+  };
+  const prompt = renderPrompt(withGap);
+  assert.equal(countOf(prompt, "asset:missing"), 1);
+  assert.equal(countOf(prompt, "**O1 Welche Ausgabe erzeugt der Lauf?**"), 1);
+  assert.match(prompt, /1 Lücke\(n\)/);
+});
+
 test("renderClaimsSection alone renders the three groups", () => {
   const lines = renderClaimsSection(compiled().claims).join("\n");
   assert.match(lines, /^## 5\. Beobachtet \(observed\)$/m);

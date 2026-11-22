@@ -228,16 +228,6 @@ test("sourceTexts reads authored text, skips dependency and binary files", async
       read.items.every((item) => item.kind === "script"),
       true,
     );
-
-    const scriptsOnly = await sourceTexts(root, {
-      prefix: "scripts",
-      kind: "script",
-      extensions: new Set([".js"]),
-    });
-    assert.deepEqual(
-      scriptsOnly.items.map((item) => item.path),
-      ["scripts/a.js"],
-    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }

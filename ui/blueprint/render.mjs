@@ -9,6 +9,17 @@
  * The module is pure: it reads only the compiled object it is given.
  */
 
+/** The gaps and questions both renderers expose as the open-work list. */
+function openItemsOf(blueprint) {
+  const gaps = Array.isArray(blueprint?.completeness?.gaps)
+    ? blueprint.completeness.gaps
+    : [];
+  const questions = Array.isArray(blueprint?.open_questions)
+    ? blueprint.open_questions
+    : [];
+  return { gaps, questions };
+}
+
 /**
  * What supports a claim: the files it cites, the claims it was derived from, or
  * the assumption it states. A derived claim has no direct file reference by
@@ -113,7 +124,8 @@ export function renderMarkdown(compiled) {
     compiled,
     bp,
   );
-  const completenessGapCount = bp.completeness?.gaps?.length ?? 0;
+  const { gaps: completenessGaps, questions: openQuestions } = openItemsOf(bp);
+  const completenessGapCount = completenessGaps.length;
   const lines = [];
   const add = (...values) => lines.push(...values);
   const bullet = (value) => add(`- ${value}`);
@@ -141,7 +153,7 @@ export function renderMarkdown(compiled) {
   if (bp.target.size_bytes) add(`- **Größe:** ${bp.target.size_bytes} Bytes`);
   add(`- **Belegt:** ${bp.coverage.available.join(", ") || "keine Kerndaten"}`);
   add(
-    `- **Offene Punkte:** ${bp.open_questions.length === 0 ? "keine offenen Fragen" : bp.open_questions.length}${completenessGapCount === 0 ? "" : `; ${completenessGapCount} Lücke(n) in Abschnitt 9`}`,
+    `- **Offene Punkte:** ${openQuestions.length === 0 ? "keine offenen Fragen" : openQuestions.length}${completenessGapCount === 0 ? "" : `; ${completenessGapCount} Lücke(n) in Abschnitt 9`}`,
   );
   add(
     `- **Enthaltene Beweise:** ${bp.evidence.length} Datei(en), ${bp.bundle.bytes_raw} Bytes vor Kompression`,
@@ -1019,6 +1031,7 @@ export function renderMarkdown(compiled) {
 
   function renderCompleteness(add, bullet) {
     const completeness = bp.completeness || {};
+    const { gaps } = openItemsOf(bp);
     const statusLabel =
       {
         complete: "vollständig belegt",
@@ -1032,7 +1045,7 @@ export function renderMarkdown(compiled) {
     add(
       `- **Belegauflösung:** ${completeness.evidence_audit?.resolved || 0} von ${completeness.evidence_audit?.total || 0} Prüfpunkten mit auflösbarem Beleg`,
     );
-    add(`- **Lücken und offene Punkte:** ${completeness.gaps?.length || 0}`);
+    add(`- **Lücken und offene Punkte:** ${gaps.length}`);
     add(`- **Belegabdeckung:** ${completeness.score ?? 0} %`);
     add("");
     add("### Prüfpunkte");
@@ -1052,11 +1065,11 @@ export function renderMarkdown(compiled) {
     add("");
     add("### Lücken");
     add("");
-    if ((completeness.gaps || []).length === 0) {
+    if (gaps.length === 0) {
       add("Keine Lücken im Rahmen dieser Prüfung.");
       return;
     }
-    for (const gap of completeness.gaps) {
+    for (const gap of gaps) {
       add(`#### ${gap.id}: ${gap.label}`);
       add("");
       add(`**Warum:** ${gap.why}`);
@@ -1140,11 +1153,11 @@ export function renderMarkdown(compiled) {
       renderCompleteness(add, bullet);
     });
     add("");
-    if (bp.open_questions.length === 0) {
+    if (openQuestions.length === 0) {
       add("Im Rahmen dieser Erhebung sind keine offenen Punkte dokumentiert.");
       return;
     }
-    for (const item of bp.open_questions) {
+    for (const item of openQuestions) {
       add(`### ${item.id}: ${item.question}`);
       add("");
       add(`**Warum offen:** ${item.why}`);
@@ -1302,7 +1315,8 @@ export function renderPrompt(compiled) {
     countLine: claimCountLine,
     downgradeLine,
   } = claimDeclaration(compiled, bp);
-  const completenessGapCount = bp.completeness?.gaps?.length ?? 0;
+  const { gaps, questions } = openItemsOf(bp);
+  const completenessGapCount = gaps.length;
   const kind = blueprintKind(bp);
   const guide = agentKindGuide(kind, bp.source_included !== false);
   // `bundle.files` counts the collected bundle, not the archive. Naming it as
@@ -1347,8 +1361,8 @@ export function renderPrompt(compiled) {
     "## Vollständigkeitsprüfung und Lücken",
     `Status: ${bp.completeness?.status || "nicht geprüft"} (Belegabdeckung ${bp.completeness?.score ?? 0} %; ${bp.completeness?.passed ?? 0} von ${bp.completeness?.checks?.length ?? 0} Pflichtprüfungen erfüllt).`,
     "Jede Lücke ist eine auszuführende Aufgabe, keine Rückfrage. Schließe sie mit einem Test, einer Beobachtung oder einer ausdrücklich dokumentierten Annahme und lege den Beleg im Ergebnis ab.",
-    ...(bp.completeness?.gaps?.length
-      ? bp.completeness.gaps.map(
+    ...(gaps.length
+      ? gaps.map(
           (gap) => `- **${gap.id} ${gap.label}:** ${gap.why} → ${gap.action}`,
         )
       : ["- Keine Lücken im Rahmen der automatischen Prüfung."]),
@@ -1369,23 +1383,20 @@ export function renderPrompt(compiled) {
     assumed === 0
       ? "Angenommen (assumed): keine Annahme im Paket; jede neue Annahme ist zu kennzeichnen und zu prüfen."
       : "Angenommen (assumed): jede Annahme nennt Wirkung und Prüfschritt.",
-    bp.open_questions.length === 0 && completenessGapCount === 0
+    questions.length === 0 && completenessGapCount === 0
       ? "Offene Lücken: keine im Rahmen dieser Erhebung."
-      : `Offene Lücken: Abschnitt 9 der Blaupause ist die Arbeitsliste (${bp.open_questions.length} offene Frage(n), ${completenessGapCount} Lücke(n)).`,
-    ...(bp.open_questions.length === 0
+      : `Offene Lücken: Abschnitt 9 der Blaupause ist die Arbeitsliste (${questions.length} offene Frage(n), ${completenessGapCount} Lücke(n)).`,
+    ...(questions.length === 0
       ? []
-      : bp.open_questions.map(
+      : questions.map(
           (item) =>
             `- **${item.id} ${item.question}** — Warum offen: ${item.why} → So schließen: ${item.how}`,
         )),
-    ...(bp.completeness?.gaps || []).map(
-      (gap) => `- **Lücke ${gap.id}:** ${gap.why} → ${gap.action}`,
-    ),
     ...(bp.closure
       ? [
           `Closure: ${bp.closure.covered} von ${bp.closure.covered + bp.closure.gap + bp.closure.out_of_scope} Einheiten belegt (Ratio ${bp.closure.ratio})`,
         ]
       : []),
-    `Offene Punkte: ${bp.open_questions.length}`,
+    `Offene Punkte: ${questions.length}`,
   ].join("\n");
 }

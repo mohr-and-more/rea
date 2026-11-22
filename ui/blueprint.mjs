@@ -11,7 +11,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, extname, join, relative, resolve } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { analysisDigest, toAnalysis } from "./blueprint/analysis.mjs";
 import { COMPILER_ID, compile } from "./blueprint/compile.mjs";
@@ -53,6 +53,9 @@ const SERVICE_SOURCE_EXTENSIONS = new Set([
   ".mts",
   ".cts",
 ]);
+
+const isServiceSource = (item) =>
+  SERVICE_SOURCE_EXTENSIONS.has(extname(item.path).toLowerCase());
 
 function asObject(value) {
   return value && typeof value === "object" && !Array.isArray(value)
@@ -3338,9 +3341,8 @@ async function buildWeb(ctx) {
     const read = await sourceTexts(input.web.scripts, {
       prefix: packagePathForSource(input.web.scripts) || "scripts",
       kind: "script",
-      extensions: SERVICE_SOURCE_EXTENSIONS,
     });
-    serviceSources.push(...read.items);
+    serviceSources.push(...read.items.filter(isServiceSource));
     if (read.files_skipped > 0) {
       ctx.limits.push(
         `${read.files_skipped} Skriptdatei(en) konnten für das Dienst-Inventar nicht gelesen werden.`,
@@ -3351,9 +3353,8 @@ async function buildWeb(ctx) {
     const read = await sourceTexts(input.web.source, {
       prefix: packageSourcePrefix,
       kind: "source",
-      extensions: SERVICE_SOURCE_EXTENSIONS,
     });
-    serviceSources.push(...read.items);
+    serviceSources.push(...read.items.filter(isServiceSource));
     if (read.files_skipped > 0) {
       ctx.limits.push(
         `${read.files_skipped} Quelldatei(en) konnten für das Dienst-Inventar nicht gelesen werden.`,

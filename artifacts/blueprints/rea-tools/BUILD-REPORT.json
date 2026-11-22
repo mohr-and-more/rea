@@ -15,8 +15,8 @@
   "blueprint_id": "bp-1813341f4c20c478",
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "bytes": 12839047,
-    "sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
+    "bytes": 12839157,
+    "sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
     "files": 1029,
     "manifest_files": 1028,
     "source_files": 980,
@@ -111,9 +111,7 @@
         "id": "github",
         "name": "GitHub",
         "kind": "service",
-        "hosts": [
-          "api.github.com"
-        ],
+        "hosts": ["api.github.com"],
         "models": [],
         "calls": 3,
         "observed": true,
@@ -269,15 +267,13 @@
   "reproducibility": {
     "builds": 2,
     "byte_identical": true,
-    "zip_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
-    "zip_bytes": 12839047,
+    "zip_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "zip_bytes": 12839157,
     "workspace": ".freebuff/worktrees/8a32b859/a183692902a284289f016c9cd71e7f05ca9eae122d0875b2"
   },
   "external_communication": {
     "observed_requests": 11,
-    "external": [
-      "GET https://api.github.com/repos/morluto/rea"
-    ],
+    "external": ["GET https://api.github.com/repos/morluto/rea"],
     "source_outbound": [
       {
         "kind": "fetch",
@@ -326,7 +322,7 @@
   },
   "tests": {
     "command": "npm run test:blueprint-evidence",
-    "passed": 243,
+    "passed": 245,
     "failed": 0,
     "test_files": 29,
     "focused_capture_tests": {
@@ -337,7 +333,7 @@
     "check_fast": "grün (Typecheck, Lint, Architektur-Guards, test:blueprint-evidence, test:ui-runtime)",
     "corpus_check": {
       "command": "npm run blueprint:check",
-      "sha256": "c126af14d48d1c7903bfbf00cec6307477e1c67f8789f8605a4a317574cbfded",
+      "sha256": "5020bb3be12c82a78641e1348592966bb0cbf4eaaec7cbd05bcadae9140a9bb1",
       "result": "Identisch"
     },
     "note": "Der Regressionstest für leere GET-Request-Bodies ist in den fokussierten Capture-Tests enthalten."
@@ -399,10 +395,7 @@
   },
   "required_content_classes": {
     "business_logic": {
-      "files": [
-        "flows/flows.json",
-        "specs/logic.md"
-      ],
+      "files": ["flows/flows.json", "specs/logic.md"],
       "functions": 44,
       "calls": 155,
       "events": 37,
@@ -410,18 +403,12 @@
       "ledger_units": 639
     },
     "used_functions": {
-      "files": [
-        "blueprint.json",
-        "BLUEPRINT.md",
-        "flows/flows.json"
-      ],
+      "files": ["blueprint.json", "BLUEPRINT.md", "flows/flows.json"],
       "source_root": "source/web/project"
     },
     "ai_and_services": {
       "inventory": "blueprint.json#internals.services",
-      "providers": [
-        "github"
-      ],
+      "providers": ["github"],
       "call_records": 3,
       "ai_calls": 0,
       "absence_confirmed": true,
@@ -435,14 +422,14 @@
   },
   "build_replay": {
     "status": "pass",
-    "repo_zip_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
-    "repo_zip_bytes": 12839047,
+    "repo_zip_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "repo_zip_bytes": 12839157,
     "fresh_builds": 2,
-    "fresh_build_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
-    "fresh_build_bytes": 12839047,
+    "fresh_build_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "fresh_build_bytes": 12839157,
     "byte_identical": true,
     "from_committed_package_inputs": true,
-    "package_input_build_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
+    "package_input_build_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
     "note": "Zwei frische Builds mit identischen Eingaben sind SHA-gleich; ein Replay ausschließlich aus den im finalen ZIP entpackten Quell- und Evidence-Dateien ergibt dieselbe SHA-256.",
     "inputs": "ausschließlich die im ausgelieferten ZIP entpackten evidence-/surface-/source-Dateien",
     "hash_equality_cause": "Die Capture- und übrigen Evidence-Dateien sind unverändert; der Builder ist deterministisch und produced_at ist gepinnt. Die gleiche SHA ist daher Reproduzierbarkeit desselben Laufs, keine neue unabhängige Live-Aufnahme.",

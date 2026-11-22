@@ -12,15 +12,15 @@ Zielbelege verglichen.
 | Ziel                    | `https://rea.tools/` — „REA: Reverse Engineering for Your Coding Agent“ |
 | Blueprint-ID            | `bp-1813341f4c20c478`                                                   |
 | Paket                   | `rea-tools-blueprint.zip`                                               |
-| Größe                   | 12.839.047 Bytes                                                        |
-| SHA-256                 | `bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9`      |
+| Größe                   | 12.839.157 Bytes                                                        |
+| SHA-256                 | `c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2`      |
 | Gate                    | `ok=true`, Status `complete`, 0 Violations, Coverage 1.0                |
 | Ledger                  | 639 von 639 Einheiten belegt, 0 Gaps                                    |
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |
 | Vollständigkeitsprüfung | 25 von 25 Pflichtprüfungen, Score 100, 0 Gaps                           |
 | Abnahmeprüfungen        | 141 von 141 im externen Fidelity-Lauf                                   |
 | Rebuild                 | 482 von 482 Routen im Browser gerendert; Fidelity 141 von 141           |
-| Reproduzierbarkeit      | Zwei Builds SHA-gleich; SHA-256 wie oben                            |
+| Reproduzierbarkeit      | Zwei Builds SHA-gleich; SHA-256 wie oben                                |
 
 ## Was im Lauf erfasst wurde
 
@@ -107,21 +107,21 @@ dem ZIP erzeugt:
 
 Ergebnis:
 
-| Prüfung                | Ergebnis                                                                                                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Archiv und Manifest    | 1.029 ZIP-Einträge, 1.028 Manifest-Dateien, 980 Source-Dateien, 8 Evidence-Dateien                           |
-| Blueprint-Verifikation | 35.453 / 35.453 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, Status `complete`, Coverage 1.0 |
-| Dateiparität über HTTP | 938 / 938 live gehashte Dateien byte-gleich; `_headers` ist Host-Konfiguration                               |
-| HTML-Routen über HTTP  | 482 / 482 Status 200 und SHA-256-gleich                                                                      |
-| Gerenderte Routen      | 482 / 482 im Rebuild gerendert, 0 fehlgeschlagen                                                             |
-| Startseiten-DOM        | 53.606 Bytes, nach Normalisierung des live abgerufenen GitHub-Sternezählers exakt gleich                     |
-| Netzwerk               | 11 / 11 Requests in Methode, Pfad, Typ und Status gleich                                                     |
-| Speicherzustand        | Cookies, Local Storage und Session Storage gleich (leer)                                                     |
-| O1                     | 8 / 8 Live-Proben bestanden                                                                                  |
+| Prüfung                | Ergebnis                                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Archiv und Manifest    | 1.029 ZIP-Einträge, 1.028 Manifest-Dateien, 980 Source-Dateien, 8 Evidence-Dateien                                 |
+| Blueprint-Verifikation | 35.453 / 35.453 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, Status `complete`, Coverage 1.0       |
+| Dateiparität über HTTP | 938 / 938 live gehashte Dateien byte-gleich; `_headers` ist Host-Konfiguration                                     |
+| HTML-Routen über HTTP  | 482 / 482 Status 200 und SHA-256-gleich                                                                            |
+| Gerenderte Routen      | 482 / 482 im Rebuild gerendert, 0 fehlgeschlagen                                                                   |
+| Startseiten-DOM        | 53.606 Bytes, nach Normalisierung des live abgerufenen GitHub-Sternezählers exakt gleich                           |
+| Netzwerk               | 11 / 11 Requests in Methode, Pfad, Typ und Status gleich                                                           |
+| Speicherzustand        | Cookies, Local Storage und Session Storage gleich (leer)                                                           |
+| O1                     | 8 / 8 Live-Proben bestanden                                                                                        |
 | O2                     | 0 abweichende Pixel außerhalb der Maske, 301 innerhalb der live-dynamischen Maske; Screenshot nicht byte-identisch |
-| Fidelity-Lane          | 141 / 141 bestanden, 0 fehlgeschlagen, 0 skipped, 0 unexecutable                                             |
-| Tests                  | `npm run test:blueprint-evidence`: 243 / 243 in 29 Dateien; fokussierte Capture-Tests 75 / 75                |
-| Schnelle Abnahme       | `npm run check:fast`: grün (Typecheck, Lint, Architektur-Guards, Evidence- und UI-Runtime-Tests)             |
+| Fidelity-Lane          | 141 / 141 bestanden, 0 fehlgeschlagen, 0 skipped, 0 unexecutable                                                   |
+| Tests                  | `npm run test:blueprint-evidence`: 245 / 245 in 29 Dateien; fokussierte Capture-Tests 75 / 75                      |
+| Schnelle Abnahme       | `npm run check:fast`: grün (Typecheck, Lint, Architektur-Guards, Evidence- und UI-Runtime-Tests)                   |
 
 ### Binärer Geltungsbereich
 
@@ -139,7 +139,7 @@ und bleiben unverändert getrackt; Herkunft und Zweck stehen in `AGENTS.md`.
 
 Das ausgelieferte ZIP wurde nach dem letzten Quellstand zweimal mit
 `scripts/blueprint-build-target.mjs` gebaut. Beide Builds sind SHA-gleich
-zum Repo-Artefakt: **12.839.047 Bytes, SHA-256 `bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9`**.
+zum Repo-Artefakt: **12.839.157 Bytes, SHA-256 `c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2`**.
 Zusätzlich wurde ein Replay ausschließlich aus den im ZIP entpackten
 Quell- und Evidence-Dateien gebaut; es ergibt dieselbe SHA-256. Die
 gleiche SHA bedeutet hier **Determinismus bei unveränderten ZIP-Inputs**, nicht
@@ -149,6 +149,15 @@ eine neue unabhängige Live-Aufnahme. Die beiden Screenshot-Dateien liegen byte-
 `artifacts/captures/rea-tools/` sind ungetrackt. Die übrigen
 Capture-/Sweep-/Worker-/Pixel-Belege liegen unter
 `artifacts/captures/rea-tools/`; die Zielquelle und Analyse liegen im ZIP.
+
+Der Agent-Prompt erzeugt Lücken und offene Fragen über einen gemeinsamen Pfad
+und listet sie nur einmal. Bei diesem REA-Lauf gibt es null Lücken; deshalb
+bleibt `AGENT-PROMPT.md` byte-gleich. Die neue ZIP unterscheidet sich nur in
+`audit/ui/blueprint/render.mjs` und der daraus abgeleiteten `MANIFEST.json`.
+Der Corpus-Prompt entfernt die sechs doppelten Lückenzeilen; Dienste (19
+Quellen/17 Skripte/3 Call-Records), Lücken (0), Ledger (639/639) und
+Geschäftslogik (44 Funktionen/155 Aufrufe/37 Events/3 Fehlerpfade) bleiben
+unverändert.
 
 ### Externer Blindlauf aus dem finalen ZIP
 

@@ -3,8 +3,8 @@
   "schema_version": 1,
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
-    "bytes": 12839047,
+    "sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "bytes": 12839157,
     "blueprint_id": "bp-1813341f4c20c478",
     "files": 1029
   },
@@ -36,8 +36,8 @@
   "checks": {
     "zip_integrity": {
       "status": "pass",
-      "zip_bytes": 12839047,
-      "sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
+      "zip_bytes": 12839157,
+      "sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "package_files": 1029
     },
     "package_verification": {
@@ -99,12 +99,8 @@
       "live_bytes": 53606,
       "rebuild_bytes": 53606,
       "normalized_equal": true,
-      "live_stars": [
-        "474,004"
-      ],
-      "rebuild_stars": [
-        "473,945"
-      ],
+      "live_stars": ["474,004"],
+      "rebuild_stars": ["473,945"],
       "only_difference": "live GitHub-Sternezähler (474,004 in der Aufnahme, 473,945 im Rebuild)"
     },
     "route_sweep_dom": {
@@ -210,9 +206,7 @@
         "sources_scanned": 19,
         "scripts_scanned": 17,
         "bytes_scanned": 152963,
-        "providers": [
-          "github"
-        ],
+        "providers": ["github"],
         "service_calls": 3
       },
       "note": "Kein Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst. Die vollständige Capture und der vollständige Skript-Scan belegen die Abwesenheit."
@@ -283,9 +277,7 @@
       "unexplained": false,
       "field": "GitHub-Sternezähler (aria-label/title und Count-Span)",
       "live": "474.004 (Aufnahme), 473.945 (Pixel-Referenz/Rebuild-Fixture)",
-      "rebuild": [
-        "473.945 (Rebuild-Snapshot und Pixel-Fixture)"
-      ],
+      "rebuild": ["473.945 (Rebuild-Snapshot und Pixel-Fixture)"],
       "why": "Der Wert kommt aus GET https://api.github.com/repos/morluto/rea und ändert sich serverseitig. Das ZIP belegt Quelle, Request, Antwortvertrag und Fallback; ein eingefrorener Wert wäre falsch. Der Pixel-Vergleich setzt den im Rebuild-Snapshot belegten Wert 473.945 als Fixture und maskiert die gemessene Stelle."
     },
     {
@@ -386,8 +378,8 @@
     "status": "pass",
     "builds": 2,
     "input": "ZIP-entpackte evidence-/surface-/source-Dateien",
-    "delivered_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
-    "rebuilt_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
+    "delivered_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "rebuilt_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
     "hash_equality_cause": "Gleiche, unveränderte Capture-/Evidence-Inputs und deterministischer Builder; keine neue unabhängige Capture."
   }
 }
