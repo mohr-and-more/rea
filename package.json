@@ -308,7 +308,7 @@
     "verify:docs:routes": "npm run docs:build && node scripts/verify-documentation-routes.mjs",
     "docs:preview": "vitepress preview docs",
     "docs:generate": "node scripts/check-dependency-install.mjs && node scripts/run-exclusive.mjs artifacts npm run docs:prepare",
-    "docs:check": "node scripts/check-dependency-install.mjs && node scripts/run-exclusive.mjs artifacts node scripts/run-turbo.mjs run docs:check:built && npm run test:local -- tests/conformance/readmeConsistency.test.ts",
+    "docs:check": "node scripts/check-dependency-install.mjs && node scripts/run-exclusive.mjs artifacts node scripts/run-docs-turbo.mjs && npm run test:local -- tests/conformance/readmeConsistency.test.ts",
     "docs:check:built": "node scripts/check-doc-facts.mjs --built",
     "cursor-plugin:generate": "node scripts/generate-cursor-plugin-skill.mjs",
     "docs:error-schema": "node scripts/check-dependency-install.mjs && node scripts/run-exclusive.mjs artifacts node scripts/run-turbo.mjs run artifacts:error-schema",
