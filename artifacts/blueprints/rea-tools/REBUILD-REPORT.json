@@ -364,7 +364,23 @@
     "missing_sections": [],
     "truncated_sections": [],
     "screenshot_sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
-    "screenshot_byte_identical_to_rebuild": false
+    "screenshot_byte_identical_to_rebuild": false,
+    "screenshots": {
+      "reference": {
+        "local_path": "artifacts/captures/rea-tools/screenshot.png",
+        "corpus_path": "surface/screenshot.png",
+        "sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
+        "bytes": 104917,
+        "tracked": false
+      },
+      "rebuild": {
+        "local_path": "artifacts/captures/rea-tools/rebuild-screenshot.png",
+        "corpus_path": "surface/rebuild-screenshot.png",
+        "sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+        "bytes": 104911,
+        "tracked": false
+      }
+    }
   },
   "replay": {
     "status": "pass",

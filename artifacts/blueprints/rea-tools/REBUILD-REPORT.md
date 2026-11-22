@@ -11,6 +11,11 @@ Punkte:** 0 · **Unerklärte Abweichungen:** 0
 - **Größe:** 12.839.047 Bytes
 - **Rebuild:** ausschließlich aus dem ZIP materialisiert; Web-Wurzel
   `source/web/project/_site`, Static-Server `http://127.0.0.1:8932`
+- **Screenshots:** lokal `artifacts/captures/rea-tools/screenshot.png` und
+  `.../rebuild-screenshot.png` (ungetrackt); byte-gleich im ZIP als
+  `surface/screenshot.png` (`53960d…`, 104.917 Bytes) und
+  `surface/rebuild-screenshot.png` (`bf248f…`, 104.911 Bytes), beide im
+  `MANIFEST.json` geführt
 
 ## Prüfergebnis
 

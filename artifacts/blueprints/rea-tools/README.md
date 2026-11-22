@@ -123,6 +123,18 @@ Ergebnis:
 | Tests                  | `npm run test:blueprint-evidence`: 243 / 243 in 29 Dateien; fokussierte Capture-Tests 75 / 75                |
 | Schnelle Abnahme       | `npm run check:fast`: grün (Typecheck, Lint, Architektur-Guards, Evidence- und UI-Runtime-Tests)             |
 
+### Binärer Geltungsbereich
+
+Die beiden losen Capture-PNGs sind absichtlich nicht in Git getrackt. Ihre
+byte-gleichen Kopien liegen im ausgelieferten Blueprint-ZIP als
+`surface/screenshot.png` und `surface/rebuild-screenshot.png` und sind dort im
+`MANIFEST.json` mit Pfad, Größe und SHA-256 geführt. Die lokalen Kopien unter
+`artifacts/captures/rea-tools/` bleiben für die Reproduktion erhalten. Die
+versionierten Textberichte und Szenarien referenzieren die Screenshots weiterhin
+mit Pfad und SHA-256. Die fünf bestehenden Upstream-Medien unter `assets/`,
+`docs/assets/` und `website/` liegen außerhalb dieses Blueprint-Geltungsbereichs
+und bleiben unverändert getrackt; Herkunft und Zweck stehen in `AGENTS.md`.
+
 ### Frischer Build und Repo-ZIP
 
 Das ausgelieferte ZIP wurde nach dem letzten Quellstand zweimal mit
@@ -131,8 +143,11 @@ zum Repo-Artefakt: **12.839.047 Bytes, SHA-256 `bca13346891e25eba0b89bf4ffa121fc
 Zusätzlich wurde ein Replay ausschließlich aus den im ZIP entpackten
 Quell- und Evidence-Dateien gebaut; es ergibt dieselbe SHA-256. Die
 gleiche SHA bedeutet hier **Determinismus bei unveränderten ZIP-Inputs**, nicht
-eine neue unabhängige Live-Aufnahme. Die
-verwendeten Capture-/Sweep-/Worker-/Pixel-Belege liegen unter
+eine neue unabhängige Live-Aufnahme. Die beiden Screenshot-Dateien liegen byte-gleich im ZIP unter
+`surface/screenshot.png` und `surface/rebuild-screenshot.png` und sind dort im
+`MANIFEST.json` geführt; die lokalen Kopien unter
+`artifacts/captures/rea-tools/` sind ungetrackt. Die übrigen
+Capture-/Sweep-/Worker-/Pixel-Belege liegen unter
 `artifacts/captures/rea-tools/`; die Zielquelle und Analyse liegen im ZIP.
 
 ### Externer Blindlauf aus dem finalen ZIP

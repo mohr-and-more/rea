@@ -99,7 +99,29 @@ When changing installers or setup recovery, follow
 
 Coordinate expensive checks across agents. If a test unexpectedly consumes heavy CPU, stop its owned process family and profile a bounded representative case before retrying. Inspect production work, fixture generation, subprocesses, and repeated setup; preserve regression coverage when optimizing. Follow the [test resource guidance](docs/development/testing.md#developer-commands).
 
-`docs/public/product-catalog.json`, `docs/verification/managed-conformance-*.json`, and `skills/` are ignored outputs. Edit source contracts and `.agents/skills/reverse-engineer-anything/`, then regenerate as needed. `.cache/mcp-tool-catalog.json` is test metadata; runtime builds and source checking do not consume it. Never commit binaries, provider project documents, credentials, `dist/`, `node_modules/`, or local planning artifacts. Deliberate exception: `dist/blueprint-1.0.0-corpus.zip` is committed because the shipped corpus package is the deliverable and must stay downloadable from the repository. Its reproducibility is enforced by `npm run blueprint:check` and `ui/blueprint/reproducibility.test.mjs`; no other file under `dist/` may be committed.
+`docs/public/product-catalog.json`, `docs/verification/managed-conformance-*.json`, and `skills/` are ignored outputs. Edit source contracts and `.agents/skills/reverse-engineer-anything/`, then regenerate as needed. `.cache/mcp-tool-catalog.json` is test metadata; runtime builds and source checking do not consume it. Never commit generated build binaries, provider project documents, credentials, `dist/`, `node_modules/`, or local planning artifacts. Deliberate exception: `dist/blueprint-1.0.0-corpus.zip` is committed because the shipped corpus package is the deliverable and must stay downloadable from the repository. Its reproducibility is enforced by `npm run blueprint:check` and `ui/blueprint/reproducibility.test.mjs`; no other file under `dist/` may be committed.
+
+**Binary and deliverable scope.** The binary prohibition is scoped, not a
+repo-wide statement about source media. It applies to generated deliverables in
+the blueprint/deliverable scope (`artifacts/` and `dist/`): exactly one tracked
+binary file is allowed there, `dist/blueprint-1.0.0-corpus.zip`. The two loose
+capture PNGs are not tracked; their byte-identical copies travel inside the REA
+blueprint archive as `surface/screenshot.png` and
+`surface/rebuild-screenshot.png`, with both entries in that archive's
+`MANIFEST.json`. The tracked text reports and scenarios name the local paths and
+SHA-256 values.
+
+The following pre-existing upstream source media are tracked and intentionally
+outside the binary/deliverable scope; they are not blueprint artifacts and must
+not be removed as part of this rule:
+
+| Asset | Upstream origin | Purpose |
+| --- | --- | --- |
+| `assets/rea-plugin.png` | `8397a0c9e` | Plugin-listing preview used by the plugin documentation. |
+| `docs/assets/rea-hopper-analysis.png` | `08981a31b` | Hopper analysis screenshot referenced by the documentation. |
+| `website/artwork/rea-social-preview.png` | `753321dda` / `1dd25d87c` | Website social-preview artwork. |
+| `website/public/assets/rea-icon.png` | `2c4776d9a` | Website icon and wordmark asset. |
+| `website/public/contributors/avatars.png` | `ba31a1118` | Contributor directory artwork on the website. |
 
 ## Tool and Test Changes
 

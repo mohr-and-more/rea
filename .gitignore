@@ -82,7 +82,9 @@ website/.i18n-*/
 
 # Local analysis runs, raw captures and planning notes for this checkout.
 # They stay on the machine that produced them; only their conclusions belong in
-# committed docs and tests.
+# committed docs and tests. Blueprint/deliverable binary scope: the only tracked
+# binary is dist/blueprint-1.0.0-corpus.zip; loose capture PNGs remain in the
+# built blueprint archive and are local-only here.
 /artifacts/
 /curl-8.14.1-option-table.csv
 /curl-8.14.1-param-map.csv
