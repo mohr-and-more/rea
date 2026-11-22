@@ -25,6 +25,24 @@ const failure = (code, detail) => {
 
 const cursorServerArgs = (version) => ["-y", `rea-agents@${version}`, "mcp"];
 
+/** Remove generated directories that no longer contain a file. */
+const pruneEmptyDirectories = async (directory) => {
+  let entries;
+  try {
+    entries = await readdir(directory, { withFileTypes: true });
+  } catch (cause) {
+    if (cause?.code === "ENOENT") return;
+    throw cause;
+  }
+  for (const entry of entries) {
+    if (!entry.isDirectory()) continue;
+    const child = join(directory, entry.name);
+    await pruneEmptyDirectories(child);
+    if ((await readdir(child)).length === 0)
+      await rm(child, { recursive: false, force: true });
+  }
+};
+
 /** Relative file inventory for one skill directory, in stable order. */
 const cursorPluginSkillPaths = async (directory, prefix = "") => {
   const paths = [];
@@ -138,7 +156,8 @@ export const syncCursorPluginSkill = async ({ root, check }) => {
       "cursor_plugin_skill_inventory",
       `Authored skill is missing: ${AUTHORED_SKILL_DIRECTORY}`,
     );
-  if (!check) await rm(outputRoot, { recursive: true, force: true });
+  // The plugin tree is committed. Write every replacement before removing
+  // stale files so a failed generation does not delete the committed skill.
   for (const relativePath of sourcePaths) {
     const source = (
       await readFile(join(sourceRoot, relativePath), "utf8")
@@ -158,6 +177,13 @@ export const syncCursorPluginSkill = async ({ root, check }) => {
         cause instanceof Error ? cause.message : String(cause),
       );
     }
+  }
+  if (!check) {
+    const sourcePathSet = new Set(sourcePaths);
+    for (const relativePath of (await cursorPluginSkillPaths(outputRoot)) ?? [])
+      if (!sourcePathSet.has(relativePath))
+        await rm(join(outputRoot, relativePath), { force: true });
+    await pruneEmptyDirectories(outputRoot);
   }
   const outputPaths = await cursorPluginSkillPaths(outputRoot);
   if (

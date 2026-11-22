@@ -1,0 +1,97 @@
+{
+  "schema": "rea.blueprint.rebuild-report",
+  "schema_version": 2,
+  "package": {
+    "id": "bp-2e4d7c19b70690c6",
+    "ceiling": "executed"
+  },
+  "scope": {
+    "basis": "ausschließlich aus den Dokumenten dieses Pakets abgeleitet",
+    "original_accessible": false,
+    "proves": "Der Lauf belegt, dass die Dokumentation dieses Pakets einen mitgelieferten Rebuild trägt, der die dokumentierten Kriterien erfüllt, dass Paket, Bericht und Rebuild intern konsistent sind und dass audit/scripts/reproduce-fidelity.mjs den Bericht aus dem Archiv heraus reproduziert.",
+    "does_not_prove": [
+      "Gleichheit mit dem Originalartefakt; es war beim Lauf nicht zugänglich.",
+      "Verhalten außerhalb der dokumentierten Kriterien und der als offen gekennzeichneten Punkte.",
+      "Dass eine unabhängige Reimplementierung dieselben Kriterien erfüllt."
+    ]
+  },
+  "criteria": [
+    {
+      "id": "acceptance.criterion.die-api-aufrufe-stimmen-in-methode-pfad-und-stat",
+      "criterion": "Die API-Aufrufe stimmen in Methode, Pfad und Statusklasse mit der Netzwerkliste überein.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.criterion.die-startseite-rendert-mit-denselben-landmarks-b",
+      "criterion": "Die Startseite rendert mit denselben Landmarks, Überschriften und sichtbaren Bedienelementen.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "4 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.criterion.formulare-und-buttons-l-sen-dieselben-beobachtet",
+      "criterion": "Formulare und Buttons lösen dieselben beobachteten Requests aus.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.criterion.jede-im-blaupausen-dokument-genannte-route-ist-e",
+      "criterion": "Jede im Blaupausen-Dokument genannte Route ist erreichbar und rendert ohne Konsolenfehler.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    },
+    {
+      "id": "acceptance.criterion.local-storage-session-storage-und-cookies-verwen",
+      "criterion": "Local Storage, Session Storage und Cookies verwenden dieselben Schlüssel und dieselbe Bedeutung.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.dom-node.button-buy",
+      "criterion": "button#buy ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.dom-node.link-/orders",
+      "criterion": "link:/orders ist im aufgenommenen DOM vorhanden.",
+      "kind": "dom",
+      "status": "passed",
+      "detail": "1 Selektor(en) gefunden"
+    },
+    {
+      "id": "acceptance.web.evidence.evidence/web-capture.json",
+      "criterion": "Die Belegdatei evidence/web-capture.json (Web-Aufnahme (vollständige Evidenz)) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.evidence.surface/dom.html",
+      "criterion": "Die Belegdatei surface/dom.html (DOM der aufgenommenen Seite) liegt im Paket und ist gehasht.",
+      "kind": "structure",
+      "status": "passed",
+      "detail": "1 Pfad(e) vorhanden"
+    },
+    {
+      "id": "acceptance.web.request.get-https-//shop.test/api/orders",
+      "criterion": "GET https://shop.test/api/orders wurde während der Aufnahme aufgezeichnet.",
+      "kind": "http",
+      "status": "passed",
+      "detail": "1 Anfrage(n) bestätigt"
+    }
+  ],
+  "summary": {
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "unexecutable": 0
+  },
+  "verdict": "pass"
+}

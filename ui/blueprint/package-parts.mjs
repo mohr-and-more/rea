@@ -62,7 +62,8 @@ export function flowsDocument(blueprint) {
       to_url: "",
       status: null,
       elapsed_ms: null,
-      step: text(item?.step ?? item?.title ?? item),
+      // `step` is the number in the IR and `title` names it.
+      step: text(item?.title) || String(item?.step ?? ""),
       evidence: pointer("BLUEPRINT.md", "/reconstruction"),
     });
   }

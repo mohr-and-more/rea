@@ -17,9 +17,10 @@ successful preflight.
    `allowed_origins`, `completion`, `login_timeout_ms`, `file_path`, `format`,
    fixed `screenshot: none`, fixed `redaction: session_values` and fixed
    `persistence: none`. Canonicalize `target_origin` and every allowed origin;
-   require HTTPS for non-loopback, reject wildcards, parent hosts, userinfo,
-   paths, queries, fragments, duplicates, more than 10 entries and an allowlist
-   missing the target. The list is immutable. Add the session states from the
+   reject wildcards, parent hosts, userinfo, paths, queries, fragments,
+   duplicates, more than 10 entries and an allowlist missing the target. The
+   list is immutable. The HTTPS policy remains an open decision; do not add an
+   HTTPS-only rule here. Add the session states from the
    spec and the routes `/api/web/session/{start,confirm,cancel,status}` plus
    `GET /api/csrf`. Enforce that `target_origin` equals the scenario start URL's
    origin. Reject unknown fields and every caller-supplied `cdp_endpoint`,
@@ -36,22 +37,18 @@ successful preflight.
 3. **Add CSRF and origin binding before any state is touched.** Generate a
    per-process 256-bit token, expose it only through the same-origin
    `GET /api/csrf` with `Cache-Control: no-store`, and require `X-REA-CSRF` on
-   every mutating Studio route: the session start/confirm/cancel routes and the
-   existing `/api/web/analyze`, `/api/blueprint/build`, `/api/upload`,
-   `/api/run` and `/api/mcp/action` routes. Require matching exact `Host` and
-   `Origin` headers for the served origin. `GET /api/csrf` stays available on the
-   configured bind, including a non-loopback bind, for those existing protected
-   routes; only `/api/web/session/*` additionally requires a literal loopback
-   bind and returns `404` otherwise. Reject missing, `null`, opaque, cross-origin
-   and rebinding values before reading the body, reject
-   `Sec-Fetch-Site: cross-site`, accept no state-changing GET, and emit no CORS
-   headers. Session mutations are POST-only; existing non-GET routes keep their
-   method. Keep `REA_UI_TOKEN`,
-   when configured, as an independent check. Send `frame-ancestors 'none'` and
-   `X-Frame-Options: DENY` on the Studio page; test that a cross-origin frame
-   cannot start, confirm or cancel. Test that a cross-origin, tokenless or
-   DNS-rebinding request returns `403` and launches no browser or writes no
-   artifact.
+   the session start/confirm/cancel routes. Require matching exact `Host` and
+   `Origin` headers for the served origin. `GET /api/csrf` and
+   `/api/web/session/*` require a literal loopback bind and return `404`
+   otherwise. Reject missing, `null`, opaque, cross-origin and rebinding values
+   before reading the body, reject `Sec-Fetch-Site: cross-site`, accept no
+   state-changing GET, and emit no CORS headers. Session mutations are POST-only.
+   Keep `REA_UI_TOKEN`, when configured, as an independent check. Send
+   `frame-ancestors 'none'` and `X-Frame-Options: DENY` on the Studio page; test
+   that a cross-origin frame cannot start, confirm or cancel. Test that a
+   cross-origin, tokenless or DNS-rebinding session request returns `403` and
+   launches no browser or writes no artifact. Existing mutating Studio routes
+   keep their current protections; do not add CSRF to them in this change.
 
 4. **Build the Studio-owned browser and CDP lifecycle.** Add a session
    orchestrator that launches an owned Chromium with a private temporary profile
@@ -66,13 +63,13 @@ successful preflight.
    target ID in Studio memory and pass them only to the capture stage; never
    return them to the UI, status endpoint, logs or package. The endpoint is not
    the normal user debugging port. Bind it locally with an unguessable browser
-   ID; if web content could reach the discovery endpoint, use a capability-gated
-   local transport instead of a bare unauthenticated TCP port. Check every
+   ID. Whether web-content reachability requires a capability-gated transport is
+   an open decision; do not add that transport as a v1 requirement. Check every
    top-level page, popup and redirect hop against the canonical allowlist before
-   it continues; a violation fails the session and closes the browser. Deny
-   downloads, file chooser and external protocol launches in the authenticated
-   browser; no target-triggered file may escape the profile. A handle is
-   invalidated when cleanup completes.
+   it continues; a violation fails the session and closes the browser. A handle
+   is invalidated when cleanup completes. Do not expand this change to download,
+   file-chooser or external-protocol denial; that behavior remains an open
+   decision.
 
    `buildWebScenario` and `handleWebAnalyze` currently create
    `browser.mode: "launch"`; do not reuse that launch path for an authenticated
@@ -86,7 +83,9 @@ successful preflight.
    target, drop and count unrelated entries, reject domain/parent/IdP,
    partitioned/unknown-scope, expired and malformed cookie entries, and reject a
    file that carries sessionStorage, IndexedDB, CacheStorage or service-worker
-   state. Enforce the cookie and localStorage limits in the spec.
+   state. Enforce the cookie and localStorage limits in the spec. Where the
+   platform cannot provide the POSIX owner/mode check, fail closed with
+   `session.file.permissions` and leave headed login available.
 
 6. **Add the missing secret admission step.** Introduce an in-memory
    `SecretAdmission` that converts admitted values into generated
@@ -100,8 +99,9 @@ successful preflight.
    parent-domain cookies effective for the target, but no identity-provider-only
    or unrelated origins. Do not read other pages/iframes, IndexedDB,
    CacheStorage, service-worker bodies or history into the admission set. Names,
-   domains, paths and keys remain local metadata; never ship them in evidence or
-   the package.
+   domains, paths and keys remain local metadata; the package may carry only the
+   existing redacted storage projection, never a raw value or a value-derived
+   digest/fingerprint for an admitted value.
 
    Enforce the spec limits, including an 8 MiB total. Give each distinct value a
    random, value-independent, run-scoped `session_secret_*` reference of at
@@ -117,8 +117,8 @@ successful preflight.
    declaration so an admitted reference does not need an `environment_variable`,
    and fail closed rather than falling back to environment variables, argv or
    disk. Redact raw, percent-encoded, JSON-string-escaped and HTML-escaped forms;
-   publish no value-derived digest, prefix, suffix or exact length. Drop the
-   channel on every terminal path.
+   for an admitted value, publish no value-derived digest, fingerprint, prefix,
+   suffix or exact length. Drop the channel on every terminal path.
 
 7. **Implement the required authentication preflight.** After `confirm` for a
    headed session, or after seeding for a file, run a read-only navigation and
@@ -154,9 +154,11 @@ successful preflight.
    drop foreign-origin documents, requests, redirects, resources, workers,
    WebSockets, console locations, Web Storage and flow nodes; strip OAuth/SAML
    query and fragment values; remove cookie/auth/Referer headers, bodies, body
-   shapes, source contents, source maps, console text and WebSocket payloads. A
-   top-level capture navigation outside the target or to a login/OAuth boundary
-   fails closed. If a private `scenario.json` is required by the runtime, write
+   shapes, source contents, source maps, console text and WebSocket payloads; and
+   remove raw DOM and accessibility content, leaving only the structural
+   projection from the specification or withholding those artifacts. A top-level
+   capture navigation outside the target or to a login/OAuth boundary fails
+   closed. If a private `scenario.json` is required by the runtime, write
    it in a private run directory with mode `0600`, keep it free of secret values
    and session seeds, and delete it after the run. Never put the CDP endpoint or
    target ID in evidence, the package or user-facing output. Public captures
@@ -170,25 +172,27 @@ successful preflight.
 10. **Add the Studio UI.** Add a protected-app flow with two source cards, the
     target-origin warning, an authorization acknowledgement, a headed-login
     confirmation/timeout and a path-only storage-state input. Fetch the CSRF
-    token from the same-origin endpoint, add it to the shared API helper so every
-    mutating Studio call sends `X-REA-CSRF` (not only the session calls), and
-    poll the status endpoint without putting the session handle in a URL. Never
-    render or log values or the CDP endpoint, never use an upload input for the
-    session file, and never expose the handoff through MCP.
+    token from the same-origin endpoint, send it on the session calls through the
+    shared API helper, and poll the status endpoint without putting the session
+    handle in a URL. Do not add the CSRF token requirement to existing Studio
+    routes. Never render or log values or the CDP endpoint, never use an upload
+    input for the session file, and never expose the handoff through MCP.
 
-11. **Integrate with capture and the blueprint.** Add the session block and
-    limitations to the capture result, including the preflight result and the
-    admission scope. Record `evidence:target-origin-only`,
-    `identity_provider:withheld`, `oauth_parameters:stripped`, `bodies:withheld`
-    and `storage:counts-only`, plus the existing `screenshot`, `surface` and
-    redaction limits. Ship no identity-provider origin or URL, login allowlist,
-    OAuth/SAML material, cookie/storage name, domain, path, key, secret reference
-    or exact value length. Storage evidence is counts-only; the packaged scenario
+11. **Integrate with capture and the blueprint.** Add the session facts and
+    limitations to the capture result and `limits`, including the preflight
+    result and admission scope; do not require typed marker tokens. The current
+    contract has no `session` object, so add one only if the proposed extension
+    is accepted; otherwise state the facts in `limits`. Ship no identity-provider
+    origin or URL, login allowlist, OAuth/SAML material, secret reference or
+    admitted value. The existing redacted storage projection may retain cookie
+    and storage names, domains, paths and keys; admitted values stay
+    `redacted-secret` with no fingerprint or exact length. The packaged scenario
     removes session seeds and references. Ship DOM/accessibility only as the
-    structural projection from the specification, or withhold them. Mark
-    session-dependent acceptance criteria `requires: session`, skip them, and
-    prevent `complete`. Make the rebuild prompt direct consumers to a local
-    fixture or dedicated test account, not to production credentials.
+    structural projection from the specification, or withhold them. Add the
+    optional `requires: "session"` field to acceptance checks, skip those checks
+    with reason `requires:session`, and prevent `complete`. Make the rebuild
+    prompt direct consumers to a local fixture or dedicated test account, not to
+    production credentials.
 
 12. **Test.** Implement the cases in the
     [specification test table](spec.md#test-cases) against local fixtures: SSO,
@@ -196,15 +200,17 @@ successful preflight.
     auth walls, secret leakage, mutation, cleanup, concurrency, package content
     and acceptance. Add focused tests for the confirm endpoint (one shot,
     replay, wrong state), CSRF (missing, wrong, cross-origin, non-loopback
-    bind), origin enforcement (canonical allowlist, redirects, popups, capture
-    scope, HTTPS policy), preflight (before confirm, login page, IdP page,
-    OAuth/SAML query or fragment, 401/403, account settings), admission (headed
-    cookies/localStorage/sessionStorage, bounds, no env or disk, random refs,
-    close-on-exec pipe), evidence filtering (IdP origin, OAuth parameter, header,
-    body/source, package verifier, counts-only storage, no names/keys), CDP
-    connect (no launch, correct target, detach without closing, endpoint not
-    reachable from web content), framing and download/external-protocol denial.
-    Include the open-once TOCTOU case.
+    bind), origin enforcement (canonical allowlist, IDN/trailing-dot/default-port
+    forms, redirects, popups, capture scope), preflight (before confirm, login
+    page, IdP page, OAuth/SAML query or fragment, 401/403, account settings),
+    admission (headed cookies/localStorage/sessionStorage, bounds, no env or
+    disk, random refs, close-on-exec pipe), cookie path mapping and unsupported
+    platform owner checks, evidence filtering (IdP origin, OAuth parameter,
+    header, body/source, package verifier, redacted storage metadata without
+    admitted-value fingerprints, no admitted values), CDP connect (no launch,
+    correct target, detach without closing, endpoint/target not disclosed),
+    framing, and the optional `requires: "session"` skip. Reachability remains
+    the open CDP transport decision. Include the open-once TOCTOU case.
     Include a real headed Chromium run with a local login fixture, not only a
     mocked browser, and a public-capture regression that still uses the
     launch-mode command.

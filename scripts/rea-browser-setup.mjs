@@ -10,15 +10,20 @@
  *
  * Usage: node scripts/rea-browser-setup.mjs [--browser-only|--libs-only]
  *                                           [--force] [--json]
+ *
+ *   --browser-only  Install Chromium only and skip libraries and fonts.
+ *   --libs-only     Use an existing Chromium and install only libraries and
+ *                   fonts; fail instead of downloading a browser.
  */
 import { spawn } from "node:child_process";
-import { createReadStream, createWriteStream, existsSync } from "node:fs";
+import { createReadStream, createWriteStream } from "node:fs";
 import {
   copyFile,
   lstat,
   mkdir,
   readdir,
   realpath,
+  rename,
   rm,
   stat,
   symlink,
@@ -58,6 +63,16 @@ const log = (message) => {
   if (!asJson) console.log(message);
 };
 
+const activeChildren = new Set();
+
+/** Stop the child we own before re-raising the caller's termination signal. */
+function interrupt(signal) {
+  for (const child of activeChildren) child.kill(signal);
+  process.kill(process.pid, signal);
+}
+process.once("SIGINT", () => interrupt("SIGINT"));
+process.once("SIGTERM", () => interrupt("SIGTERM"));
+
 async function isFile(path) {
   try {
     return (await stat(path)).isFile();
@@ -88,6 +103,7 @@ function run(command, commandArgs, options = {}) {
       env: { ...process.env, ...options.env },
       stdio: options.stdio || ["ignore", "pipe", "pipe"],
     });
+    activeChildren.add(child);
     let stdout = "";
     let stderr = "";
     child.stdout?.on("data", (chunk) => {
@@ -96,10 +112,14 @@ function run(command, commandArgs, options = {}) {
     child.stderr?.on("data", (chunk) => {
       stderr += chunk.toString("utf8");
     });
-    child.on("error", reject);
-    child.on("close", (code) =>
-      resolvePromise({ ok: code === 0, code, stdout, stderr }),
-    );
+    child.on("error", (error) => {
+      activeChildren.delete(child);
+      reject(error);
+    });
+    child.on("close", (code) => {
+      activeChildren.delete(child);
+      resolvePromise({ ok: code === 0, code, stdout, stderr });
+    });
   });
 }
 
@@ -114,15 +134,36 @@ async function findChrome(directory = BROWSERS_DIR) {
     .filter((entry) => entry.isDirectory() && /^chromium-\d+$/.test(entry.name))
     .sort((left, right) => right.name.localeCompare(left.name));
   for (const version of versions) {
+    const versionDirectory = join(directory, version.name);
+    if (!(await isFile(join(versionDirectory, "INSTALLATION_COMPLETE")))) {
+      continue;
+    }
     for (const relative of ["chrome-linux64/chrome", "chrome-linux/chrome"]) {
-      const candidate = join(directory, version.name, relative);
+      const candidate = join(versionDirectory, relative);
       if (await isFile(candidate)) return candidate;
     }
   }
   return null;
 }
 
+/** A cancelled Playwright install may leave a version directory behind. */
+async function removeIncompleteBrowsers() {
+  let entries;
+  try {
+    entries = await readdir(BROWSERS_DIR, { withFileTypes: true });
+  } catch {
+    return;
+  }
+  for (const entry of entries) {
+    if (!entry.isDirectory() || !/^chromium-\d+$/.test(entry.name)) continue;
+    const directory = join(BROWSERS_DIR, entry.name);
+    if (await isFile(join(directory, "INSTALLATION_COMPLETE"))) continue;
+    await rm(directory, { recursive: true, force: true });
+  }
+}
+
 async function installBrowser() {
+  await removeIncompleteBrowsers();
   const existing = await findChrome();
   if (existing && !force) return existing;
   const cli = join(ROOT, "node_modules", "playwright-core", "cli.js");
@@ -164,16 +205,32 @@ async function missingLibraries(chrome) {
 async function download(url, destination) {
   if (await isFile(destination)) return destination;
   await mkdir(dirname(destination), { recursive: true });
+  // Never publish a partial download as a cache entry. A killed process may
+  // leave the .part file behind; the next attempt replaces it.
+  const partial = `${destination}.part`;
+  await rm(partial, { force: true });
   const response = await fetch(url);
   if (!response.ok || !response.body) {
     throw new Error(`Download fehlgeschlagen (${response.status}): ${url}`);
   }
   // Stream the response instead of buffering whole indexes in memory.
-  await pipeline(
-    Readable.fromWeb(response.body),
-    createWriteStream(destination),
-  );
+  try {
+    await pipeline(
+      Readable.fromWeb(response.body),
+      createWriteStream(partial, { flags: "wx" }),
+    );
+    await rename(partial, destination);
+  } catch (error) {
+    await rm(partial, { force: true });
+    throw error;
+  }
   return destination;
+}
+
+/** Index and package caches are disposable and must not survive an abort. */
+async function removeDownloadCaches() {
+  await rm(DOWNLOAD_DIR, { recursive: true, force: true });
+  await rm(INDEX_DIR, { recursive: true, force: true });
 }
 
 /** Package names that ship a file matching one of the missing libraries. */
@@ -311,11 +368,23 @@ async function installFonts() {
   await mkdir(USER_FONT_DIR, { recursive: true });
   let copied = 0;
   for (const family of families) {
+    const sourcePath = join(source, family);
     const destination = join(USER_FONT_DIR, family);
-    if (!(await isFile(destination))) {
-      await copyFile(join(source, family), destination);
-      copied += 1;
+    const sourceInfo = await stat(sourcePath);
+    const destinationInfo = await stat(destination).catch(() => null);
+    if (destinationInfo?.isFile() && destinationInfo.size === sourceInfo.size) {
+      continue;
     }
+    const partial = `${destination}.part`;
+    await rm(partial, { force: true });
+    try {
+      await copyFile(sourcePath, partial);
+      await rename(partial, destination);
+    } catch (error) {
+      await rm(partial, { force: true });
+      throw error;
+    }
+    copied += 1;
   }
   if (copied > 0)
     log(`${copied} Schriftdateien nach ${USER_FONT_DIR} kopiert.`);
@@ -373,7 +442,7 @@ async function verify(chrome) {
 
 async function main() {
   if (process.platform !== "linux") {
-    const chrome = browserOnly ? await findChrome() : await installBrowser();
+    const chrome = libsOnly ? await findChrome() : await installBrowser();
     return {
       ok: Boolean(chrome),
       browser: chrome,
@@ -382,27 +451,29 @@ async function main() {
     };
   }
   await mkdir(RUNTIME_ROOT, { recursive: true });
-  const chrome = libsOnly ? await findChrome() : await installBrowser();
-  if (!chrome) {
-    throw new Error(
-      "Es ist kein Chromium-Build vorhanden. Starte ohne --libs-only.",
-    );
-  }
-  const libraries = libsOnly ? [] : await installLibraries(chrome);
-  const fontIssues = libsOnly ? [] : await installFonts();
-  const version = await verify(chrome);
-  if (libraries.length === 0 && fontIssues.length === 0) {
+  await removeDownloadCaches();
+  try {
+    const chrome = libsOnly ? await findChrome() : await installBrowser();
+    if (!chrome) {
+      throw new Error(
+        "Es ist kein Chromium-Build vorhanden. Starte ohne --libs-only.",
+      );
+    }
+    const libraries = browserOnly ? [] : await installLibraries(chrome);
+    const fontIssues = browserOnly ? [] : await installFonts();
+    const version = await verify(chrome);
+    return {
+      ok: libraries.length === 0 && fontIssues.length === 0,
+      browser: chrome,
+      libraries: [...libraries, ...fontIssues],
+      version,
+    };
+  } finally {
     // Indexes and archives are only needed while installing; both are large
-    // and can be fetched again.
-    await rm(DOWNLOAD_DIR, { recursive: true, force: true });
-    await rm(INDEX_DIR, { recursive: true, force: true });
+    // and can be fetched again. Removing them on failure also discards a
+    // partly written cache before the retry.
+    await removeDownloadCaches();
   }
-  return {
-    ok: libraries.length === 0 && fontIssues.length === 0,
-    browser: chrome,
-    libraries: [...libraries, ...fontIssues],
-    version,
-  };
 }
 
 try {

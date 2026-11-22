@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,6 +16,10 @@ import { test } from "vitest";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const BUILD = join(ROOT, "scripts", "blueprint-build.mjs");
+const CLEAN = join(ROOT, "scripts", "clean-build-output.mjs");
+const DOCS_TURBO = join(ROOT, "scripts", "run-docs-turbo.mjs");
+const PRESERVED_FILE = join(ROOT, "scripts", "lib", "preserved-file.mjs");
+const TURBO = join(ROOT, "turbo.json");
 const COMMITTED = join(ROOT, "dist", "blueprint-1.0.0-corpus.zip");
 const run = promisify(execFile);
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -78,6 +82,94 @@ test("a differing archive fails the check instead of a pinned digest", async () 
     assert.match(result.stderr, /Abweichung/);
   } finally {
     await temporary.cleanup();
+  }
+});
+
+test("cleaning the build output keeps the committed archive", async () => {
+  const root = await mkdtemp(join(tmpdir(), "rea-clean-dist-"));
+  try {
+    await mkdir(join(root, "scripts"), { recursive: true });
+    await mkdir(join(root, "dist"), { recursive: true });
+    await cp(CLEAN, join(root, "scripts", "clean-build-output.mjs"));
+    await writeFile(
+      join(root, "dist", "blueprint-1.0.0-corpus.zip"),
+      "committed archive",
+    );
+    await writeFile(join(root, "dist", "runtime.js"), "stale build output");
+
+    await run(
+      process.execPath,
+      [join(root, "scripts", "clean-build-output.mjs")],
+      { cwd: root },
+    );
+
+    assert.equal(
+      await readFile(join(root, "dist", "blueprint-1.0.0-corpus.zip"), "utf8"),
+      "committed archive",
+    );
+    await assert.rejects(readFile(join(root, "dist", "runtime.js")));
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("the compile cache does not own the committed archive", async () => {
+  const turbo = JSON.parse(await readFile(TURBO, "utf8"));
+  const outputs = turbo.tasks.compile.outputs;
+  assert.equal(
+    outputs.includes("!dist/blueprint-1.0.0-corpus.zip"),
+    true,
+    "Turbo must not cache-restore over the committed deliverable",
+  );
+  assert.equal(outputs.includes("dist/blueprint-1.0.0-corpus.zip"), false);
+});
+
+test("docs check runs Turbo through the archive-preserving wrapper", async () => {
+  const packageJson = JSON.parse(
+    await readFile(join(ROOT, "package.json"), "utf8"),
+  );
+  assert.match(packageJson.scripts["docs:check"], /run-docs-turbo\.mjs/u);
+});
+
+const withDocsTurboFixture = async (turboSource) => {
+  const root = await mkdtemp(join(tmpdir(), "rea-docs-turbo-"));
+  await mkdir(join(root, "scripts", "lib"), { recursive: true });
+  await mkdir(join(root, "dist"));
+  await cp(DOCS_TURBO, join(root, "scripts", "run-docs-turbo.mjs"));
+  await cp(PRESERVED_FILE, join(root, "scripts", "lib", "preserved-file.mjs"));
+  await writeFile(join(root, "scripts", "run-turbo.mjs"), turboSource);
+  const archive = join(root, "dist", "blueprint-1.0.0-corpus.zip");
+  await writeFile(archive, "committed archive");
+  return { archive, root };
+};
+
+test("a docs Turbo run restores the committed archive after deleting it", async () => {
+  const { archive, root } = await withDocsTurboFixture(
+    'import { rm } from "node:fs/promises";\nawait rm("dist/blueprint-1.0.0-corpus.zip", { force: true });\n',
+  );
+  try {
+    await run(process.execPath, [join(root, "scripts", "run-docs-turbo.mjs")], {
+      cwd: root,
+    });
+    assert.equal(await readFile(archive, "utf8"), "committed archive");
+  } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("a failed docs Turbo run also restores the committed archive", async () => {
+  const { archive, root } = await withDocsTurboFixture(
+    'import { rm } from "node:fs/promises";\nawait rm("dist/blueprint-1.0.0-corpus.zip", { force: true });\nprocess.exitCode = 1;\n',
+  );
+  try {
+    await assert.rejects(
+      run(process.execPath, [join(root, "scripts", "run-docs-turbo.mjs")], {
+        cwd: root,
+      }),
+    );
+    assert.equal(await readFile(archive, "utf8"), "committed archive");
+  } finally {
+    await rm(root, { recursive: true, force: true });
   }
 });
 

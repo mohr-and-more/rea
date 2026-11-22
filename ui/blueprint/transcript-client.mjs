@@ -107,7 +107,13 @@ export function transcriptClient(capture) {
   };
 }
 
-/** Reads `evidence/web-capture.json` from a package and returns its client. */
+/**
+ * Reads the capture transcript plus the shipped site-route inventory.
+ *
+ * The primary capture contains one navigation. The site inventory records every
+ * HTML route fetched live, so a route criterion can replay all of them without
+ * pretending the one-page capture observed them.
+ */
 export async function transcriptClientFromPackage(packagePath) {
   const path = join(packagePath, "evidence", "web-capture.json");
   let raw;
@@ -116,9 +122,32 @@ export async function transcriptClientFromPackage(packagePath) {
   } catch {
     return null;
   }
+  let base;
   try {
-    return transcriptClient(JSON.parse(raw));
+    base = transcriptClient(JSON.parse(raw));
   } catch {
     return null;
   }
+  let routes = [];
+  try {
+    const inventory = JSON.parse(
+      await readFile(join(packagePath, "surface", "site-routes.json"), "utf8"),
+    );
+    routes = Array.isArray(inventory?.routes) ? inventory.routes : [];
+  } catch {
+    routes = [];
+  }
+  return async function request(target = {}) {
+    try {
+      return await base(target);
+    } catch (error) {
+      const wanted = normalise(target.url);
+      const found = routes.find(
+        (route) =>
+          normalise(route?.url) === wanted && Number.isInteger(route?.status),
+      );
+      if (!found) throw error;
+      return { status: found.status, url: found.url, method: "GET" };
+    }
+  };
 }

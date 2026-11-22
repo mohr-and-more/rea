@@ -11,10 +11,12 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { runFidelity } from "../ui/blueprint/fidelity.mjs";
 
-const USAGE = `Usage: npm run blueprint:fidelity -- --package <zip|dir> --rebuild <dir> [--out <file>] [--expectations <file>]
+const USAGE = `Usage: npm run blueprint:fidelity -- --package <zip|dir> --rebuild <dir> [--out <file>] [--expectations <file>] [--scope <file>]
 
 Prüft ein Blaupausen-Paket gegen einen Rebuild und schreibt rebuild-report.json.
-Das Harness baut den Rebuild nie selbst und führt das Original nie aus.`;
+Das Harness baut den Rebuild nie selbst und führt das Original nie aus.
+--scope <file> erklärt, woraus der Rebuild abgeleitet wurde und was der Lauf
+belegt; ohne Angabe steht im Bericht „nicht deklariert“.`;
 
 function parseArgs(argv) {
   const options = {};
@@ -45,12 +47,16 @@ const out = options.out ?? join(options.rebuild, "rebuild-report.json");
 const expectations = options.expectations
   ? JSON.parse(await readFile(options.expectations, "utf8"))
   : {};
+const scope = options.scope
+  ? JSON.parse(await readFile(options.scope, "utf8"))
+  : undefined;
 
 try {
   const report = await runFidelity({
     package: options.package,
     rebuild: options.rebuild,
     expectations,
+    scope,
   });
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, `${JSON.stringify(report, null, 2)}\n`, "utf8");

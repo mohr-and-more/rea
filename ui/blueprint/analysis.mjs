@@ -10,6 +10,8 @@
  * - one `observed` claim per packaged evidence file,
  * - one `observed` claim per captured request and per interactive DOM node, so
  *   the `http`/`dom` acceptance kinds have something to be derived from,
+ * - one `observed` claim per packaged verification report, carrying that run's
+ *   declared scope and staying outside the ledger denominator,
  * - one `derived` claim per reconstruction step, derived from those observations,
  * - one `assumed` claim per open question, carrying the probe that would resolve it.
  *
@@ -149,7 +151,7 @@ function observedUnits(targetClass, ceiling, evidence) {
 }
 
 /** Caps how many capture items become claims; the rest stay ledger gaps. */
-const MAX_OBSERVED_NODES = 200;
+const MAX_OBSERVED_NODES = 1000;
 
 /**
  * `observed` claims for what the capture actually recorded.
@@ -202,9 +204,19 @@ function webObservationUnits(targetClass, ceiling, facts) {
     },
   ];
   const units = [];
+  // A readable label can lose its distinguishing characters in `claimId`:
+  // `200 + 10%` and `200 × 10%` both become `...-200-10`, and `%` alone becomes
+  // `...-button`. The subjects stay distinct; only the slug collides. Suffix the
+  // later claim deterministically so a real page with such labels can build.
+  const usedIds = new Set();
   for (const group of groups) {
     for (const item of group.items.slice(0, MAX_OBSERVED_NODES)) {
-      const id = claimId(`${targetClass}.${group.cls}`, item.subject);
+      const baseId = claimId(`${targetClass}.${group.cls}`, item.subject);
+      let id = baseId;
+      for (let occurrence = 2; usedIds.has(id); occurrence += 1) {
+        id = `${baseId}-${occurrence}`;
+      }
+      usedIds.add(id);
       units.push({
         claim: makeClaim({
           id,
@@ -300,6 +312,35 @@ function assumedUnits(targetClass, openQuestions) {
       },
     };
   });
+}
+
+/**
+ * Claims about a verification run the caller already executed.
+ *
+ * The run is `observed` at the `executed` ceiling and its packaged report is the
+ * evidence. It adds no ledger entry — re-verifying the package adds no route or
+ * node to the denominator — and `audit_claims` is not a `DIGEST_FIELDS` member,
+ * so packaging a report cannot change the package id it names.
+ */
+function auditClaims(audit) {
+  return (audit ?? []).map((entry) =>
+    makeClaim({
+      id: claimId(entry.id),
+      statement: entry.statement,
+      kind: "observed",
+      ceiling: "executed",
+      subject: `/${entry.path}`,
+      evidence: [
+        {
+          path: entry.path,
+          sha256: entry.sha256,
+          selector: { type: "whole" },
+        },
+      ],
+      falsifier: entry.falsifier,
+      limits: entry.limits,
+    }),
+  );
 }
 
 /** The run ceiling: what the operator asked for, lowered to what probes prove. */
@@ -403,6 +444,9 @@ export function toAnalysis(built, ctx = {}) {
       .map((unit) => ({ ...unit.entry, claims: [unit.claim.id] }))
       .sort((left, right) => compareStrings(left.id, right.id)),
     claims,
+    // Kept out of `claims` on purpose: the digest covers the artifact evidence,
+    // and the audit claim is merged back in by `compile` after the id is fixed.
+    audit_claims: sortClaims(auditClaims(ctx.audit)),
     limits: Array.isArray(ctx.limits) ? [...ctx.limits] : [],
     warnings: Array.isArray(ctx.warnings) ? [...ctx.warnings] : [],
     sources: Array.isArray(ctx.sources) ? [...ctx.sources] : [],

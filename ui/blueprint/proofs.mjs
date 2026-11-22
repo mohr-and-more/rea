@@ -169,6 +169,15 @@ const APPLY = {
     entry.sha256 = "0".repeat(64);
     await writeJson(path, manifest);
   },
+
+  /** The rebuild loses the heading the start-page criterion checks. */
+  "rebuild-criterion": async (root) => {
+    const path = join(root, "audit", "rebuild", "surface", "dom.html");
+    const text = await readFile(path, "utf8");
+    const changed = text.replace("<h1>Shop</h1>", "<h2>Shop</h2>");
+    if (changed === text) throw new Error("the rebuild has no h1 Shop heading");
+    await writeFile(path, changed, "utf8");
+  },
 };
 
 /**
@@ -180,64 +189,116 @@ export const PROOFS = Object.freeze([
     id: "selector-unresolved",
     defect:
       "Ein Claim belegt sich mit einem DOM-Selektor, der im Paket auf keinen Knoten zeigt.",
-    codes: ["claim.evidence.selector_unresolved"],
+    expect: { exit: 1, codes: ["claim.evidence.selector_unresolved"] },
     reseal: true,
   },
   {
     id: "ledger-missing",
     defect:
       "Eine gedeckte Ledger-Einheit fehlt; der Nenner bleibt unverändert.",
-    codes: ["ledger.denominator.mismatch", "ledger.unit.missing"],
+    expect: {
+      exit: 1,
+      codes: ["ledger.denominator.mismatch", "ledger.unit.missing"],
+    },
     reseal: true,
   },
   {
     id: "ledger-extra",
     defect:
       "Eine zusätzliche Ledger-Einheit taucht auf, ohne den Nenner zu erhöhen.",
-    codes: ["ledger.denominator.mismatch", "ledger.unit.unexpected"],
+    expect: {
+      exit: 1,
+      codes: ["ledger.denominator.mismatch", "ledger.unit.unexpected"],
+    },
     reseal: true,
   },
   {
     id: "ledger-reclassify",
     defect:
       "Die Gesamtzahl bleibt, aber eine Einheit wechselt die Nenner-Kategorie.",
-    codes: ["ledger.denominator.mismatch", "ledger.unit.reclassified"],
+    expect: {
+      exit: 1,
+      codes: ["ledger.denominator.mismatch", "ledger.unit.reclassified"],
+    },
     reseal: true,
   },
   {
     id: "docs-ceiling",
     defect: "BLUEPRINT.md nennt eine andere Evidenz-Decke als das Manifest.",
-    codes: ["docs.ceiling.mismatch", "render.not_deterministic"],
+    expect: {
+      exit: 1,
+      codes: ["docs.ceiling.mismatch", "render.not_deterministic"],
+    },
     reseal: true,
   },
   {
     id: "docs-claim-count",
     defect: "BLUEPRINT.md zählt einen Claim mehr, als das Paket führt.",
-    codes: ["docs.claim_count.mismatch", "render.not_deterministic"],
+    expect: {
+      exit: 1,
+      codes: ["docs.claim_count.mismatch", "render.not_deterministic"],
+    },
     reseal: true,
   },
   {
     id: "manifest-entry-digest",
     defect:
       "Ein Datei-Hash im Manifest passt nicht mehr zu den gepackten Bytes.",
-    codes: ["manifest.hash_mismatch"],
+    expect: { exit: 1, codes: ["manifest.hash_mismatch"] },
     reseal: false,
   },
 ]);
 
+/**
+ * Proofs for the fidelity reproducer. They cannot use verifier codes: the
+ * mutation is sealed correctly, so the failure has to come from a criterion
+ * the reproducer actually executes against the changed rebuild.
+ */
+export const FIDELITY_PROOFS = Object.freeze([
+  {
+    id: "rebuild-criterion",
+    defect:
+      "Der Rebuild stuft die Startseiten-Überschrift von h1 zu h2 herab; das Manifest wird neu gesiegelt.",
+    expect: {
+      exit: 1,
+      criteria: [
+        "acceptance.criterion.die-startseite-rendert-mit-denselben-landmarks-b",
+      ],
+    },
+    reseal: true,
+  },
+]);
+
+const ALL_PROOFS = [...PROOFS, ...FIDELITY_PROOFS];
+
 /** The short table of proofs the package ships next to the mutator. */
-export function auditReadme() {
+export function auditReadme({ scopeLines = [] } = {}) {
   const rows = PROOFS.map(
     (proof) =>
-      `| \`${proof.id}\` | ${proof.defect} | ${proof.codes.map((code) => `\`${code}\``).join(", ")} |`,
+      `| \`${proof.id}\` | ${proof.defect} | ${proof.expect.codes.map((code) => `\`${code}\``).join(", ")} |`,
+  );
+  const fidelityRows = FIDELITY_PROOFS.map(
+    (proof) =>
+      `| \`${proof.id}\` | ${proof.defect} | ${proof.expect.criteria.map((criterion) => `\`${criterion}\``).join(", ")} |`,
   );
   return [
     "# Negativbeweise",
     "",
     "Dieses Verzeichnis zeigt, dass das Paket sich selbst widerlegen kann. Jeder",
-    "Fall ist genau ein Defekt; die Prüfung muss ihn mit den genannten Codes und",
-    "Exit 1 ablehnen. Die Rezepte und Erwartungen reisen mit dem Archiv, die",
-    "Prüfung selbst liegt im Quell-Repo.",
+    "Fall ist genau ein Defekt; die Prüfung muss ihn mit den genannten Codes bzw.",
+    "Kriterien und Exit 1 ablehnen. Die Rezepte, Erwartungen und der Prüfer reisen",
+    "mit dem Archiv; es gibt keine zweite Implementierung im Quell-Repo.",
+    ...(scopeLines.length
+      ? [
+          "",
+          "`fidelity-report.json` ist kein Negativbeweis: es hält den Lauf des",
+          "Fidelity-Harness fest. Die separat geprüfte Erklärung steht in",
+          "`fidelity-scope.json`. Rebuild und Reproduktion liegen unter `audit/`;",
+          "`node audit/scripts/reproduce-fidelity.mjs .` wiederholt den Lauf.",
+          "",
+          ...scopeLines,
+        ]
+      : []),
     "",
     "## Selbst prüfen (ohne Repo)",
     "",
@@ -259,6 +320,25 @@ export function auditReadme() {
     "`MANIFEST.json` neu — außer beim Fall `manifest-entry-digest`, der genau",
     "diese Siegelung bricht. Exit 0 der Prüfung heißt: das Paket ist unverändert",
     "gültig; jede Mutation endet mit Exit 1.",
+    ...(scopeLines.length
+      ? [
+          "",
+          "## Fidelity-Negativbeweis",
+          "",
+          "`rebuild-criterion` verändert den mitgelieferten Rebuild und siegelt das",
+          "Manifest neu. Die Reproduktion muss deshalb an dem genannten Kriterium",
+          "scheitern; ein Manifest-Hash-Fehler wäre der falsche Beweis.",
+          "",
+          "```sh",
+          "node audit/mutate.mjs . rebuild-criterion ../defekt-kopie",
+          "node audit/scripts/reproduce-fidelity.mjs ../defekt-kopie",
+          "```",
+          "",
+          "| Fall | Defekt | Erwartete fehlgeschlagene Kriterien |",
+          "| --- | --- | --- |",
+          ...fidelityRows,
+        ]
+      : []),
     "",
     "## Fälle",
     "",
@@ -270,16 +350,30 @@ export function auditReadme() {
 }
 
 /** The declarative list that ships as `audit/proofs.json`. */
-export function proofsDocument() {
-  return {
+export function proofsDocument({ fidelity = false } = {}) {
+  const document = {
     schema: "rea.blueprint.proofs",
-    schema_version: 1,
+    schema_version: 2,
     proofs: PROOFS.map((proof) => ({
       id: proof.id,
       defect: proof.defect,
-      expect: { exit: 1, codes: [...proof.codes] },
+      expect: {
+        exit: proof.expect.exit,
+        codes: [...proof.expect.codes],
+      },
     })),
   };
+  if (fidelity) {
+    document.fidelity_proofs = FIDELITY_PROOFS.map((proof) => ({
+      id: proof.id,
+      defect: proof.defect,
+      expect: {
+        exit: 1,
+        criteria: [...proof.expect.criteria],
+      },
+    }));
+  }
+  return document;
 }
 
 /**
@@ -287,10 +381,10 @@ export function proofsDocument() {
  * not sit inside the source, because the copy would then contain itself.
  */
 export async function mutatePackage({ root, out, proof: id }) {
-  const proof = PROOFS.find((item) => item.id === id);
+  const proof = ALL_PROOFS.find((item) => item.id === id);
   if (!proof) {
     throw new Error(
-      `unknown proof ${JSON.stringify(id)}; expected one of ${PROOFS.map((item) => item.id).join(", ")}`,
+      `unknown proof ${JSON.stringify(id)}; expected one of ${ALL_PROOFS.map((item) => item.id).join(", ")}`,
     );
   }
   const source = resolve(root);
@@ -310,8 +404,8 @@ export async function mutatePackage({ root, out, proof: id }) {
 
 const USAGE = `Usage: node audit/mutate.mjs <paket> <fall> <ziel>
 
-Schreibt eine Kopie des Pakets mit genau einem Defekt und nennt den Code, den
-die Prüfung dafür melden muss. Fälle: ${PROOFS.map((proof) => proof.id).join(", ")}`;
+Schreibt eine Kopie des Pakets mit genau einem Defekt und nennt die Erwartung,
+die die Prüfung dafür melden muss. Fälle: ${ALL_PROOFS.map((proof) => proof.id).join(", ")}`;
 
 if (
   process.argv[1] &&
@@ -323,7 +417,10 @@ if (
     process.exit(2);
   }
   const result = await mutatePackage({ root, out, proof: id });
+  const expectation = result.proof.expect.criteria
+    ? `Exit ${result.proof.expect.exit} · Kriterien: ${result.proof.expect.criteria.join(", ")}`
+    : `Exit ${result.proof.expect.exit} · ${result.proof.expect.codes.join(", ")}`;
   process.stdout.write(
-    `Mutation ${result.proof.id} nach ${result.out} geschrieben.\nErwartet: Exit 1 · ${result.proof.codes.join(", ")}\n`,
+    `Mutation ${result.proof.id} nach ${result.out} geschrieben.\nErwartet: ${expectation}\n`,
   );
 }

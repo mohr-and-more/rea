@@ -82,8 +82,8 @@ function visitedRoutes(facts) {
     }
   }
   for (const route of asArray(facts?.internals?.routes)) {
-    const url = route?.path || route?.pattern || route?.route;
-    if (url) routes.push({ url, status: null });
+    const url = route?.url || route?.path || route?.pattern || route?.route;
+    if (url) routes.push({ url, status: route?.status ?? null });
   }
   const seen = new Map();
   for (const route of routes) {

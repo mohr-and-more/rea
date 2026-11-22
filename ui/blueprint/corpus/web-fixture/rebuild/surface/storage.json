@@ -6,5 +6,5 @@
   "local_storage": [],
   "session_storage": [],
   "source": "evidence/web-capture.json",
-  "why": "Die Vorlage hat in der Aufnahme keinen Speicherzustand hinterlassen; der Rebuild übernimmt diese Feststellung."
+  "why": "Die Aufnahme enthält kein Storage-Artefakt (Cookies, Local oder Session Storage)."
 }

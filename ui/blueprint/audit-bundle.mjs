@@ -17,15 +17,26 @@ import { readFile } from "node:fs/promises";
 import { dirname, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ENTRY = fileURLToPath(new URL("./package-verify.mjs", import.meta.url));
-const PROJECT = resolve(dirname(ENTRY), "../..");
-const CLI = resolve(PROJECT, "scripts/blueprint-verify.mjs");
+const PROJECT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
+const ENTRIES = [
+  {
+    entry: fileURLToPath(new URL("./package-verify.mjs", import.meta.url)),
+    cli: resolve(PROJECT, "scripts/blueprint-verify.mjs"),
+    name: "audit/scripts/blueprint-verify.mjs",
+  },
+];
+// The fidelity reproducer only makes sense with its packaged report and rebuild.
+const FIDELITY = {
+  entry: fileURLToPath(new URL("./fidelity.mjs", import.meta.url)),
+  cli: resolve(PROJECT, "scripts/blueprint-reproduce-fidelity.mjs"),
+  name: "audit/scripts/reproduce-fidelity.mjs",
+};
 
 /** `import … from "./x.mjs"` and `import "./x.mjs"`, across line breaks. */
 const IMPORT = /^[ \t]*import\s+(?:[^"']*?\s+from\s+)?["'](\.[^"']+)["']/gm;
 
 /** Every relative module the verifier reaches, resolved and sorted. */
-async function closure(entry) {
+async function closure(entries) {
   const seen = new Set();
   const visit = async (file) => {
     const path = resolve(file);
@@ -36,7 +47,7 @@ async function closure(entry) {
       await visit(resolve(dirname(path), match[1]));
     }
   };
-  await visit(entry);
+  for (const entry of entries) await visit(entry);
   return [...seen].sort();
 }
 
@@ -46,13 +57,21 @@ async function closure(entry) {
  * pointing at the copied modules, and `audit/scripts/blueprint-verify.mjs`
  * reaches them through `../ui/blueprint/…` exactly as it does in the repo.
  */
-export async function auditParts() {
+export async function auditParts({ fidelity = false } = {}) {
   const parts = new Map();
-  for (const file of await closure(ENTRY)) {
-    const name = relative(PROJECT, file).split(sep).join("/");
-    parts.set(`audit/${name}`, await readFile(file, "utf8"));
+  for (const { entry, cli, name: cliName } of fidelity
+    ? [...ENTRIES, FIDELITY]
+    : ENTRIES) {
+    // The CLI is copied verbatim, so its relative imports must be in the
+    // closure too; otherwise a packaged checker can import a missing module.
+    // The CLI itself is added below under its short archive name, not twice.
+    for (const file of await closure([entry, cli])) {
+      if (resolve(file) === resolve(cli)) continue;
+      const name = relative(PROJECT, file).split(sep).join("/");
+      parts.set(`audit/${name}`, await readFile(file, "utf8"));
+    }
+    parts.set(cliName, await readFile(cli, "utf8"));
   }
-  parts.set("audit/scripts/blueprint-verify.mjs", await readFile(CLI, "utf8"));
   return new Map(
     [...parts].sort(([left], [right]) =>
       left < right ? -1 : left > right ? 1 : 0,

@@ -17,6 +17,12 @@ const sharedFilename = fileURLToPath(
 const isolatedFilename = fileURLToPath(
   new URL("../process-global/noSharedModuleMockRule.test.ts", import.meta.url),
 );
+const sharedJavaScriptFilename = fileURLToPath(
+  new URL("../../ui/blueprint/example.test.mjs", import.meta.url),
+);
+const isolatedJavaScriptFilename = fileURLToPath(
+  new URL("../../ui/browser-setup.test.mjs", import.meta.url),
+);
 
 tester.run("no-shared-module-mock", rule, {
   valid: [
@@ -27,6 +33,10 @@ tester.run("no-shared-module-mock", rule, {
     {
       filename: isolatedFilename,
       code: 'import * as testing from "vitest"; testing.vi.doMock("./dependency.js");',
+    },
+    {
+      filename: isolatedJavaScriptFilename,
+      code: 'import { vi } from "vitest"; vi.mock("./dependency.js");',
     },
     {
       filename: sharedFilename,
@@ -74,6 +84,11 @@ tester.run("no-shared-module-mock", rule, {
     {
       filename: sharedFilename,
       code: 'import * as vitest from "vitest"; vitest.vi["doMock"]("./dependency.js");',
+      errors: [{ messageId: "shared" }],
+    },
+    {
+      filename: sharedJavaScriptFilename,
+      code: 'import { vi } from "vitest"; vi.mock("./dependency.js");',
       errors: [{ messageId: "shared" }],
     },
   ],

@@ -1,0 +1,10 @@
+{
+  "basis": "ausschließlich aus den Dokumenten dieses Pakets abgeleitet",
+  "original_accessible": false,
+  "proves": "Der Lauf belegt, dass die Dokumentation dieses Pakets einen mitgelieferten Rebuild trägt, der die dokumentierten Kriterien erfüllt, dass Paket, Bericht und Rebuild intern konsistent sind und dass audit/scripts/reproduce-fidelity.mjs den Bericht aus dem Archiv heraus reproduziert.",
+  "does_not_prove": [
+    "Gleichheit mit dem Originalartefakt; es war beim Lauf nicht zugänglich.",
+    "Verhalten außerhalb der dokumentierten Kriterien und der als offen gekennzeichneten Punkte.",
+    "Dass eine unabhängige Reimplementierung dieselben Kriterien erfüllt."
+  ]
+}

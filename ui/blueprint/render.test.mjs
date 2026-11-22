@@ -302,6 +302,16 @@ test("the agent prompt points at the criteria and the gaps", () => {
   assert.match(prompt, /BLUEPRINT\.md/);
 });
 
+test("the agent prompt repeats every open point with reason and closure", () => {
+  const prompt = renderPrompt(compiled());
+  assert.match(prompt, /\*\*O1 Welche Ausgabe erzeugt der Lauf\?\*\*/);
+  assert.match(prompt, /Warum offen: Es wurde kein Lauf beobachtet\./);
+  assert.match(
+    prompt,
+    /So schließen: Das Programm mit einem Fixture ausführen\./,
+  );
+});
+
 test("renderClaimsSection alone renders the three groups", () => {
   const lines = renderClaimsSection(compiled().claims).join("\n");
   assert.match(lines, /^## 5\. Beobachtet \(observed\)$/m);

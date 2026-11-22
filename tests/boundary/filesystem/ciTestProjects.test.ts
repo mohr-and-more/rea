@@ -25,6 +25,26 @@ import { writeRepositoryOxlintConfiguration } from "../../fixtures/oxlintConfigu
 const repository = process.cwd();
 const oxlint = join(repository, "node_modules/oxlint/bin/oxlint");
 
+/** Repository tests, including a new file before its first commit. */
+const repositoryTestFiles = () =>
+  execFileSync(
+    "git",
+    [
+      "ls-files",
+      "--cached",
+      "--others",
+      "--exclude-standard",
+      "--",
+      "src",
+      "tests",
+      "ui",
+    ],
+    { cwd: repository, encoding: "utf8" },
+  )
+    .trim()
+    .split("\n")
+    .filter((path) => /\.test\.(?:ts|mjs)$/u.test(path));
+
 const runOxlint = async (
   processes: TestProcesses,
   cwd: string,
@@ -51,14 +71,8 @@ const runOxlint = async (
 };
 
 describe("canonical test-project ownership", () => {
-  it("assigns every tracked test file exactly once to source or built", () => {
-    const files = execFileSync("git", ["ls-files", "*.test.ts"], {
-      cwd: repository,
-      encoding: "utf8",
-    })
-      .trim()
-      .split("\n")
-      .filter(Boolean);
+  it("assigns every repository test file exactly once to source or built", () => {
+    const files = repositoryTestFiles();
     const grouped = new Map<string, string[]>();
     for (const file of files) {
       const project = projectForTest(file);
@@ -257,13 +271,7 @@ describe("test module isolation", () => {
   processTest(
     "uses canonical module isolation in the actual Vitest configuration",
     async ({ processes }) => {
-      const files = execFileSync("git", ["ls-files", "*.test.ts"], {
-        cwd: repository,
-        encoding: "utf8",
-      })
-        .trim()
-        .split("\n")
-        .filter(Boolean);
+      const files = repositoryTestFiles();
       const root = await createTestTempDirectory("rea-vitest-project-policy-");
       const script = join(root, "project-isolation.mjs");
       await writeFile(
@@ -302,13 +310,7 @@ describe("test module isolation", () => {
     async ({ processes }) => {
       const root = await createTestTempDirectory("rea-vitest-mock-probe-");
       const config = await writeRepositoryOxlintConfiguration(root);
-      const files = execFileSync("git", ["ls-files", "*.test.ts"], {
-        cwd: repository,
-        encoding: "utf8",
-      })
-        .trim()
-        .split("\n")
-        .filter(Boolean);
+      const files = repositoryTestFiles();
       const probes = [...SOURCE_TEST_PROJECTS, ...BUILT_TEST_PROJECTS].map(
         (project) => {
           const path = files.find(

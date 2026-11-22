@@ -1,0 +1,10 @@
+# yaml-language-server: $schema=https://docs.coderabbit.ai/schema/schema.v2.json
+language: de-DE
+
+reviews:
+  auto_approvals:
+    enabled: false
+    allow_author_approval: false
+    min_blocking_severity: major
+    max_merge_risk: low
+    max_security_risk: low

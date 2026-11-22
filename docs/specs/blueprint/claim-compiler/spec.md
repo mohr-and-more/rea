@@ -302,6 +302,22 @@ acceptance subset against a user-supplied rebuild and writes
 `ui/blueprint/corpus/`; a corpus case is a package plus a rebuild plus the
 expected verdict set.
 
+`--scope <file>` declares what the run proves: `basis` (what the rebuild was
+derived from), `original_accessible`, `proves` and `does_not_prove`. The report
+carries the declaration verbatim, so a rebuild derived from the documentation is
+distinguishable from one compared against the original. Without the flag the
+report says `basis: "nicht deklariert"` and `original_accessible: null`. A
+missing field or an empty `does_not_prove` is rejected with
+`blueprint.fidelity.scope`, and the CLI writes no report.
+
+The corpus build ships the rebuild under `audit/rebuild/` and the reproducer
+under `audit/scripts/reproduce-fidelity.mjs`. `node
+audit/scripts/reproduce-fidelity.mjs .` inside the package runs the same criteria and
+compares the generated report byte for byte with `audit/fidelity-report.json`;
+`npm run blueprint:build` runs the same check before it writes the archive.
+Rebuild and reproducer are not evidence: they add no claim and change neither
+the ledger denominator nor the open points.
+
 `npm run blueprint:verify -- <paketverzeichnis>` checks an unpacked package
 without the repository: it re-runs the gate, the manifest hashes, every claim's
 evidence digest and selector, every path the package references, and the ledger
@@ -351,9 +367,14 @@ package contains `BLUEPRINT.md`, `AGENT-PROMPT.md`, `blueprint.json`,
 manifest, resources, plus `accessibility.txt` and `storage.json` when the capture
 has them). `audit/proofs.json` names the negative proofs the archive carries,
 `audit/mutate.mjs` reproduces each one as a copy with exactly one defect,
-`audit/scripts/blueprint-verify.mjs` is the packaged checker, and
-`audit/README.md` states the commands and the expected codes: every proof ends
-with exit 1 and exactly the codes it names. A failed criterion is reported as a _blueprint_ defect
+`audit/scripts/blueprint-verify.mjs` is the packaged checker,
+`audit/rebuild/` is the rebuild the fidelity report was produced against,
+`audit/scripts/reproduce-fidelity.mjs` re-runs it, and `audit/README.md` states
+the commands and expected outcomes: every package proof ends with exit 1 and
+exactly the codes it names; the fidelity proof `rebuild-criterion` reseals the
+manifest and ends with exit 1 on the criterion it names, so it demonstrates
+that the reproducer runs the criteria rather than stopping at a hash mismatch.
+A failed criterion is reported as a _blueprint_ defect
 (ambiguity or missing evidence) unless the corpus marks it `rebuild-defect`.
 
 The archive itself is reproducible and committed. `npm run blueprint:build`
@@ -378,20 +399,20 @@ target.
 
 ## 11. Requirements
 
-| ID  | Requirement                                                                                                                |
-| --- | -------------------------------------------------------------------------------------------------------------------------- |
-| R1  | `claims.schema.json`, `ledger.schema.json`, `manifest.schema.json` and `flows.schema.json` validate every produced package |
+| ID  | Requirement                                                                                                                       |
+| --- | --------------------------------------------------------------------------------------------------------------------------------- |
+| R1  | `claims.schema.json`, `ledger.schema.json`, `manifest.schema.json` and `flows.schema.json` validate every produced package        |
 | R2  | Every claim has `id`, `statement`, `kind`, `ceiling`, `evidence`, `falsifier`; every evidence reference names `path` and `sha256` |
-| R3  | `observed` has evidence, `derived` has derivation, `assumed` has resolution + `inferred-only`                              |
-| R4  | The run ceiling follows the class matrix and is recorded with its forcing probe                                            |
-| R5  | The ledger denominator comes from named probes; set equality is enforced                                                   |
-| R6  | `coverage` and `completeness.status` derive from the ledger and the gate only                                              |
-| R7  | `compile` is pure; two invocations produce identical bytes                                                                 |
-| R8  | The gate is fail-closed and names a violation code per failure                                                             |
-| R9  | Acceptance criteria reference checks; unexecutable checks block `complete`                                                 |
-| R10 | `MANIFEST.json` hashes every packaged file and verifies offline                                                            |
-| R11 | The three-kind separation appears in `BLUEPRINT.md` and in `blueprint.json`                                                |
-| R12 | Existing evidence resolution semantics and `blueprint-evidence.test.mjs` keep passing                                      |
+| R3  | `observed` has evidence, `derived` has derivation, `assumed` has resolution + `inferred-only`                                     |
+| R4  | The run ceiling follows the class matrix and is recorded with its forcing probe                                                   |
+| R5  | The ledger denominator comes from named probes; set equality is enforced                                                          |
+| R6  | `coverage` and `completeness.status` derive from the ledger and the gate only                                                     |
+| R7  | `compile` is pure; two invocations produce identical bytes                                                                        |
+| R8  | The gate is fail-closed and names a violation code per failure                                                                    |
+| R9  | Acceptance criteria reference checks; unexecutable checks block `complete`                                                        |
+| R10 | `MANIFEST.json` hashes every packaged file and verifies offline                                                                   |
+| R11 | The three-kind separation appears in `BLUEPRINT.md` and in `blueprint.json`                                                       |
+| R12 | Existing evidence resolution semantics and `blueprint-evidence.test.mjs` keep passing                                             |
 
 ## 12. Acceptance of this feature
 

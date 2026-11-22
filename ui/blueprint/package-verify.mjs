@@ -222,11 +222,41 @@ function normaliseReference(value) {
   if ((path.split("/")[0] ?? "").includes(".")) return null;
   const directory = path.endsWith("/");
   if (!directory && !FILE_EXTENSION.test(path)) return null;
+  const root = path.split("/")[0];
+  if (!PACKAGE_ROOTS.has(root)) return null;
   return { path: posix.normalize(path), directory };
 }
 
 const FILE_EXTENSION =
   /\.(md|json|txt|html|css|js|mjs|cjs|zip|png|jpe?g|svg|ya?ml|xml)$/i;
+
+/**
+ * The only top-level names a package reference can start with.
+ *
+ * The documents also quote the target's own URLs and source-relative paths
+ * (`assets/theme.js`, `de/`, `origins/…`). Those are observations about the
+ * captured application, not files the package promises to ship; treating them
+ * as package references made every real package fail its own verifier. A path
+ * under a package root still has to resolve, so a genuinely missing packaged
+ * file stays a violation.
+ */
+const PACKAGE_ROOTS = new Set([
+  "AGENT-PROMPT.md",
+  "BLUEPRINT.md",
+  "GATE-REPORT.json",
+  "MANIFEST.json",
+  "README.txt",
+  "acceptance.json",
+  "audit",
+  "blueprint.json",
+  "evidence",
+  "flows",
+  "ledger.json",
+  "schemas",
+  "source",
+  "specs",
+  "surface",
+]);
 
 /**
  * Evidence references in the blueprint JSON.

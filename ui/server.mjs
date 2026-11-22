@@ -709,8 +709,7 @@ async function resolveBrowser(explicitPath = "") {
         ok: false,
         path: null,
         detail: "Der Browser-Pfad muss absolut sein.",
-        remediation:
-          "Beispiel: /usr/bin/chromium oder /usr/bin/google-chrome",
+        remediation: "Beispiel: /usr/bin/chromium oder /usr/bin/google-chrome",
       };
     }
     if (!(await isExecutableFile(requested))) {
@@ -881,6 +880,19 @@ function provisionManagedBrowser() {
 
 const MAX_WEB_EVIDENCE_BYTES = 16 * 1024 * 1024;
 const WEB_RUN_LIMIT = 12;
+const RUN_ID_TIMESTAMP =
+  /^(?:bp-)?(\d{4}-\d{2}-\d{2})T(\d{2})-(\d{2})-(\d{2})-(\d{3})Z/;
+
+/**
+ * Web runs and blueprint packages encode their UTC start time in the directory
+ * name. Convert that compact form back to ISO-8601 for the Studio.
+ */
+function timestampFromId(id) {
+  const match = RUN_ID_TIMESTAMP.exec(id);
+  // Keep an unexpected legacy name visible instead of inventing a time.
+  if (!match) return id;
+  return `${match[1]}T${match[2]}:${match[3]}:${match[4]}.${match[5]}Z`;
+}
 
 /** First captured screenshot of a scenario evidence document, newest step first. */
 function captureScreenshot(evidence) {
@@ -946,7 +958,7 @@ async function listWebRuns(limit = WEB_RUN_LIMIT) {
     ).size;
     runs.push({
       id,
-      startedAt: id.slice(0, 24).replace(/-(\d{3})Z$/, ".$1Z"),
+      startedAt: timestampFromId(id),
       url: startUrl || null,
       finalUrl,
       landing: webLanding(startUrl, finalUrl || startUrl),
@@ -1750,7 +1762,8 @@ async function listBlueprintPackages(limit = BLUEPRINT_PACKAGE_LIMIT) {
   }
   const ids = entries
     .filter(
-      (entry) => entry.isDirectory() && /^bp-\d{4}-\d{2}-\d{2}T/.test(entry.name),
+      (entry) =>
+        entry.isDirectory() && /^bp-\d{4}-\d{2}-\d{2}T/.test(entry.name),
     )
     .map((entry) => entry.name)
     .sort()
@@ -1811,7 +1824,7 @@ async function listBlueprintPackages(limit = BLUEPRINT_PACKAGE_LIMIT) {
         id,
       url: blueprint?.target?.url || blueprint?.target?.input || null,
       kind: blueprint?.target?.kind ?? null,
-      createdAt: id.replace(/^bp-/, "").slice(0, 24).replace(/-(\d{3})Z$/, ".$1Z"),
+      createdAt: timestampFromId(id),
       zipBytes: zipInfo.size,
       coverage: {
         status: coverage.status ?? null,

@@ -302,6 +302,22 @@ test("the compiled package emits http and dom checks from those observations", (
   );
 });
 
+test("labels that normalise to the same slug keep distinct claims", () => {
+  const built = interactionFixture();
+  built.surface.buttons = [
+    { label: "200 + 10%" },
+    { label: "200 × 10%" },
+    { label: "%" },
+  ];
+  const analysis = toAnalysis(built, interactionCtx());
+  const buttons = analysis.claims.filter((claim) =>
+    claim.id.startsWith("web.dom-node.button"),
+  );
+  assert.equal(buttons.length, 3);
+  const ids = buttons.map((claim) => claim.id);
+  assert.equal(new Set(ids).size, ids.length);
+});
+
 test("an evidence-file claim never claims more than a static ceiling", () => {
   const analysis = toAnalysis(builtFixture(), ctxFixture());
   assert.equal(analysis.ceiling.ceiling, "executed");

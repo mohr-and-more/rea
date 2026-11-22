@@ -135,7 +135,14 @@ const PROJECT_POLICIES = {
   "ui-evidence": {
     pool: "forks" as const,
     maxWorkers: MAX_TEST_WORKERS,
-    // The UI evidence suite checks only the standalone ZIP evidence resolver.
+    // The UI evidence suite checks the standalone blueprint evidence and
+    // package resolvers.
+  },
+  "ui-runtime": {
+    pool: "forks" as const,
+    maxWorkers: MAX_TEST_WORKERS,
+    // Browser setup and Studio server tests spawn their own processes and own
+    // temporary homes and loopback ports; keep per-file isolation.
   },
 };
 

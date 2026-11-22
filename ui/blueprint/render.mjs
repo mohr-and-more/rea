@@ -348,6 +348,16 @@ export function renderMarkdown(compiled) {
           add("");
         }
       }
+      if (b.server?.outbound?.length > 0) {
+        add("");
+        add("### Dienstaufrufe aus dem Quellcode");
+        add("");
+        for (const call of b.server.outbound.slice(0, 120)) {
+          bullet(
+            `${call.method} ${call.url} — ${call.kind} — \`${call.file}:${call.line}\``,
+          );
+        }
+      }
       if (b.network.contracts?.length > 0) {
         add("");
         add("### Datenverträge");
@@ -362,6 +372,10 @@ export function renderMarkdown(compiled) {
           if (contract.source_route) {
             add(
               `Serverquelle: \`${contract.source_file}:${contract.source_line}\` — ${contract.source_handler || "Handler unbekannt"}${contract.source_signature ? ` \`${contract.source_signature}\`` : ""}`,
+            );
+          } else if (contract.source_call) {
+            add(
+              `Dienstaufruf: \`${contract.source_file}:${contract.source_line}\` — ${contract.source_call}`,
             );
           }
           if (contract.source_errors?.length) {
@@ -493,7 +507,7 @@ export function renderMarkdown(compiled) {
         add("");
         add("### Routen");
         add("");
-        for (const route of i.routes.slice(0, 80)) {
+        for (const route of i.routes.slice(0, 600)) {
           bullet(
             `${route.path || route}${route.kind ? ` [${route.kind}]` : ""}`,
           );
@@ -1273,6 +1287,12 @@ export function renderPrompt(compiled) {
     bp.open_questions.length === 0
       ? "Offene Lücken: keine im Rahmen dieser Erhebung."
       : "Offene Lücken: Abschnitt 9 der Blaupause ist die Arbeitsliste.",
+    ...(bp.open_questions.length === 0
+      ? []
+      : bp.open_questions.map(
+          (item) =>
+            `- **${item.id} ${item.question}** — Warum offen: ${item.why} → So schließen: ${item.how}`,
+        )),
     ...(bp.closure
       ? [
           `Closure: ${bp.closure.covered} von ${bp.closure.covered + bp.closure.gap + bp.closure.out_of_scope} Einheiten belegt (Ratio ${bp.closure.ratio})`,

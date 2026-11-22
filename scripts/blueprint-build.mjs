@@ -14,12 +14,19 @@
  *   node scripts/blueprint-build.mjs --out DIR  # writes the archive somewhere else
  */
 
+import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
+import { existsSync } from "node:fs";
 import { copyFile, mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
 import { buildBlueprint } from "../ui/blueprint.mjs";
+import {
+  FIDELITY_REPORT,
+  fidelityAudit,
+} from "../ui/blueprint/corpus/fidelity-audit.mjs";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -42,6 +49,14 @@ function option(name, fallback) {
 }
 
 const sha256 = (buffer) => createHash("sha256").update(buffer).digest("hex");
+const run = promisify(execFile);
+
+if (!existsSync(join(ROOT, FIDELITY_REPORT))) {
+  process.stderr.write(
+    `Fehlt: ${FIDELITY_REPORT}\nDer Paketbau braucht den beigelegten Fidelity-Bericht; ohne ihn wäre der Audit-Claim unbelegt.\n`,
+  );
+  process.exit(1);
+}
 
 const work = await mkdtemp(join(tmpdir(), "rea-blueprint-build-"));
 try {
@@ -53,8 +68,25 @@ try {
     includeSources: false,
     reaVersion: "build",
     generatedAt: PRODUCED_AT,
+    audit: await fidelityAudit(ROOT),
     onProgress: () => {},
   });
+
+  // The report is only worth shipping if the archive reproduces it: run the
+  // packaged reproducer against the just-built directory before writing dist.
+  try {
+    await run(
+      process.execPath,
+      [join(result.dir, "audit", "scripts", "reproduce-fidelity.mjs"), "."],
+      { cwd: result.dir },
+    );
+  } catch (error) {
+    // Throwing keeps the outer `finally` cleanup: the archive must not be
+    // written when its own reproduction fails.
+    throw new Error(
+      `Fidelity-Bericht nicht reproduzierbar:\n${error.stderr || error.message}`,
+    );
+  }
 
   const built = await readFile(result.zipPath);
   const digest = sha256(built);

@@ -21,7 +21,63 @@ import { runAcceptance } from "./run-acceptance.mjs";
 import { transcriptClientFromPackage } from "./transcript-client.mjs";
 
 export const REPORT_SCHEMA = "rea.blueprint.rebuild-report";
-export const REPORT_SCHEMA_VERSION = 1;
+export const REPORT_SCHEMA_VERSION = 2;
+
+/** What a report states without a declaration: the basis is unknown, and only
+ * equality with the original is excluded. */
+const UNDECLARED_SCOPE = Object.freeze({
+  basis: "nicht deklariert",
+  original_accessible: null,
+  proves:
+    "Der Bericht belegt nur, dass der geprüfte Rebuild die aufgeführten Prüfungen besteht; woraus er abgeleitet wurde und ob das Original zugänglich war, ist nicht erklärt.",
+  does_not_prove: ["Gleichheit mit dem Originalartefakt"],
+});
+
+function nonEmptyString(value) {
+  return typeof value === "string" && value.trim() !== "";
+}
+
+/**
+ * Validates the caller's declaration of what the run proves.
+ *
+ * The fields are display-ready German on purpose: the packaged report is read by
+ * a builder, and the scope is the one part of it that must not be inferred.
+ */
+export function normaliseScope(scope) {
+  if (scope === undefined) {
+    return {
+      ...UNDECLARED_SCOPE,
+      does_not_prove: [...UNDECLARED_SCOPE.does_not_prove],
+    };
+  }
+  const {
+    basis,
+    original_accessible: accessible,
+    proves,
+    does_not_prove: doesNotProve,
+  } = scope ?? {};
+  const valid =
+    typeof scope === "object" &&
+    !Array.isArray(scope) &&
+    nonEmptyString(basis) &&
+    typeof accessible === "boolean" &&
+    nonEmptyString(proves) &&
+    Array.isArray(doesNotProve) &&
+    doesNotProve.length > 0 &&
+    doesNotProve.every(nonEmptyString);
+  if (!valid) {
+    throw new FidelityError(
+      "scope needs basis, original_accessible, proves and a non-empty does_not_prove",
+      { code: "blueprint.fidelity.scope" },
+    );
+  }
+  return {
+    basis,
+    original_accessible: accessible,
+    proves,
+    does_not_prove: [...doesNotProve],
+  };
+}
 export const CLASSIFICATIONS = ["blueprint-defect", "rebuild-defect"];
 
 const EOCD_SIGNATURE = 0x06054b50;
@@ -141,7 +197,7 @@ async function loadVerifiedPackage(packagePath) {
   if (!acceptance) {
     throw new FidelityError(`package ${root} has no acceptance.json`);
   }
-  return { blueprint, acceptance };
+  return { blueprint, acceptance, root };
 }
 
 /** Only a failed criterion carries a classification; a pass needs no excuse. */
@@ -154,11 +210,12 @@ function classify(verdicts, expectations) {
   });
 }
 
-function buildReport(blueprint, result, expectations) {
+function buildReport(blueprint, result, expectations, scope) {
   return {
     schema: REPORT_SCHEMA,
     schema_version: REPORT_SCHEMA_VERSION,
     package: { id: blueprint.id, ceiling: blueprint.ceiling?.ceiling ?? null },
+    scope,
     criteria: classify(result.verdicts, expectations),
     summary: {
       passed: result.passed,
@@ -166,7 +223,12 @@ function buildReport(blueprint, result, expectations) {
       skipped: result.skipped,
       unexecutable: result.unexecutable,
     },
-    verdict: result.failed === 0 && result.unexecutable === 0 ? "pass" : "fail",
+    // A skipped check confirmed nothing, so it cannot count as a pass: an
+    // unexecutable criterion blocks completion (spec §9) just like a failure.
+    verdict:
+      result.failed === 0 && result.unexecutable === 0 && result.skipped === 0
+        ? "pass"
+        : "fail",
   };
 }
 
@@ -180,24 +242,23 @@ export async function runFidelity({
   expectations = {},
   request,
   harness,
+  scope,
 } = {}) {
   if (typeof rebuild !== "string" || rebuild === "") {
     throw new FidelityError("runFidelity needs a rebuild directory");
   }
-  const { blueprint, acceptance } = await loadVerifiedPackage(packagePath);
+  const { blueprint, acceptance, root } =
+    await loadVerifiedPackage(packagePath);
   // HTTP checks describe requests the capture really made; answering them from
   // the package's transcript is what makes those checks executable instead of
-  // skipped.
-  const client =
-    request ??
-    (await transcriptClientFromPackage(
-      typeof packagePath === "string" ? packagePath : "",
-    ));
+  // skipped. `root` is the unpacked package, so a zip archive behaves exactly
+  // like a directory instead of silently losing its transcript.
+  const client = request ?? (await transcriptClientFromPackage(root));
   const result = await runAcceptance({
     file: acceptance,
     root: rebuild,
     request: client,
     harness,
   });
-  return buildReport(blueprint, result, expectations);
+  return buildReport(blueprint, result, expectations, normaliseScope(scope));
 }

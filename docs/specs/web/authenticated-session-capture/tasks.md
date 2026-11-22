@@ -6,22 +6,21 @@
 - [ ] Add exact-origin validation for storage cookies and storage origins in the scenario contract.
 - [ ] Add canonical, bounded origin-allowlist validation and enforce every top-level page, popup and redirect hop; fix capture scope to `target_origin`.
 - [ ] Add the Studio `SessionHandoff` contract, session state machine and start/confirm/cancel/status routes.
-- [ ] Add CSRF, framing denial and exact-origin checks for every mutating Studio route; keep `/api/csrf` available on non-loopback binds for existing protected routes and disable only `/api/web/session/*` there.
+- [ ] Add CSRF, framing denial and exact-origin checks for the session routes; keep `/api/csrf` and `/api/web/session/*` unavailable on non-loopback binds. Existing mutating routes keep their current protections.
 - [ ] Implement the one-run secret admission channel with random references only in `scenario.json`, values only in memory and the channel outside the disposable browser profile, and a close-on-exec pipe; the profile is the only on-disk copy.
 - [ ] Implement strict storage-state file admission with one open, no-follow, descriptor checks and exact-origin filtering.
 - [ ] Implement the Studio-owned headed login window, one-time confirmation endpoint and timeout.
 - [ ] Implement the required read-only authentication preflight before capture; headed admission starts only after a successful preflight.
 - [ ] Extend authentication verification to same-origin login paths, redirect hops, popups, OAuth/SAML queries or fragments, login forms, IdP pages and 401/403 responses.
-- [ ] Implement the capture connect path with the Studio-issued local CDP endpoint and target, without launching a second browser; keep the endpoint capability-gated where web content could reach it.
-- [ ] Deny downloads, file chooser and external protocol launches in authenticated runs.
+- [ ] Implement the capture connect path with the Studio-issued local CDP endpoint and target, without launching a second browser; keep the endpoint and target undisclosed. Whether web-content reachability requires a capability-gated transport remains an open decision.
 - [ ] Enforce no screenshots for authenticated runs and record the limitation.
 - [ ] Add the protected-app Studio UI with target/allowed-origin warning, authorization acknowledgement, framing denial and path-only file input.
-- [ ] Add the target-only evidence filter and package verifier; strip IdP/OAuth evidence and record target-only, IdP-withheld, OAuth-stripped, body-withheld and counts-only storage markers.
-- [ ] Add the session block and limitations to blueprint/package output with no session material, cookie/storage names, keys or allowlist.
-- [ ] Mark session-dependent acceptance checks `requires: session` and prevent `complete`.
+- [ ] Add the target-only evidence filter and package verifier; strip IdP/OAuth evidence and raw DOM/accessibility content, keep the existing redacted storage metadata, and state target-only/IdP-withheld/OAuth-stripped/body-withheld in `limits` without requiring marker tokens.
+- [ ] Add session facts and limitations to blueprint/package output; use the proposed `session` block only if its extension is accepted, otherwise `limits`. Keep no session material, raw values, admitted-value fingerprints/digests or allowlist.
+- [ ] Add the optional `requires: "session"` acceptance field and runner skip; prevent `complete`.
 - [ ] Implement the local-fixture tests for SSO, IndexedDB, sessionStorage, screenshot policy and origin binding.
-- [ ] Implement the security tests for file admission, auth walls, origin enforcement, evidence filtering, cookie/storage metadata, secret leakage and the only-on-disk-profile boundary, mutation, cleanup, concurrency, CSRF, framing, downloads, confirmation replay, preflight and admission bounds.
-- [ ] Verify no storage-state file, token, cookie value, cookie/storage name or key, profile path, IdP origin, OAuth/SAML material or account identity reaches the ZIP.
+- [ ] Implement the security tests for file admission (including unsupported platform owner checks), auth walls, origin enforcement, cookie path mapping, evidence filtering, cookie/storage metadata, secret leakage and the only-on-disk-profile boundary, mutation, cleanup, concurrency, CSRF, framing, confirmation replay, preflight, admission bounds and the `requires: "session"` skip.
+- [ ] Verify no storage-state file, token, raw cookie/storage value, admitted-value fingerprint or digest, profile path, IdP origin, OAuth/SAML material or account identity reaches the ZIP. Redacted storage names, domains, paths and keys may appear only through the existing projection.
 - [ ] Run the public-capture regression suite and confirm unchanged behavior.
 - [ ] Run documentation checks and the route build.
 - [ ] Conduct the security review and decide the rollout gate.

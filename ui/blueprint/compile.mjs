@@ -115,7 +115,12 @@ export function compile(analysis) {
     targetClass: analysis.target?.kind ?? "web",
     declared,
   });
-  const claims = sortClaims(emitted.claims);
+  // Audit claims are merged after the digest fixed the id, so a packaged report
+  // cannot change the package id it reports on.
+  const claims = sortClaims([
+    ...emitted.claims,
+    ...(analysis.audit_claims ?? []),
+  ]);
   assertUniqueClaimIds(claims);
   attachEvidenceDigests(claims, analysis.evidence);
 

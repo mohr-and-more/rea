@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "vitest";
@@ -126,10 +126,7 @@ test("buildBlueprint writes a version 2 package with a manifest", async () => {
   await readFile(join(result.dir, "schemas/claims.schema.json"), "utf8");
 
   const prompt = await readFile(join(result.dir, "AGENT-PROMPT.md"), "utf8");
-  assert.match(
-    prompt,
-    new RegExp(`${blueprint.evidence.length} Belegdatei`),
-  );
+  assert.match(prompt, new RegExp(`${blueprint.evidence.length} Belegdatei`));
   assert.match(prompt, /blueprint-verify\.mjs/);
   assert.doesNotMatch(prompt, /Dateien, davon/);
 
@@ -166,4 +163,89 @@ test("the document keeps the three claim kinds apart", async () => {
   assert.match(markdown, /## 7\. Angenommen \(assumed\)/);
   assert.match(markdown, /\*\*Ceiling:\*\* executed/);
   assert.match(markdown, /## 10\. Beweise im Paket/);
+});
+
+test("worker markdown negotiation and pixel equality stay explicit open points", async () => {
+  const root = await mkdtemp(join(tmpdir(), "rea-bp-worker-"));
+  const source = join(root, "source");
+  await mkdir(source, { recursive: true });
+  await writeFile(
+    join(source, "worker.mjs"),
+    "export default { async fetch() { return new Response('ok'); } };\n",
+    "utf8",
+  );
+  await writeFile(
+    join(source, "wrangler.toml"),
+    'name = "test-worker"\nmain = "worker.mjs"\n',
+    "utf8",
+  );
+  const capture = {
+    ...CAPTURE,
+    steps: [
+      {
+        ...CAPTURE.steps[0],
+        artifacts: {
+          ...CAPTURE.steps[0].artifacts,
+          screenshot: {
+            state: "captured",
+            value: { data_base64: "iVBORw0KGgo=" },
+          },
+        },
+      },
+    ],
+  };
+  const capturePath = join(root, "capture.json");
+  await writeFile(capturePath, JSON.stringify(capture), "utf8");
+  const result = await buildBlueprint({
+    kind: "web",
+    target: "https://shop.test/",
+    input: { web: { capture: capturePath, source } },
+    artifactsDir: join(root, "out"),
+    includeSources: true,
+    allowIncomplete: true,
+    reaVersion: "rea-test",
+    onProgress: () => {},
+  });
+  const blueprint = JSON.parse(
+    await readFile(join(result.dir, "blueprint.json"), "utf8"),
+  );
+  const worker = blueprint.open_questions.find((item) =>
+    /Markdown-Aushandlung/.test(item.question),
+  );
+  const pixels = blueprint.open_questions.find((item) =>
+    /pixelweise/.test(item.question),
+  );
+  assert.ok(worker, "worker open question is missing");
+  assert.ok(pixels, "screenshot open question is missing");
+  assert.match(worker.why, /nicht live verifiziert/);
+  assert.match(worker.how, /Fehlend:/);
+  assert.match(pixels.why, /Pixel-Diff/);
+  assert.match(pixels.how, /Fehlend:/);
+  assert.ok(blueprint.coverage.ratio < 1);
+  assert.equal(blueprint.gate.ok, true);
+  assert.ok(blueprint.completeness.score < 100);
+  const claims = blueprint.claims.filter(
+    (claim) =>
+      claim.kind === "assumed" &&
+      /Markdown-Aushandlung|pixelweise/.test(claim.statement),
+  );
+  assert.equal(claims.length, 2);
+  for (const claim of claims) {
+    assert.match(claim.assumption.impact, /nicht live|Pixel-Diff/);
+    assert.match(claim.assumption.resolution, /Fehlend:/);
+  }
+  const ledger = JSON.parse(
+    await readFile(join(result.dir, "ledger.json"), "utf8"),
+  );
+  assert.ok(
+    ledger.entries.filter((entry) => entry.class === "open-question").length >=
+      3,
+    "the worker and screenshot gaps must be ledger entries",
+  );
+  for (const name of ["BLUEPRINT.md", "AGENT-PROMPT.md", "README.txt"]) {
+    const text = await readFile(join(result.dir, name), "utf8");
+    assert.match(text, /Markdown-Aushandlung/);
+    assert.match(text, /pixelweise/);
+    assert.match(text, /Fehlend:/);
+  }
 });

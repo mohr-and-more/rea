@@ -45,7 +45,14 @@ export const SOURCE_TEST_PROJECTS = [
     name: "ui-evidence",
     group: "source",
     isolate: false,
-    include: ["ui/**/*.test.mjs"],
+    include: ["ui/blueprint/**/*.test.mjs", "ui/blueprint-*.test.mjs"],
+  },
+  {
+    name: "ui-runtime",
+    group: "source",
+    // UI setup and Studio server tests start their own processes and own
+    // temporary homes and loopback ports.
+    include: ["ui/browser-setup.test.mjs", "ui/studio-server.test.mjs"],
   },
 ];
 

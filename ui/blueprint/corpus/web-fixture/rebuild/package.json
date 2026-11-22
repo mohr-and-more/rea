@@ -1,0 +1,9 @@
+{
+  "name": "shop-rebuild",
+  "private": true,
+  "type": "module",
+  "description": "Rebuild derived only from the blueprint package in this corpus case.",
+  "scripts": {
+    "start": "node server.mjs"
+  }
+}

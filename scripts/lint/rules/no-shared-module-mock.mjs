@@ -64,8 +64,10 @@ const isModuleMockCall = (sourceCode, callee) => {
   );
 };
 
+const testFilePattern = /\.test\.(?:ts|mjs)$/u;
+
 const isolationForFile = (filename, cwd) => {
-  if (typeof filename !== "string" || !filename.endsWith(".test.ts"))
+  if (typeof filename !== "string" || !testFilePattern.test(filename))
     return undefined;
   const testPath = relative(cwd, filename).split("\\").join("/");
   if (

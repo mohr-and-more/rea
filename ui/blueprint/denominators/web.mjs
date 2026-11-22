@@ -61,21 +61,19 @@ function uniqueSubjects(items) {
  * route denominator of zero although its steps name every page it loaded.
  */
 function routeItems(facts) {
-  const staticRoutes = asArray(facts?.internals?.routes).map(
-    (route, index) => {
-      // The producer records where the route really sits in the packaged
-      // analysis. A bare `/routes/N` points at no file in an evidence envelope.
-      const pointer = route.pointer || `/routes/${index}`;
-      return {
-        subject: `${route.method || "GET"} ${route.path || route.pattern || route.route || index}`,
-        pointer,
-        source: {
-          path: ROUTE_SOURCE,
-          selector: { type: "pointer", pointer },
-        },
-      };
-    },
-  );
+  const staticRoutes = asArray(facts?.internals?.routes).map((route, index) => {
+    // The producer records where the route really sits in the packaged
+    // analysis. A bare `/routes/N` points at no file in an evidence envelope.
+    const pointer = route.pointer || `/routes/${index}`;
+    return {
+      subject: `${route.method || "GET"} ${route.url || route.path || route.pattern || route.route || index}`,
+      pointer,
+      source: {
+        path: route.source || ROUTE_SOURCE,
+        selector: { type: "pointer", pointer },
+      },
+    };
+  });
   // Every route selector has to resolve in a file the package really ships, so
   // each item cites the capture entry that records the URL: `/url`,
   // `/final_url` and `/steps/<i>/after_url` are the capture's own keys. A
@@ -136,9 +134,7 @@ function buttonItems(surface) {
   return asArray(surface.buttons).map((button, index) => {
     const label = button.label || button.text || "";
     return domItem(
-      button.id
-        ? `button#${button.id}`
-        : `button:${label || "ohne Text"}`,
+      button.id ? `button#${button.id}` : `button:${label || "ohne Text"}`,
       button.id ? `#${button.id}` : label ? `button:${label}` : "button",
       `/surface/buttons/${index}`,
     );

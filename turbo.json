@@ -32,7 +32,7 @@
         "tsconfig.json",
         "tsconfig.build.json"
       ],
-      "outputs": ["dist/**"],
+      "outputs": ["dist/**", "!dist/blueprint-1.0.0-corpus.zip"],
       "env": ["REA_TYPESCRIPT_COMPILER"]
     },
     "typecheck": {
@@ -89,6 +89,7 @@
         "docs/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}",
         ".github/actions/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}",
         "website/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}",
+        "ui/**/*.{cjs,cts,js,jsx,mjs,mts,ts,tsx}",
         "src/**/*.{json,md,py,yaml,yml}",
         "tests/**/*.{json,md,py,yaml,yml}",
         "scripts/**/*.{json,md,py,yaml,yml}",

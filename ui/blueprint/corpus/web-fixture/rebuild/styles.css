@@ -1,0 +1,25 @@
+/*
+ * The package records no screenshot and no stylesheet (open question O1), so the
+ * original visual design is unknown. These rules only keep the rebuilt page
+ * readable; they are an assumption, not a reconstruction of the target's CSS.
+ */
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 2rem;
+}
+
+main {
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+button {
+  justify-self: start;
+  padding: 0.5rem 1rem;
+}

@@ -11,7 +11,7 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { inflateRawSync } from "node:zlib";
 import { analysisDigest, toAnalysis } from "./blueprint/analysis.mjs";
 import { COMPILER_ID, compile } from "./blueprint/compile.mjs";
@@ -25,7 +25,12 @@ import {
 } from "./blueprint/render.mjs";
 import { Bundle, hashFile, sha256 } from "./blueprint-zip.mjs";
 import { auditParts } from "./blueprint/audit-bundle.mjs";
+import {
+  extractOutboundCalls,
+  outboundMatchesRequest,
+} from "./blueprint/outbound.mjs";
 import { packageParts } from "./blueprint/package-parts.mjs";
+import { scopeLines } from "./blueprint/scope.mjs";
 import { auditReadme, proofsDocument } from "./blueprint/proofs.mjs";
 
 const MAX_TEXT = 4000;
@@ -513,6 +518,9 @@ function networkFromEvents(events) {
 }
 
 const SOURCE_FILE_PATTERN = /\.(?:m?js|cjs|jsx|ts|tsx|mts|cts)$/i;
+// Test files are packaged as source, but their routes and errors are fixtures,
+// not the application's business logic. Only the production tree is analyzed.
+const TEST_SOURCE_PATTERN = /\.(?:test|spec)\.[cm]?[jt]sx?$/i;
 const SOURCE_KEYWORDS = new Set([
   "if",
   "for",
@@ -974,6 +982,7 @@ async function analyzeProjectSource(root, options = {}) {
     files: [],
     functions: [],
     routes: [],
+    outbound: [],
     calls: [],
     errors: [],
     exit_paths: [],
@@ -992,11 +1001,17 @@ async function analyzeProjectSource(root, options = {}) {
   const maxFileBytes = options.maxFileBytes ?? 512 * 1024;
   const maxTotalBytes = options.maxTotalBytes ?? 16 * 1024 * 1024;
   const relPaths = info.isDirectory()
-    ? await listFiles(root, (path) => SOURCE_FILE_PATTERN.test(path), maxFiles)
+    ? await listFiles(
+        root,
+        (path) =>
+          SOURCE_FILE_PATTERN.test(path) && !TEST_SOURCE_PATTERN.test(path),
+        maxFiles,
+      )
     : [basename(root)];
   const files = [];
   const functions = [];
   const routes = [];
+  const outbound = [];
   const calls = [];
   const errors = [];
   const exitPaths = [];
@@ -1032,6 +1047,7 @@ async function analyzeProjectSource(root, options = {}) {
     files.push({ path: rel, bytes: Buffer.byteLength(source) });
     functions.push(...extractSourceFunctions(rel, source));
     routes.push(...extractSourceRoutes(rel, source));
+    outbound.push(...extractOutboundCalls(rel, source));
     calls.push(...extractSourceCalls(rel, source));
     errors.push(...extractSourceErrors(rel, source));
     exitPaths.push(...extractSourceExitPaths(rel, source));
@@ -1062,6 +1078,7 @@ async function analyzeProjectSource(root, options = {}) {
     files,
     functions: functions.slice(0, 1200),
     routes: routes.slice(0, 500),
+    outbound: outbound.slice(0, 500),
     calls: calls.slice(0, 1200),
     errors: errors.slice(0, 500),
     exit_paths: exitPaths.slice(0, 300),
@@ -1530,22 +1547,31 @@ function routeMatches(route, method, path) {
 }
 
 function attachServerEvidence(network, source) {
-  if (!source?.routes?.length) return null;
+  const routes = Array.isArray(source?.routes) ? source.routes : [];
+  const outbound = Array.isArray(source?.outbound) ? source.outbound : [];
+  if (routes.length === 0 && outbound.length === 0) return null;
   const observed = observedApiRequests(network).map((request) => {
     const path = pathOf(request.url);
-    const route = source.routes.find((candidate) =>
+    const route = routes.find((candidate) =>
       routeMatches(candidate, request.method, path),
     );
+    const call = route
+      ? null
+      : outbound.find((candidate) =>
+          outboundMatchesRequest(candidate, request),
+        );
     return {
       method: request.method,
       path,
       status: request.status,
-      matched: Boolean(route),
+      matched: Boolean(route || call),
+      source: route ? "server-route" : call ? "outbound-call" : null,
       route: route?.path || null,
       handler: route?.handler || null,
       signature: route?.signature || null,
-      file: route?.file || null,
-      line: route?.line || null,
+      call: call ? `${call.kind} ${call.method} ${call.url}` : null,
+      file: route?.file || call?.file || null,
+      line: route?.line || call?.line || null,
       errors: route?.errors || [],
     };
   });
@@ -1553,25 +1579,37 @@ function attachServerEvidence(network, source) {
   const unmatched = observed.filter((entry) => !entry.matched);
   for (const contract of network.contracts || []) {
     const path = pathOf(contract.url);
-    const route = source.routes.find((candidate) =>
+    const route = routes.find((candidate) =>
       routeMatches(candidate, contract.method, path),
     );
-    if (!route) continue;
-    contract.source_route = route.path;
-    contract.source_handler = route.handler;
-    contract.source_signature = route.signature;
-    contract.source_file = route.file;
-    contract.source_line = route.line;
-    contract.source_errors = (route.errors || []).map((error) => ({
-      status: error.status,
-      message: error.message,
-      line: error.line,
-    }));
+    const call = route
+      ? null
+      : outbound.find((candidate) =>
+          outboundMatchesRequest(candidate, contract),
+        );
+    if (!route && !call) continue;
+    if (route) {
+      contract.source_route = route.path;
+      contract.source_handler = route.handler;
+      contract.source_signature = route.signature;
+      contract.source_file = route.file;
+      contract.source_line = route.line;
+      contract.source_errors = (route.errors || []).map((error) => ({
+        status: error.status,
+        message: error.message,
+        line: error.line,
+      }));
+    } else {
+      contract.source_call = `${call.kind} ${call.method} ${call.url}`;
+      contract.source_file = call.file;
+      contract.source_line = call.line;
+    }
   }
   return {
     root: source.root,
     coverage: { ...source.coverage, observed: observed.length, matched },
-    routes: source.routes,
+    routes,
+    outbound,
     functions: source.functions,
     calls: source.calls,
     errors: source.errors,
@@ -1616,6 +1654,9 @@ function createContext(config) {
     onProgress: config.onProgress || (() => {}),
     bundle: new Bundle(),
     evidence: [],
+    // Self-verification the caller already ran: shipped under `audit/`, claimed
+    // like evidence, but never part of the coverage denominator.
+    audit: config.audit ?? [],
     warnings: [],
     openQuestions: [],
     limits: [],
@@ -1928,8 +1969,12 @@ function checkEvidenceRefs(id, bp, ctx, sourceFiles) {
       ref("BLUEPRINT.md", { contains: "### Datenverträge" }),
     ];
   }
-  if (id === "web.server")
-    return [ref("evidence/source-analysis.json", { pointer: "/routes/0" })];
+  if (id === "web.server") {
+    const pointer = bp.behavior?.server?.routes?.length
+      ? "/routes/0"
+      : "/outbound/0";
+    return [ref("evidence/source-analysis.json", { pointer })];
+  }
   if (id === "web.server_functions")
     return [ref("evidence/source-analysis.json", { pointer: "/functions/0" })];
   if (id === "web.server_calls")
@@ -1938,7 +1983,11 @@ function checkEvidenceRefs(id, bp, ctx, sourceFiles) {
     return [ref("evidence/source-analysis.json", { pointer: "/errors/0" })];
   if (id === "web.contracts_source") {
     return [
-      ref("evidence/source-analysis.json", { pointer: "/routes/0" }),
+      ref("evidence/source-analysis.json", {
+        pointer: bp.behavior?.server?.routes?.length
+          ? "/routes/0"
+          : "/outbound/0",
+      }),
       ref("evidence/web-capture.json", {
         pointer:
           webContracts[0]?.source_pointer ||
@@ -2319,18 +2368,19 @@ function evaluateCompleteness(bp, promptDraft, ctx, virtualFiles = {}) {
       "JSON-Requests und -Antworten aufzeichnen; ohne Datenvertrag kennt der Agent die Feldnamen und Typen nicht.",
     );
     const serverEvidence = behavior.server || null;
+    const outboundEvidence = serverEvidence?.outbound || [];
     add(
       "web.server",
-      "Serverfunktionen aus Quellcode",
+      "Serverfunktionen und Dienstaufrufe aus Quellcode",
       Boolean(
-        serverEvidence?.routes?.length &&
+        (serverEvidence?.routes?.length || outboundEvidence.length) &&
         serverEvidence.coverage?.observed > 0 &&
         serverEvidence.unmatched?.length === 0,
       ),
       serverEvidence
-        ? `${serverEvidence.routes.length} Routen, ${serverEvidence.coverage?.matched || 0}/${serverEvidence.coverage?.observed || 0} beobachtete API-Aufrufe zugeordnet${serverEvidence.unmatched?.length ? `, offen: ${serverEvidence.unmatched.join(", ")}` : ""}`
+        ? `${serverEvidence.routes.length} Routen, ${outboundEvidence.length} Dienstaufrufe, ${serverEvidence.coverage?.matched || 0}/${serverEvidence.coverage?.observed || 0} beobachtete API-Aufrufe zugeordnet${serverEvidence.unmatched?.length ? `, offen: ${serverEvidence.unmatched.join(", ")}` : ""}`
         : "kein lokaler Serverquellpfad übergeben",
-      "Lokalen Projektquellordner übergeben und jede beobachtete API-Route im Quellcode belegen.",
+      "Lokalen Projektquellordner übergeben und jede beobachtete API-Route oder jeden Dienstaufruf im Quellcode belegen.",
     );
     add(
       "web.server_functions",
@@ -2355,11 +2405,13 @@ function evaluateCompleteness(bp, promptDraft, ctx, virtualFiles = {}) {
     );
     add(
       "web.contracts_source",
-      "Datenverträge mit Serverquelle",
+      "Datenverträge mit Server- oder Dienstquelle",
       contracts.length > 0 &&
-        contracts.every((contract) => contract.source_route),
-      `${contracts.filter((contract) => contract.source_route).length} von ${contracts.length} Verträgen mit Route und Handler verknüpft`,
-      "Jeden beobachteten Datenvertrag einer statisch belegten Serverroute zuordnen.",
+        contracts.every(
+          (contract) => contract.source_route || contract.source_call,
+        ),
+      `${contracts.filter((contract) => contract.source_route || contract.source_call).length} von ${contracts.length} Verträgen mit Route, Handler oder Dienstaufruf verknüpft`,
+      "Jeden beobachteten Datenvertrag einer statisch belegten Serverroute oder einem Dienstaufruf zuordnen.",
     );
     add(
       "web.events_static",
@@ -2668,6 +2720,123 @@ function evaluateCompleteness(bp, promptDraft, ctx, virtualFiles = {}) {
   };
 }
 
+/** Parses one attribute out of a small HTML head, without a DOM dependency. */
+function htmlValue(html, pattern) {
+  const match = String(html ?? "").match(pattern);
+  return match
+    ? match[1]
+        .replace(/<[^>]+>/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+    : null;
+}
+
+/**
+ * Enumerates every HTML route of a fetched site and joins it with the live
+ * response status and, where available, the browser-rendered DOM hash.
+ *
+ * A route inventory from the source tree alone would miss generated language
+ * editions. The inventory is therefore built from the publish tree that was
+ * actually fetched, and each entry names the file, digest and rendered evidence
+ * that back it.
+ */
+async function siteRouteInventory(siteRoot, { origin, fetch, sweep } = {}) {
+  const allFiles = await listFiles(siteRoot, () => true, 5000);
+  const htmlFiles = allFiles.filter((file) => file.endsWith(".html"));
+  const markdownFiles = new Set(
+    allFiles.filter((file) => file.endsWith(".md")),
+  );
+  const fetchByPath = new Map(
+    (Array.isArray(fetch?.files) ? fetch.files : []).map((file) => [
+      file.path,
+      file,
+    ]),
+  );
+  const sweepByUrl = new Map();
+  for (const step of Array.isArray(sweep?.steps) ? sweep.steps : []) {
+    const url = step?.after_url?.url;
+    if (!url) continue;
+    const artifact = step.artifacts?.dom?.value;
+    const html = artifact?.text ?? "";
+    if (!html) continue;
+    // A sweep may record several observations of the same URL (for example a
+    // navigation followed by an explicit settle). Keep the last one so the
+    // inventory describes the settled page rather than its pre-JavaScript
+    // markup.
+    sweepByUrl.set(url.replace(/#.*$/, ""), {
+      step_id: step.step_id ?? null,
+      action: step.action ?? null,
+      status: step.status ?? null,
+      dom_sha256: artifact?.sha256 ?? null,
+      dom_bytes: artifact?.bytes ?? (html ? Buffer.byteLength(html) : 0),
+      title: htmlValue(html, /<title[^>]*>([\s\S]*?)<\/title>/i),
+      h1: htmlValue(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i),
+    });
+  }
+  const routes = [];
+  const localePages = {};
+  for (const file of htmlFiles.sort()) {
+    if (file !== "index.html" && !file.endsWith("/index.html")) continue;
+    const relative =
+      file === "index.html" ? "" : file.slice(0, -"index.html".length);
+    const route = `/${relative}`.replace(/\/+$/, "/") || "/";
+    const bytes = await readFile(join(siteRoot, file));
+    const html = bytes.toString("utf8");
+    const url = `${origin}${route}`;
+    const fetched = fetchByPath.get(file);
+    const markdown = markdownFiles.has(file.replace(/index\.html$/, "index.md"))
+      ? `_site/${file.replace(/index\.html$/, "index.md")}`
+      : null;
+    const segment = route.split("/")[1] || "en";
+    const locale = /^[a-z]{2}(?:-[A-Za-z]+)?$/.test(segment) ? segment : "en";
+    localePages[locale] = (localePages[locale] ?? 0) + 1;
+    routes.push({
+      path: route,
+      url,
+      file: `_site/${file}`,
+      bytes: bytes.length,
+      sha256: sha256(bytes),
+      title: htmlValue(html, /<title[^>]*>([\s\S]*?)<\/title>/i),
+      h1: htmlValue(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i),
+      lang: html.match(/<html[^>]*\blang=["']([^"']+)["']/i)?.[1] ?? null,
+      markdown,
+      status: fetched?.status === 200 ? 200 : null,
+      content_type: fetched?.content_type ?? null,
+      rendered: sweepByUrl.get(url) ?? null,
+    });
+  }
+  return {
+    schema: "rea.blueprint.site-routes",
+    schema_version: 1,
+    source: "source/web/project/_site",
+    origin,
+    fetched_at: fetch?.fetched_at ?? null,
+    counts: {
+      files: allFiles.length,
+      html: htmlFiles.length,
+      markdown: markdownFiles.size,
+      routes: routes.length,
+      rendered_routes: routes.filter((route) => route.rendered).length,
+      locales: Object.keys(localePages).length,
+    },
+    locale_pages: localePages,
+    route_sweep: sweep
+      ? {
+          evidence: "evidence/route-sweep.json",
+          steps: Array.isArray(sweep.steps) ? sweep.steps.length : 0,
+          actions: Array.isArray(sweep.steps)
+            ? sweep.steps.filter((step) => step.action !== "goto_start").length
+            : 0,
+          events: Array.isArray(sweep.events?.items)
+            ? sweep.events.items.length
+            : 0,
+          routes: sweepByUrl.size,
+        }
+      : null,
+    routes,
+  };
+}
+
 async function buildWeb(ctx) {
   const { input } = ctx;
   progress(
@@ -2704,6 +2873,53 @@ async function buildWeb(ctx) {
     capturePath,
     "web-capture.json",
   );
+
+  const siteFetchPath = input.web?.siteFetch || null;
+  let siteFetch = null;
+  if (siteFetchPath && existsSync(siteFetchPath)) {
+    const stored = await addJson(
+      ctx,
+      "Live-Abruf des Publish-Baums (Status und Hashes je Datei)",
+      siteFetchPath,
+      "site-fetch.json",
+    );
+    siteFetch = stored?.payload ?? null;
+  }
+  const routeSweepPath = input.web?.routeSweep || null;
+  let routeSweep = null;
+  if (routeSweepPath && existsSync(routeSweepPath)) {
+    const stored = await addJson(
+      ctx,
+      "Live-Route-Sweep (gerenderte DOMs mehrerer Routen)",
+      routeSweepPath,
+      "route-sweep.json",
+    );
+    routeSweep = stored ? normalizeRecord(stored.payload) : null;
+  }
+  const siteRoot =
+    input.web?.site && existsSync(input.web.site) ? input.web.site : null;
+  const siteOrigin = (() => {
+    try {
+      return new URL(input.url || ctx.target).origin;
+    } catch {
+      return String(input.url || ctx.target || "").replace(/\/$/, "");
+    }
+  })();
+  const siteInventory = siteRoot
+    ? await siteRouteInventory(siteRoot, {
+        origin: siteOrigin,
+        fetch: siteFetch,
+        sweep: routeSweep,
+      })
+    : null;
+  if (siteInventory) {
+    await addBuffer(
+      ctx,
+      "Routeninventar der ausgelieferten Site (HTML, Sprachen, Hashes, Render-Belege)",
+      "surface/site-routes.json",
+      Buffer.from(JSON.stringify(siteInventory, null, 2), "utf8"),
+    );
+  }
 
   let analysis = null;
   let analysisBase = "";
@@ -2884,10 +3100,16 @@ async function buildWeb(ctx) {
   const portableSource = sourceRoot
     ? (packagedSourceRoot ?? basename(String(sourceRoot)))
     : null;
-  const sourceAnalysis = sourceRoot
-    ? await analyzeProjectSource(sourceRoot)
+  const analysisRoot = input.web?.analysisSource || sourceRoot;
+  const portableAnalysisRoot = analysisRoot
+    ? ctx.includeSources && analysisRoot !== sourceRoot
+      ? "source/web/project/_site"
+      : portableSource
     : null;
-  if (sourceAnalysis) sourceAnalysis.root = portableSource;
+  const sourceAnalysis = analysisRoot
+    ? await analyzeProjectSource(analysisRoot)
+    : null;
+  if (sourceAnalysis) sourceAnalysis.root = portableAnalysisRoot;
   const staticEvents = uniqueItems(
     [...(sourceAnalysis?.events || []), ...domEventBindings(dom)],
     (item) =>
@@ -2908,6 +3130,7 @@ async function buildWeb(ctx) {
             root: sourceAnalysis.root,
             coverage: sourceAnalysis.coverage,
             routes: sourceAnalysis.routes,
+            outbound: sourceAnalysis.outbound,
             functions: sourceAnalysis.functions,
             calls: sourceAnalysis.calls,
             errors: sourceAnalysis.errors,
@@ -2930,10 +3153,16 @@ async function buildWeb(ctx) {
       "source/web/project",
       input.web.source,
       {
-        maxBytes: 20 * 1024 * 1024,
-        maxFiles: 2500,
+        maxBytes: 64 * 1024 * 1024,
+        maxFiles: 4000,
+        // A static site is not rebuilt from markup alone: figures, icons,
+        // fonts, license texts, rendered language editions, Markdown
+        // alternatives and download archives are part of its source.
         allow: (path) =>
-          /\.(?:m?js|cjs|jsx|ts|tsx|mts|cts|json|html?|css)$/i.test(path),
+          path.endsWith("/_headers") ||
+          /\.(?:m?js|cjs|jsx|ts|tsx|mts|cts|json|html?|md|css|svg|png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|eot|txt|po|pot|tmpl|py|toml|xml|ya?ml|webmanifest|map|zip)$/i.test(
+            path,
+          ),
       },
     );
     if (added.omitted > 0) {
@@ -3014,13 +3243,28 @@ async function buildWeb(ctx) {
       }))
       .filter((item) => item.name)
       .slice(0, 200);
-  const routes = (analysis?.route_inventory?.routes || []).map(
-    (route, index) => ({
-      path: route.path || route.pattern || route.route || route.value || null,
-      kind: route.kind || route.classification || null,
-      source: route.source || route.source_id || null,
-      pointer: `${analysisBase}/route_inventory/routes/${index}`,
-    }),
+  const routes = uniqueItems(
+    [
+      ...(analysis?.route_inventory?.routes || []).map((route, index) => ({
+        path: route.path || route.pattern || route.route || route.value || null,
+        url: route.url || null,
+        kind: route.kind || route.classification || null,
+        source: "evidence/web-analysis.json",
+        pointer: `${analysisBase}/route_inventory/routes/${index}`,
+        status: null,
+      })),
+      ...(siteInventory?.routes || []).map((route, index) => ({
+        path: route.path,
+        url: route.url,
+        kind: "site-page",
+        method: "GET",
+        source: "surface/site-routes.json",
+        pointer: `/routes/${index}`,
+        status: route.status ?? null,
+      })),
+    ],
+    (route) => route.url || route.path || route.pointer,
+    1000,
   );
   const statistics = analysis?.statistics || null;
 
@@ -3098,12 +3342,27 @@ async function buildWeb(ctx) {
       source_directory: input.web?.source
         ? (portableSource ?? basename(String(input.web.source)))
         : null,
+      analysis_directory: sourceAnalysis ? sourceAnalysis.root : null,
     },
+    site: siteInventory
+      ? {
+          root: "source/web/project/_site",
+          files: siteInventory.counts.files,
+          html: siteInventory.counts.html,
+          markdown: siteInventory.counts.markdown,
+          routes: siteInventory.counts.routes,
+          locales: siteInventory.counts.locales,
+          rendered_routes: siteInventory.counts.rendered_routes,
+          fetched_at: siteInventory.fetched_at,
+          route_sweep: siteInventory.route_sweep,
+        }
+      : null,
     source_analysis: sourceAnalysis
       ? {
           root: sourceAnalysis.root,
           coverage: sourceAnalysis.coverage,
           routes: sourceAnalysis.routes.length,
+          outbound: sourceAnalysis.outbound.length,
           functions: sourceAnalysis.functions.length,
           calls: sourceAnalysis.calls.length,
           errors: sourceAnalysis.errors.length,
@@ -3197,6 +3456,40 @@ async function buildWeb(ctx) {
       "Die Seite mit mehr Wartezeit und ausgelösten Interaktionen erneut aufnehmen.",
     );
   }
+  // A Worker in the source is not a Worker that was observed: a static rebuild
+  // never executes it, and an ordinary HTML capture does not exercise its
+  // content negotiation.  Keep this capability explicitly open instead of
+  // letting the source archive read like live evidence.
+  if (
+    ctx.includeSources &&
+    sourceRoot &&
+    existsSync(join(String(sourceRoot), "worker.mjs")) &&
+    existsSync(join(String(sourceRoot), "wrangler.toml"))
+  ) {
+    openQuestion(
+      ctx,
+      "Ist die Markdown-Aushandlung des Cloudflare-Workers live belegt?",
+      "worker.mjs und wrangler.toml sind im Paket, aber die Live-Aufnahme hat nur die HTML-Darstellung mit normalem Accept-Header abgerufen. Damit sind die text/markdown-Aushandlung, Vary: Accept, Link: rel=alternate, die HEAD-Probe, das Verhalten bei 304/206 sowie der HTML-Fallback nur aus dem Quellcode bekannt und nicht live verifiziert.",
+      "Den Worker in Cloudflare/workerd mit dem ASSETS-Binding ausführen und GET-/HEAD-Anfragen mit Accept: text/markdown, text/html, */* und q-Werten sowie If-None-Match und Range aufnehmen; Antwortstatus, Content-Type, Vary, Link und Body mit dem Quellvertrag vergleichen. Fehlend: Live-Antworten des Workers und ein Header-/Body-Vergleich.",
+      [
+        "source/web/project/worker.mjs",
+        "source/web/project/wrangler.toml",
+        "evidence/web-capture.json",
+      ],
+    );
+  }
+  // The screenshot is a reference artifact, not a visual comparison.  DOM
+  // equality does not rule out font, anti-aliasing or layout differences, so
+  // pixel equality needs its own rebuild artifact and diff report.
+  if (screenshot?.data_base64) {
+    openQuestion(
+      ctx,
+      "Ist die visuelle Darstellung pixelweise belegt?",
+      "surface/screenshot.png ist eine Referenz, aber es wurde kein Screenshot des Rebuilds unter demselben Browser, Viewport und Device-Pixel-Ratio aufgenommen und kein Pixel-Diff gerechnet. DOM-Gleichheit schließt Font-, Anti-Aliasing- und Layoutunterschiede nicht aus.",
+      "Den Rebuild mit demselben Browser, Viewport und Device-Pixel-Ratio rendern, surface/screenshot.png als Referenz verwenden und einen Pixel-/Visual-Regression-Bericht mit dokumentierter Toleranz und Diff-Maske erzeugen. Fehlend: Rebuild-Screenshot und Pixel-Differenzbericht.",
+      ["surface/screenshot.png", "evidence/web-capture.json"],
+    );
+  }
   if (
     network.transactions > 0 &&
     (!server || server.coverage.observed === 0 || server.unmatched.length > 0)
@@ -3206,7 +3499,7 @@ async function buildWeb(ctx) {
       "Welche Serverfunktionen stehen hinter den beobachteten Aufrufen?",
       server
         ? `Die Quellanalyse fand ${server.routes.length} Routen, konnte aber ${server.unmatched.length} beobachtete API-Aufrufe keiner Route zuordnen: ${server.unmatched.join(", ")}.`
-        : "Die Aufnahme belegt Methode, Pfad, Status und Antwortform der Requests. Ein lokaler Serverquellpfad wurde nicht übergeben; die serverseitigen Funktionen sind deshalb nicht belegt.",
+        : "Die Aufnahme belegt Methode, Pfad und Status der Requests; eine Antwortnutzlast enthält sie nicht. Ein lokaler Serverquellpfad wurde nicht übergeben; die serverseitigen Funktionen sind deshalb nicht belegt.",
       "Lokalen Projektquellcode als Quellordner übergeben und die nicht zugeordneten Endpunkte mit Testdaten und Fehlerfällen aufrufen.",
       ["evidence/web-capture.json"],
     );
@@ -3257,6 +3550,7 @@ async function buildWeb(ctx) {
       server?.routes?.length
         ? "Serverrouten, Handler und Fehler aus Quellcode"
         : null,
+      siteInventory ? "Vollständige Publish-Routen und Sprachfassungen" : null,
       sourceAnalysis?.events?.length
         ? "Event-Bindings aus DOM/JavaScript"
         : null,
@@ -3267,7 +3561,11 @@ async function buildWeb(ctx) {
     internals,
     data,
     dependencies: detectWebStack(analysis, input),
-    reconstruction: webPlan(),
+    reconstruction: webPlan({
+      screenshot: Boolean(screenshot?.data_base64),
+      analysis: Boolean(analysis),
+      site: Boolean(siteInventory),
+    }),
     acceptance: [
       "Die Startseite rendert mit denselben Landmarks, Überschriften und sichtbaren Bedienelementen.",
       "Jede im Blaupausen-Dokument genannte Route ist erreichbar und rendert ohne Konsolenfehler.",
@@ -3305,7 +3603,22 @@ function detectWebStack(analysis, input) {
   return found;
 }
 
-function webPlan() {
+/**
+ * The mandatory forward build order (spec §10).
+ *
+ * Every file named as an input has to be part of the package. A step that points
+ * at `evidence/web-analysis.json`, `surface/screenshot.png` or `source/web/`
+ * when the run packaged none sends the builder looking for bytes that do not
+ * exist, so the step names the recorded facts and the missing evidence instead
+ * of a phantom path.
+ */
+function webPlan({ screenshot = false, analysis = false, site = false } = {}) {
+  const surfaceInputs = [
+    "surface/dom.html",
+    "surface/accessibility.txt",
+    "specs/ui.md",
+  ];
+  if (screenshot) surfaceInputs.push("surface/screenshot.png");
   return [
     {
       step: 1,
@@ -3313,8 +3626,11 @@ function webPlan() {
       goal: "Ein lauffähiges Grundprojekt mit derselben Auslieferungsform wie die Vorlage erstellen.",
       inputs: [
         "surface/dom.html",
-        "behavior.network",
-        "evidence/web-analysis.json",
+        "blueprint.json#/behavior/network",
+        "specs/logic.md",
+        ...(site
+          ? ["source/web/project/_site", "source/web/project/README-REBUILD.md"]
+          : []),
       ],
       outputs: [
         "Projektdateien",
@@ -3327,22 +3643,24 @@ function webPlan() {
       step: 2,
       title: "Oberfläche und Designsystem nachbauen",
       goal: "Landmarks, Überschriften, Navigation, Buttons, Formulare und Assets aus dem DOM übernehmen.",
-      inputs: [
-        "surface/dom.html",
-        "surface/accessibility.txt",
-        "surface/screenshot.png",
-      ],
+      inputs: surfaceInputs,
       outputs: ["Layout", "Komponenten", "Stylesheets", "Assets"],
       checks: [
         "Alle im DOM gefundenen Bedienelemente sind vorhanden",
-        "Screenshot und Accessibility-Baum wirken gleichwertig",
+        screenshot
+          ? "Screenshot und Accessibility-Baum wirken gleichwertig"
+          : "Der Accessibility-Umriss deckt die DOM-Struktur; ein Screenshot liegt nicht im Paket",
       ],
     },
     {
       step: 3,
       title: "Routen und Seitenzustände implementieren",
       goal: "Die belegten Navigationsziele und Routen als echte Seiten abbilden.",
-      inputs: ["internals.routes", "behavior.navigation"],
+      inputs: [
+        "blueprint.json#/internals/routes",
+        "blueprint.json#/behavior/navigation",
+        "flows/flows.json",
+      ],
       outputs: ["Router", "Seitenkomponenten"],
       checks: [
         "Jede Route rendert",
@@ -3353,7 +3671,7 @@ function webPlan() {
       step: 4,
       title: "API- und Datenzugriff aufbauen",
       goal: "Die beobachteten Endpunkte mit denselben Methoden und Nutzlastformen anbinden.",
-      inputs: ["behavior.network.endpoints", "behavior.network.requests"],
+      inputs: ["blueprint.json#/behavior/network", "evidence/web-capture.json"],
       outputs: ["API-Client", "Typen", "Fehlerbehandlung"],
       checks: [
         "Requests stimmen mit der Aufnahme überein",
@@ -3364,7 +3682,11 @@ function webPlan() {
       step: 5,
       title: "Interaktionen, Events und Speicher übernehmen",
       goal: "Klicks, Formulare und Zustandswechsel so verbinden, dass dieselben Folge-Requests und Speicherungen entstehen.",
-      inputs: ["behavior.steps", "behavior.events", "surface.storage"],
+      inputs: [
+        "flows/flows.json",
+        "evidence/web-capture.json",
+        "surface/storage.json",
+      ],
       outputs: ["Event-Handler", "Zustandsverwaltung", "Storage-Zugriffe"],
       checks: [
         "Klickfolge erzeugt dieselben Requests",
@@ -3374,13 +3696,21 @@ function webPlan() {
     {
       step: 6,
       title: "Statische JavaScript-Funktionen und Aufrufe nachziehen",
-      goal: "Die im Analysegraph belegten Funktionen, Module und Aufrufbeziehungen in die neue Struktur übertragen.",
-      inputs: ["evidence/web-analysis.json", "source/web/"],
-      outputs: ["Module", "Funktionen", "Tests"],
-      checks: [
-        "Relevante Funktionen sind vorhanden",
-        "Keine unaufgelösten Importe",
-      ],
+      goal: analysis
+        ? "Die im Analysegraph belegten Funktionen, Module und Aufrufbeziehungen in die neue Struktur übertragen."
+        : "Es liegt keine statische JavaScript-Evidenz im Paket; dieser Schritt bleibt offen. Es werden keine Funktionen ergänzt, die die Aufnahme nicht belegt.",
+      inputs: analysis
+        ? ["evidence/web-analysis.json", "source/web/"]
+        : ["blueprint.json#/internals"],
+      outputs: analysis
+        ? ["Module", "Funktionen", "Tests"]
+        : ["keine in diesem Paket"],
+      checks: analysis
+        ? ["Relevante Funktionen sind vorhanden", "Keine unaufgelösten Importe"]
+        : [
+            "Keine Funktion ohne Beleg ergänzen",
+            "Statische JavaScript-Evidenz nachziehen, bevor dieser Schritt als erledigt gilt",
+          ],
     },
     {
       step: 7,
@@ -3514,7 +3844,14 @@ function projectCompleteness(probe, result, files = null, ledger = null) {
     ...probe,
     checks,
     status,
-    score: Math.round((result.coverage ?? 0) * 100),
+    // Coverage is a ledger ratio, not the completeness score: open questions
+    // add denominator gaps and must lower this score even when every probe
+    // itself passed.  Keep the two numbers distinct so a 99.68 % ledger cannot
+    // print as 100 % completeness next to two blocking open questions.
+    score:
+      typeof probe.score === "number"
+        ? probe.score
+        : Math.round((result.coverage ?? 0) * 100),
     passed: (probe.checks ?? []).filter((check) => check.ok).length,
     gaps: [...gaps.values()],
   };
@@ -3544,11 +3881,26 @@ export async function buildBlueprint(config) {
   }
 
   const target = built.target || (await fileTarget(ctx));
+  const audit = ctx.audit.map((entry) => {
+    ctx.bundle.addData(entry.path, entry.contents);
+    for (const file of entry.files ?? []) {
+      ctx.bundle.addData(file.path, file.contents);
+    }
+    return {
+      id: entry.id,
+      path: entry.path,
+      statement: entry.statement,
+      falsifier: entry.falsifier,
+      limits: entry.limits,
+      sha256: sha256(entry.contents),
+    };
+  });
   const analysis = toAnalysis(built, {
     kind: ctx.kind,
     target: ctx.target,
     probes: probesFor(ctx.kind, built),
     evidence: ctx.evidence,
+    audit,
     warnings: ctx.warnings,
     limits: ctx.limits,
     openQuestions: ctx.openQuestions,
@@ -3607,11 +3959,12 @@ export async function buildBlueprint(config) {
     omitted: [...(ctx.bundle.omitted ?? [])],
     // The first pass has no manifest yet; the evidence records already carry
     // the digests the second pass will read from the packaged manifest.
-    digests: new Map(
-      ctx.evidence
+    digests: new Map([
+      ...ctx.evidence
         .filter((entry) => entry.path && entry.sha256)
         .map((entry) => [entry.path, entry.sha256]),
-    ),
+      ...audit.map((entry) => [entry.path, entry.sha256]),
+    ]),
     // The rendered documents are not bundle entries yet. Both passes must still
     // resolve the same evidence, otherwise a selector that only one pass can read
     // would surface as "the gate did not converge" instead of the violation.
@@ -3658,34 +4011,62 @@ export async function buildBlueprint(config) {
   ctx.bundle.addData("BLUEPRINT.md", markdown);
   ctx.bundle.addData("AGENT-PROMPT.md", prompt);
   ctx.bundle.addData("blueprint.json", JSON.stringify(bp, null, 2));
-  ctx.bundle.addData(
-    "README.txt",
-    [
-      "REA Studio — Blaupause",
-      "",
-      "BLUEPRINT.md      Der vollständige Bauplan (zuerst lesen).",
-      "AGENT-PROMPT.md   Fertiger Auftrag zum Kopieren in einen Coding-Agenten.",
-      "blueprint.json    Dieselben Fakten maschinenlesbar.",
-      "ledger.json       Abschluss-Ledger: Nenner, Einträge, Coverage.",
-      "acceptance.json   Ausführbare Abnahmeprüfungen (http, dom, structure, …).",
-      "MANIFEST.json     Jede Datei mit Größe und SHA-256.",
-      "schemas/          JSON-Schemas für Behauptungen, Ledger, Manifest und Flows.",
-      "flows/            Aufgenommene Abläufe als JSON (Schritt, Ziel, Beleg).",
-      "specs/            UI- und Logik-Spec für den Nachbau.",
-      "audit/            Selbstprüfung: Paket-Prüfer, Mutator und erwartete Gate-Codes.",
-      "evidence/         Aufnahmen, Analysen und Werkzeugergebnisse.",
+  // The file guide must not name a directory the package does not ship, and it
+  // must not carry prose about a different archive: both would describe a
+  // boundary the download cannot show.
+  const readmeLines = [
+    "REA Studio — Blaupause",
+    "",
+    "BLUEPRINT.md      Der vollständige Bauplan (zuerst lesen).",
+    "AGENT-PROMPT.md   Fertiger Auftrag zum Kopieren in einen Coding-Agenten.",
+    "blueprint.json    Dieselben Fakten maschinenlesbar.",
+    "ledger.json       Abschluss-Ledger: Nenner, Einträge, Coverage.",
+    "acceptance.json   Ausführbare Abnahmeprüfungen (http, dom, structure, …).",
+    "MANIFEST.json     Jede Datei mit Größe und SHA-256.",
+    "schemas/          JSON-Schemas für Behauptungen, Ledger, Manifest und Flows.",
+    "flows/            Aufgenommene Abläufe als JSON (Schritt, Ziel, Beleg).",
+    "specs/            UI- und Logik-Spec für den Nachbau.",
+    "audit/            Selbstprüfung: Prüfer, Mutator, Gate-Codes, Fidelity-Bericht, Rebuild, Reproduktion.",
+    "evidence/         Aufnahmen, Analysen und Werkzeugergebnisse.",
+  ];
+  if (bp.source_included) {
+    readmeLines.push(
       "source/           Exportierte Skripte oder dekompilierter Code.",
-      "surface/          DOM, Screenshot, Manifest, Ressourcen.",
-      "",
-      "Behauptungen stehen in BLUEPRINT.md, Abschnitt 5-7; Abnahmekriterien in Abschnitt 8, offene Punkte in Abschnitt 9.",
-      "",
-      "Grenzen dieses Pakets",
-      "Dieses Archiv ist aus dem committeten Corpus-Fixture gebaut; die dort",
-      "ausgewiesenen Lücken stehen in BLUEPRINT.md, Abschnitt 9, und in blueprint.json.",
-      "Der ursprüngliche 22-Claim-Capture ist nicht im Repository erhalten (er lag nur",
-      "im gitignorierten dist/) und deshalb nicht Teil dieses Archivs.",
-    ].join("\n"),
+    );
+  }
+  readmeLines.push(
+    "surface/          DOM, Screenshot, Manifest, Ressourcen.",
+    "",
+    "Behauptungen stehen in BLUEPRINT.md, Abschnitt 5-7; Abnahmekriterien in Abschnitt 8, offene Punkte in Abschnitt 9.",
+    "",
+    "Grenzen dieses Pakets",
+    `Evidenz-Decke: ${bp.ceiling?.ceiling ?? "nicht deklariert"}; Abdeckung: ${bp.closure?.covered ?? 0} von ${(bp.closure?.covered ?? 0) + (bp.closure?.gap ?? 0) + (bp.closure?.out_of_scope ?? 0)} Ledger-Einheiten (Ratio ${bp.closure?.ratio ?? 0}; ${bp.open_questions.length} offene${bp.open_questions.length === 1 ? "r" : ""} Punkt${bp.open_questions.length === 1 ? "" : "e"}).`,
+    "Nicht belegte Punkte stehen in BLUEPRINT.md, Abschnitt 9, und in blueprint.json.",
+    ...(bp.open_questions.length === 0
+      ? []
+      : [
+          "",
+          "Nicht live verifizierte Funktionen (Arbeitsliste für den Nachbau)",
+          ...bp.open_questions.map(
+            (item) =>
+              `- ${item.id}: ${item.question} Warum offen: ${item.why} So schließen: ${item.how}`,
+          ),
+        ]),
   );
+  // Report, claim and both READMEs print the declared scope, never a fixed
+  // sentence, so the stated boundary cannot drift between them.
+  const hasFidelity = ctx.audit.some((entry) => entry.reproduce);
+  const fidelityScope = ctx.audit.find((entry) => entry.scope)?.scope;
+  const fidelityScopeLines = fidelityScope ? scopeLines(fidelityScope) : [];
+  if (fidelityScope) {
+    readmeLines.push(
+      "",
+      "Fidelity-Beleg",
+      ...fidelityScopeLines,
+      "Rebuild und Reproduktion liegen im Archiv: node audit/scripts/reproduce-fidelity.mjs . prüft den Bericht erneut.",
+    );
+  }
+  ctx.bundle.addData("README.txt", readmeLines.join("\n"));
 
   for (const schema of ["claims", "ledger", "manifest", "flows"]) {
     ctx.bundle.addData(
@@ -3711,14 +4092,17 @@ export async function buildBlueprint(config) {
   );
   ctx.bundle.addData(
     "audit/proofs.json",
-    `${JSON.stringify(proofsDocument(), null, 2)}\n`,
+    `${JSON.stringify(proofsDocument({ fidelity: hasFidelity }), null, 2)}\n`,
   );
-  ctx.bundle.addData("audit/README.md", auditReadme());
+  ctx.bundle.addData(
+    "audit/README.md",
+    auditReadme({ scopeLines: fidelityScopeLines }),
+  );
 
   // The checker itself travels too, byte for byte, so the archive can be
   // verified with `node` alone. Its imports are copied at the same relative
   // paths, which is why no file needs rewriting.
-  for (const [name, contents] of await auditParts()) {
+  for (const [name, contents] of await auditParts({ fidelity: hasFidelity })) {
     ctx.bundle.addData(name, contents);
   }
 

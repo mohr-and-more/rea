@@ -18,7 +18,8 @@ sessionStorage seeds. `PlaywrightScenarioSession.ts` installs cookies and
 `PlaywrightScenarioBrowser.ts` supports a visible browser and owns a temporary
 profile. `BrowserScenarioSecrets.ts` resolves values from environment references
 and redacts them from captures; screenshots are withheld when secrets are
-declared. Storage is captured only as metadata and fingerprints.
+declared. Storage is captured only as metadata; non-declared values keep
+fingerprints, while declared values use `redacted-secret`.
 
 Two existing facts force the design rather than merely constrain it:
 
@@ -95,8 +96,8 @@ fixture, and an explicit redaction story. It is not part of v1.
    isolated login window owned by Studio. Studio launches the browser, holds a
    local CDP endpoint and target, and the capture stage attaches to that same
    browser; it does not launch a replacement or attach to an arbitrary endpoint.
-   The endpoint is local-only and capability-gated where web content could reach
-   it.
+   The endpoint is local-only and undisclosed. Whether web-content reachability
+   requires a capability-gated transport remains an open decision.
    A local Playwright storage-state file is the second source, limited to
    exact-origin, non-SSO apps that do not need sessionStorage, IndexedDB,
    CacheStorage or service workers. The normal browser profile, arbitrary CDP
@@ -113,10 +114,10 @@ fixture, and an explicit redaction story. It is not part of v1.
 3. **Exact origin authority.** The handoff names a `target_origin` that must
    equal the scenario start URL's origin. Allowed origins are a canonical,
    explicit, bounded list of exact `scheme://host:port` values with no wildcards.
-   Every top-level page, popup and redirect hop is checked; non-loopback origins
-   require HTTPS. Credentials are installed only for admitted values; every
-   other cookie or origin in a storage-state file is dropped and counted, never
-   installed. For headed login, the allowlist covers the target and
+   Every top-level page, popup and redirect hop is checked. Whether non-loopback
+   origins require HTTPS remains an open decision. Credentials are installed
+   only for admitted values; every other cookie or origin in a storage-state
+   file is dropped and counted, never installed. For headed login, the allowlist covers the target and
    identity-provider origins used to sign in; capture and evidence remain on the
    target origin.
 4. **The scenario file carries references, not secrets.** Converted cookie and
@@ -136,13 +137,14 @@ fixture, and an explicit redaction story. It is not part of v1.
    and explicit HTTP authentication failures. An unverifiable session fails
    closed rather than capturing the login screen.
 6. **The package is session-free.** It may record the source kind, target
-   origin, verification result, aggregate storage counts and limitations. It
-   never records cookies, storage values, cookie/storage names, domains, paths or
-   keys, storage fingerprints that reveal raw values, account identity,
-   identity-provider origins or URLs, OAuth/SAML material, the login allowlist or
-   a session handle. Evidence is target-origin-only and body/source text is
-   withheld. Acceptance checks that need the session are `requires: session`, are
-   skipped, and cannot make the package `complete`.
+   origin, verification result, the existing redacted storage projection (names,
+   domains, paths and keys) and limitations. It never records cookies, storage
+   values, value-derived fingerprints or digests for admitted values, account
+   identity, identity-provider origins or URLs, OAuth/SAML material, the login
+   allowlist or a session handle. Evidence is target-origin-only and body/source
+   text is withheld. Acceptance checks that need the session are
+   `requires: "session"`, are skipped with reason `requires:session`, and cannot
+   make the package `complete`.
 7. **Authenticated acceptance uses a fixture or test account.** A production
    session is not a reproducible acceptance dependency. Rebuild and acceptance
    guidance uses a local test fixture or a dedicated test account supplied
@@ -157,8 +159,9 @@ fixture, and an explicit redaction story. It is not part of v1.
   unattended runs cannot use it. Storage-state import remains available only
   where its narrower state model is sufficient.
 - Authenticated packages will often be `partial`: the screenshot is withheld,
-  storage evidence is counts-only, and acceptance checks that require a session
-  are skipped. That is the intended proof ceiling, not a bug to hide.
+  storage evidence is limited to the existing redacted projection with admitted
+  values withheld, and acceptance checks that require a session are skipped.
+  That is the intended proof ceiling, not a bug to hide.
 - The Studio needs a new session orchestrator, a confirmation endpoint, CSRF
   and origin protection, and a UI flow. The capture engine needs strict origin
   validation for storage, a same-origin auth-wall check, and a capture-connect

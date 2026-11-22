@@ -140,5 +140,30 @@ describe("Cursor Marketplace plugin", () => {
     await expect(
       syncCursorPluginSkill({ root, check: true }),
     ).rejects.toMatchObject({ code: "cursor_plugin_skill_inventory" });
+    await syncCursorPluginSkill({ root, check: false });
+    await expect(
+      syncCursorPluginSkill({ root, check: true }),
+    ).resolves.toBeUndefined();
+  });
+
+  it("keeps committed skill files when regeneration fails", async () => {
+    const root = await createTestTempDirectory("rea-cursor-plugin-skill-keep-");
+    await authoredSkill(root, {
+      "SKILL.md":
+        "---\nname: reverse-engineer-anything\ndescription: Use REA\n---\n\n# REA\n",
+    });
+    const output = join(
+      root,
+      ".cursor-plugin/skills/reverse-engineer-anything",
+    );
+    // A directory at the target path makes the replacement fail after the
+    // source inventory was read; the existing committed file must survive.
+    await mkdir(join(output, "SKILL.md"), { recursive: true });
+    await writeFile(join(output, "committed.md"), "keep\n");
+
+    await expect(
+      syncCursorPluginSkill({ root, check: false }),
+    ).rejects.toMatchObject({ code: "cursor_plugin_skill_stale" });
+    expect(await readFile(join(output, "committed.md"), "utf8")).toBe("keep\n");
   });
 });
