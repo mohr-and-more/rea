@@ -302,7 +302,7 @@
     "verdict": "pass"
   },
   "rebuild": {
-    "base": "http://127.0.0.1:8920",
+    "base": "http://127.0.0.1:8932",
     "routes": 482,
     "rendered": 482,
     "failed": 0,
@@ -328,7 +328,7 @@
   },
   "external_proof": {
     "status": "pass",
-    "independent_root": "/tmp/rea-cleanroom-final",
+    "independent_root": "/tmp/rea-selfproof-20261122-56",
     "package_files": 1029,
     "references": "35453/35453",
     "routes": {
@@ -354,10 +354,10 @@
     "playwright": "playwright-core@1.55.0",
     "commands": [
       "node audit/scripts/blueprint-verify.mjs .",
-      "node --input-type=module ... <Prüfung capture/ledger/service-absence im entpackten Paket>",
-      "python3 -m http.server 8920 --directory source/web/project/_site",
-      "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8920/ <out-dir> --star-count 473945",
-      "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8920/ <sweep.json> --package .",
+      "node --input-type=module ... <ZIP-interne Capture-/Ledger-/service-absence-Prüfung>",
+      "python3 -m http.server 8932 --directory source/web/project/_site",
+      "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8932/ <out-dir> --star-count 473945",
+      "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8932/ <sweep.json> --package .",
       "node audit/scripts/verify-rebuild.mjs . source/web/project/_site --dom <out-dir>/rendered-home.html --route-sweep <sweep.json>"
     ],
     "pixel": {
@@ -427,6 +427,9 @@
     "byte_identical": true,
     "from_committed_package_inputs": true,
     "package_input_build_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
-    "note": "Zwei frische Builds mit identischen Eingaben sind SHA-gleich; ein Replay ausschließlich aus den im finalen ZIP entpackten Quell- und Evidence-Dateien ergibt dieselbe SHA-256."
+    "note": "Zwei frische Builds mit identischen Eingaben sind SHA-gleich; ein Replay ausschließlich aus den im finalen ZIP entpackten Quell- und Evidence-Dateien ergibt dieselbe SHA-256.",
+    "inputs": "ausschließlich die im ausgelieferten ZIP entpackten evidence-/surface-/source-Dateien",
+    "hash_equality_cause": "Die Capture- und übrigen Evidence-Dateien sind unverändert; der Builder ist deterministisch und produced_at ist gepinnt. Die gleiche SHA ist daher Reproduzierbarkeit desselben Laufs, keine neue unabhängige Live-Aufnahme.",
+    "deterministic_two_builds": true
   }
 }

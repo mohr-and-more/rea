@@ -5,7 +5,7 @@
     "headless": true
   },
   "start_url": {
-    "url": "http://127.0.0.1:8920/"
+    "url": "http://127.0.0.1:8932/"
   },
   "environment": {
     "viewport": {

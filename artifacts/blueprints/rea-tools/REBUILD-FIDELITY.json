@@ -6,7 +6,7 @@
     "ceiling": "executed"
   },
   "scope": {
-    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-cleanroom-final; Web-Wurzel source/web/project/_site; keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
+    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-selfproof-20261122-56; Web-Wurzel source/web/project/_site; keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
     "original_accessible": false,
     "proves": "Der Bericht belegt nur, dass der geprüfte Rebuild die aufgeführten Prüfungen besteht; woraus er abgeleitet wurde und ob das Original zugänglich war, ist nicht erklärt.",
     "does_not_prove": [
