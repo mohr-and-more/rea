@@ -3,6 +3,7 @@ import { test } from "vitest";
 import { analysisDigest, toAnalysis } from "./analysis.mjs";
 import { compile } from "./compile.mjs";
 import { sortClaims } from "./claims.mjs";
+import { ledgerFromAnalysis } from "./ledger.mjs";
 
 const builtFixture = () => ({
   target: {
@@ -366,6 +367,96 @@ test("capture completeness explains retained events instead of hiding them", () 
   );
   assert.equal(entry.status, "covered");
   assert.equal(entry.gap, undefined);
+});
+
+test("service calls become observed claims with their own denominator", () => {
+  const built = builtFixture();
+  built.internals.services = {
+    calls: [
+      {
+        kind: "network",
+        host: "api.openai.com",
+        provider: "openai",
+        provider_name: "OpenAI",
+        ai: true,
+        assumed: false,
+        models: ["gpt-4o"],
+        method: "POST",
+        url: "https://api.openai.com/v1/chat/completions",
+        pointer: "/calls/0",
+      },
+    ],
+    absence: { confirmed: false, ai_calls: 1, why: "Ein KI-Aufruf." },
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.service-call."),
+  );
+  assert.equal(claim.kind, "observed");
+  assert.equal(claim.evidence[0].path, "evidence/service-inventory.json");
+  assert.deepEqual(claim.evidence[0].selector, {
+    type: "pointer",
+    pointer: "/calls/0",
+  });
+  assert.match(claim.statement, /OpenAI/);
+  assert.match(claim.statement, /gpt-4o/);
+  const entry = analysis.ledger.find((item) => item.class === "service-call");
+  assert.equal(entry.status, "covered");
+  const denominator = ledgerFromAnalysis(analysis).denominators.find(
+    (item) => item.class === "service-call",
+  );
+  assert.equal(denominator.items, 1);
+});
+
+test("unproven AI absence is a blocking gap, not a covered claim", () => {
+  const built = builtFixture();
+  built.internals.services = {
+    calls: [],
+    absence: {
+      confirmed: false,
+      ai_calls: 0,
+      why: "Die Aufnahme meldet incomplete.",
+    },
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.service-absence."),
+  );
+  assert.equal(claim.kind, "assumed");
+  assert.equal(claim.ceiling, "inferred-only");
+  const entry = analysis.ledger.find(
+    (item) => item.class === "service-absence",
+  );
+  assert.equal(entry.status, "gap");
+  assert.equal(entry.gap.blocking, true);
+});
+
+test("proven AI absence derives from the completeness claim", () => {
+  const built = builtFixture();
+  built.capture.completeness = { status: "complete", missing_sections: [] };
+  built.internals.services = {
+    calls: [],
+    absence: {
+      confirmed: true,
+      ai_calls: 0,
+      why: "Vollständige Aufnahme und ein gescanntes Skript ohne KI-Aufruf.",
+    },
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.service-absence."),
+  );
+  assert.equal(claim.kind, "derived");
+  assert.equal(claim.derivation.rule, "services.absence");
+  assert.ok(
+    claim.derivation.inputs.some((id) =>
+      id.startsWith("web.capture-completeness."),
+    ),
+  );
+  const entry = analysis.ledger.find(
+    (item) => item.class === "service-absence",
+  );
+  assert.equal(entry.status, "covered");
 });
 
 test("capture completeness is a blocking gap for a missing non-event section", () => {

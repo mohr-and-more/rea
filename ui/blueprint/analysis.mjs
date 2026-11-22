@@ -336,6 +336,200 @@ function captureCompletenessUnits(targetClass, ceiling, built, inputs) {
   ];
 }
 
+/**
+ * Claims for the AI/third-party service inventory.
+ *
+ * Every call the inventory found becomes a claim that points at its exact
+ * entry in `evidence/service-inventory.json`. A known provider is observed (a
+ * network call at the run ceiling, a source hit at the static ceiling); an
+ * unknown host, a gateway or an unassigned model stays `assumed` with a
+ * blocking ledger gap. The absence of AI calls is a derived claim only when the
+ * inventory's strict rule (complete capture plus scanned sources) holds;
+ * otherwise it is an assumption and a gap, never a silent omission.
+ */
+function serviceUnits(targetClass, ceiling, built, inputs) {
+  const inventory = built?.internals?.services ?? built?.services;
+  if (!inventory || !Array.isArray(inventory.calls)) return [];
+  const units = [];
+  inventory.calls.forEach((call, index) => {
+    const pointer = call.pointer || `/calls/${index}`;
+    const providerName = call.provider_name || call.host || "unbekannter Host";
+    const models = Array.isArray(call.models) ? call.models : [];
+    const modelText = models.length
+      ? `; Modell: ${models.join(", ")}`
+      : "; Modell nicht beobachtet";
+    const site =
+      call.kind === "network" || call.kind === "outbound"
+        ? `${call.method || "GET"} ${call.url}`
+        : `${call.file || "unbekannte Datei"}${call.line ? `:${call.line}` : ""}${
+            call.function ? ` (${call.function})` : ""
+          }`;
+    const statement =
+      call.kind === "network" || call.kind === "outbound"
+        ? `${site} an ${providerName} wurde im Netzverkehr beobachtet${modelText}.`
+        : `${providerName} wird in ${site} referenziert${modelText}.`;
+    const assumed = call.assumed === true || !call.provider;
+    const subject = `${call.kind}:${call.host || call.file || "unknown"}:${
+      call.method || "GET"
+    }:${call.url || call.line || 0}:${index}`;
+    const entryId = `service-call:${subject}`;
+    const id = claimId(`${targetClass}.service-call`, subject);
+    const evidence = [
+      {
+        path: "evidence/service-inventory.json",
+        selector: { type: "pointer", pointer },
+      },
+    ];
+    if (assumed) {
+      const why = call.host
+        ? `${providerName} (${call.host}) ist keinem bekannten Anbieter zugeordnet; Zielprovider und Modell sind nicht belegt.`
+        : `Die Modellkennung ${call.model || models.join(", ") || "(unbekannt)"} ist keinem Anbieter zugeordnet.`;
+      units.push({
+        claim: makeClaim({
+          id,
+          statement: `${statement} Der Anbieter ist nicht belegt.`,
+          kind: "assumed",
+          ceiling: "inferred-only",
+          subject: pointer,
+          evidence,
+          assumption: {
+            statement,
+            impact: why,
+            resolution:
+              "Antwortinhalt, Quelltext und Anbieter-Dokumentation prüfen und Host beziehungsweise Modell im Inventar nachtragen.",
+          },
+          falsifier: `gap:${entryId}`,
+          limits: [
+            "Host oder Modell ist nicht klassifiziert; die Aussage bleibt eine Annahme.",
+          ],
+        }),
+        entry: {
+          id: entryId,
+          class: "service-call",
+          subject,
+          source: evidence[0],
+          status: "gap",
+          claims: [id],
+          gap: {
+            id: entryId,
+            why,
+            action:
+              "Antwortinhalt, Quelltext und Anbieter-Dokumentation prüfen und Host beziehungsweise Modell im Inventar nachtragen.",
+            blocking: true,
+          },
+        },
+      });
+      return;
+    }
+    const observedCeiling =
+      call.kind === "network" || call.kind === "outbound"
+        ? ceiling
+        : staticCeiling(ceiling);
+    units.push({
+      claim: makeClaim({
+        id,
+        statement,
+        kind: "observed",
+        ceiling: observedCeiling,
+        subject: pointer,
+        evidence,
+        falsifier: `gap:${entryId}`,
+        limits: [
+          call.kind === "network" || call.kind === "outbound"
+            ? "Nur der beobachtete Aufruf; Annahme, Antwort und Modellwahl des Anbieters sind damit nicht belegt."
+            : "Nur statisch im Quelltext belegt, nicht im Netzverkehr beobachtet.",
+        ],
+      }),
+      entry: {
+        id: entryId,
+        class: "service-call",
+        subject,
+        source: evidence[0],
+        status: "covered",
+        claims: [id],
+      },
+    });
+  });
+
+  const absence = inventory.absence;
+  if (absence && Number(absence.ai_calls) === 0) {
+    const subject = "ai";
+    const entryId = `service-absence:${subject}`;
+    const id = claimId(`${targetClass}.service-absence`, subject);
+    const evidence = [
+      {
+        path: "evidence/service-inventory.json",
+        selector: { type: "pointer", pointer: "/absence" },
+      },
+    ];
+    const statement = `KI-/LLM-Aufrufe: ${
+      absence.confirmed ? "keine belegt" : "nicht belegt"
+    }. ${absence.why}`;
+    if (absence.confirmed) {
+      units.push({
+        claim: makeClaim({
+          id,
+          statement,
+          kind: "derived",
+          ceiling: staticCeiling(ceiling),
+          subject: "/absence",
+          evidence,
+          derivation: { rule: "services.absence", inputs: [...inputs] },
+          falsifier: `gap:${entryId}`,
+          limits: [
+            "Die Abwesenheit gilt für die gescannten Skripte und die vollständige Aufnahme; ein später geladener, nicht erfasster Code ist damit nicht ausgeschlossen.",
+          ],
+        }),
+        entry: {
+          id: entryId,
+          class: "service-absence",
+          subject,
+          source: evidence[0],
+          status: "covered",
+          claims: [id],
+        },
+      });
+    } else {
+      units.push({
+        claim: makeClaim({
+          id,
+          statement,
+          kind: "assumed",
+          ceiling: "inferred-only",
+          subject: "/absence",
+          evidence,
+          assumption: {
+            statement: "Ob die Zielseite KI-Dienste aufruft, ist nicht belegt.",
+            impact: absence.why,
+            resolution:
+              "Aufnahme vollständig wiederholen (alle Abschnitte, Events und Skripte) und das Dienst-Inventar neu erzeugen.",
+          },
+          falsifier: `gap:${entryId}`,
+          limits: [
+            "Die Abwesenheit ist nicht belegt; die Lücke bleibt blockierend statt als Erfolg zu gelten.",
+          ],
+        }),
+        entry: {
+          id: entryId,
+          class: "service-absence",
+          subject,
+          source: evidence[0],
+          status: "gap",
+          claims: [id],
+          gap: {
+            id: entryId,
+            why: absence.why,
+            action:
+              "Aufnahme vollständig wiederholen (alle Abschnitte, Events und Skripte) und das Dienst-Inventar neu erzeugen.",
+            blocking: true,
+          },
+        },
+      });
+    }
+  }
+  return units;
+}
+
 function derivedUnits(targetClass, ceiling, reconstruction, inputs) {
   if (inputs.length === 0) return [];
   return reconstruction.map((step, index) => {
@@ -463,6 +657,7 @@ function factsOf(built, reconstruction, openQuestions) {
     dependencies: built?.dependencies ?? [],
     capture_completeness: built?.capture?.completeness ?? null,
     capture_limits: built?.capture?.limitations ?? [],
+    services: built?.internals?.services ?? built?.services ?? null,
     coverage: built?.coverage ?? [],
     reconstruction,
     acceptance: built?.acceptance ?? [],
@@ -493,6 +688,15 @@ function unitsOf({
           [...evidenceUnits, ...captureUnits].map((unit) => unit.claim.id),
         )
       : [];
+  const serviceClaims =
+    targetClass === "web"
+      ? serviceUnits(
+          targetClass,
+          ceiling,
+          built,
+          [...evidenceUnits, ...completenessUnits].map((unit) => unit.claim.id),
+        )
+      : [];
   const derived = derivedUnits(
     targetClass,
     ceiling,
@@ -504,6 +708,7 @@ function unitsOf({
     ...evidenceUnits,
     ...captureUnits,
     ...completenessUnits,
+    ...serviceClaims,
     ...derived,
     ...assumed,
   ];

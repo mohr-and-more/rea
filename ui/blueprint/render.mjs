@@ -358,6 +358,47 @@ export function renderMarkdown(compiled) {
           );
         }
       }
+      const serviceInventory = bp.internals?.services;
+      if (
+        serviceInventory &&
+        (serviceInventory.calls?.length > 0 || serviceInventory.absence)
+      ) {
+        add("");
+        add("### Dienste und KI-Aufrufe");
+        add("");
+        if (serviceInventory.absence) {
+          add(
+            `- **KI-Aufrufe:** ${serviceInventory.absence.ai_calls}; Abwesenheit ${serviceInventory.absence.confirmed ? "belegt" : "nicht belegt"} — ${serviceInventory.absence.why}`,
+          );
+        }
+        if (serviceInventory.coverage) {
+          add(
+            `- **Geprüfte Quellen:** ${serviceInventory.coverage.sources_scanned} Datei(en), ${serviceInventory.coverage.bytes_scanned} Bytes`,
+          );
+        }
+        for (const call of serviceInventory.calls.slice(0, 200)) {
+          const label =
+            call.provider_name || call.host || call.model || "unbekannt";
+          const location =
+            call.kind === "network" || call.kind === "outbound"
+              ? `${call.method || "GET"} ${call.url}`
+              : `${call.file || "?"}${call.line ? `:${call.line}` : ""}${
+                  call.function ? ` (${call.function})` : ""
+                }`;
+          bullet(
+            `${label}${call.assumed ? " [Annahme]" : ""} — ${location}${
+              call.models?.length
+                ? ` — Modell: ${call.models.join(", ")}`
+                : " — Modell: nicht beobachtet"
+            }`,
+          );
+        }
+        for (const unknown of serviceInventory.unknowns || []) {
+          bullet(
+            `Unbekannt: ${unknown.host || unknown.model} — ${unknown.why}`,
+          );
+        }
+      }
       if (b.network.contracts?.length > 0) {
         add("");
         add("### Datenverträge");

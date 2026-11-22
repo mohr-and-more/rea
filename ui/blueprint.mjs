@@ -32,6 +32,12 @@ import {
 import { packageParts } from "./blueprint/package-parts.mjs";
 import { scopeLines } from "./blueprint/scope.mjs";
 import { auditReadme, proofsDocument } from "./blueprint/proofs.mjs";
+import {
+  captureScripts,
+  inlineScripts,
+  serviceInventory,
+  sourceTexts,
+} from "./blueprint/services.mjs";
 
 const MAX_TEXT = 4000;
 
@@ -3268,6 +3274,67 @@ async function buildWeb(ctx) {
   );
   const statistics = analysis?.statistics || null;
 
+  // The inventory must see every place a provider or gateway can appear: the
+  // exported script tree, the authored source tree, captured response bodies,
+  // inline DOM scripts and script bodies embedded in the capture. Host paths do
+  // not enter the record; `prefix` keeps every path package-relative.
+  const serviceSources = [];
+  if (input.web?.scripts && existsSync(input.web.scripts)) {
+    const read = await sourceTexts(input.web.scripts, {
+      prefix: "scripts",
+      kind: "script",
+    });
+    serviceSources.push(...read.items);
+    if (read.files_skipped > 0) {
+      ctx.limits.push(
+        `${read.files_skipped} Skriptdatei(en) konnten für das Dienst-Inventar nicht gelesen werden.`,
+      );
+    }
+  }
+  if (input.web?.source && existsSync(input.web.source)) {
+    const read = await sourceTexts(input.web.source, {
+      prefix: "source",
+      kind: "source",
+    });
+    serviceSources.push(...read.items);
+    if (read.files_skipped > 0) {
+      ctx.limits.push(
+        `${read.files_skipped} Quelldatei(en) konnten für das Dienst-Inventar nicht gelesen werden.`,
+      );
+    }
+  }
+  for (const asset of textAssets) {
+    serviceSources.push({
+      path: asset.url,
+      url: asset.url,
+      kind: "response",
+      text: asset.body,
+    });
+  }
+  serviceSources.push(...inlineScripts(dom));
+  serviceSources.push(...captureScripts(capture));
+  const services = serviceInventory({
+    targetUrl: input.url || ctx.target,
+    capture,
+    requests: network.requests,
+    sources: serviceSources,
+    functions: [
+      ...(sourceAnalysis?.functions || []),
+      ...(semantic.functions || []),
+    ],
+    outbound: sourceAnalysis?.outbound || [],
+  });
+  await addBuffer(
+    ctx,
+    "AI- und Dienst-Inventar (Provider, Modelle, Endpunkte, Aufrufstellen)",
+    "evidence/service-inventory.json",
+    Buffer.from(JSON.stringify(services, null, 2), "utf8"),
+    // The inventory is derived from requests and scanned sources. It is cited
+    // by the service claims, but its own file-presence claim would add a
+    // structure check the fidelity harness cannot run against a rebuild.
+    { derived: true },
+  );
+
   const surface = {
     title: html?.title || input.url || ctx.target,
     url: input.url || ctx.target,
@@ -3332,6 +3399,7 @@ async function buildWeb(ctx) {
     network,
   };
   const internals = {
+    services,
     scripts: {
       directory: input.web?.scripts
         ? (portableSource ?? basename(String(input.web.scripts)))
