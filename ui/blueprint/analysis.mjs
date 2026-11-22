@@ -201,6 +201,22 @@ function webObservationUnits(targetClass, ceiling, facts) {
       // A pointer observation has no acceptance kind of its own; the route
       // criterion replays the URLs, so the ledger entry is the falsifier here.
       falsifier: (item) => `gap:route:${item.subject}`,
+      evidence: (item) => {
+        const refs = [
+          { path: item.source.path, selector: { ...item.source.selector } },
+        ];
+        const match = /^\/routes\/(\d+)$/.exec(String(item.pointer));
+        const route = match
+          ? facts?.internals?.routes?.[Number(match[1])]
+          : null;
+        if (route?.render_pointer) {
+          refs.push({
+            path: "evidence/route-sweep.json",
+            selector: { type: "pointer", pointer: route.render_pointer },
+          });
+        }
+        return refs;
+      },
     },
   ];
   const units = [];
@@ -224,9 +240,14 @@ function webObservationUnits(targetClass, ceiling, facts) {
           kind: "observed",
           ceiling: group.ceiling ?? ceiling,
           subject: item.pointer,
-          evidence: [
-            { path: item.source.path, selector: { ...item.source.selector } },
-          ],
+          evidence: group.evidence
+            ? group.evidence(item)
+            : [
+                {
+                  path: item.source.path,
+                  selector: { ...item.source.selector },
+                },
+              ],
           falsifier: group.falsifier
             ? group.falsifier(item)
             : `acceptance.${id}`,
@@ -544,6 +565,95 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
  * mask or a non-zero diff stays an `assumed` claim with a blocking gap: the
  * O2 question must not disappear because a comparison was merely attempted.
  */
+/**
+ * The browser sweep as one claim: every route in the inventory was rendered in
+ * the served build, not merely listed in a static route file.
+ */
+function routeSweepUnits(targetClass, ceiling, built) {
+  const sweep = built?.internals?.route_sweep;
+  if (!sweep) return [];
+  const total = Number(sweep.summary?.total ?? 0);
+  const ok = Number(sweep.summary?.ok ?? 0);
+  const failed = Number(sweep.summary?.failed ?? total - ok);
+  const complete = total > 0 && ok === total && failed === 0;
+  const subject = "all routes";
+  const entryId = `route-sweep:${subject}`;
+  const id = claimId(
+    `${targetClass}.route-sweep`,
+    complete ? "all" : "incomplete",
+  );
+  const evidence = [
+    {
+      path: "evidence/route-sweep.json",
+      selector: { type: "pointer", pointer: "/summary" },
+    },
+  ];
+  if (complete) {
+    return [
+      {
+        claim: makeClaim({
+          id,
+          statement: `${ok}/${total} Routen wurden im Browser gegen ${sweep.base || "den Rebuild"} gerendert; jede Route lieferte Status 200 und ein DOM.`,
+          kind: "observed",
+          ceiling,
+          subject: "/summary",
+          evidence,
+          falsifier: `gap:${entryId}`,
+          limits: [
+            "Der Sweep prüft Status, Titel, H1 und DOM-Hash; er belegt keine Interaktionen, Authentifizierung oder weitere Viewports.",
+          ],
+        }),
+        entry: {
+          id: entryId,
+          class: "route-sweep",
+          subject,
+          source: evidence[0],
+          status: "covered",
+          claims: [id],
+        },
+      },
+    ];
+  }
+  const why = `${ok}/${total} Routen wurden gerendert, ${failed} scheiterten; ein vollständiger Routenbeweis liegt nicht vor.`;
+  return [
+    {
+      claim: makeClaim({
+        id,
+        statement: why,
+        kind: "assumed",
+        ceiling: "inferred-only",
+        subject: "/summary",
+        evidence,
+        assumption: {
+          statement: "Jede Route rendert im Rebuild.",
+          impact: why,
+          resolution:
+            "Den Rebuild starten, den Sweep wiederholen und jede fehlgeschlagene Route einzeln reparieren.",
+        },
+        falsifier: `gap:${entryId}`,
+        limits: [
+          "Die fehlenden Renders sind belegt; die Vollständigkeit ist es nicht.",
+        ],
+      }),
+      entry: {
+        id: entryId,
+        class: "route-sweep",
+        subject,
+        source: evidence[0],
+        status: "gap",
+        claims: [id],
+        gap: {
+          id: entryId,
+          why,
+          action:
+            "Den Rebuild starten, den Sweep wiederholen und jede fehlgeschlagene Route einzeln reparieren.",
+          blocking: true,
+        },
+      },
+    },
+  ];
+}
+
 function pixelUnits(targetClass, ceiling, built) {
   const record = built?.internals?.visual?.pixel_diff;
   if (!record) return [];
@@ -849,6 +959,7 @@ function factsOf(built, reconstruction, openQuestions) {
     capture_completeness: built?.capture?.completeness ?? null,
     capture_limits: built?.capture?.limitations ?? [],
     services: built?.internals?.services ?? built?.services ?? null,
+    route_sweep: built?.internals?.route_sweep ?? null,
     worker_negotiation: built?.internals?.worker_negotiation ?? null,
     visual: built?.internals?.visual ?? null,
     coverage: built?.coverage ?? [],
@@ -881,6 +992,8 @@ function unitsOf({
           [...evidenceUnits, ...captureUnits].map((unit) => unit.claim.id),
         )
       : [];
+  const routeSweepClaims =
+    targetClass === "web" ? routeSweepUnits(targetClass, ceiling, built) : [];
   const pixelClaims =
     targetClass === "web" ? pixelUnits(targetClass, ceiling, built) : [];
   const workerClaims =
@@ -907,6 +1020,7 @@ function unitsOf({
     ...evidenceUnits,
     ...captureUnits,
     ...completenessUnits,
+    ...routeSweepClaims,
     ...pixelClaims,
     ...workerClaims,
     ...serviceClaims,

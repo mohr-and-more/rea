@@ -2759,6 +2759,7 @@ async function siteRouteInventory(siteRoot, { origin, fetch, sweep } = {}) {
     ]),
   );
   const sweepByUrl = new Map();
+  const sweepByPath = new Map();
   for (const step of Array.isArray(sweep?.steps) ? sweep.steps : []) {
     const url = step?.after_url?.url;
     if (!url) continue;
@@ -2778,6 +2779,30 @@ async function siteRouteInventory(siteRoot, { origin, fetch, sweep } = {}) {
       title: htmlValue(html, /<title[^>]*>([\s\S]*?)<\/title>/i),
       h1: htmlValue(html, /<h1[^>]*>([\s\S]*?)<\/h1>/i),
     });
+  }
+  // A browser sweep (`rea.route-sweep`) records one rendered observation per
+  // route without carrying the full DOM of every page. Its own pointer keeps
+  // the route claim anchored to the sweep entry that rendered it.
+  for (const [index, route] of (Array.isArray(sweep?.routes)
+    ? sweep.routes
+    : []
+  ).entries()) {
+    if (!route?.url) continue;
+    const observation = {
+      mode: "browser-render",
+      pointer: `/routes/${index}`,
+      status: route.status ?? null,
+      dom_sha256: route.dom_sha256 ?? null,
+      dom_bytes: null,
+      title: route.title ?? null,
+      h1: route.h1 ?? null,
+      lang: null,
+      error: route.error ?? null,
+      attempts: route.attempts ?? null,
+    };
+    sweepByUrl.set(route.url.replace(/#.*$/, ""), observation);
+    const routePath = route.path || new URL(route.url).pathname || "/";
+    sweepByPath.set(routePath, observation);
   }
   const routes = [];
   const localePages = {};
@@ -2808,7 +2833,7 @@ async function siteRouteInventory(siteRoot, { origin, fetch, sweep } = {}) {
       markdown,
       status: fetched?.status === 200 ? 200 : null,
       content_type: fetched?.content_type ?? null,
-      rendered: sweepByUrl.get(url) ?? null,
+      rendered: sweepByUrl.get(url) ?? sweepByPath.get(route) ?? null,
     });
   }
   return {
@@ -2829,6 +2854,10 @@ async function siteRouteInventory(siteRoot, { origin, fetch, sweep } = {}) {
     route_sweep: sweep
       ? {
           evidence: "evidence/route-sweep.json",
+          base: sweep.base ?? null,
+          started_at: sweep.started_at ?? null,
+          finished_at: sweep.finished_at ?? null,
+          summary: sweep.summary ?? null,
           steps: Array.isArray(sweep.steps) ? sweep.steps.length : 0,
           actions: Array.isArray(sweep.steps)
             ? sweep.steps.filter((step) => step.action !== "goto_start").length
@@ -2836,7 +2865,7 @@ async function siteRouteInventory(siteRoot, { origin, fetch, sweep } = {}) {
           events: Array.isArray(sweep.events?.items)
             ? sweep.events.items.length
             : 0,
-          routes: sweepByUrl.size,
+          routes: new Set([...sweepByUrl.keys(), ...sweepByPath.keys()]).size,
         }
       : null,
     routes,
@@ -3267,6 +3296,7 @@ async function buildWeb(ctx) {
         source: "surface/site-routes.json",
         pointer: `/routes/${index}`,
         status: route.status ?? null,
+        render_pointer: route.rendered?.pointer ?? null,
       })),
     ],
     (route) => route.url || route.path || route.pointer,
@@ -3487,6 +3517,7 @@ async function buildWeb(ctx) {
   };
   const internals = {
     services,
+    route_sweep: routeSweep,
     worker_negotiation: workerNegotiation,
     visual: {
       pixel_diff: pixelDiff,

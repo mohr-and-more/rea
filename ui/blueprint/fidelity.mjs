@@ -260,5 +260,31 @@ export async function runFidelity({
     request: client,
     harness,
   });
+  // A browser sweep of the rebuild is the render proof for the route set: the
+  // package's HTTP criterion can show that every URL answers, but only the
+  // sweep shows that every route produced a DOM in a browser. Missing sweep
+  // evidence is not silently treated as a pass.
+  const sweep = await readJson(rebuild, "evidence/rebuild-route-sweep.json");
+  if (sweep) {
+    const total = Number(sweep.summary?.total ?? 0);
+    const ok = Number(sweep.summary?.ok ?? 0);
+    const failed = Number(sweep.summary?.failed ?? total - ok);
+    const passed = total > 0 && ok === total && failed === 0;
+    const sweepVerdict = {
+      id: "rebuild.route-sweep",
+      criterion:
+        "Jede Route des Routeninventars rendert im Rebuild im Browser.",
+      kind: "render",
+      status: passed ? "passed" : "failed",
+      detail: `${ok}/${total} Routen gerendert, ${failed} fehlgeschlagen`,
+    };
+    const merged = {
+      ...result,
+      verdicts: [...result.verdicts, sweepVerdict],
+      passed: result.passed + (passed ? 1 : 0),
+      failed: result.failed + (passed ? 0 : 1),
+    };
+    return buildReport(blueprint, merged, expectations, normaliseScope(scope));
+  }
   return buildReport(blueprint, result, expectations, normaliseScope(scope));
 }

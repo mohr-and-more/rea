@@ -444,6 +444,67 @@ test("a live Worker negotiation check becomes an executed claim", () => {
   assert.equal(denominator.items, 1);
 });
 
+test("a complete route sweep becomes an executed claim for every route", () => {
+  const built = builtFixture();
+  built.internals = {
+    routes: [
+      {
+        path: "/",
+        url: "https://shop.test/",
+        kind: "site-page",
+        method: "GET",
+        source: "surface/site-routes.json",
+        pointer: "/routes/0",
+        status: 200,
+        render_pointer: "/routes/0",
+      },
+    ],
+    route_sweep: {
+      base: "http://127.0.0.1:8901",
+      summary: { total: 1, ok: 1, failed: 0 },
+    },
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.route-sweep."),
+  );
+  assert.equal(claim.kind, "observed");
+  assert.equal(claim.ceiling, "executed");
+  assert.match(claim.statement, /1\/1 Routen/);
+  const entry = analysis.ledger.find((item) => item.class === "route-sweep");
+  assert.equal(entry.status, "covered");
+  const route = analysis.claims.find(
+    (item) => item.id.startsWith("web.route.") && item.subject === "/routes/0",
+  );
+  assert.equal(
+    route.evidence.some(
+      (ref) =>
+        ref.path === "evidence/route-sweep.json" &&
+        ref.selector.pointer === "/routes/0",
+    ),
+    true,
+  );
+});
+
+test("a route sweep with a failed route stays a blocking gap", () => {
+  const built = builtFixture();
+  built.internals = {
+    route_sweep: {
+      base: "http://127.0.0.1:8901",
+      summary: { total: 2, ok: 1, failed: 1 },
+    },
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.route-sweep."),
+  );
+  assert.equal(claim.kind, "assumed");
+  assert.equal(claim.ceiling, "inferred-only");
+  const entry = analysis.ledger.find((item) => item.class === "route-sweep");
+  assert.equal(entry.status, "gap");
+  assert.equal(entry.gap.blocking, true);
+});
+
 test("an exact pixel diff with a measured mask becomes an executed claim", () => {
   const built = builtFixture();
   built.internals.visual = {

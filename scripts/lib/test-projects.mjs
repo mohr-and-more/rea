@@ -45,7 +45,11 @@ export const SOURCE_TEST_PROJECTS = [
     name: "ui-evidence",
     group: "source",
     isolate: false,
-    include: ["ui/blueprint/**/*.test.mjs", "ui/blueprint-*.test.mjs"],
+    include: [
+      "ui/blueprint/**/*.test.mjs",
+      "ui/blueprint-*.test.mjs",
+      "scripts/blueprint-route-sweep.test.mjs",
+    ],
   },
   {
     name: "ui-runtime",

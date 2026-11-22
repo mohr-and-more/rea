@@ -399,6 +399,28 @@ export function renderMarkdown(compiled) {
           );
         }
       }
+      const routeSweep = bp.internals?.route_sweep;
+      if (routeSweep?.summary) {
+        add("");
+        add("### Routen-Sweep");
+        add("");
+        add(
+          `- **Gerendert:** ${routeSweep.summary.ok}/${routeSweep.summary.total} Routen, ${routeSweep.summary.failed} fehlgeschlagen`,
+        );
+        add(`- **Basis:** ${routeSweep.base || "?"}`);
+        if (routeSweep.started_at && routeSweep.finished_at) {
+          add(
+            `- **Zeitraum:** ${routeSweep.started_at} bis ${routeSweep.finished_at}`,
+          );
+        }
+        const failedRoutes = Array.isArray(routeSweep.routes)
+          ? routeSweep.routes.filter((route) => route.error)
+          : [];
+        for (const route of failedRoutes.slice(0, 20)) {
+          add(`- **Fehler:** \`${route.path}\` — ${route.error}`);
+        }
+      }
+
       const visual = bp.internals?.visual?.pixel_diff;
       if (visual) {
         add("");
