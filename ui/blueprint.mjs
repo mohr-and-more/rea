@@ -4302,9 +4302,14 @@ export async function buildBlueprint(config) {
   const openGaps = Array.isArray(bp.completeness?.gaps)
     ? bp.completeness.gaps
     : [];
-  const openQuestionCount = bp.open_questions.length;
-  const openQuestionLabel = `${openQuestionCount} offene${openQuestionCount === 1 ? "r" : ""} Punkt${openQuestionCount === 1 ? "" : "e"}`;
-  const gapLabel = `${openGaps.length} Lücke${openGaps.length === 1 ? "" : "n"}`;
+  const countLabel = (count, singular, plural) =>
+    `${count} ${count === 1 ? singular : plural}`;
+  const openQuestionLabel = countLabel(
+    bp.open_questions.length,
+    "offener Punkt",
+    "offene Punkte",
+  );
+  const gapLabel = countLabel(openGaps.length, "Lücke", "Lücken");
   const readmeLines = [
     "REA Studio — Blaupause",
     "",
