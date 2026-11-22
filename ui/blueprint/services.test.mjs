@@ -228,7 +228,52 @@ test("sourceTexts reads authored text, skips dependency and binary files", async
       read.items.every((item) => item.kind === "script"),
       true,
     );
+
+    const scriptsOnly = await sourceTexts(root, {
+      prefix: "scripts",
+      kind: "script",
+      extensions: new Set([".js"]),
+    });
+    assert.deepEqual(
+      scriptsOnly.items.map((item) => item.path),
+      ["scripts/a.js"],
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test("service evidence resolves a source path behind its package prefix", () => {
+  const inventory = serviceInventory({
+    targetUrl: "https://shop.test/",
+    capture: completeCapture,
+    requests: [
+      { method: "GET", url: "https://api.github.com/repos/morluto/rea" },
+    ],
+    sources: [
+      {
+        path: "source/web/project/_site/assets/main.js",
+        kind: "script",
+        text: "function load() {\n  return fetch('https://api.github.com/repos/morluto/rea');\n}",
+      },
+    ],
+    functions: [
+      {
+        name: "load",
+        file: "source/web/project/_site/assets/main.js",
+        line: 1,
+      },
+    ],
+    outbound: [
+      {
+        url: "https://api.github.com/repos/morluto/rea",
+        file: "_site/assets/main.js",
+        line: 2,
+      },
+    ],
+  });
+  const call = inventory.calls.find((item) => item.kind === "outbound");
+  assert.equal(call.file, "_site/assets/main.js");
+  assert.equal(call.function, "load");
+  assert.match(call.snippet, /api\.github\.com/);
 });

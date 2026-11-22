@@ -752,13 +752,15 @@ function digest(text) {
  *
  * Binary and oversized files are counted as skipped, not silently dropped; the
  * caller can report the count. `node_modules`, VCS and build directories are
- * not part of the target's authored source.
+ * not part of the target's authored source. `extensions` narrows the walk to
+ * the requested file types before any file is read.
  */
 export async function sourceTexts(
   root,
   {
     prefix = "source",
     kind = "source",
+    extensions = TEXT_EXTENSIONS,
     maxFiles = 2000,
     maxBytes = 20 * 1024 * 1024,
     maxFileBytes = 2 * 1024 * 1024,
@@ -789,7 +791,7 @@ export async function sourceTexts(
         continue;
       }
       if (!entry.isFile()) continue;
-      if (!TEXT_EXTENSIONS.has(extname(entry.name).toLowerCase())) continue;
+      if (!extensions.has(extname(entry.name).toLowerCase())) continue;
       let buffer;
       try {
         buffer = await readFile(absolute);
