@@ -12,8 +12,8 @@ Zielbelege verglichen.
 | Ziel                    | `https://rea.tools/` — „REA: Reverse Engineering for Your Coding Agent“ |
 | Blueprint-ID            | `bp-bdb34f5353f312f3`                                                   |
 | Paket                   | `rea-tools-blueprint.zip`                                               |
-| Größe                   | 12.838.990 Bytes                                                        |
-| SHA-256                 | `b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598`      |
+| Größe                   | 12.839.029 Bytes                                                        |
+| SHA-256                 | `358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608`      |
 | Gate                    | `ok=true`, Status `complete`, 0 Violations, Coverage 1.0                |
 | Ledger                  | 639 von 639 Einheiten belegt, 0 Gaps                                    |
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |

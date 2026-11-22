@@ -15,8 +15,8 @@
   "blueprint_id": "bp-bdb34f5353f312f3",
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "bytes": 12838990,
-    "sha256": "b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598",
+    "bytes": 12839029,
+    "sha256": "358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608",
     "files": 1029,
     "manifest_files": 1028,
     "source_files": 980,
@@ -246,8 +246,8 @@
   "reproducibility": {
     "builds": 2,
     "byte_identical": true,
-    "zip_sha256": "b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598",
-    "zip_bytes": 12838990,
+    "zip_sha256": "358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608",
+    "zip_bytes": 12839029,
     "workspace": ".freebuff/worktrees/8a32b859/a183692902a284289f016c9cd71e7f05ca9eae122d0875b2"
   },
   "external_communication": {

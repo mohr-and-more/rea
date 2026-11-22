@@ -3,8 +3,8 @@
   "schema_version": 1,
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "sha256": "b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598",
-    "bytes": 12838990,
+    "sha256": "358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608",
+    "bytes": 12839029,
     "blueprint_id": "bp-bdb34f5353f312f3",
     "files": 1029
   },
@@ -36,8 +36,8 @@
   "checks": {
     "zip_integrity": {
       "status": "pass",
-      "zip_bytes": 12838990,
-      "sha256": "b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598",
+      "zip_bytes": 12839029,
+      "sha256": "358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608",
       "package_files": 1029
     },
     "package_verification": {

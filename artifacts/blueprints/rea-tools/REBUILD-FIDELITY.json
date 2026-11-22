@@ -9,7 +9,9 @@
     "basis": "nicht deklariert",
     "original_accessible": null,
     "proves": "Der Bericht belegt nur, dass der geprüfte Rebuild die aufgeführten Prüfungen besteht; woraus er abgeleitet wurde und ob das Original zugänglich war, ist nicht erklärt.",
-    "does_not_prove": ["Gleichheit mit dem Originalartefakt"]
+    "does_not_prove": [
+      "Gleichheit mit dem Originalartefakt"
+    ]
   },
   "criteria": [
     {
