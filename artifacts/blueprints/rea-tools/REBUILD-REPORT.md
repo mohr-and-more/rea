@@ -4,40 +4,40 @@
 Punkte:** 0 · **Unerklärte Abweichungen:** 0
 
 - **Paket:** `rea-tools-blueprint.zip`
-- **Blueprint-ID:** `bp-bdb34f5353f312f3`
-- **SHA-256:** `8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0`
-- **Größe:** 12.839.059 Bytes
+- **Blueprint-ID:** `bp-1813341f4c20c478`
+- **SHA-256:** `bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9`
+- **Größe:** 12.839.047 Bytes
 - **Rebuild:** ausschließlich aus dem ZIP materialisiert; Web-Wurzel
-  `source/web/project/_site`, Static-Server `http://127.0.0.1:8915`
+  `source/web/project/_site`, Static-Server `http://127.0.0.1:8917`
 
 ## Prüfergebnis
 
-| Prüfung                | Ergebnis                                                                                                              |
-| ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| ZIP-Integrität         | 12.839.059 Bytes; SHA wie oben; 1.029 Einträge                                                                        |
-| Blueprint-Verifikation | 1.029 Dateien, 35.453/35.453 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, `complete`, Coverage 1.0    |
-| Dateiparität           | 938/938 live verfügbare Dateien byte-gleich; `_headers` ist Host-Konfiguration                                        |
-| HTTP-Routen            | 482/482 Status 200 und SHA-256-gleich                                                                                 |
-| Übersetzungen          | 24 Sprachen, 482 HTML-Routen, 460 lokalisierte HTML-Dateien und 305 Markdown-Dateien byte-gleich                      |
-| Startseiten-DOM        | 53.606 Bytes live und im Rebuild; nach Sternzähler-Normalisierung exakt gleich                                        |
-| Routen-Sweep           | 482/482 Routen im Rebuild gerendert, 0 fehlgeschlagen                                                                 |
-| Netzwerk               | 11/11 Requests in Methode, Pfad, Typ und Status gleich                                                                |
-| Speicherzustand        | Cookies, Local Storage und Session Storage gleich (leer)                                                              |
-| Geschäftslogik         | 15 JS-Dateien, 34.658 Bytes, 44 Funktionen, 155 Aufrufe, 37 Events, 3 Fehlerpfade; alle Source-Hashes belegt          |
-| Dienstkommunikation    | 19 Quellen, 17 Skripte (152.963 Bytes); einziger Provider GitHub mit 3 Call-Records; 0 KI-Aufrufe, Abwesenheit belegt |
-| O1 Worker              | 8/8 frische Live-Proben; Evidenz im ZIP                                                                               |
-| O2 Pixel               | 0 abweichende Pixel außerhalb von 5.136 maskierten Pixeln; Screenshot byte-identisch (`bf248f…`)                      |
-| Fidelity-Lane          | 141/141 bestanden, 0 failed, 0 skipped, 0 unexecutable                                                                |
-| Tests                  | 243/243 Evidence-Tests, 75/75 fokussierte Capture-Tests, `check:fast` grün                                            |
+| Prüfung                | Ergebnis                                                                                                               |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| ZIP-Integrität         | 12.839.047 Bytes; SHA wie oben; 1.029 Einträge                                                                         |
+| Blueprint-Verifikation | 1.029 Dateien, 35.453/35.453 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, `complete`, Coverage 1.0     |
+| Dateiparität           | 938/938 live verfügbare Dateien byte-gleich; `_headers` ist Host-Konfiguration                                         |
+| HTTP-Routen            | 482/482 Status 200 und SHA-256-gleich                                                                                  |
+| Übersetzungen          | 24 Sprachen, 482 HTML-Routen, 460 lokalisierte HTML-Dateien und 305 Markdown-Dateien byte-gleich                       |
+| Startseiten-DOM        | 53.606 Bytes in Aufnahme und Rebuild; nach Sternzähler-Normalisierung exakt gleich                                     |
+| Routen-Sweep           | 482/482 Routen im Rebuild gerendert, 0 fehlgeschlagen                                                                  |
+| Netzwerk               | 11/11 Requests in Methode, Pfad, Typ und Status gleich                                                                 |
+| Speicherzustand        | Cookies, Local Storage und Session Storage gleich (leer)                                                               |
+| Geschäftslogik         | 15 JS-Dateien, 34.658 Bytes, 44 Funktionen, 155 Aufrufe, 37 Events, 3 Fehlerpfade; alle Source-Hashes belegt           |
+| Dienstkommunikation    | 19 Quellen, 17 Skripte (152.963 Bytes); einziger Provider GitHub mit 3 Call-Records; 0 KI-Aufrufe, Abwesenheit belegt  |
+| O1 Worker              | 8/8 frische Live-Proben; Evidenz im ZIP                                                                                |
+| O2 Pixel               | 0 abweichende Pixel außerhalb von 5.136 maskierten Pixeln; Referenz `53960d…`, Rebuild `bf248f…`, nicht byte-identisch |
+| Fidelity-Lane          | 141/141 bestanden, 0 failed, 0 skipped, 0 unexecutable                                                                 |
+| Tests                  | 243/243 Evidence-Tests, 75/75 fokussierte Capture-Tests, `check:fast` grün                                             |
 
 ## Erklärte Abweichungen
 
-1. **GitHub-Sternezähler:** live 473.945 in der Aufnahme bzw. 473.962 in der
-   Pixel-Probe, im Rebuild 473.945. Der Wert kommt aus der live abgerufenen
-   GitHub-API; Quelle, Request, Antwortvertrag und Fallback sind im ZIP. Der
-   Pixel-Vergleich nutzt den Referenzwert 473.945 als Fixture und die aus dem
-   DOM gemessene Maske. Das ist externe Live-Dynamik, kein Blaupausen-Defekt.
-2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8915`.
+1. **GitHub-Sternezähler:** Die frische Aufnahme zeigt live 474.004, der
+   Rebuild-Snapshot ist auf 473.945 fixiert. Der Wert kommt aus der live
+   abgerufenen GitHub-API; Quelle, Request, Antwortvertrag und Fallback sind im
+   ZIP. Der Pixel-Vergleich nutzt 473.945 als Fixture und die aus dem DOM
+   gemessene Maske. Das ist externe Live-Dynamik, kein Blaupausen-Defekt.
+2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8917`.
    Pfad, Typ und Status aller Requests sind gleich; absolute Links bleiben
    `rea.tools`.
 3. **Cloudflare-Header und `_headers`:** Der Static-Server wendet die

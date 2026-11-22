@@ -10,10 +10,10 @@ Zielbelege verglichen.
 | Feld                    | Wert                                                                    |
 | ----------------------- | ----------------------------------------------------------------------- |
 | Ziel                    | `https://rea.tools/` — „REA: Reverse Engineering for Your Coding Agent“ |
-| Blueprint-ID            | `bp-bdb34f5353f312f3`                                                   |
+| Blueprint-ID            | `bp-1813341f4c20c478`                                                   |
 | Paket                   | `rea-tools-blueprint.zip`                                               |
-| Größe                   | 12.839.059 Bytes                                                        |
-| SHA-256                 | `8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0`      |
+| Größe                   | 12.839.047 Bytes                                                        |
+| SHA-256                 | `bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9`      |
 | Gate                    | `ok=true`, Status `complete`, 0 Violations, Coverage 1.0                |
 | Ledger                  | 639 von 639 Einheiten belegt, 0 Gaps                                    |
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |
@@ -84,13 +84,14 @@ Response-Bodies und `service-absence:ai.confirmed = true`.
   bedingter `304`, `Range` und HTML-Fallback über `/index.html`. Belegt sind
   Status, `Content-Type`, `Vary: Accept`, `Link`-Header, ETag, Body-Hash und
   Bytes; Evidenz: `evidence/worker-negotiation.json`.
-- **O2 — pixelweise visuelle Gleichheit: geschlossen.** Referenz- und
-  Rebuild-Screenshot sind bei 1280×900, DPR 1, `reduce`-Bewegung und
-  fixiertem GitHub-Sternzähler byte-identisch (SHA-256
-  `bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35`).
-  Außerhalb der aus dem DOM gemessenen `.nav-github`-Maske (2 px Padding,
-  5.136 Pixel) gibt es 0 abweichende Pixel; Evidenz:
-  `evidence/pixel-diff.json`.
+- **O2 — pixelweise visuelle Gleichheit: geschlossen.** Referenz-Screenshot (frische Aufnahme, SHA-256
+  `53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49`) und
+  Rebuild-Screenshot (SHA-256
+  `bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35`) sind
+  **nicht byte-identisch**: Der frische Lauf zeigt live den GitHub-Stand
+  `474.004`, der Rebuild-Snapshot ist auf `473.945` fixiert. Außerhalb der
+  aus dem DOM gemessenen `.nav-github`-Maske (2 px Padding, 5.136 Pixel) gibt
+  es 0 abweichende Pixel; Evidenz: `evidence/pixel-diff.json`.
 
 ## Rebuild-Beweis
 
@@ -99,7 +100,7 @@ dem ZIP erzeugt:
 
 1. ZIP entpacken.
 2. `source/web/project/_site/` als Web-Wurzel ausliefern
-   (`python3 -m http.server 8915 --bind 127.0.0.1`).
+   (`python3 -m http.server 8917 --bind 127.0.0.1`).
 3. Alle 482 Routen mit Chromium rendern; nach jeder Navigation 1,5 s settlen.
 4. Dateien, Routen, DOM, Netzwerk, Speicher, O1/O2-Belege und die
    Fidelity-Lane vergleichen.
@@ -117,17 +118,16 @@ Ergebnis:
 | Netzwerk               | 11 / 11 Requests in Methode, Pfad, Typ und Status gleich                                                     |
 | Speicherzustand        | Cookies, Local Storage und Session Storage gleich (leer)                                                     |
 | O1                     | 8 / 8 Live-Proben bestanden                                                                                  |
-| O2                     | 0 abweichende Pixel außerhalb der Maske; Screenshot byte-identisch                                           |
+| O2                     | 0 abweichende Pixel außerhalb der Maske; Screenshot nicht byte-identisch                                     |
 | Fidelity-Lane          | 141 / 141 bestanden, 0 fehlgeschlagen, 0 skipped, 0 unexecutable                                             |
 | Tests                  | `npm run test:blueprint-evidence`: 243 / 243 in 29 Dateien; fokussierte Capture-Tests 75 / 75                |
 | Schnelle Abnahme       | `npm run check:fast`: grün (Typecheck, Lint, Architektur-Guards, Evidence- und UI-Runtime-Tests)             |
-
 
 ### Frischer Build und Repo-ZIP
 
 Das ausgelieferte ZIP wurde nach dem letzten Quellstand zweimal mit
 `scripts/blueprint-build-target.mjs` gebaut. Beide Builds sind byte-identisch
-zum Repo-Artefakt: **12.839.059 Bytes, SHA-256 `8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0`**.
+zum Repo-Artefakt: **12.839.047 Bytes, SHA-256 `bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9`**.
 Zusätzlich wurde ein Replay ausschließlich aus den im ZIP/Repo liegenden
 Quell- und Evidence-Dateien gebaut; es ergibt dieselbe SHA-256. Die
 verwendeten Capture-/Sweep-/Worker-/Pixel-Belege liegen unter
@@ -135,36 +135,36 @@ verwendeten Capture-/Sweep-/Worker-/Pixel-Belege liegen unter
 
 ### Externer Blindlauf aus dem finalen ZIP
 
-
-Der abschließende Beweis lief in `/tmp/rea-proof-final-clean` — ohne
+Der abschließende Beweis lief in `/tmp/rea-proof-final-2` — ohne
 Repository, ohne Originalquelle und ohne Env-Dateien. Die ZIP-eigenen Skripte
 `audit/scripts/blueprint-verify.mjs`, `snapshot-home.mjs`, `sweep-routes.mjs`
 und `verify-rebuild.mjs` wurden dort aus dem entpackten Paket ausgeführt:
 
 - **Paketprüfung:** 1.029 Dateien, 35.453/35.453 Referenzen, 1.114 Hashes,
   Gate `pass`, Status `complete`, 0 Violations.
-- **Lokale Instanz:** `python3 -m http.server 8915` mit
+- **Lokale Instanz:** `python3 -m http.server 8917` mit
   `source/web/project/_site`; Startseite HTTP 200.
 - **Routen:** 482/482 gerendert, 0 fehlgeschlagen.
 - **DOM:** im Browser gerendert (nicht rohes HTML); 140/140 Basiskriterien
   bestanden.
 - **Fidelity:** 141/141 bestanden, 0 failed/skipped/unexecutable.
-- **Screenshot:** externer Screenshot ist byte-identisch mit
-  `surface/screenshot.png` (`bf248f…`), inklusive des auf 473.945 fixierten
-  GitHub-Sternzählers; kein Pixel außerhalb der Referenz.
+- **Screenshot:** 0 abweichende Pixel außerhalb der gemessenen Maske. Die
+  SHA-256-Werte unterscheiden sich, weil die frische Aufnahme live `474.004`
+  Sterne zeigt und der Rebuild-Snapshot auf `473.945` fixiert ist
+  (`surface/screenshot.png` `53960d…`, `surface/rebuild-screenshot.png`
+  `bf248f…`); kein Pixel außerhalb der Referenz.
 - **Abhängigkeit:** `playwright-core@1.55.0` und `/snap/bin/chromium` sind
   Prüfwerkzeuge; sie sind in `README-REBUILD.md` deklariert. Die statische
   Instanz braucht sie nicht.
 
 Drei Differenzen sind erklärt und keine Blaupausen-Defekte:
 
-- **GitHub-Sternezähler**: live 473.945 in der Aufnahme bzw. 473.962 in der
-  Pixel-Probe, im Rebuild 473.945. Der Wert kommt aus der live abgerufenen
-  GitHub-API; Quelle, Request, Antwortvertrag und Fallback stehen im ZIP. Für
-  den Pixel-Vergleich wurde der im Referenz-Screenshot belegte Wert 473.945
-  als Fixture gesetzt und die gemessene Maske angewendet. Ein eingefrorener
-  Wert wäre sonst falsch.
-- **Origin**: live `https://rea.tools`, Rebuild `http://127.0.0.1:8915`.
+- **GitHub-Sternezähler**: Die frische Aufnahme zeigt live 474.004, der
+  Rebuild-Snapshot ist auf 473.945 fixiert. Der Wert kommt aus der live
+  abgerufenen GitHub-API; Quelle, Request, Antwortvertrag und Fallback stehen
+  im ZIP. Für den Pixel-Vergleich wurde 473.945 als Fixture gesetzt und die
+  gemessene Maske angewendet. Ein eingefrorener Wert wäre sonst falsch.
+- **Origin**: live `https://rea.tools`, Rebuild `http://127.0.0.1:8917`.
   Alle Pfade, Typen und Status sind gleich; absolute Links im HTML bleiben
   `rea.tools`.
 - **Cloudflare-Header und `_headers`**: der lokale Static-Server wendet

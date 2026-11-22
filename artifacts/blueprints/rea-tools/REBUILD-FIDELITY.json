@@ -2,16 +2,14 @@
   "schema": "rea.blueprint.rebuild-report",
   "schema_version": 2,
   "package": {
-    "id": "bp-bdb34f5353f312f3",
+    "id": "bp-1813341f4c20c478",
     "ceiling": "executed"
   },
   "scope": {
-    "basis": "nicht deklariert",
-    "original_accessible": null,
+    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-proof-final-2; Web-Wurzel source/web/project/_site; keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
+    "original_accessible": false,
     "proves": "Der Bericht belegt nur, dass der geprüfte Rebuild die aufgeführten Prüfungen besteht; woraus er abgeleitet wurde und ob das Original zugänglich war, ist nicht erklärt.",
-    "does_not_prove": [
-      "Gleichheit mit dem Originalartefakt"
-    ]
+    "does_not_prove": ["Gleichheit mit dem Originalartefakt"]
   },
   "criteria": [
     {

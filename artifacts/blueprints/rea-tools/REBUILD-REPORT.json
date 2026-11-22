@@ -3,13 +3,13 @@
   "schema_version": 1,
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
-    "bytes": 12839059,
-    "blueprint_id": "bp-bdb34f5353f312f3",
+    "sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
+    "bytes": 12839047,
+    "blueprint_id": "bp-1813341f4c20c478",
     "files": 1029
   },
   "scope": {
-    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-proof-final-clean materialisiert: Entpacken des ZIP, source/web/project/_site als Web-Wurzel, keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
+    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-proof-final-2 materialisiert: Entpacken des ZIP, source/web/project/_site als Web-Wurzel, keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
     "original_accessible": false,
     "proves": "Der materialisierte Rebuild besteht den Fidelity-Lauf und stimmt in Dateien, Routen, gerenderten DOMs, Netzwerkpfaden, Speicherzustand, Worker-Aushandlung und Pixelbild mit den im ZIP aufgezeichneten Zielbelegen überein, soweit die unten genannten Umgebungs- und Live-Daten-Abweichungen reichen. Das Paket hat keine blockierende Lücke.",
     "does_not_prove": [
@@ -21,23 +21,23 @@
   "method": {
     "unzip": "unzip -q <zip>",
     "web_root": "source/web/project/_site",
-    "serve": "python3 -m http.server 8915 --bind 127.0.0.1",
+    "serve": "python3 -m http.server 8917 --bind 127.0.0.1",
     "browser": "Chromium 158.0.8127.36 via REA capture-browser-scenario",
     "routes": 482,
     "settle_ms": 1500,
     "no_original_repo": true,
     "no_session_knowledge": true,
-    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8915. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt.",
-    "snapshot": "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8915/ <out-dir>",
-    "sweep": "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8915/ <sweep.json> --package .",
+    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8917. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt.",
+    "snapshot": "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8917/ <out-dir> --star-count 473945",
+    "sweep": "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8917/ <sweep.json> --package .",
     "verify": "node audit/scripts/verify-rebuild.mjs . source/web/project/_site --dom <out-dir>/rendered-home.html --route-sweep <sweep.json>",
     "playwright": "playwright-core@1.55.0"
   },
   "checks": {
     "zip_integrity": {
       "status": "pass",
-      "zip_bytes": 12839059,
-      "sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
+      "zip_bytes": 12839047,
+      "sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
       "package_files": 1029
     },
     "package_verification": {
@@ -99,13 +99,9 @@
       "live_bytes": 53606,
       "rebuild_bytes": 53606,
       "normalized_equal": true,
-      "live_stars": [
-        "473,945"
-      ],
-      "rebuild_stars": [
-        "473,945"
-      ],
-      "only_difference": "live GitHub-Sternezähler"
+      "live_stars": ["474,004"],
+      "rebuild_stars": ["473,945"],
+      "only_difference": "live GitHub-Sternezähler (474,004 in der Aufnahme, 473,945 im Rebuild)"
     },
     "route_sweep_dom": {
       "status": "pass",
@@ -210,9 +206,7 @@
         "sources_scanned": 19,
         "scripts_scanned": 17,
         "bytes_scanned": 152963,
-        "providers": [
-          "github"
-        ],
+        "providers": ["github"],
         "service_calls": 3
       },
       "note": "Kein Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst. Die vollständige Capture und der vollständige Skript-Scan belegen die Abwesenheit."
@@ -239,22 +233,24 @@
       "differing": 0,
       "masked": 5136,
       "bbox": null,
-      "reference_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+      "reference_sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
       "rebuild_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
       "viewport": "1280x900",
       "dpr": 1,
       "reduced_motion": "reduce",
-      "live_counter": "473,962",
+      "live_counter": "474,004",
       "rebuild_counter": "473,945",
       "fixture_count": 473945,
       "evidence": "evidence/pixel-diff.json",
       "external": {
-        "reference_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+        "reference_sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
         "rebuild_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
         "exact": true,
         "outside_mask_differing": 0,
+        "byte_identical": false,
         "star_count": 473945
-      }
+      },
+      "exact": true
     },
     "fidelity_lane": {
       "status": "pass",
@@ -280,11 +276,9 @@
       "classification": "external-live-data",
       "unexplained": false,
       "field": "GitHub-Sternezähler (aria-label/title und Count-Span)",
-      "live": "473.945 (Aufnahme), 473.962 (Pixel-Probe)",
-      "rebuild": [
-        "473.945 (Package-DOM und Pixel-Fixture)"
-      ],
-      "why": "Der Wert kommt aus GET https://api.github.com/repos/morluto/rea und ändert sich serverseitig. Das ZIP belegt Quelle, Request, Antwortvertrag und Fallback; ein eingefrorener Wert wäre falsch. Der Pixel-Vergleich setzt den im Referenz-Screenshot belegten Wert als Fixture und maskiert die gemessene Stelle."
+      "live": "474.004 (Aufnahme), 473.945 (Pixel-Referenz/Rebuild-Fixture)",
+      "rebuild": ["473.945 (Rebuild-Snapshot und Pixel-Fixture)"],
+      "why": "Der Wert kommt aus GET https://api.github.com/repos/morluto/rea und ändert sich serverseitig. Das ZIP belegt Quelle, Request, Antwortvertrag und Fallback; ein eingefrorener Wert wäre falsch. Der Pixel-Vergleich setzt den im Rebuild-Snapshot belegten Wert 473.945 als Fixture und maskiert die gemessene Stelle."
     },
     {
       "id": "origin-host",
@@ -292,7 +286,7 @@
       "unexplained": false,
       "field": "Origin der lokalen Asset-Requests",
       "live": "https://rea.tools",
-      "rebuild": "http://127.0.0.1:8915",
+      "rebuild": "http://127.0.0.1:8917",
       "why": "Der Rebuild läuft auf einem lokalen Static-Server. Pfad, Typ und Status aller 11 Requests stimmen überein; absolute Links im HTML bleiben rea.tools."
     },
     {
@@ -324,7 +318,7 @@
   "open_items": [],
   "external_proof": {
     "status": "pass",
-    "independent_root": "/tmp/rea-proof-final-clean",
+    "independent_root": "/tmp/rea-proof-final-2",
     "package_verifier": "1029/1029, 35453/35453, 1114 hashes",
     "route_sweep": {
       "routes": 482,
@@ -332,7 +326,7 @@
       "failed": 0
     },
     "fidelity": "141/141",
-    "screenshot": "byte-identical",
-    "server_port": 8915
+    "screenshot": "0 abweichende Pixel außerhalb der Maske; nicht byte-identisch (Referenz 53960…, Rebuild bf248…)",
+    "server_port": 8917
   }
 }

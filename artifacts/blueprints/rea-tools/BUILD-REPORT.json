@@ -11,12 +11,12 @@
     "sha256": null,
     "platform": "web"
   },
-  "produced_at": "2026-11-22T19:00:00.000Z",
-  "blueprint_id": "bp-bdb34f5353f312f3",
+  "produced_at": "2026-11-22T23:55:00.000Z",
+  "blueprint_id": "bp-1813341f4c20c478",
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "bytes": 12839059,
-    "sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
+    "bytes": 12839047,
+    "sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
     "files": 1029,
     "manifest_files": 1028,
     "source_files": 980,
@@ -90,9 +90,7 @@
         "id": "github",
         "name": "GitHub",
         "kind": "service",
-        "hosts": [
-          "api.github.com"
-        ],
+        "hosts": ["api.github.com"],
         "models": [],
         "calls": 3,
         "observed": true,
@@ -126,9 +124,9 @@
     "viewport": "1280x900",
     "dpr": 1,
     "reduced_motion": "reduce",
-    "reference_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+    "reference_sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
     "rebuild_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
-    "live_counter": "473,962",
+    "live_counter": "474,004",
     "rebuild_counter": "473,945",
     "fixture_count": 473945,
     "differing": 0,
@@ -248,15 +246,13 @@
   "reproducibility": {
     "builds": 2,
     "byte_identical": true,
-    "zip_sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
-    "zip_bytes": 12839059,
+    "zip_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
+    "zip_bytes": 12839047,
     "workspace": ".freebuff/worktrees/8a32b859/a183692902a284289f016c9cd71e7f05ca9eae122d0875b2"
   },
   "external_communication": {
     "observed_requests": 11,
-    "external": [
-      "GET https://api.github.com/repos/morluto/rea"
-    ],
+    "external": ["GET https://api.github.com/repos/morluto/rea"],
     "source_outbound": [
       {
         "kind": "fetch",
@@ -297,7 +293,7 @@
     "verdict": "pass"
   },
   "rebuild": {
-    "base": "http://127.0.0.1:8915",
+    "base": "http://127.0.0.1:8917",
     "routes": 482,
     "rendered": 482,
     "failed": 0,
@@ -316,14 +312,14 @@
     "check_fast": "grün (Typecheck, Lint, Architektur-Guards, test:blueprint-evidence, test:ui-runtime)",
     "corpus_check": {
       "command": "npm run blueprint:check",
-      "sha256": "53e1a976a0f0ed047460f97fcfb75e47eb13c32205d4e25a504e48da0588ce5e",
+      "sha256": "c126af14d48d1c7903bfbf00cec6307477e1c67f8789f8605a4a317574cbfded",
       "result": "Identisch"
     },
     "note": "Der Regressionstest für leere GET-Request-Bodies ist in den fokussierten Capture-Tests enthalten."
   },
   "external_proof": {
     "status": "pass",
-    "independent_root": "/tmp/rea-proof-final-clean",
+    "independent_root": "/tmp/rea-proof-final-2",
     "package_files": 1029,
     "references": "35453/35453",
     "routes": {
@@ -339,27 +335,25 @@
       "unexecutable": 0
     },
     "screenshot": {
-      "reference_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+      "reference_sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
       "rebuild_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
       "exact": true,
-      "outside_mask_differing": 0
+      "outside_mask_differing": 0,
+      "byte_identical": false
     },
     "browser": "/snap/bin/chromium",
     "playwright": "playwright-core@1.55.0",
     "commands": [
       "node audit/scripts/blueprint-verify.mjs .",
-      "python3 -m http.server 8915 --directory source/web/project/_site",
-      "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8915/ <out-dir>",
-      "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8915/ <sweep.json> --package .",
+      "python3 -m http.server 8917 --directory source/web/project/_site",
+      "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8917/ <out-dir> --star-count 473945",
+      "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8917/ <sweep.json> --package .",
       "node audit/scripts/verify-rebuild.mjs . source/web/project/_site --dom <out-dir>/rendered-home.html --route-sweep <sweep.json>"
     ]
   },
   "required_content_classes": {
     "business_logic": {
-      "files": [
-        "flows/flows.json",
-        "specs/logic.md"
-      ],
+      "files": ["flows/flows.json", "specs/logic.md"],
       "functions": 44,
       "calls": 155,
       "events": 37,
@@ -367,18 +361,12 @@
       "ledger_units": 639
     },
     "used_functions": {
-      "files": [
-        "blueprint.json",
-        "BLUEPRINT.md",
-        "flows/flows.json"
-      ],
+      "files": ["blueprint.json", "BLUEPRINT.md", "flows/flows.json"],
       "source_root": "source/web/project"
     },
     "ai_and_services": {
       "inventory": "blueprint.json#internals.services",
-      "providers": [
-        "github"
-      ],
+      "providers": ["github"],
       "call_records": 3,
       "ai_calls": 0,
       "absence_confirmed": true,
@@ -392,14 +380,14 @@
   },
   "build_replay": {
     "status": "pass",
-    "repo_zip_sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
-    "repo_zip_bytes": 12839059,
+    "repo_zip_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
+    "repo_zip_bytes": 12839047,
     "fresh_builds": 2,
-    "fresh_build_sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
-    "fresh_build_bytes": 12839059,
+    "fresh_build_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
+    "fresh_build_bytes": 12839047,
     "byte_identical": true,
     "from_committed_package_inputs": true,
-    "package_input_build_sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
-    "note": "Zwei frische Builds mit identischen Eingaben sind byte-identisch; ein Replay aus den im ZIP/Repo liegenden Quell- und Evidence-Dateien ergibt dieselbe SHA-256."
+    "package_input_build_sha256": "bca13346891e25eba0b89bf4ffa121fc9c2dea5c9edac034345f1ec5b7c732f9",
+    "note": "Zwei frische Builds mit identischen Eingaben sind byte-identisch; ein Replay ausschließlich aus den im finalen ZIP entpackten Quell- und Evidence-Dateien ergibt dieselbe SHA-256."
   }
 }
