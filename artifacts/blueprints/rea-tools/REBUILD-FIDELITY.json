@@ -2,17 +2,14 @@
   "schema": "rea.blueprint.rebuild-report",
   "schema_version": 2,
   "package": {
-    "id": "bp-9f196bf4ce548731",
+    "id": "bp-bdb34f5353f312f3",
     "ceiling": "executed"
   },
   "scope": {
-    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP materialisiert: der vollständige Publish-Baum unter source/web/project/_site; kein Zugriff auf das Original-Repository oder Sitzungswissen",
-    "original_accessible": false,
-    "proves": "Der Lauf belegt, dass das ZIP den vollständigen Publish-Baum, die Routen und die Abnahmeprüfungen trägt und dass der daraus materialisierte Rebuild die dokumentierten Kriterien erfüllt.",
-    "does_not_prove": [
-      "Gleichheit mit dem Originalartefakt; der Browservergleich wird separat im Rebuild-Report geführt.",
-      "Verhalten außerhalb der dokumentierten Kriterien und der als offen gekennzeichneten Punkte."
-    ]
+    "basis": "nicht deklariert",
+    "original_accessible": null,
+    "proves": "Der Bericht belegt nur, dass der geprüfte Rebuild die aufgeführten Prüfungen besteht; woraus er abgeleitet wurde und ob das Original zugänglich war, ist nicht erklärt.",
+    "does_not_prove": ["Gleichheit mit dem Originalartefakt"]
   },
   "criteria": [
     {

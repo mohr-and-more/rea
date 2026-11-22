@@ -12,16 +12,17 @@
     "platform": "web"
   },
   "produced_at": "2026-11-22T19:00:00.000Z",
-  "blueprint_id": "bp-9f196bf4ce548731",
+  "blueprint_id": "bp-bdb34f5353f312f3",
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "bytes": 12823743,
-    "sha256": "72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56",
-    "files": 1024,
-    "manifest_files": 1023,
+    "bytes": 12838990,
+    "sha256": "b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598",
+    "files": 1029,
+    "manifest_files": 1028,
     "source_files": 980,
     "evidence_files": 8,
-    "note": "Das ZIP enthält 1024 Einträge: 1023 im MANIFEST.json geführte Dateien plus MANIFEST.json selbst."
+    "note": "Das ZIP enthält 1029 Einträge: 1028 im MANIFEST.json geführte Dateien plus MANIFEST.json selbst.",
+    "audit_files": 20
   },
   "capture": {
     "scenario": "capture-scenario.json",
@@ -232,21 +233,21 @@
   "verification": {
     "command": "node audit/scripts/blueprint-verify.mjs .",
     "exit": 0,
-    "files": 1024,
-    "references": "35418/35418",
+    "files": 1029,
+    "references": "35456/35456",
     "claim_sha256_checked": 1114,
     "claim_sha256_mismatches": 0,
     "gate": "pass",
     "gate_status": "complete",
     "coverage": 1,
     "open_points": 0,
-    "note": "Gegen das entpackte finale ZIP ausgeführt; 1024 Einträge und alle 35418 Referenzen geprüft."
+    "note": "Gegen das entpackte finale ZIP ausgeführt; 1029 Einträge und alle 35456 Referenzen geprüft."
   },
   "reproducibility": {
     "builds": 2,
     "byte_identical": true,
-    "zip_sha256": "72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56",
-    "zip_bytes": 12823743,
+    "zip_sha256": "b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598",
+    "zip_bytes": 12838990,
     "workspace": ".freebuff/worktrees/8a32b859/a183692902a284289f016c9cd71e7f05ca9eae122d0875b2"
   },
   "external_communication": {
@@ -292,7 +293,7 @@
     "verdict": "pass"
   },
   "rebuild": {
-    "base": "http://127.0.0.1:8905",
+    "base": "http://127.0.0.1:8910",
     "routes": 482,
     "rendered": 482,
     "failed": 0,
@@ -315,5 +316,65 @@
       "result": "Identisch"
     },
     "note": "Der Regressionstest für leere GET-Request-Bodies ist in den fokussierten Capture-Tests enthalten."
+  },
+  "external_proof": {
+    "status": "pass",
+    "independent_root": "/tmp/rea-external-agent-final",
+    "package_files": 1029,
+    "references": "35456/35456",
+    "routes": {
+      "total": 482,
+      "ok": 482,
+      "failed": 0
+    },
+    "fidelity": {
+      "verdict": "pass",
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "unexecutable": 0
+    },
+    "screenshot": {
+      "reference_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+      "rebuild_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+      "exact": true,
+      "outside_mask_differing": 0
+    },
+    "browser": "/snap/bin/chromium",
+    "playwright": "playwright-core@1.55.0",
+    "commands": [
+      "node audit/scripts/blueprint-verify.mjs .",
+      "python3 -m http.server 8910 --directory source/web/project/_site",
+      "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8910/ <out-dir>",
+      "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8910/ <sweep.json> --package .",
+      "node audit/scripts/verify-rebuild.mjs . source/web/project/_site --dom <out-dir>/rendered-home.html --route-sweep <sweep.json>"
+    ]
+  },
+  "required_content_classes": {
+    "business_logic": {
+      "files": ["flows/flows.json", "specs/logic.md"],
+      "functions": 44,
+      "calls": 155,
+      "events": 37,
+      "error_paths": 3,
+      "ledger_units": 639
+    },
+    "used_functions": {
+      "files": ["blueprint.json", "BLUEPRINT.md", "flows/flows.json"],
+      "source_root": "source/web/project"
+    },
+    "ai_and_services": {
+      "inventory": "blueprint.json#internals.services",
+      "providers": ["github"],
+      "call_records": 3,
+      "ai_calls": 0,
+      "absence_confirmed": true,
+      "missing_sections": [],
+      "external_exchanges": [
+        "https://api.github.com/repos/morluto/rea",
+        "../showcase/aegis/test-vectors.json",
+        "./notes.json"
+      ]
+    }
   }
 }

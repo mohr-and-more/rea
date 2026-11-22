@@ -100,9 +100,12 @@ async function withDomSelector(selector) {
     `${JSON.stringify(blueprint, null, 2)}\n`,
     "utf8",
   );
+  const acceptance = JSON.parse(
+    await readFile(join(root, "acceptance.json"), "utf8"),
+  );
   await writeFile(
     join(root, "BLUEPRINT.md"),
-    renderMarkdown({ blueprint, claims: blueprint.claims }),
+    renderMarkdown({ blueprint, claims: blueprint.claims, acceptance }),
     "utf8",
   );
   await writeFile(
@@ -559,7 +562,10 @@ test("the packaged checker and mutator are byte-identical to the repo", async ()
     true,
   );
   for (const name of packaged) {
-    const repoPath = name.replace(/^audit\//, "");
+    const repoPath =
+      name === "audit/scripts/verify-rebuild.mjs"
+        ? "scripts/rebuild-verify.mjs"
+        : name.replace(/^audit\//, "");
     const [shipped, source] = await Promise.all([
       readFile(join(root, name)),
       readFile(new URL(`../../${repoPath}`, import.meta.url)),
@@ -570,6 +576,13 @@ test("the packaged checker and mutator are byte-identical to the repo", async ()
     for (const match of shipped
       .toString("utf8")
       .matchAll(/^[ \t]*import\s+(?:[^"']*?\s+from\s+)?["']([^"']+)["']/gm)) {
+      if (
+        match[1] === "playwright-core" &&
+        (name === "audit/scripts/snapshot-home.mjs" ||
+          name === "audit/scripts/sweep-routes.mjs")
+      ) {
+        continue;
+      }
       assert.match(
         match[1],
         /^(\.{1,2}\/|node:)/,

@@ -4,18 +4,18 @@
 Punkte:** 0 · **Unerklärte Abweichungen:** 0
 
 - **Paket:** `rea-tools-blueprint.zip`
-- **Blueprint-ID:** `bp-9f196bf4ce548731`
-- **SHA-256:** `72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56`
-- **Größe:** 12.823.743 Bytes
+- **Blueprint-ID:** `bp-bdb34f5353f312f3`
+- **SHA-256:** `b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598`
+- **Größe:** 12.838.990 Bytes
 - **Rebuild:** ausschließlich aus dem ZIP materialisiert; Web-Wurzel
-  `source/web/project/_site`, Static-Server `http://127.0.0.1:8905`
+  `source/web/project/_site`, Static-Server `http://127.0.0.1:8910`
 
 ## Prüfergebnis
 
 | Prüfung                | Ergebnis                                                                                                              |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| ZIP-Integrität         | 12.823.743 Bytes; SHA wie oben; 1.024 Einträge                                                                        |
-| Blueprint-Verifikation | 1.024 Dateien, 35.418/35.418 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, `complete`, Coverage 1.0    |
+| ZIP-Integrität         | 12.838.990 Bytes; SHA wie oben; 1.029 Einträge                                                                        |
+| Blueprint-Verifikation | 1.029 Dateien, 35.456/35.456 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, `complete`, Coverage 1.0    |
 | Dateiparität           | 938/938 live verfügbare Dateien byte-gleich; `_headers` ist Host-Konfiguration                                        |
 | HTTP-Routen            | 482/482 Status 200 und SHA-256-gleich                                                                                 |
 | Übersetzungen          | 24 Sprachen, 482 HTML-Routen, 460 lokalisierte HTML-Dateien und 305 Markdown-Dateien byte-gleich                      |
@@ -37,7 +37,7 @@ Punkte:** 0 · **Unerklärte Abweichungen:** 0
    GitHub-API; Quelle, Request, Antwortvertrag und Fallback sind im ZIP. Der
    Pixel-Vergleich nutzt den Referenzwert 473.945 als Fixture und die aus dem
    DOM gemessene Maske. Das ist externe Live-Dynamik, kein Blaupausen-Defekt.
-2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8905`.
+2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8910`.
    Pfad, Typ und Status aller Requests sind gleich; absolute Links bleiben
    `rea.tools`.
 3. **Cloudflare-Header und `_headers`:** Der Static-Server wendet die

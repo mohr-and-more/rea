@@ -3,12 +3,13 @@
   "schema_version": 1,
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "sha256": "72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56",
-    "bytes": 12823743,
-    "blueprint_id": "bp-9f196bf4ce548731"
+    "sha256": "b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598",
+    "bytes": 12838990,
+    "blueprint_id": "bp-bdb34f5353f312f3",
+    "files": 1029
   },
   "scope": {
-    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP materialisiert: Entpacken des ZIP, Materialisieren von source/web/project/_site als Web-Wurzel; kein Zugriff auf das Original-Repository und kein Sitzungswissen",
+    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-external-agent-final materialisiert: Entpacken des ZIP, source/web/project/_site als Web-Wurzel, keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
     "original_accessible": false,
     "proves": "Der materialisierte Rebuild besteht den Fidelity-Lauf und stimmt in Dateien, Routen, gerenderten DOMs, Netzwerkpfaden, Speicherzustand, Worker-Aushandlung und Pixelbild mit den im ZIP aufgezeichneten Zielbelegen überein, soweit die unten genannten Umgebungs- und Live-Daten-Abweichungen reichen. Das Paket hat keine blockierende Lücke.",
     "does_not_prove": [
@@ -20,25 +21,29 @@
   "method": {
     "unzip": "unzip -q <zip>",
     "web_root": "source/web/project/_site",
-    "serve": "python3 -m http.server 8905 --bind 127.0.0.1",
+    "serve": "python3 -m http.server 8910 --bind 127.0.0.1",
     "browser": "Chromium 158.0.8127.36 via REA capture-browser-scenario",
     "routes": 482,
     "settle_ms": 1500,
     "no_original_repo": true,
     "no_session_knowledge": true,
-    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8905. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt."
+    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8910. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt.",
+    "snapshot": "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8910/ <out-dir>",
+    "sweep": "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8910/ <sweep.json> --package .",
+    "verify": "node audit/scripts/verify-rebuild.mjs . source/web/project/_site --dom <out-dir>/rendered-home.html --route-sweep <sweep.json>",
+    "playwright": "playwright-core@1.55.0"
   },
   "checks": {
     "zip_integrity": {
       "status": "pass",
-      "zip_bytes": 12823743,
-      "sha256": "72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56",
-      "package_files": 1024
+      "zip_bytes": 12838990,
+      "sha256": "b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598",
+      "package_files": 1029
     },
     "package_verification": {
       "status": "pass",
-      "files": 1024,
-      "references": "35418/35418",
+      "files": 1029,
+      "references": "35456/35456",
       "claim_sha256_checked": 1114,
       "claim_sha256_mismatches": 0,
       "gate": "pass",
@@ -104,7 +109,12 @@
       "matched": 482,
       "failed": 0,
       "normalization": "GitHub-Sternezähler in aria-label/title und Count-Span (lokalisiert)",
-      "settled_ms": 1500
+      "settled_ms": 1500,
+      "external": {
+        "routes": 482,
+        "ok": 482,
+        "failed": 0
+      }
     },
     "network": {
       "status": "pass",
@@ -231,7 +241,14 @@
       "live_counter": "473,962",
       "rebuild_counter": "473,945",
       "fixture_count": 473945,
-      "evidence": "evidence/pixel-diff.json"
+      "evidence": "evidence/pixel-diff.json",
+      "external": {
+        "reference_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+        "rebuild_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+        "exact": true,
+        "outside_mask_differing": 0,
+        "star_count": 473945
+      }
     },
     "fidelity_lane": {
       "status": "pass",
@@ -267,7 +284,7 @@
       "unexplained": false,
       "field": "Origin der lokalen Asset-Requests",
       "live": "https://rea.tools",
-      "rebuild": "http://127.0.0.1:8905",
+      "rebuild": "http://127.0.0.1:8910",
       "why": "Der Rebuild läuft auf einem lokalen Static-Server. Pfad, Typ und Status aller 11 Requests stimmen überein; absolute Links im HTML bleiben rea.tools."
     },
     {
@@ -296,5 +313,17 @@
     "coverage": 1,
     "verdict": "0 unerklärte Abweichungen; keine offene, blockierende Lücke"
   },
-  "open_items": []
+  "open_items": [],
+  "external_proof": {
+    "status": "pass",
+    "independent_root": "/tmp/rea-external-agent-final",
+    "route_sweep": {
+      "routes": 482,
+      "ok": 482,
+      "failed": 0
+    },
+    "fidelity": "141/141",
+    "screenshot": "byte-identical",
+    "package_verifier": "1029/1029, 35456/35456, 1114 hashes"
+  }
 }

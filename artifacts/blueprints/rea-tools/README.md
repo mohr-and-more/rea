@@ -10,15 +10,15 @@ Zielbelege verglichen.
 | Feld                    | Wert                                                                    |
 | ----------------------- | ----------------------------------------------------------------------- |
 | Ziel                    | `https://rea.tools/` — „REA: Reverse Engineering for Your Coding Agent“ |
-| Blueprint-ID            | `bp-9f196bf4ce548731`                                                   |
+| Blueprint-ID            | `bp-bdb34f5353f312f3`                                                   |
 | Paket                   | `rea-tools-blueprint.zip`                                               |
-| Größe                   | 12.823.743 Bytes                                                        |
-| SHA-256                 | `72abddd689dab267147623f21a55416b937023607556c59fc2816921d04a4d56`      |
+| Größe                   | 12.838.990 Bytes                                                        |
+| SHA-256                 | `b388db5e5e3bc6c1ba94fc05c35352abe01319da12267f8753dfa5814de3e598`      |
 | Gate                    | `ok=true`, Status `complete`, 0 Violations, Coverage 1.0                |
 | Ledger                  | 639 von 639 Einheiten belegt, 0 Gaps                                    |
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |
 | Vollständigkeitsprüfung | 25 von 25 Pflichtprüfungen, Score 100, 0 Gaps                           |
-| Abnahmeprüfungen        | 140 von 140 im Fidelity-Lauf                                            |
+| Abnahmeprüfungen        | 141 von 141 im externen Fidelity-Lauf                                   |
 | Rebuild                 | 482 von 482 Routen im Browser gerendert; Fidelity 141 von 141           |
 | Reproduzierbarkeit      | Zwei Builds byte-identisch; SHA-256 wie oben                            |
 
@@ -99,7 +99,7 @@ dem ZIP erzeugt:
 
 1. ZIP entpacken.
 2. `source/web/project/_site/` als Web-Wurzel ausliefern
-   (`python3 -m http.server 8905 --bind 127.0.0.1`).
+   (`python3 -m http.server 8910 --bind 127.0.0.1`).
 3. Alle 482 Routen mit Chromium rendern; nach jeder Navigation 1,5 s settlen.
 4. Dateien, Routen, DOM, Netzwerk, Speicher, O1/O2-Belege und die
    Fidelity-Lane vergleichen.
@@ -108,8 +108,8 @@ Ergebnis:
 
 | Prüfung                | Ergebnis                                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
-| Archiv und Manifest    | 1.024 ZIP-Einträge, 1.023 Manifest-Dateien, 980 Source-Dateien, 8 Evidence-Dateien                           |
-| Blueprint-Verifikation | 35.418 / 35.418 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, Status `complete`, Coverage 1.0 |
+| Archiv und Manifest    | 1.029 ZIP-Einträge, 1.028 Manifest-Dateien, 980 Source-Dateien, 8 Evidence-Dateien                           |
+| Blueprint-Verifikation | 35.456 / 35.456 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, Status `complete`, Coverage 1.0 |
 | Dateiparität über HTTP | 938 / 938 live gehashte Dateien byte-gleich; `_headers` ist Host-Konfiguration                               |
 | HTML-Routen über HTTP  | 482 / 482 Status 200 und SHA-256-gleich                                                                      |
 | Gerenderte Routen      | 482 / 482 im Rebuild gerendert, 0 fehlgeschlagen                                                             |
@@ -122,6 +122,28 @@ Ergebnis:
 | Tests                  | `npm run test:blueprint-evidence`: 243 / 243 in 29 Dateien; fokussierte Capture-Tests 75 / 75                |
 | Schnelle Abnahme       | `npm run check:fast`: grün (Typecheck, Lint, Architektur-Guards, Evidence- und UI-Runtime-Tests)             |
 
+### Externer Blindlauf (frisches Verzeichnis außerhalb des Repos)
+
+Der abschließende Beweis lief in `/tmp/rea-external-agent-final` — ohne
+Repository, ohne Originalquelle und ohne Env-Dateien. Die ZIP-eigenen Skripte
+`audit/scripts/blueprint-verify.mjs`, `snapshot-home.mjs`, `sweep-routes.mjs`
+und `verify-rebuild.mjs` wurden dort aus dem entpackten Paket ausgeführt:
+
+- **Paketprüfung:** 1.029 Dateien, 35.456/35.456 Referenzen, 1.114 Hashes,
+  Gate `pass`, Status `complete`, 0 Violations.
+- **Lokale Instanz:** `python3 -m http.server 8910` mit
+  `source/web/project/_site`; Startseite HTTP 200.
+- **Routen:** 482/482 gerendert, 0 fehlgeschlagen.
+- **DOM:** im Browser gerendert (nicht rohes HTML); 140/140 Basiskriterien
+  bestanden.
+- **Fidelity:** 141/141 bestanden, 0 failed/skipped/unexecutable.
+- **Screenshot:** externer Screenshot ist byte-identisch mit
+  `surface/screenshot.png` (`bf248f…`), inklusive des auf 473.945 fixierten
+  GitHub-Sternzählers; kein Pixel außerhalb der Referenz.
+- **Abhängigkeit:** `playwright-core@1.55.0` und `/snap/bin/chromium` sind
+  Prüfwerkzeuge; sie sind in `README-REBUILD.md` deklariert. Die statische
+  Instanz braucht sie nicht.
+
 Drei Differenzen sind erklärt und keine Blaupausen-Defekte:
 
 - **GitHub-Sternezähler**: live 473.945 in der Aufnahme bzw. 473.962 in der
@@ -130,7 +152,7 @@ Drei Differenzen sind erklärt und keine Blaupausen-Defekte:
   den Pixel-Vergleich wurde der im Referenz-Screenshot belegte Wert 473.945
   als Fixture gesetzt und die gemessene Maske angewendet. Ein eingefrorener
   Wert wäre sonst falsch.
-- **Origin**: live `https://rea.tools`, Rebuild `http://127.0.0.1:8905`.
+- **Origin**: live `https://rea.tools`, Rebuild `http://127.0.0.1:8910`.
   Alle Pfade, Typen und Status sind gleich; absolute Links im HTML bleiben
   `rea.tools`.
 - **Cloudflare-Header und `_headers`**: der lokale Static-Server wendet
@@ -139,6 +161,34 @@ Drei Differenzen sind erklärt und keine Blaupausen-Defekte:
   Datei mit 200 ausgeliefert. Die Datei und `wrangler.toml` sind im ZIP; der
   Vergleich prüft die ausgelieferten Bytes und Routen. Damit sind 938
   Live-Dateien byte-gleich, nicht 939.
+
+## Die drei Pflicht-Inhaltsklassen
+
+Der externe Blindlauf hat nicht nur Dateien verglichen, sondern die drei vom
+Auftrag geforderten Inhaltsklassen an ihren Paketstellen geprüft:
+
+1. **Business-Logik und Workflow:** `flows/flows.json` enthält die belegten
+   Workflow-Schritte und Verzweigungen; `specs/logic.md` beschreibt Regeln,
+   Fehlerpfade und Statusübergänge. Die 639 Ledger-Einheiten und 140
+   Abnahmekriterien binden sie an Bytes und ausführbare Prüfungen.
+   Die 15 analysierten JavaScript-Dateien liefern 44 Funktionen, 155 Aufrufe,
+   37 Event-Bindings und 3 Fehlerpfade; alle Source-Hashes sind im Manifest.
+2. **Genutzte Funktionen:** `blueprint.json` und `BLUEPRINT.md` führen die
+   Funktions-/Aufruf-Inventur mit Datei, Zeile, Signatur und Evidenz;
+   `flows/flows.json` verbindet die Funktionen mit den Workflow-Schritten.
+   Die Quellbytes liegen unter `source/web/project/`; der Rebuild rendert die
+   daraus gebaute Web-Wurzel.
+3. **KI-/Dienstkommunikation:** das Service-Inventar enthält drei
+   Call-Records zum einzigen Provider GitHub, jeweils mit Quelle, Request,
+   Status und Antwortbeleg. Die vollständige Aufnahme (11 Requests) und der
+   Scan von 17 Skripten (152.963 Bytes) enthalten **keinen** KI-Textaufruf;
+   `service-absence:ai.confirmed=true` und `missing_sections=[]` belegen die
+   Abwesenheit. Same-origin-Aufrufe zu `test-vectors.json` und `notes.json`
+   sind getrennt als solche ausgewiesen.
+
+Alle drei Klassen lösen im Paketverzeichnis auf (35.456/35.456 Referenzen) und
+sind mit den 141 externen Fidelity-Prüfungen bzw. 639/639 Ledger-Einheiten
+abgedeckt. Der externe Prüfer braucht dafür keine Datei außerhalb des ZIPs.
 
 ## Keine offenen Gaps
 
@@ -156,9 +206,11 @@ cd rea-tools-blueprint
 node audit/scripts/blueprint-verify.mjs .
 ```
 
-Erwartet: 1.024 Dateien im Paketverzeichnis, 35.418 von 35.418 Referenzen,
+Erwartet: 1.029 Dateien im Paketverzeichnis, 35.456 von 35.456 Referenzen,
 1.114 Claim-Prüfsummen ohne Abweichung, Gate `pass` mit `ok=true`, Status
-`complete`, Coverage 1.0 und 0 Gaps.
+`complete`, Coverage 1.0 und 0 Gaps. Danach `node audit/scripts/verify-rebuild.mjs`
+mit einem im Browser gerenderten `--dom`-Snapshot und optionalem
+`--route-sweep`; die genauen Befehle stehen in `README-REBUILD.md`.
 
 Der Rebuild-Bericht mit allen Einzelprüfungen liegt in
 `REBUILD-REPORT.json`; `REBUILD-FIDELITY.json` ist der vollständige

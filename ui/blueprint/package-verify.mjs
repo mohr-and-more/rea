@@ -573,7 +573,11 @@ export async function verifyPackageDir(root) {
       omitted: [],
       readFile: read,
       renderMarkdown: () =>
-        renderMarkdown({ blueprint, claims: blueprint.claims ?? [] }),
+        renderMarkdown({
+          blueprint,
+          claims: blueprint.claims ?? [],
+          acceptance,
+        }),
     });
     // Selector and digest findings were already collected above from the same
     // bytes; the gate would repeat them. Merge only its other verdicts so each

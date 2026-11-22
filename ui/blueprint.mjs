@@ -4286,7 +4286,11 @@ export async function buildBlueprint(config) {
     "Die Dokumente und das Agenten-Briefing entstehen.",
     90,
   );
-  const markdown = renderMarkdown({ blueprint: bp, claims: compiled.claims });
+  const markdown = renderMarkdown({
+    blueprint: bp,
+    claims: compiled.claims,
+    acceptance: compiled.acceptance,
+  });
   const prompt = renderPrompt({ blueprint: bp, claims: compiled.claims });
 
   ctx.bundle.addData("BLUEPRINT.md", markdown);
@@ -4308,7 +4312,7 @@ export async function buildBlueprint(config) {
     "schemas/          JSON-Schemas für Behauptungen, Ledger, Manifest und Flows.",
     "flows/            Aufgenommene Abläufe als JSON (Schritt, Ziel, Beleg).",
     "specs/            UI- und Logik-Spec für den Nachbau.",
-    "audit/            Selbstprüfung: Prüfer, Mutator, Gate-Codes, Fidelity-Bericht, Rebuild, Reproduktion.",
+    "audit/            Selbstprüfung: Prüfer, Mutator, Rebuild-Prüfer und Gate-Codes.",
     "evidence/         Aufnahmen, Analysen und Werkzeugergebnisse.",
   ];
   if (bp.source_included) {
@@ -4445,7 +4449,11 @@ export async function buildBlueprint(config) {
     manifest,
     markdown,
     renderMarkdown: () =>
-      renderMarkdown({ blueprint: bp, claims: compiled.claims }),
+      renderMarkdown({
+        blueprint: bp,
+        claims: compiled.claims,
+        acceptance: compiled.acceptance,
+      }),
     readFile: (path) =>
       path === "MANIFEST.json" ? Buffer.from(manifestText) : packageFiles[path],
   });

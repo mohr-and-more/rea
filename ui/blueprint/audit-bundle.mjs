@@ -24,6 +24,21 @@ const ENTRIES = [
     cli: resolve(PROJECT, "scripts/blueprint-verify.mjs"),
     name: "audit/scripts/blueprint-verify.mjs",
   },
+  {
+    entry: fileURLToPath(new URL("./fidelity.mjs", import.meta.url)),
+    cli: resolve(PROJECT, "scripts/rebuild-verify.mjs"),
+    name: "audit/scripts/verify-rebuild.mjs",
+  },
+  {
+    entry: resolve(PROJECT, "scripts/snapshot-home.mjs"),
+    cli: resolve(PROJECT, "scripts/snapshot-home.mjs"),
+    name: "audit/scripts/snapshot-home.mjs",
+  },
+  {
+    entry: resolve(PROJECT, "scripts/sweep-routes.mjs"),
+    cli: resolve(PROJECT, "scripts/sweep-routes.mjs"),
+    name: "audit/scripts/sweep-routes.mjs",
+  },
 ];
 // The fidelity reproducer only makes sense with its packaged report and rebuild.
 const FIDELITY = {
