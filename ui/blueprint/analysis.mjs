@@ -246,6 +246,96 @@ function webObservationUnits(targetClass, ceiling, facts) {
   return units;
 }
 
+/**
+ * The capture's own completeness verdict, as a derived claim.
+ *
+ * A producer saying `incomplete` is not the same as a missing package section:
+ * `missing_sections: ["events"]` with retained events is explained, while a
+ * missing non-event section is a blocking gap. Keeping this distinction in the
+ * ledger is what stops an absence claim from being derived from a capture that
+ * itself says it is incomplete.
+ */
+function captureCompletenessUnits(targetClass, ceiling, built, inputs) {
+  const completeness = built?.capture?.completeness;
+  if (!completeness || typeof completeness !== "object") return [];
+  if (inputs.length === 0) return [];
+  const status = String(completeness.status || "unknown");
+  const missing = (
+    Array.isArray(completeness.missing_sections)
+      ? completeness.missing_sections
+      : []
+  ).filter((section) => typeof section === "string" && section);
+  const retained = Number.isInteger(built?.behavior?.events?.retained)
+    ? built.behavior.events.retained
+    : 0;
+  const missingWithoutEvents = missing.filter(
+    (section) => section.toLowerCase() !== "events",
+  );
+  const eventsExplained =
+    missing.some((section) => section.toLowerCase() === "events") &&
+    retained > 0;
+  const blocking =
+    missingWithoutEvents.length > 0 ||
+    (status !== "complete" && retained === 0);
+  const pointer = built?.capture?.completeness_pointer || "/completeness";
+  const statement = `Die Aufnahme meldet Vollständigkeit "${status}"${
+    missing.length ? `; fehlende Abschnitte: ${missing.join(", ")}` : ""
+  }; ${retained} Event(s) aufbewahrt.`;
+  const id = claimId(`${targetClass}.capture-completeness`, status);
+  const subject = "capture completeness";
+  const entryId = `capture-completeness:${subject}`;
+  return [
+    {
+      claim: makeClaim({
+        id,
+        statement,
+        kind: "derived",
+        ceiling: staticCeiling(ceiling),
+        subject: pointer,
+        evidence: [
+          {
+            path: "evidence/web-capture.json",
+            selector: { type: "pointer", pointer },
+          },
+        ],
+        derivation: { rule: "capture.completeness", inputs: [...inputs] },
+        // The ledger entry resolves whether it is covered or a gap; an
+        // acceptance id would point at a check this run never emits.
+        falsifier: `gap:${entryId}`,
+        limits: [
+          blocking
+            ? "Die Aufnahme ist für die fehlenden Abschnitte nicht vollständig; eine Abwesenheits- oder Gleichheitsbehauptung ist daraus nicht ableitbar."
+            : eventsExplained
+              ? "Der Abschnitt `events` fehlt in der Vollständigkeitsangabe, die Events selbst sind aber mit einer positiven Anzahl aufbewahrt."
+              : "Die Vollständigkeitsangabe des Producers wird unverändert übernommen.",
+        ],
+      }),
+      entry: {
+        id: entryId,
+        class: "capture-completeness",
+        subject,
+        source: {
+          path: "evidence/web-capture.json",
+          selector: { type: "pointer", pointer },
+        },
+        status: blocking ? "gap" : "covered",
+        claims: [id],
+        ...(blocking
+          ? {
+              gap: {
+                id: entryId,
+                why: statement,
+                action:
+                  "Die Aufnahme mit denselben Schritten und längerer Wartezeit wiederholen; fehlende Events durch gezielte Klicks auslösen.",
+                blocking: true,
+              },
+            }
+          : {}),
+      },
+    },
+  ];
+}
+
 function derivedUnits(targetClass, ceiling, reconstruction, inputs) {
   if (inputs.length === 0) return [];
   return reconstruction.map((step, index) => {
@@ -371,6 +461,8 @@ function factsOf(built, reconstruction, openQuestions) {
     internals: built?.internals ?? {},
     data: built?.data ?? {},
     dependencies: built?.dependencies ?? [],
+    capture_completeness: built?.capture?.completeness ?? null,
+    capture_limits: built?.capture?.limitations ?? [],
     coverage: built?.coverage ?? [],
     reconstruction,
     acceptance: built?.acceptance ?? [],
@@ -392,6 +484,15 @@ function unitsOf({
     targetClass === "web"
       ? webObservationUnits(targetClass, ceiling, built)
       : [];
+  const completenessUnits =
+    targetClass === "web"
+      ? captureCompletenessUnits(
+          targetClass,
+          ceiling,
+          built,
+          [...evidenceUnits, ...captureUnits].map((unit) => unit.claim.id),
+        )
+      : [];
   const derived = derivedUnits(
     targetClass,
     ceiling,
@@ -399,7 +500,13 @@ function unitsOf({
     evidenceUnits.map((unit) => unit.claim.id),
   );
   const assumed = assumedUnits(targetClass, openQuestions);
-  return [...evidenceUnits, ...captureUnits, ...derived, ...assumed];
+  return [
+    ...evidenceUnits,
+    ...captureUnits,
+    ...completenessUnits,
+    ...derived,
+    ...assumed,
+  ];
 }
 
 /**

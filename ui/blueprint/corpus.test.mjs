@@ -106,7 +106,7 @@ test("the corpus package passes the gate without allowIncomplete", async () => {
   // route, node or request the capture should have covered.
   assert.equal(
     result.ledger.denominators.reduce((sum, item) => sum + item.items, 0),
-    18,
+    19,
   );
   // Packaging the rebuild adds no ledger unit: the denominator still counts
   // what the capture should cover, and the open points stay O1-O3.

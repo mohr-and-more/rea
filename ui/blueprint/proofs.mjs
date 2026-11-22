@@ -95,8 +95,12 @@ const APPLY = {
   "ledger-missing": async (root) => {
     const path = join(root, LEDGER);
     const ledger = await readJson(path);
+    // The completeness unit is the falsifier of a derived claim. Removing it
+    // would add a second, unrelated `claim.falsifier.missing` defect; keep this
+    // proof about the ledger accounting alone.
     const index = ledger.entries.findIndex(
-      (entry) => entry.status === "covered",
+      (entry) =>
+        entry.status === "covered" && entry.class !== "capture-completeness",
     );
     if (index < 0) throw new Error("the ledger has no covered entry");
     ledger.entries.splice(index, 1);

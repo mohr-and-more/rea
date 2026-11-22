@@ -16,6 +16,11 @@ const builtFixture = () => ({
     platform: "web",
   },
   coverage: ["DOM und sichtbare Oberfläche"],
+  capture: {
+    completeness: { status: "incomplete", missing_sections: ["events"] },
+    completeness_pointer: "/completeness",
+    limitations: [],
+  },
   surface: {
     title: "Shop",
     url: "https://shop.test",
@@ -37,6 +42,11 @@ const builtFixture = () => ({
   behavior: {
     network: {
       requests: [{ method: "POST", path: "/api/orders", status: 201 }],
+    },
+    events: {
+      retained: 56,
+      dropped: 0,
+      by_kind: [{ name: "request", count: 11 }],
     },
   },
   internals: {},
@@ -65,6 +75,12 @@ const ctxFixture = () => ({
       path: "evidence/network.json",
       bytes: 12,
       sha256: "a".repeat(64),
+    },
+    {
+      role: "capture",
+      path: "evidence/web-capture.json",
+      bytes: 100,
+      sha256: "b".repeat(64),
     },
   ],
   warnings: ["Aufnahme ohne Screenshot"],
@@ -171,7 +187,11 @@ test("a changed fact changes the digest", () => {
 test("claims separate what was observed, derived and assumed", () => {
   const analysis = toAnalysis(builtFixture(), ctxFixture());
   const observed = analysis.claims.find((claim) => claim.kind === "observed");
-  const derived = analysis.claims.find((claim) => claim.kind === "derived");
+  const derived = analysis.claims.find(
+    (claim) =>
+      claim.kind === "derived" &&
+      claim.derivation.rule === "reconstruction.step",
+  );
   const assumed = analysis.claims.find((claim) => claim.kind === "assumed");
 
   assert.equal(observed.evidence[0].path, "evidence/network.json");
@@ -329,4 +349,36 @@ test("an evidence-file claim never claims more than a static ceiling", () => {
     (claim) => claim.subject === "/behavior/network/requests/0",
   );
   assert.equal(request.ceiling, "executed");
+});
+
+test("capture completeness explains retained events instead of hiding them", () => {
+  const analysis = toAnalysis(builtFixture(), ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.capture-completeness."),
+  );
+  assert.ok(claim, "capture completeness claim is missing");
+  assert.equal(claim.kind, "derived");
+  assert.equal(claim.derivation.rule, "capture.completeness");
+  assert.match(claim.statement, /events/);
+  assert.match(claim.statement, /56 Event/);
+  const entry = analysis.ledger.find(
+    (item) => item.class === "capture-completeness",
+  );
+  assert.equal(entry.status, "covered");
+  assert.equal(entry.gap, undefined);
+});
+
+test("capture completeness is a blocking gap for a missing non-event section", () => {
+  const built = builtFixture();
+  built.capture.completeness = {
+    status: "incomplete",
+    missing_sections: ["screenshot"],
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const entry = analysis.ledger.find(
+    (item) => item.class === "capture-completeness",
+  );
+  assert.equal(entry.status, "gap");
+  assert.match(entry.gap.why, /screenshot/);
+  assert.equal(entry.gap.blocking, true);
 });

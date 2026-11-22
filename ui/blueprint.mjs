@@ -3527,6 +3527,17 @@ async function buildWeb(ctx) {
   }
 
   return {
+    // The capture's own completeness report belongs to the run's facts, not to
+    // the prose: the claim compiler has to explain an `incomplete` producer
+    // verdict instead of letting the package read as complete.
+    capture: {
+      completeness: capture.completeness ?? null,
+      completeness_pointer: `${captureBase}/completeness`,
+      limitations: Array.isArray(capture.limitations)
+        ? capture.limitations
+        : [],
+      limitations_pointer: `${captureBase}/limitations`,
+    },
     target: {
       kind: "web",
       input: ctx.target,
