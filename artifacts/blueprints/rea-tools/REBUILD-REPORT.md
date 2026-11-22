@@ -5,8 +5,8 @@ Punkte:** 0 · **Unerklärte Abweichungen:** 0
 
 - **Paket:** `rea-tools-blueprint.zip`
 - **Blueprint-ID:** `bp-bdb34f5353f312f3`
-- **SHA-256:** `358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608`
-- **Größe:** 12.839.029 Bytes
+- **SHA-256:** `8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0`
+- **Größe:** 12.839.059 Bytes
 - **Rebuild:** ausschließlich aus dem ZIP materialisiert; Web-Wurzel
   `source/web/project/_site`, Static-Server `http://127.0.0.1:8910`
 
@@ -14,8 +14,8 @@ Punkte:** 0 · **Unerklärte Abweichungen:** 0
 
 | Prüfung                | Ergebnis                                                                                                              |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| ZIP-Integrität         | 12.839.029 Bytes; SHA wie oben; 1.029 Einträge                                                                        |
-| Blueprint-Verifikation | 1.029 Dateien, 35.456/35.456 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, `complete`, Coverage 1.0    |
+| ZIP-Integrität         | 12.839.059 Bytes; SHA wie oben; 1.029 Einträge                                                                        |
+| Blueprint-Verifikation | 1.029 Dateien, 35.453/35.453 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, `complete`, Coverage 1.0    |
 | Dateiparität           | 938/938 live verfügbare Dateien byte-gleich; `_headers` ist Host-Konfiguration                                        |
 | HTTP-Routen            | 482/482 Status 200 und SHA-256-gleich                                                                                 |
 | Übersetzungen          | 24 Sprachen, 482 HTML-Routen, 460 lokalisierte HTML-Dateien und 305 Markdown-Dateien byte-gleich                      |

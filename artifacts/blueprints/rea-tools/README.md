@@ -12,8 +12,8 @@ Zielbelege verglichen.
 | Ziel                    | `https://rea.tools/` — „REA: Reverse Engineering for Your Coding Agent“ |
 | Blueprint-ID            | `bp-bdb34f5353f312f3`                                                   |
 | Paket                   | `rea-tools-blueprint.zip`                                               |
-| Größe                   | 12.839.029 Bytes                                                        |
-| SHA-256                 | `358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608`      |
+| Größe                   | 12.839.059 Bytes                                                        |
+| SHA-256                 | `8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0`      |
 | Gate                    | `ok=true`, Status `complete`, 0 Violations, Coverage 1.0                |
 | Ledger                  | 639 von 639 Einheiten belegt, 0 Gaps                                    |
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |
@@ -109,7 +109,7 @@ Ergebnis:
 | Prüfung                | Ergebnis                                                                                                     |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------ |
 | Archiv und Manifest    | 1.029 ZIP-Einträge, 1.028 Manifest-Dateien, 980 Source-Dateien, 8 Evidence-Dateien                           |
-| Blueprint-Verifikation | 35.456 / 35.456 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, Status `complete`, Coverage 1.0 |
+| Blueprint-Verifikation | 35.453 / 35.453 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, Status `complete`, Coverage 1.0 |
 | Dateiparität über HTTP | 938 / 938 live gehashte Dateien byte-gleich; `_headers` ist Host-Konfiguration                               |
 | HTML-Routen über HTTP  | 482 / 482 Status 200 und SHA-256-gleich                                                                      |
 | Gerenderte Routen      | 482 / 482 im Rebuild gerendert, 0 fehlgeschlagen                                                             |
@@ -129,7 +129,7 @@ Repository, ohne Originalquelle und ohne Env-Dateien. Die ZIP-eigenen Skripte
 `audit/scripts/blueprint-verify.mjs`, `snapshot-home.mjs`, `sweep-routes.mjs`
 und `verify-rebuild.mjs` wurden dort aus dem entpackten Paket ausgeführt:
 
-- **Paketprüfung:** 1.029 Dateien, 35.456/35.456 Referenzen, 1.114 Hashes,
+- **Paketprüfung:** 1.029 Dateien, 35.453/35.453 Referenzen, 1.114 Hashes,
   Gate `pass`, Status `complete`, 0 Violations.
 - **Lokale Instanz:** `python3 -m http.server 8910` mit
   `source/web/project/_site`; Startseite HTTP 200.
@@ -186,7 +186,7 @@ Auftrag geforderten Inhaltsklassen an ihren Paketstellen geprüft:
    Abwesenheit. Same-origin-Aufrufe zu `test-vectors.json` und `notes.json`
    sind getrennt als solche ausgewiesen.
 
-Alle drei Klassen lösen im Paketverzeichnis auf (35.456/35.456 Referenzen) und
+Alle drei Klassen lösen im Paketverzeichnis auf (35.453/35.453 Referenzen) und
 sind mit den 141 externen Fidelity-Prüfungen bzw. 639/639 Ledger-Einheiten
 abgedeckt. Der externe Prüfer braucht dafür keine Datei außerhalb des ZIPs.
 
@@ -206,7 +206,7 @@ cd rea-tools-blueprint
 node audit/scripts/blueprint-verify.mjs .
 ```
 
-Erwartet: 1.029 Dateien im Paketverzeichnis, 35.456 von 35.456 Referenzen,
+Erwartet: 1.029 Dateien im Paketverzeichnis, 35.453 von 35.453 Referenzen,
 1.114 Claim-Prüfsummen ohne Abweichung, Gate `pass` mit `ok=true`, Status
 `complete`, Coverage 1.0 und 0 Gaps. Danach `node audit/scripts/verify-rebuild.mjs`
 mit einem im Browser gerenderten `--dom`-Snapshot und optionalem

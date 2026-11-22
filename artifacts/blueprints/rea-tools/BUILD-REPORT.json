@@ -15,8 +15,8 @@
   "blueprint_id": "bp-bdb34f5353f312f3",
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "bytes": 12839029,
-    "sha256": "358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608",
+    "bytes": 12839059,
+    "sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
     "files": 1029,
     "manifest_files": 1028,
     "source_files": 980,
@@ -234,20 +234,20 @@
     "command": "node audit/scripts/blueprint-verify.mjs .",
     "exit": 0,
     "files": 1029,
-    "references": "35456/35456",
+    "references": "35453/35453",
     "claim_sha256_checked": 1114,
     "claim_sha256_mismatches": 0,
     "gate": "pass",
     "gate_status": "complete",
     "coverage": 1,
     "open_points": 0,
-    "note": "Gegen das entpackte finale ZIP ausgeführt; 1029 Einträge und alle 35456 Referenzen geprüft."
+    "note": "Gegen das entpackte finale ZIP ausgeführt; 1029 Einträge und alle 35453 Referenzen geprüft."
   },
   "reproducibility": {
     "builds": 2,
     "byte_identical": true,
-    "zip_sha256": "358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608",
-    "zip_bytes": 12839029,
+    "zip_sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
+    "zip_bytes": 12839059,
     "workspace": ".freebuff/worktrees/8a32b859/a183692902a284289f016c9cd71e7f05ca9eae122d0875b2"
   },
   "external_communication": {
@@ -321,7 +321,7 @@
     "status": "pass",
     "independent_root": "/tmp/rea-external-agent-final",
     "package_files": 1029,
-    "references": "35456/35456",
+    "references": "35453/35453",
     "routes": {
       "total": 482,
       "ok": 482,

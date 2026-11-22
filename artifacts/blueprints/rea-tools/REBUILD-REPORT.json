@@ -3,8 +3,8 @@
   "schema_version": 1,
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "sha256": "358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608",
-    "bytes": 12839029,
+    "sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
+    "bytes": 12839059,
     "blueprint_id": "bp-bdb34f5353f312f3",
     "files": 1029
   },
@@ -36,14 +36,14 @@
   "checks": {
     "zip_integrity": {
       "status": "pass",
-      "zip_bytes": 12839029,
-      "sha256": "358083e1a558e823c3e1d8b45e2fc29e6b815caaeea20b4edf82b8646a141608",
+      "zip_bytes": 12839059,
+      "sha256": "8f7e906d77cfa855f001cecb31cceb55ce2e3ff00d094fdc576229e455cb9dc0",
       "package_files": 1029
     },
     "package_verification": {
       "status": "pass",
       "files": 1029,
-      "references": "35456/35456",
+      "references": "35453/35453",
       "claim_sha256_checked": 1114,
       "claim_sha256_mismatches": 0,
       "gate": "pass",
@@ -324,6 +324,6 @@
     },
     "fidelity": "141/141",
     "screenshot": "byte-identical",
-    "package_verifier": "1029/1029, 35456/35456, 1114 hashes"
+    "package_verifier": "1029/1029, 35453/35453, 1114 hashes"
   }
 }
