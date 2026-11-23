@@ -32,6 +32,7 @@ const DEFAULTS = Object.freeze({
   workerNegotiation: "artifacts/captures/rea-tools/worker-negotiation.json",
   pixelDiff: "artifacts/captures/rea-tools/pixel-diff.json",
   rebuildScreenshot: "artifacts/captures/rea-tools/rebuild-screenshot.png",
+  scenario: "artifacts/blueprints/rea-tools/capture-scenario.json",
 });
 
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -78,6 +79,7 @@ async function main() {
   const rebuildScreenshot = resolve(
     args["rebuild-screenshot"] ?? DEFAULTS.rebuildScreenshot,
   );
+  const scenario = resolve(args.scenario ?? DEFAULTS.scenario);
   const out = resolve(args.out ?? DEFAULTS.out);
   const generatedAt = args["generated-at"] ?? DEFAULTS.generatedAt;
   const scripts = resolve(args.scripts ?? join(sourceRoot, "_site", "assets"));
@@ -102,6 +104,7 @@ async function main() {
           workerNegotiation,
           pixelDiff,
           rebuildScreenshot,
+          scenario,
         },
       },
       includeSources: true,

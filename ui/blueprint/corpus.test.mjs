@@ -487,6 +487,8 @@ test("the package ships the derived accessibility and storage records", async ()
     .map((entry) => entry.path)
     .sort();
   assert.deepEqual(derived, [
+    "capture/provenance.json",
+    "capture/raw-capture.json",
     "evidence/service-inventory.json",
     "surface/accessibility.txt",
     "surface/storage.json",

@@ -23,6 +23,11 @@ import { renderMarkdown } from "./render.mjs";
 
 const DOCUMENTS = ["BLUEPRINT.md", "blueprint.json", "AGENT-PROMPT.md"];
 const MANIFEST = "MANIFEST.json";
+const CAPTURE_PARTS = [
+  "capture/scenario.json",
+  "capture/raw-capture.json",
+  "capture/provenance.json",
+];
 
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
@@ -365,6 +370,20 @@ export async function verifyPackageDir(root) {
         name,
         "the package does not ship this document",
       );
+    }
+  }
+  // A package that carries a capture must carry all three replay inputs. Older
+  // fixtures without capture files remain valid so the verifier keeps testing
+  // the integrity contract rather than a file list.
+  if (fileSet.has("capture/scenario.json")) {
+    for (const name of CAPTURE_PARTS) {
+      if (!fileSet.has(name)) {
+        add(
+          "package.part.missing",
+          name,
+          "the package does not ship the scenario/raw capture needed for an independent replay",
+        );
+      }
     }
   }
 

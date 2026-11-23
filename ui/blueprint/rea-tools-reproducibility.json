@@ -1,0 +1,36 @@
+{
+  "schema": "rea.blueprint.artifact-reproducibility",
+  "schema_version": 1,
+  "package": {
+    "path": "artifacts/blueprints/rea-tools/rea-tools-blueprint.zip",
+    "bytes": 13581453,
+    "sha256": "8acb65a3353fefe24a960bc0006952278fea25352fa91bf699de2397650a8038"
+  },
+  "build": {
+    "target": "https://rea.tools/",
+    "generated_at": "2026-11-22T19:00:00.000Z",
+    "rea_version": "6.10.1"
+  },
+  "external_inputs": [
+    {
+      "path": "artifacts/captures/rea-tools/web-capture.json",
+      "package_path": "evidence/web-capture.json"
+    },
+    {
+      "path": "artifacts/blueprints/rea-tools/capture-scenario.json",
+      "package_path": "capture/scenario.json"
+    },
+    {
+      "path": "artifacts/captures/rea-tools/route-sweep.json",
+      "package_path": "evidence/route-sweep.json"
+    },
+    {
+      "path": "artifacts/captures/rea-tools/worker-negotiation.json",
+      "package_path": "evidence/worker-negotiation.json"
+    },
+    {
+      "path": "artifacts/captures/rea-tools/pixel-diff.json",
+      "package_path": "evidence/pixel-diff.json"
+    }
+  ]
+}

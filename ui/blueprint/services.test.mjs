@@ -267,3 +267,253 @@ test("service evidence resolves a source path behind its package prefix", () => 
   assert.equal(call.function, "load");
   assert.match(call.snippet, /api\.github\.com/);
 });
+
+test("a same-origin chat proxy is an AI candidate and blocks absence", () => {
+  const inventory = serviceInventory({
+    targetUrl: "https://shop.test/",
+    capture: {
+      ...completeCapture,
+      events: {
+        retained: 4,
+        items: [
+          {
+            sequence: 1,
+            kind: "request",
+            transaction_id: "request-1",
+            method: "POST",
+            url: { url: "https://shop.test/api/chat" },
+            resource_type: "fetch",
+          },
+          {
+            sequence: 2,
+            kind: "response",
+            transaction_id: "request-1",
+            status: 200,
+            url: { url: "https://shop.test/api/chat" },
+          },
+          {
+            sequence: 3,
+            kind: "network-content",
+            transaction_id: "request-1",
+            phase: "request",
+            body: {
+              state: "captured",
+              text: JSON.stringify({
+                model: "gpt-4o-mini",
+                messages: [{ role: "user", content: "Hallo" }],
+              }),
+            },
+          },
+          {
+            sequence: 4,
+            kind: "network-content",
+            transaction_id: "request-1",
+            phase: "response",
+            body: {
+              state: "captured",
+              text: JSON.stringify({
+                choices: [{ delta: { content: "Hallo!" } }],
+              }),
+            },
+          },
+        ],
+      },
+    },
+    requests: [],
+    sources: [{ path: "scripts/app.js", kind: "script", text: "const x = 1;" }],
+  });
+  const call = inventory.calls.find((item) => item.kind === "network");
+  assert.ok(call);
+  assert.equal(call.same_origin, true);
+  assert.equal(call.ai, true);
+  assert.ok(call.ai_signals.includes("endpoint-name"));
+  assert.equal(inventory.absence.confirmed, false);
+  assert.equal(inventory.absence.status, "falsified");
+  assert.match(inventory.absence.why, /KI-/);
+});
+
+test("an AI payload in an ordinary response body is still inventoried", () => {
+  const inventory = serviceInventory({
+    targetUrl: "https://shop.test/",
+    capture: {
+      ...completeCapture,
+      events: {
+        retained: 2,
+        items: [
+          {
+            sequence: 1,
+            kind: "request",
+            transaction_id: "request-2",
+            method: "POST",
+            url: { url: "https://shop.test/gateway/run" },
+            resource_type: "fetch",
+          },
+          {
+            sequence: 2,
+            kind: "network-content",
+            transaction_id: "request-2",
+            phase: "response",
+            body: {
+              state: "captured",
+              text: JSON.stringify({
+                model: "claude-sonnet-4-20250514",
+                choices: [{ message: { content: "ok" } }],
+              }),
+            },
+          },
+        ],
+      },
+    },
+    requests: [],
+    sources: [{ path: "scripts/app.js", kind: "script", text: "const x = 1;" }],
+  });
+  const call = inventory.calls.find((item) => item.kind === "network");
+  assert.equal(call.ai, true);
+  assert.equal(call.same_origin, true);
+  assert.ok(call.ai_signals.includes("ai-payload-fields"));
+  assert.ok(call.models.includes("claude-sonnet-4-20250514"));
+  assert.equal(inventory.absence.confirmed, false);
+});
+
+test("an SSE chunk and a WebSocket frame are AI candidates", () => {
+  const inventory = serviceInventory({
+    targetUrl: "https://shop.test/",
+    capture: {
+      ...completeCapture,
+      events: {
+        retained: 4,
+        items: [
+          {
+            sequence: 1,
+            kind: "request",
+            transaction_id: "stream-1",
+            method: "POST",
+            url: { url: "https://shop.test/api/stream" },
+            resource_type: "fetch",
+          },
+          {
+            sequence: 2,
+            kind: "network-content",
+            transaction_id: "stream-1",
+            phase: "response",
+            body: {
+              state: "captured",
+              text: 'data: {"choices":[{"delta":{"content":"Hallo"}}]}\n\n',
+            },
+          },
+          {
+            sequence: 3,
+            kind: "websocket-opened",
+            url: { url: "wss://shop.test/live" },
+          },
+          {
+            sequence: 4,
+            kind: "websocket-frame-received",
+            url: { url: "wss://shop.test/live" },
+            payload_text:
+              '{"model":"gpt-4o","choices":[{"delta":{"content":"x"}}]}',
+          },
+        ],
+      },
+    },
+    requests: [],
+    sources: [{ path: "scripts/app.js", kind: "script", text: "const x = 1;" }],
+  });
+  assert.ok(
+    inventory.calls.some(
+      (call) =>
+        call.kind === "network" && call.ai_signals.includes("ai-stream-frame"),
+    ),
+  );
+  const frame = inventory.calls.find((call) => call.kind === "websocket");
+  assert.ok(frame);
+  assert.equal(frame.ai, true);
+  assert.ok(frame.ai_signals.includes("websocket-frame"));
+  assert.equal(inventory.absence.confirmed, false);
+});
+
+test("a hidden AI worker and dynamic import are AI candidates", () => {
+  const inventory = serviceInventory({
+    targetUrl: "https://shop.test/",
+    capture: {
+      ...completeCapture,
+      events: {
+        retained: 1,
+        items: [
+          {
+            sequence: 1,
+            kind: "worker-created",
+            url: { url: "https://shop.test/workers/chat.worker.js" },
+          },
+        ],
+      },
+    },
+    requests: [],
+    sources: [
+      {
+        path: "scripts/app.js",
+        kind: "script",
+        text: "const load = () => import('/chunks/chat-runtime.js');",
+      },
+    ],
+  });
+  assert.ok(inventory.calls.some((call) => call.kind === "worker" && call.ai));
+  assert.ok(
+    inventory.calls.some(
+      (call) =>
+        call.kind === "dynamic-import" &&
+        call.ai_signals.includes("ai-asset-name"),
+    ),
+  );
+  assert.equal(inventory.absence.confirmed, false);
+  assert.equal(inventory.absence.status, "falsified");
+});
+
+test("incomplete route, action or source denominators force unknown", () => {
+  for (const coverage of [
+    { routes: { expected: 482, observed: 481, complete: false } },
+    { actions: { expected: 20, observed: 19, complete: false } },
+    { sources: { expected: 17, observed: 16, complete: false } },
+  ]) {
+    const inventory = serviceInventory({
+      targetUrl: "https://shop.test/",
+      capture: completeCapture,
+      requests: [],
+      sources: [
+        { path: "scripts/app.js", kind: "script", text: "const x = 1;" },
+      ],
+      coverage,
+    });
+    assert.equal(inventory.absence.confirmed, false);
+    assert.equal(inventory.absence.status, "unknown");
+    assert.ok(inventory.absence.gaps.length > 0);
+    assert.equal(inventory.absence.denominators.capture.complete, true);
+    assert.ok(
+      inventory.absence.unknowns.some(
+        (item) => item.id === "server-side-provider-calls",
+      ),
+    );
+  }
+});
+
+test("a fully covered negative case is observed-absent, never plain no AI", () => {
+  const inventory = serviceInventory({
+    targetUrl: "https://shop.test/",
+    capture: completeCapture,
+    requests: [],
+    sources: [{ path: "scripts/app.js", kind: "script", text: "const x = 1;" }],
+    coverage: {
+      routes: { expected: 1, observed: 1, complete: true },
+      actions: { expected: 0, observed: 0, complete: true },
+      sources: { expected: 1, observed: 1, complete: true },
+    },
+  });
+  assert.equal(inventory.absence.confirmed, true);
+  assert.equal(inventory.absence.status, "observed-absent");
+  assert.equal(inventory.absence.gaps.length, 0);
+  assert.ok(
+    inventory.absence.unknowns.some(
+      (item) => item.id === "server-side-provider-calls",
+    ),
+  );
+});

@@ -21,11 +21,106 @@
     {
       "step_id": "settle",
       "action": "wait_for_timeout",
-      "duration_ms": 8000
+      "duration_ms": 3000
+    },
+    {
+      "step_id": "theme",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-theme-toggle]" }
+    },
+    {
+      "step_id": "expert-step-2",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-select-step=\"2\"]" }
+    },
+    {
+      "step_id": "expert-step-3",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-select-step=\"3\"]" }
+    },
+    {
+      "step_id": "expert-step-1",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-select-step=\"1\"]" }
+    },
+    {
+      "step_id": "copy-install",
+      "action": "click",
+      "locator": {
+        "kind": "css",
+        "selector": "[data-copy=\"home-install-prompt\"]"
+      }
+    },
+    {
+      "step_id": "copy-setup",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-copy=\"setup-command\"]" }
+    },
+    {
+      "step_id": "copy-dino",
+      "action": "click",
+      "locator": {
+        "kind": "css",
+        "selector": "[data-copy=\"dino-analysis-prompt\"]"
+      }
+    },
+    {
+      "step_id": "dino-start",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-dino-start]" }
+    },
+    {
+      "step_id": "dino-jump",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-dino-jump]" }
+    },
+    {
+      "step_id": "dino-reset",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-dino-reset]" }
+    },
+    {
+      "step_id": "percent-add",
+      "action": "click",
+      "locator": {
+        "kind": "css",
+        "selector": "[data-percent-operation=\"add\"]"
+      }
+    },
+    {
+      "step_id": "percent-multiply",
+      "action": "click",
+      "locator": {
+        "kind": "css",
+        "selector": "[data-percent-operation=\"multiply\"]"
+      }
+    },
+    {
+      "step_id": "percent-key",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-percent-key=\"percent\"]" }
+    },
+    {
+      "step_id": "percent-reset",
+      "action": "click",
+      "locator": { "kind": "css", "selector": "[data-percent-key=\"reset\"]" }
+    },
+    {
+      "step_id": "details-first",
+      "action": "click",
+      "locator": {
+        "kind": "css",
+        "selector": "details.language-picker summary"
+      }
+    },
+    {
+      "step_id": "settle-final",
+      "action": "wait_for_timeout",
+      "duration_ms": 3000
     }
   ],
   "capture": {
-    "after_each_step": [],
+    "after_each_step": ["url", "dom", "accessibility", "history", "storage"],
     "at_end": [
       "url",
       "dom",
@@ -50,5 +145,5 @@
       "header_values": true
     }
   },
-  "command_timeout_ms": 90000
+  "command_timeout_ms": 120000
 }

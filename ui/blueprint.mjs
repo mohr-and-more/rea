@@ -1645,12 +1645,15 @@ function captureArtifacts(capture) {
   if (!capture) return null;
   const steps = Array.isArray(capture.steps) ? capture.steps : [];
   const merged = {};
+  // The surface describes the state a fresh load of the rebuild must render.
+  // Scenario steps keep later interaction states in the raw capture, but they
+  // must not replace the initial DOM with a post-action state.
   for (const step of steps) {
     const artifacts = step?.artifacts;
     if (!artifacts || typeof artifacts !== "object") continue;
     for (const [name, entry] of Object.entries(artifacts)) {
       if (!entry || typeof entry !== "object") continue;
-      if (entry.state === "captured" || !merged[name]) merged[name] = entry;
+      if (entry.state === "captured" && !merged[name]) merged[name] = entry;
     }
   }
   return Object.keys(merged).length > 0 ? merged : null;
@@ -2918,7 +2921,7 @@ async function buildWeb(ctx) {
   }
   const capture = normalizeRecord(capturePayload) || {};
   const captureBase = normalizedRecordPointer(capturePayload);
-  await addJson(
+  const captureStored = await addJson(
     ctx,
     "Web-Aufnahme (vollständige Evidenz)",
     capturePath,
@@ -3371,6 +3374,28 @@ async function buildWeb(ctx) {
   }
   serviceSources.push(...inlineScripts(dom));
   serviceSources.push(...captureScripts(capture));
+  const siteRoutes = Array.isArray(siteInventory?.routes)
+    ? siteInventory.routes
+    : [];
+  const renderedRoutes = siteRoutes.filter(
+    (route) =>
+      route?.rendered &&
+      Number(route.rendered.status) === 200 &&
+      typeof route.rendered.dom_sha256 === "string" &&
+      route.rendered.dom_sha256.length > 0,
+  ).length;
+  const configuredActions = Number.isInteger(capture?.scenario?.action_count)
+    ? capture.scenario.action_count
+    : Array.isArray(capture?.parameters?.actions)
+      ? capture.parameters.actions.length
+      : 0;
+  const captureSteps = Array.isArray(capture?.steps) ? capture.steps : [];
+  const performedActions = captureSteps.filter(
+    (step) => step?.action && step.action !== "goto_start",
+  ).length;
+  const failedActions = captureSteps.filter(
+    (step) => step?.status && step.status !== "completed",
+  ).length;
   const services = serviceInventory({
     targetUrl: input.url || ctx.target,
     capture,
@@ -3390,7 +3415,97 @@ async function buildWeb(ctx) {
       ...item,
       file: packageFile(item.file),
     })),
+    coverage: {
+      routes: {
+        expected: siteRoutes.length || 1,
+        observed: renderedRoutes,
+        complete: siteRoutes.length > 0 && renderedRoutes === siteRoutes.length,
+        reason:
+          "Der Route-Sweep fehlt oder deckt nicht jede inventarisierte Route mit einem gerenderten DOM ab.",
+      },
+      actions: {
+        expected: configuredActions,
+        observed: performedActions,
+        complete: failedActions === 0 && performedActions >= configuredActions,
+        reason:
+          "Mindestens eine Szenario-Aktion fehlt, ist fehlgeschlagen oder wurde nicht als Schritt belegt.",
+      },
+    },
   });
+  // The scenario and the raw producer payload must travel with the package: a
+  // reviewer has to be able to replay the same navigation and compare against
+  // the bytes the inventory was derived from, not only against our reading.
+  const scenarioPath = input.web?.scenario ? String(input.web.scenario) : null;
+  const scenario =
+    scenarioPath && existsSync(scenarioPath)
+      ? await readJson(scenarioPath)
+      : capturePayload?.parameters || null;
+  if (scenario) {
+    await addBuffer(
+      ctx,
+      "Aufnahme-Szenario (Start-URL, Aktionen, Capture-Umfang)",
+      "capture/scenario.json",
+      Buffer.from(`${JSON.stringify(scenario, null, 2)}\n`, "utf8"),
+      { derived: true },
+    );
+  }
+  await addBuffer(
+    ctx,
+    "Rohaufnahme des Browsers (unveränderte Producer-Evidenz)",
+    "capture/raw-capture.json",
+    await readFile(capturePath),
+    { derived: true },
+  );
+  const observedAt = captureSteps
+    .map((step) => step?.finished_at || step?.started_at || null)
+    .filter((value) => typeof value === "string")
+    .sort();
+  const eventTimes = (
+    Array.isArray(capture?.events?.items) ? capture.events.items : []
+  )
+    .map((event) => event?.observed_at)
+    .filter((value) => typeof value === "string")
+    .sort();
+  const capturedAt = observedAt[0] || eventTimes[0] || null;
+  const capturedUntil = observedAt.at(-1) || eventTimes.at(-1) || capturedAt;
+  await addBuffer(
+    ctx,
+    "Aufnahme-Provenienz (Zeit, Ziel, Umgebung, Szenario-/Roh-Hash)",
+    "capture/provenance.json",
+    Buffer.from(
+      `${JSON.stringify(
+        {
+          schema: "rea.blueprint.capture-provenance",
+          schema_version: 1,
+          target_url: input.url || ctx.target,
+          captured_at: capturedAt,
+          captured_until: capturedUntil,
+          browser: capture?.browser || capturePayload?.environment || null,
+          environment: {
+            scenario: capture?.scenario || null,
+            evidence_environment: capturePayload?.environment || null,
+          },
+          scenario_sha256: capturePayload?.parameters?.scenario_sha256 || null,
+          raw_capture_sha256: captureStored?.meta?.sha256 || null,
+          raw_capture_bytes: captureStored?.meta?.bytes || null,
+          model_versions: {
+            provider_models: services.providers.flatMap((provider) =>
+              provider.models.map((model) => `${provider.id}:${model}`),
+            ),
+            service_inventory_schema: services.schema_version,
+          },
+          limitations: [
+            "Dieses Archiv ist ein Capture und kein Live-Beweis; die Negative-evidenz gilt nur für den protokollierten Zeitpunkt und Umfang.",
+            "Serverseitige Provider-Aufrufe hinter Proxy, Worker oder Backend sind im Browser nicht beobachtbar.",
+          ],
+        },
+        null,
+        2,
+      )}\n`,
+      "utf8",
+    ),
+    { derived: true },
+  );
   await addBuffer(
     ctx,
     "AI- und Dienst-Inventar (Provider, Modelle, Endpunkte, Aufrufstellen)",

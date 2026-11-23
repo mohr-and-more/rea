@@ -613,6 +613,7 @@ test("unproven AI absence is a blocking gap, not a covered claim", () => {
   built.internals.services = {
     calls: [],
     absence: {
+      status: "unknown",
       confirmed: false,
       ai_calls: 0,
       why: "Die Aufnahme meldet incomplete.",
@@ -624,6 +625,7 @@ test("unproven AI absence is a blocking gap, not a covered claim", () => {
   );
   assert.equal(claim.kind, "assumed");
   assert.equal(claim.ceiling, "inferred-only");
+  assert.match(claim.statement, /unknown/);
   const entry = analysis.ledger.find(
     (item) => item.class === "service-absence",
   );
@@ -637,6 +639,7 @@ test("proven AI absence derives from the completeness claim", () => {
   built.internals.services = {
     calls: [],
     absence: {
+      status: "observed-absent",
       confirmed: true,
       ai_calls: 0,
       why: "Vollständige Aufnahme und ein gescanntes Skript ohne KI-Aufruf.",
@@ -647,6 +650,7 @@ test("proven AI absence derives from the completeness claim", () => {
     entry.id.startsWith("web.service-absence."),
   );
   assert.equal(claim.kind, "derived");
+  assert.match(claim.statement, /observed-absent/);
   assert.equal(claim.derivation.rule, "services.absence");
   assert.ok(
     claim.derivation.inputs.some((id) =>
@@ -657,6 +661,31 @@ test("proven AI absence derives from the completeness claim", () => {
     (item) => item.class === "service-absence",
   );
   assert.equal(entry.status, "covered");
+});
+
+test("an unknown absence status stays a blocking gap even if a caller sets confirmed", () => {
+  const built = builtFixture();
+  built.capture.completeness = { status: "complete", missing_sections: [] };
+  built.internals.services = {
+    calls: [],
+    absence: {
+      status: "unknown",
+      confirmed: true,
+      ai_calls: 0,
+      gaps: ["routes: 481/482"],
+      why: "Die Routenabdeckung ist unvollständig.",
+    },
+  };
+  const analysis = toAnalysis(built, ctxFixture());
+  const claim = analysis.claims.find((entry) =>
+    entry.id.startsWith("web.service-absence."),
+  );
+  assert.match(claim.statement, /unknown/);
+  const entry = analysis.ledger.find(
+    (item) => item.class === "service-absence",
+  );
+  assert.equal(entry.status, "gap");
+  assert.equal(entry.gap.blocking, true);
 });
 
 test("capture completeness is a blocking gap for a missing non-event section", () => {

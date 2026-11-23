@@ -86,6 +86,16 @@ website/.i18n-*/
 # binary is dist/blueprint-1.0.0-corpus.zip; loose capture PNGs remain in the
 # built blueprint archive and are local-only here.
 /artifacts/
+# The delivered REA blueprint archive is the reproducibility fixture. It is
+# needed to compare a fresh clone against the shipped bytes; its contents can
+# be rebuilt from the tracked target inputs by blueprint:artifact:check.
+!/artifacts/
+/artifacts/*
+!/artifacts/blueprints/
+/artifacts/blueprints/*
+!/artifacts/blueprints/rea-tools/
+/artifacts/blueprints/rea-tools/*
+!/artifacts/blueprints/rea-tools/rea-tools-blueprint.zip
 /curl-8.14.1-option-table.csv
 /curl-8.14.1-param-map.csv
 /notes-browser-capture.json

@@ -477,16 +477,22 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
     const subject = "ai";
     const entryId = `service-absence:${subject}`;
     const id = claimId(`${targetClass}.service-absence`, subject);
+    const absenceState =
+      typeof absence.status === "string"
+        ? absence.status
+        : absence.confirmed
+          ? "observed-absent"
+          : "unknown";
     const evidence = [
       {
         path: "evidence/service-inventory.json",
         selector: { type: "pointer", pointer: "/absence" },
       },
     ];
-    const statement = `KI-/LLM-Aufrufe: ${
-      absence.confirmed ? "keine belegt" : "nicht belegt"
+    const statement = `KI-/LLM-Aufrufe: ${absenceState}. ${
+      absence.confirmed ? "Keine belegt" : "Nicht belegt"
     }. ${absence.why}`;
-    if (absence.confirmed) {
+    if (absenceState === "observed-absent") {
       units.push({
         claim: makeClaim({
           id,
@@ -499,6 +505,7 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
           falsifier: `gap:${entryId}`,
           limits: [
             "Die Abwesenheit gilt für die gescannten Skripte und die vollständige Aufnahme; ein später geladener, nicht erfasster Code ist damit nicht ausgeschlossen.",
+            "Serverseitige Provider-Aufrufe hinter Proxy, Worker oder Backend bleiben unobserved und sind von dieser Negativaussage nicht abgedeckt.",
           ],
         }),
         entry: {
@@ -520,7 +527,7 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
           subject: "/absence",
           evidence,
           assumption: {
-            statement: "Ob die Zielseite KI-Dienste aufruft, ist nicht belegt.",
+            statement: `Der Status der KI-Abwesenheit ist ${absenceState}, nicht observed-absent; ob die Zielseite KI-Dienste aufruft, ist nicht belegt.`,
             impact: absence.why,
             resolution:
               "Aufnahme vollständig wiederholen (alle Abschnitte, Events und Skripte) und das Dienst-Inventar neu erzeugen.",
@@ -528,6 +535,7 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
           falsifier: `gap:${entryId}`,
           limits: [
             "Die Abwesenheit ist nicht belegt; die Lücke bleibt blockierend statt als Erfolg zu gelten.",
+            "Die Lücke nennt nur die nicht abgedeckten Nenner; serverseitige Provider-Aufrufe bleiben zusätzlich unobserved.",
           ],
         }),
         entry: {

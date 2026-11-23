@@ -110,6 +110,23 @@ const networkContextPattern =
 const fileLikePattern =
   /\.(?:m?js|cjs|jsx|tsx?|json|html?|css|svg|png|jpe?g|gif|webp|avif|ico|woff2?|ttf|otf|eot|map|md|txt|xml|ya?ml|toml|webmanifest)$/i;
 
+/** A server route that is commonly an AI proxy rather than a page asset. */
+const AI_ENDPOINT_PATH =
+  /(?:^|\/)(?:api|v1|v2|graphql|functions|\.netlify\/functions|_functions|chat|completions?|responses?|messages?|embeddings?|inference|assistants?|agents?|llms?|prompts?|copilot|rag|vector)(?:\/|$)/i;
+const AI_PATH_NAME =
+  /(?:^|[/_.-])(?:chat|completions?|responses?|messages?|embeddings?|inference|generate(?:content|text)?|assistants?|agents?|llms?|prompts?|copilot|rag|vector|semantic-search)(?:[/_.-]|$)/i;
+/** Fields a model request or response carries, independent of a provider host. */
+const AI_PAYLOAD_FIELDS =
+  /"(?:model|prompt|prompts|messages|instructions|system|temperature|top_p|max_tokens|stream|choices|delta|completion|completions|embeddings?|input_tokens|output_tokens|tool_calls|function_call|content_filter|finish_reason)"\s*:/i;
+const AI_STREAM_FRAME =
+  /(?:^|\n)\s*data:\s*\{?[\s\S]*?(?:"choices"|"delta"|"completion"|"content"|"token"|"message")/i;
+const AI_BODY_MARKER =
+  /(?:openai|anthropic|generativelanguage|gemini|mistral|cohere|groq|openrouter|deepseek|perplexity|huggingface|replicate|bedrock|azure\.com|"(?:model|prompt|messages|choices|embeddings?)"\s*:)/i;
+const DYNAMIC_IMPORT =
+  /\b(?:import\s*\(\s*["']([^"']+)["']\s*\)|new\s+Worker\s*\(\s*["']([^"']+)["']|importScripts\s*\(\s*["']([^"']+)["'])/g;
+const RELATIVE_AI_ENDPOINT =
+  /(["'`])((?:\/(?:api|v1|v2|graphql|functions|_functions)\/[^"'`\s]+)|(?:(?:api|v1|v2)\/[^"'`\s]+))\1/gi;
+
 /**
  * The catalog. `kind` is `provider` for a model API, `gateway` for a proxy that
  * hides its upstream, and `service` for a non-AI third party. A gateway call is
@@ -747,6 +764,106 @@ function digest(text) {
     .digest("hex");
 }
 
+/** The text of a captured body value, independent of the producer's wrapper. */
+function capturedBodyText(body) {
+  if (typeof body === "string") return body;
+  if (!body || typeof body !== "object") return null;
+  for (const key of ["text", "value", "data", "content", "body"]) {
+    if (typeof body[key] === "string") return body[key];
+  }
+  return null;
+}
+
+function captureEventUrl(event) {
+  if (typeof event?.url === "string") return event.url;
+  if (typeof event?.url?.url === "string") return event.url.url;
+  return null;
+}
+
+function payloadExcerpt(value, max = 240) {
+  if (typeof value !== "string" || !value) return null;
+  return value.replace(/\s+/g, " ").trim().slice(0, max) || null;
+}
+
+/**
+ * Signals that make a same-origin request, response body, stream frame or
+ * worker reference an AI candidate. The function is deliberately conservative
+ * for page routes: an ordinary HTML page that merely discusses AI does not
+ * become a provider call, while a request or body carrying an AI shape does.
+ */
+export function aiSignals({
+  url,
+  method = "GET",
+  requestBody,
+  responseBody,
+  contentType = "",
+  text,
+  kind = "request",
+} = {}) {
+  const signals = [];
+  const pathname = (() => {
+    try {
+      return new URL(String(url || ""), "https://target.invalid").pathname;
+    } catch {
+      return String(url || "");
+    }
+  })();
+  const bodies = [requestBody, responseBody, text].filter(
+    (value) => typeof value === "string" && value,
+  );
+  // A page body may contain the word "model" or a navigation label such as
+  // "Command" without being an AI payload. Wire bodies only contribute shape
+  // signals when they are machine-readable (JSON/SSE) or the path is an AI
+  // endpoint; static source text is scanned as-is by the source loop.
+  const machineShape = (body, endpoint) =>
+    endpoint ||
+    /^\s*[[{]/.test(body) ||
+    /(?:^|\n)\s*data:\s*[{[[]/.test(body) ||
+    /^\s*(?:event|id):\s/m.test(body);
+  if (
+    AI_PATH_NAME.test(pathname) &&
+    (AI_ENDPOINT_PATH.test(pathname) ||
+      /^(?:POST|PUT|PATCH|DELETE)$/i.test(String(method)) ||
+      /json/i.test(contentType))
+  ) {
+    signals.push("endpoint-name");
+  }
+  const endpoint = AI_ENDPOINT_PATH.test(pathname);
+  for (const body of bodies) {
+    const fromText = body === text;
+    if (!fromText && !machineShape(body, endpoint)) continue;
+    if (AI_PAYLOAD_FIELDS.test(body)) signals.push("ai-payload-fields");
+    if (AI_STREAM_FRAME.test(body)) signals.push("ai-stream-frame");
+    if (AI_BODY_MARKER.test(body)) signals.push("ai-provider-marker");
+    if (modelsInText(body).length > 0) signals.push("model-identifier");
+  }
+  if (
+    /text\/event-stream/i.test(contentType) &&
+    bodies.some(
+      (body) => AI_STREAM_FRAME.test(body) || AI_PAYLOAD_FIELDS.test(body),
+    )
+  ) {
+    signals.push("event-stream");
+  }
+  if (kind === "websocket" && bodies.length > 0) {
+    const body = bodies.join("\n");
+    if (
+      AI_PAYLOAD_FIELDS.test(body) ||
+      AI_STREAM_FRAME.test(body) ||
+      AI_BODY_MARKER.test(body)
+    ) {
+      signals.push("websocket-frame");
+    }
+  }
+  if (
+    (kind === "worker" || kind === "dynamic-import") &&
+    AI_PATH_NAME.test(pathname)
+  ) {
+    signals.push("ai-asset-name");
+  }
+  return unique(signals);
+}
+
 /**
  * All source texts in a tree, package-relative and bounded.
  *
@@ -902,6 +1019,7 @@ export function serviceInventory({
   sources = [],
   functions = [],
   outbound = [],
+  coverage = {},
 }) {
   const targetHost = hostOf(targetUrl);
   const calls = [];
@@ -911,6 +1029,80 @@ export function serviceInventory({
   const sourceMeta = [];
   const sourceByPath = new Map();
   const sourceDigests = new Set();
+
+  // Wire content is the primary denominator for invisible same-origin AI
+  // traffic: a proxy response, an SSE chunk and a WebSocket frame are only in
+  // the event journal, not in the request index. Build the transaction view
+  // once and use its exact event pointer for every derived call.
+  const wire = new Map();
+  const wireFrames = [];
+  const workerSources = [];
+  const events = Array.isArray(capture?.events?.items)
+    ? capture.events.items
+    : [];
+  events.forEach((event, index) => {
+    if (!event || typeof event !== "object") return;
+    const pointer = `/events/items/${index}`;
+    const kind = String(event.kind || "");
+    if (
+      kind === "websocket-frame-sent" ||
+      kind === "websocket-frame-received"
+    ) {
+      wireFrames.push({
+        pointer,
+        url: captureEventUrl(event),
+        direction: kind.endsWith("sent") ? "sent" : "received",
+        body:
+          capturedBodyText(event.payload_text) ||
+          capturedBodyText(event.payload) ||
+          null,
+      });
+      return;
+    }
+    if (kind === "worker-created") {
+      const url = captureEventUrl(event);
+      if (url) workerSources.push({ pointer, url });
+      return;
+    }
+    if (!event.transaction_id) return;
+    let entry = wire.get(event.transaction_id);
+    if (!entry) {
+      entry = {
+        method: null,
+        url: null,
+        pointer,
+        resource_type: null,
+        request_body: null,
+        response_body: null,
+        response_headers: {},
+        status: null,
+      };
+      wire.set(event.transaction_id, entry);
+    }
+    if (kind === "request") {
+      entry.method = event.method || entry.method;
+      entry.url = captureEventUrl(event) || entry.url;
+      entry.resource_type = event.resource_type || entry.resource_type;
+      entry.request_body = capturedBodyText(event.body) || entry.request_body;
+    } else if (kind === "response") {
+      entry.status = Number.isInteger(event.status)
+        ? event.status
+        : entry.status;
+      entry.url = captureEventUrl(event) || entry.url;
+      entry.resource_type = event.resource_type || entry.resource_type;
+      entry.response_body = capturedBodyText(event.body) || entry.response_body;
+      if (event.headers && typeof event.headers === "object") {
+        entry.response_headers = event.headers;
+      }
+    } else if (kind === "network-content") {
+      if (event.phase === "request") {
+        entry.request_body = capturedBodyText(event.body) || entry.request_body;
+      } else if (event.phase === "response") {
+        entry.response_body =
+          capturedBodyText(event.body) || entry.response_body;
+      }
+    }
+  });
 
   for (const source of sources) {
     if (!source || typeof source.text !== "string" || !source.path) continue;
@@ -989,12 +1181,12 @@ export function serviceInventory({
     if (existing) {
       existing.count += 1;
       existing.models = unique([...existing.models, ...(input.models || [])]);
+      existing.capture_pointers ??= [];
       if (
         input.capture_pointer &&
         !existing.capture_pointers.includes(input.capture_pointer)
-      ) {
+      )
         existing.capture_pointers.push(input.capture_pointer);
-      }
       return existing;
     }
     const assumed = input.assumed === true || !provider || isGateway(provider);
@@ -1022,6 +1214,15 @@ export function serviceInventory({
         ? { capture_pointers: [input.capture_pointer] }
         : {}),
       ...(input.model ? { model: input.model } : {}),
+      ...(input.same_origin ? { same_origin: true } : {}),
+      ...(input.ai_signals ? { ai_signals: [...input.ai_signals] } : {}),
+      ...(input.direction ? { direction: input.direction } : {}),
+      ...(input.request_excerpt
+        ? { request_excerpt: input.request_excerpt }
+        : {}),
+      ...(input.response_excerpt
+        ? { response_excerpt: input.response_excerpt }
+        : {}),
     };
     calls.push(call);
     seen.set(key, call);
@@ -1049,6 +1250,16 @@ export function serviceInventory({
     const models = modelsInText(source.text).map((item) => item.model);
     if (models.length > 0) responseModels.set(source.url, unique(models));
   }
+  for (const entry of wire.values()) {
+    if (!entry.url || !entry.response_body) continue;
+    const models = modelsInText(entry.response_body).map((item) => item.model);
+    if (models.length > 0) {
+      responseModels.set(
+        entry.url,
+        unique([...(responseModels.get(entry.url) || []), ...models]),
+      );
+    }
+  }
 
   for (const request of requests) {
     if (!request) continue;
@@ -1062,7 +1273,19 @@ export function serviceInventory({
     })();
     if (!absolute) continue;
     const host = hostOf(absolute);
-    if (isIgnoredHost(host) || (targetHost && host === targetHost)) continue;
+    if (isIgnoredHost(host)) continue;
+    const sameOrigin = Boolean(targetHost && host === targetHost);
+    const signals = aiSignals({
+      url: absolute,
+      method: request.method,
+      requestBody: request.request_body,
+      responseBody: request.response_body,
+      contentType:
+        request.response_headers?.["content-type"] ||
+        request.request_headers?.["content-type"] ||
+        "",
+    });
+    if (sameOrigin && signals.length === 0) continue;
     addCall({
       kind: "network",
       method: request.method || "GET",
@@ -1072,6 +1295,104 @@ export function serviceInventory({
       resource_type: request.resource_type || null,
       capture_pointer: request.capture_pointer || null,
       models: responseModels.get(absolute) || [],
+      ...(sameOrigin
+        ? {
+            assumed: true,
+            same_origin: true,
+            ai_signals: signals,
+            request_excerpt: payloadExcerpt(request.request_body),
+            response_excerpt: payloadExcerpt(request.response_body),
+          }
+        : {}),
+    });
+  }
+
+  // Transactions that only exist as events still carry bodies. This is what
+  // catches `/api/chat` when the request index omitted its payload or when the
+  // body is an SSE stream rather than JSON.
+  for (const entry of wire.values()) {
+    if (!entry.url) continue;
+    const absolute = (() => {
+      try {
+        return new URL(entry.url, targetUrl || undefined).href;
+      } catch {
+        return null;
+      }
+    })();
+    if (!absolute) continue;
+    const host = hostOf(absolute);
+    if (isIgnoredHost(host)) continue;
+    const sameOrigin = Boolean(targetHost && host === targetHost);
+    const signals = aiSignals({
+      url: absolute,
+      method: entry.method,
+      requestBody: entry.request_body,
+      responseBody: entry.response_body,
+      contentType: entry.response_headers?.["content-type"] || "",
+    });
+    if (sameOrigin && signals.length === 0) continue;
+    const models = responseModels.get(absolute) || [];
+    const modelProvider = models
+      .map((model) => providerForModel(model))
+      .find(Boolean);
+    addCall({
+      kind: "network",
+      method: entry.method || "GET",
+      url: absolute,
+      host,
+      status: entry.status,
+      resource_type: entry.resource_type || null,
+      capture_pointer: entry.pointer,
+      models,
+      ...(sameOrigin
+        ? {
+            providerId: modelProvider || null,
+            assumed: true,
+            same_origin: true,
+            ai_signals: signals,
+            request_excerpt: payloadExcerpt(entry.request_body),
+            response_excerpt: payloadExcerpt(entry.response_body),
+          }
+        : {}),
+    });
+  }
+
+  for (const frame of wireFrames) {
+    const signals = aiSignals({
+      url: frame.url,
+      text: frame.body,
+      kind: "websocket",
+    });
+    if (signals.length === 0) continue;
+    const host = hostOf(frame.url);
+    const models = modelsInText(frame.body || "").map((item) => item.model);
+    addCall({
+      kind: "websocket",
+      method: "WS",
+      url: frame.url,
+      host,
+      models,
+      providerId:
+        models.map((model) => providerForModel(model)).find(Boolean) || null,
+      capture_pointer: frame.pointer,
+      assumed: true,
+      ai_signals: signals,
+      ...(frame.direction ? { direction: frame.direction } : {}),
+      request_excerpt: payloadExcerpt(frame.body),
+    });
+  }
+
+  for (const worker of workerSources) {
+    const signals = aiSignals({ url: worker.url, kind: "worker" });
+    if (signals.length === 0) continue;
+    addCall({
+      kind: "worker",
+      method: "GET",
+      url: worker.url,
+      host: hostOf(worker.url),
+      capture_pointer: worker.pointer,
+      assumed: true,
+      ai_signals: signals,
     });
   }
 
@@ -1121,9 +1442,27 @@ export function serviceInventory({
     const consider = (host, index) => {
       const normal = hostLike(host);
       if (!normal || isIgnoredHost(normal)) return;
-      if (targetHost && normal === targetHost) return;
       const provider = providerForHost(normal);
       const context = nearNetworkContext(source.text, index);
+      if (targetHost && normal === targetHost) {
+        const signals = aiSignals({
+          url: `${normal}${source.text.slice(index, index + 240)}`,
+          text: source.text.slice(Math.max(0, index - 400), index + 400),
+        });
+        if (signals.length === 0) return;
+        const line = lineAt(source.text, index);
+        const key = `${normal}:${line}:same-origin`;
+        if (!hits.has(key)) {
+          hits.set(key, {
+            host: normal,
+            line,
+            provider: null,
+            context: true,
+            signals,
+          });
+        }
+        return;
+      }
       if (!provider && !context) return;
       if (provider?.kind === "service" && !context) return;
       const line = lineAt(source.text, index);
@@ -1134,6 +1473,7 @@ export function serviceInventory({
         line,
         provider,
         context,
+        signals: [],
       });
     };
     for (const match of source.text.matchAll(urlPattern)) {
@@ -1143,6 +1483,78 @@ export function serviceInventory({
     for (const match of source.text.matchAll(quotedPattern)) {
       const host = hostLike(match[2]);
       if (host) consider(host, match.index ?? 0);
+    }
+    for (const match of source.text.matchAll(RELATIVE_AI_ENDPOINT)) {
+      const path = match[2];
+      if (!path) continue;
+      const absolute = (() => {
+        try {
+          return new URL(path, targetUrl || "https://target.invalid").href;
+        } catch {
+          return null;
+        }
+      })();
+      if (!absolute) continue;
+      const signals = aiSignals({
+        url: absolute,
+        text: source.text.slice(
+          Math.max(0, (match.index ?? 0) - 500),
+          (match.index ?? 0) + 500,
+        ),
+      });
+      if (signals.length === 0) continue;
+      const line = lineAt(source.text, match.index ?? 0);
+      addCall({
+        kind: "source",
+        method: "GET",
+        url: absolute,
+        host: targetHost,
+        file: source.path,
+        line,
+        function_name: functionAt(functions, source.path, line),
+        snippet: lineText(source.text, line),
+        confidence: "static-call",
+        same_origin: true,
+        assumed: true,
+        ai_signals: signals,
+      });
+    }
+    for (const match of source.text.matchAll(DYNAMIC_IMPORT)) {
+      const target = match[1] || match[2] || match[3];
+      if (!target) continue;
+      const absolute = (() => {
+        try {
+          return new URL(target, targetUrl || undefined).href;
+        } catch {
+          return null;
+        }
+      })();
+      if (!absolute) continue;
+      const signals = aiSignals({
+        url: absolute,
+        kind: "dynamic-import",
+        text: source.text.slice(
+          Math.max(0, (match.index ?? 0) - 600),
+          (match.index ?? 0) + 600,
+        ),
+      });
+      if (signals.length === 0) continue;
+      addCall({
+        kind: "dynamic-import",
+        method: "GET",
+        url: absolute,
+        host: hostOf(absolute),
+        file: source.path,
+        line: lineAt(source.text, match.index ?? 0),
+        function_name: functionAt(
+          functions,
+          source.path,
+          lineAt(source.text, match.index ?? 0),
+        ),
+        snippet: lineText(source.text, lineAt(source.text, match.index ?? 0)),
+        assumed: true,
+        ai_signals: signals,
+      });
     }
     for (const hit of hits.values()) {
       const provider = hit.provider;
@@ -1162,6 +1574,9 @@ export function serviceInventory({
         snippet: lineText(source.text, hit.line),
         confidence: hit.context ? "static-call" : "static-reference",
         models,
+        ...(hit.signals?.length
+          ? { assumed: true, same_origin: true, ai_signals: hit.signals }
+          : {}),
       });
     }
     // A model assignment without a provider host in the same file is still a
@@ -1213,16 +1628,125 @@ export function serviceInventory({
       source.kind === "inline" ||
       source.kind === "capture",
   ).length;
-  const absenceConfirmed =
-    aiCalls.length === 0 && captureComplete && scriptsScanned > 0;
+  const scriptRequests = unique(
+    [...wire.values()]
+      .filter(
+        (entry) =>
+          /^(?:script|worker)$/i.test(entry.resource_type || "") ||
+          /\.m?js(?:$|[?#])/i.test(entry.url || ""),
+      )
+      .map((entry) => entry.url)
+      .filter(Boolean),
+  );
+  const capturedActions = Number.isInteger(capture?.scenario?.action_count)
+    ? capture.scenario.action_count
+    : Number.isInteger(capture?.parameters?.actions?.length)
+      ? capture.parameters.actions.length
+      : Math.max(
+          0,
+          (Array.isArray(capture?.steps) ? capture.steps.length : 0) - 1,
+        );
+  const performedActions = Math.max(
+    0,
+    (Array.isArray(capture?.steps) ? capture.steps.length : 0) - 1,
+  );
+  const policy = (value, { expected, observed, reason }) => {
+    const item = value && typeof value === "object" ? value : {};
+    const expectedCount = Number.isInteger(item.expected)
+      ? item.expected
+      : Number.isInteger(expected)
+        ? expected
+        : null;
+    const observedCount = Number.isInteger(item.observed)
+      ? item.observed
+      : Number.isInteger(observed)
+        ? observed
+        : null;
+    const complete =
+      item.complete === false
+        ? false
+        : expectedCount !== null && observedCount !== null
+          ? observedCount >= expectedCount
+          : item.complete !== false;
+    return {
+      expected: expectedCount,
+      observed: observedCount,
+      complete,
+      ...(item.reason ? { reason: String(item.reason) } : {}),
+      ...(complete || !reason ? {} : { gap: reason }),
+    };
+  };
+  const sourcesComplete = scriptsScanned > 0;
+  const denominators = {
+    routes: policy(coverage.routes, {
+      expected: null,
+      observed: null,
+      reason:
+        "Nicht alle inventarisierten Routen wurden gerendert und als Beleg verknüpft.",
+    }),
+    actions: policy(coverage.actions, {
+      expected: capturedActions,
+      observed: performedActions,
+      reason:
+        "Nicht alle im Szenario vorgesehenen Aktionen wurden ausgeführt und belegt.",
+    }),
+    sources: policy(coverage.sources, {
+      expected: scriptRequests.length || scriptsScanned,
+      observed: scriptsScanned,
+      reason:
+        "Nicht alle im Netzverkehr referenzierten Skripte/Worker oder Quelldateien wurden gelesen.",
+    }),
+  };
+  if (!sourcesComplete) {
+    denominators.sources.complete = false;
+    denominators.sources.gap =
+      "Es wurde keine Skript- oder Quelldatei gescannt; eine Abwesenheit ist nicht belegbar.";
+  }
+  if (!captureComplete)
+    denominators.capture = {
+      expected: 1,
+      observed: 0,
+      complete: false,
+      gap: `Die Aufnahme meldet "${status}"${missing.length ? ` (${missing.join(", ")})` : ""}.`,
+    };
+  else
+    denominators.capture = {
+      expected: 1,
+      observed: 1,
+      complete: true,
+    };
+  const coverageGaps = Object.entries(denominators)
+    .filter(([, value]) => value.complete === false)
+    .map(([name, value]) => `${name}: ${value.gap || "unvollständig"}`);
+  const absenceStatus =
+    aiCalls.length > 0
+      ? "falsified"
+      : coverageGaps.length === 0
+        ? "observed-absent"
+        : "unknown";
+  const absenceConfirmed = absenceStatus === "observed-absent";
+  const unobserved = [
+    {
+      id: "server-side-provider-calls",
+      status: "unobserved",
+      why: "Ein serverseitiger Aufruf hinter Proxy, Worker oder Backend ist im Browser nicht sichtbar; er kann durch das Inventar weder belegt noch ausgeschlossen werden.",
+    },
+    ...(scriptRequests.length > scriptsScanned
+      ? [
+          {
+            id: "unscanned-script-bodies",
+            status: "unobserved",
+            why: `${scriptRequests.length - scriptsScanned} referenzierte Skript-/Worker-URL(s) haben keinen gelesenen Quelltext.`,
+          },
+        ]
+      : []),
+  ];
   const absenceWhy =
     aiCalls.length > 0
       ? `${aiCalls.length} KI-, Gateway- oder unbekannte Aufrufe wurden beobachtet; eine Abwesenheitsbehauptung wäre falsch.`
-      : !captureComplete
-        ? `Die Aufnahme meldet Vollständigkeit "${status}"${missing.length ? ` und fehlende Abschnitte ${missing.join(", ")}` : ""}; daraus ist keine Abwesenheit ableitbar.`
-        : scriptsScanned === 0
-          ? "Es wurde keine Skript- oder Quelldatei gescannt; daraus ist keine Abwesenheit ableitbar."
-          : `Die vollständige Aufnahme und ${scriptsScanned} gescannte Skript-/Quelldatei(en) enthalten keinen KI- oder Gateway-Aufruf.`;
+      : coverageGaps.length > 0
+        ? `Die Nenner sind unvollständig; daraus ist keine Abwesenheit ableitbar: ${coverageGaps.join("; ")}.`
+        : `Die vollständige Aufnahme, ${denominators.routes.observed ?? 0}/${denominators.routes.expected ?? 0} Routen, ${denominators.actions.observed ?? 0}/${denominators.actions.expected ?? 0} Aktionen und ${scriptsScanned} gescannte Skript-/Quelldatei(en) enthalten keinen KI- oder Gateway-Aufruf. Serverseitige Provider-Aufrufe bleiben unobserved.`;
 
   return {
     schema: SERVICES_SCHEMA,
@@ -1232,10 +1756,12 @@ export function serviceInventory({
     coverage: {
       sources_scanned: sourceMeta.length,
       scripts_scanned: scriptsScanned,
+      script_requests: scriptRequests.length,
       bytes_scanned: sourceMeta.reduce(
         (sum, source) => sum + (source.bytes || 0),
         0,
       ),
+      denominators,
     },
     sources: sourceMeta,
     providers: [...providers.values()].sort((left, right) =>
@@ -1249,6 +1775,7 @@ export function serviceInventory({
     ),
     calls,
     absence: {
+      status: absenceStatus,
       confirmed: absenceConfirmed,
       ai_calls: aiCalls.length,
       service_calls: calls.length - aiCalls.length,
@@ -1257,6 +1784,9 @@ export function serviceInventory({
       missing_sections: missing,
       events_retained: retained,
       scripts_scanned: scriptsScanned,
+      denominators,
+      gaps: coverageGaps,
+      unknowns: unobserved,
       why: absenceWhy,
     },
   };
