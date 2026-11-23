@@ -37,5 +37,6 @@ for new work, roadmap granularity and producer-owned contracts.
 
 - [Release exposure audit](artifacts/release-exposure/spec.md) ([plan](artifacts/release-exposure/plan.md), [tasks](artifacts/release-exposure/tasks.md))
 - [Blueprint claim compiler](blueprint/claim-compiler/spec.md) ([plan](blueprint/claim-compiler/plan.md), [tasks](blueprint/claim-compiler/tasks.md))
+- [Blueprint capture contract](blueprint/capture-contract/spec.md)
 - [Blueprint evidence selector verification](blueprint/evidence-selector-verification/spec.md) ([plan](blueprint/evidence-selector-verification/plan.md), [tasks](blueprint/evidence-selector-verification/tasks.md))
 - [Authenticated browser session handoff](web/authenticated-session-capture/spec.md) ([ADR](../adr/web/authenticated-session-handoff.md), [plan](web/authenticated-session-capture/plan.md), [tasks](web/authenticated-session-capture/tasks.md))

@@ -174,6 +174,7 @@ The [REA website](https://rea.tools/) has worked examples and product pages.
 - [MCP runtime contracts](reference/mcp-contracts.md)
 - [Reconstruction obligation ledgers](reference/reconstruction-obligation-ledgers.md)
 - [Reconstruction coverage](reconstruction-coverage.md)
+- [Blueprint capture contract](specs/blueprint/capture-contract/spec.md)
 
 ## Development and verification
 
