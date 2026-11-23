@@ -818,7 +818,7 @@ export function aiSignals({
   const machineShape = (body, endpoint) =>
     endpoint ||
     /^\s*[[{]/.test(body) ||
-    /(?:^|\n)\s*data:\s*[{[[]/.test(body) ||
+    /(?:^|\n)\s*data:\s*[{[\[]/.test(body) ||
     /^\s*(?:event|id):\s/m.test(body);
   if (
     AI_PATH_NAME.test(pathname) &&

@@ -626,7 +626,7 @@ async function checkLive(root, scenario, storedInventory, liveUrl) {
   const capture = await liveCapture({
     ...scenario,
     start_url: {
-      ...scenario.start_url,
+      ...(scenario.start_url || {}),
       url: liveUrl || scenario.start_url?.url,
     },
   });

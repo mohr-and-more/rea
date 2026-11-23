@@ -80,6 +80,14 @@
       }
     },
     {
+      "files": ["scripts/replay-verify.mjs", "ui/blueprint/services.mjs"],
+      "rules": { "unicorn/no-useless-fallback-in-spread": "off" }
+    },
+    {
+      "files": ["ui/blueprint/services.mjs"],
+      "rules": { "no-useless-escape": "off" }
+    },
+    {
       "files": ["src/domain/**/*.ts"],
       "rules": { "rea/no-locale-compare": "error" }
     },

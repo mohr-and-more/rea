@@ -2384,7 +2384,9 @@
           "transaction_id": "request-11",
           "url": {
             "origin": "https://rea.tools",
-            "query_parameter_names": ["v"],
+            "query_parameter_names": [
+              "v"
+            ],
             "redacted": false,
             "url": "https://rea.tools/assets/favicon.svg?v=2"
           }
@@ -2576,7 +2578,9 @@
           "transaction_id": "request-11",
           "url": {
             "origin": "https://rea.tools",
-            "query_parameter_names": ["v"],
+            "query_parameter_names": [
+              "v"
+            ],
             "redacted": false,
             "url": "https://rea.tools/assets/favicon.svg?v=2"
           }
@@ -2700,7 +2704,9 @@
           "transaction_id": "request-11",
           "url": {
             "origin": "https://rea.tools",
-            "query_parameter_names": ["v"],
+            "query_parameter_names": [
+              "v"
+            ],
             "redacted": false,
             "url": "https://rea.tools/assets/favicon.svg?v=2"
           }
@@ -5142,7 +5148,13 @@
       "mode": "launch"
     },
     "capture": {
-      "after_each_step": ["url", "dom", "accessibility", "history", "storage"],
+      "after_each_step": [
+        "url",
+        "dom",
+        "accessibility",
+        "history",
+        "storage"
+      ],
       "at_end": [
         "url",
         "dom",

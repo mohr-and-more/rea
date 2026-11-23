@@ -18,6 +18,11 @@
     "third_party/**",
     "ui/blueprint/corpus/web-fixture/rebuild/evidence/web-capture.json",
     "ui/blueprint/corpus/web-fixture/rebuild/surface/storage.json",
+    "artifacts/blueprints/rea-tools/capture-scenario.json",
+    "artifacts/captures/rea-tools/web-capture.json",
+    "artifacts/captures/rea-tools/route-sweep.json",
+    "artifacts/captures/rea-tools/worker-negotiation.json",
+    "artifacts/captures/rea-tools/pixel-diff.json",
     ".codex-plugin/mcp.json"
   ]
 }
