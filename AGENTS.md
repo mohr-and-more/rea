@@ -103,13 +103,16 @@ Coordinate expensive checks across agents. If a test unexpectedly consumes heavy
 
 **Binary and deliverable scope.** The binary prohibition is scoped, not a
 repo-wide statement about source media. It applies to generated deliverables in
-the blueprint/deliverable scope (`artifacts/` and `dist/`): exactly one tracked
-binary file is allowed there, `dist/blueprint-1.0.0-corpus.zip`. The two loose
-capture PNGs are not tracked; their byte-identical copies travel inside the REA
-blueprint archive as `surface/screenshot.png` and
-`surface/rebuild-screenshot.png`, with both entries in that archive's
-`MANIFEST.json`. The tracked text reports and scenarios name the local paths and
-SHA-256 values.
+the blueprint/deliverable scope (`artifacts/` and `dist/`). The only tracked
+binary under `dist/` is `dist/blueprint-1.0.0-corpus.zip`. The delivered REA
+archive `artifacts/blueprints/rea-tools/rea-tools-blueprint.zip` is the second
+deliberate exception: a fresh clone must compare the shipped bytes, and
+`npm run blueprint:artifact:check` rebuilds them from the recorded inputs and
+fails on any drift. The two loose capture PNGs are not tracked; their
+byte-identical copies travel inside the REA blueprint archive as
+`surface/screenshot.png` and `surface/rebuild-screenshot.png`, with both entries
+in that archive's `MANIFEST.json`. The tracked text reports and scenarios name
+the local paths and SHA-256 values.
 
 The following pre-existing upstream source media are tracked and intentionally
 outside the binary/deliverable scope; they are not blueprint artifacts and must
