@@ -24,6 +24,7 @@ import {
   reportBytes,
   unpackZip,
 } from "../ui/blueprint/artifact-reproducibility.mjs";
+import { compareEmbeddedRepoFiles } from "../ui/blueprint/embedded-repo-files.mjs";
 import { verifyPackageDir } from "../ui/blueprint/package-verify.mjs";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -66,6 +67,7 @@ async function main() {
     problems: [],
     package_unchanged: null,
     integrity: null,
+    embedded_repo_files: null,
     inputs: [],
     reports: null,
     rebuilt: null,
@@ -116,6 +118,27 @@ async function main() {
       violations: (integrity.violations ?? []).slice(0, 20),
     };
     if (!integrity.ok) receipt.problems.push("Paketintegrität ist nicht grün.");
+
+    // Whole-archive digests cannot say which copied source is stale. This check
+    // reads the delivered ZIP only and compares every directly embedded repo
+    // file with the working tree, byte for byte.
+    const embedded = await compareEmbeddedRepoFiles({
+      archive: originalBytes,
+      root: ROOT,
+      kind: "rea",
+    });
+    receipt.embedded_repo_files = {
+      pass: embedded.pass,
+      compared: embedded.compared,
+      changed: embedded.changed.slice(0, 20),
+      missing: embedded.missing.slice(0, 20),
+      unmapped: embedded.unmapped.slice(0, 20),
+      problems: embedded.problems.slice(0, 20),
+    };
+    if (!embedded.pass)
+      receipt.problems.push(
+        `${embedded.problems.length} eingebettete Repo-Datei(en) stimmen nicht mit dem Arbeitsbaum überein.`,
+      );
 
     const packagedManifest = JSON.parse(
       await readFile(join(originalRoot, "MANIFEST.json"), "utf8"),
@@ -271,6 +294,7 @@ if (receipt && typeof receipt === "object" && "pass" in receipt) {
         observed_sha256: receipt.observed?.sha256 ?? null,
         rebuilt_sha256: receipt.rebuilt?.sha256 ?? null,
         reports: receipt.reports,
+        embedded_repo_files: receipt.embedded_repo_files,
         package_unchanged: receipt.package_unchanged,
         pass: receipt.pass,
         problems: receipt.problems,

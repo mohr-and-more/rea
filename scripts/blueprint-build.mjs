@@ -27,6 +27,7 @@ import {
   FIDELITY_REPORT,
   fidelityAudit,
 } from "../ui/blueprint/corpus/fidelity-audit.mjs";
+import { compareEmbeddedRepoFiles } from "../ui/blueprint/embedded-repo-files.mjs";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 
@@ -91,16 +92,37 @@ try {
   const built = await readFile(result.zipPath);
   const digest = sha256(built);
 
+  // Compare every directly embedded repository file before the archive is
+  // accepted or written. The check reads the ZIP only; stale sources fail with
+  // their package and working-tree paths instead of a single archive digest.
+  let archiveToCheck = built;
+  let committedPath = null;
   if (flag("--check")) {
-    const committedPath = option("--archive", join(ROOT, "dist", ARCHIVE_NAME));
-    let committed;
+    committedPath = option("--archive", join(ROOT, "dist", ARCHIVE_NAME));
     try {
-      committed = await readFile(committedPath);
+      archiveToCheck = await readFile(committedPath);
     } catch {
       process.stderr.write(`Fehlt: ${committedPath}\n`);
       process.exit(1);
     }
-    const expected = sha256(committed);
+  }
+  const embedded = await compareEmbeddedRepoFiles({
+    archive: archiveToCheck,
+    root: ROOT,
+    kind: "corpus",
+  });
+  process.stdout.write(
+    `Eingebettete Repo-Dateien: ${embedded.compared} geprüft, ${embedded.problems.length} Abweichung(en).\n`,
+  );
+  if (!embedded.pass) {
+    for (const problem of embedded.problems)
+      process.stderr.write(`${problem}\n`);
+    process.stderr.write("Abweichung: eingebettete Repo-Dateien sind stale.\n");
+    process.exit(1);
+  }
+
+  if (flag("--check")) {
+    const expected = sha256(archiveToCheck);
     process.stdout.write(`Reproduziert: ${digest}\n`);
     process.stdout.write(`Eingecheckt:  ${expected}\n`);
     if (digest !== expected) {

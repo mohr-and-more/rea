@@ -3,20 +3,22 @@
  * Standalone package replay/live check.
  *
  * This file travels in the blueprint as `audit/scripts/replay-verify.mjs`.
- * It reads only the unpacked package and the caller's rebuild, never the REA
- * repository. It always checks package integrity, the packaged capture
- * scenario/raw capture and a route sweep that covers every route in the
- * inventory. A rebuild is verified with the packaged fidelity harness. With
- * `--live` it additionally opens the stored scenario in Chromium and compares
- * normalized DOM, network, storage and service inventories against the raw
- * capture.
+ * It reads only the unpacked package, never the REA repository. Its default is
+ * an offline transcript run: package integrity, the packaged capture
+ * scenario/raw capture, the packaged route sweep and the acceptance checks that
+ * can be answered from the packaged transcript, DOM and source bytes. That run
+ * needs no browser, no network and no Playwright.
  *
+ * A newly rendered rebuild and a fresh live capture are separate, opt-in checks:
+ *
+ *   node audit/scripts/replay-verify.mjs <package>
  *   node audit/scripts/replay-verify.mjs <package> \
- *     --rebuild <built-site> --route-sweep <json> \
- *     [--live <url>] [--receipt <json>]
+ *     --rebuild <built-site> --route-sweep <json>
+ *   node audit/scripts/replay-verify.mjs <package> --live <url>
  *
- * Exit code 0 means every requested check passed. The receipt is written even
- * when a check fails.
+ * Only `--rebuild` and `--live` load `playwright-core` and Chromium. Exit code 0
+ * means every requested check passed. The receipt is written even when a check
+ * fails.
  */
 
 import { createHash } from "node:crypto";
@@ -487,7 +489,7 @@ async function checkRouteSweep(root, sweepPath) {
       pass: false,
       detail: {
         problems: [
-          "--route-sweep fehlt; der Prüfer akzeptiert keinen optionalen Sweep.",
+          "--route-sweep fehlt und evidence/route-sweep.json ist nicht im Paket; die Routenabdeckung ist nicht prüfbar.",
         ],
       },
     };
@@ -528,6 +530,42 @@ async function checkRouteSweep(root, sweepPath) {
       observed: observed.size,
       summary: sweep.summary ?? null,
       problems: problems.slice(0, 30),
+    },
+  };
+}
+
+/**
+ * Runs the packaged acceptance checks against packaged evidence, not a new
+ * browser observation. HTTP checks are answered from the captured transcript;
+ * DOM checks read the captured surface; source checks read the packaged source.
+ * This is the part of fidelity that an external agent can reproduce offline.
+ */
+async function checkTranscriptAcceptance(root) {
+  const report = await runFidelity({
+    package: root,
+    rebuild: root,
+    scope: {
+      basis: "paketinterne Transkript-, DOM- und Quellbytes",
+      original_accessible: false,
+      proves:
+        "Die ausgelieferten Belege bestehen die aus dem Transkript ausführbaren Abnahmekriterien ohne Netzwerk und ohne Browser.",
+      does_not_prove: [
+        "Keine frische Live-Aufnahme und kein aktueller Zielzustand.",
+        "Kein neu gerenderter Browser-Rebuild.",
+        "Keine serverseitigen Provider-Aufrufe hinter Proxy, Worker oder Backend.",
+      ],
+    },
+  });
+  return {
+    id: "transcript.acceptance",
+    pass: report.verdict === "pass",
+    detail: {
+      verdict: report.verdict,
+      summary: report.summary,
+      criteria: report.criteria.length,
+      problems: report.criteria
+        .filter((verdict) => verdict.status !== "passed")
+        .slice(0, 20),
     },
   };
 }
@@ -762,16 +800,14 @@ const args = process.argv.slice(2);
 if (args.length === 0 || args.includes("--help") || args.includes("-h")) {
   process.stdout.write(
     "Usage: node audit/scripts/replay-verify.mjs <package> [--rebuild <built-site>] [--route-sweep <json>] [--live <url>] [--receipt <json>]\n" +
-      "Ohne Flags nutzt der Prüfer source/web/project/_site und evidence/route-sweep.json aus dem Paket; ein fehlender Sweep bleibt ein Fehler.\n",
+      "Ohne Flags: Offline-Lauf aus capture/scenario.json, capture/raw-capture.json, evidence/route-sweep.json und den Paketbelegen; kein Browser und kein Playwright.\n" +
+      "--rebuild rendert die gebaute Web-Wurzel in Chromium und braucht --route-sweep. --live öffnet das Szenario gegen die angegebene URL.\n",
   );
   process.exit(args.length === 0 ? 2 : 0);
 }
 const packageRoot = resolve(args[0]);
-const packagedRebuild = join(packageRoot, "source/web/project/_site");
 const packagedSweep = join(packageRoot, "evidence/route-sweep.json");
-const rebuild =
-  option(args, "--rebuild") ??
-  (existsSync(packagedRebuild) ? packagedRebuild : null);
+const rebuild = option(args, "--rebuild");
 const sweepPath =
   option(args, "--route-sweep") ??
   (existsSync(packagedSweep) ? packagedSweep : null);
@@ -782,26 +818,6 @@ const receiptPath = resolve(
 );
 
 const checks = [];
-if (!rebuild) {
-  checks.push({
-    id: "rebuild.required",
-    pass: false,
-    detail: {
-      problems: ["--rebuild fehlt; der Prüfer verlangt einen Rebuild."],
-    },
-  });
-}
-if (!sweepPath) {
-  checks.push({
-    id: "route-sweep.required",
-    pass: false,
-    detail: {
-      problems: [
-        "--route-sweep fehlt; der Prüfer akzeptiert keinen optionalen Sweep.",
-      ],
-    },
-  });
-}
 
 let storedInventory = null;
 try {
@@ -829,12 +845,28 @@ checks.push(
     checkRouteSweep(packageRoot, sweepPath),
   ),
 );
+checks.push(
+  await safeCheck("transcript.acceptance", () =>
+    checkTranscriptAcceptance(packageRoot),
+  ),
+);
 if (rebuild && sweepPath) {
   checks.push(
     await safeCheck("rebuild.fidelity", () =>
       checkRebuild(packageRoot, resolve(rebuild), resolve(sweepPath)),
     ),
   );
+}
+if (rebuild && !sweepPath) {
+  checks.push({
+    id: "rebuild.fidelity",
+    pass: false,
+    detail: {
+      problems: [
+        "--rebuild braucht einen Routen-Sweep mit --route-sweep <json>; ohne ihn ist die Browser-Fidelity nicht belegbar.",
+      ],
+    },
+  });
 }
 
 let liveDetail = null;
@@ -871,7 +903,7 @@ const receipt = {
   schema_version: SCHEMA_VERSION,
   package: packageRoot,
   target_url: liveUrl || null,
-  mode: liveUrl ? "live" : "replay",
+  mode: liveUrl ? "live" : rebuild ? "rebuild" : "offline",
   generated_at: new Date().toISOString(),
   exit_code: pass ? 0 : 1,
   pass,
