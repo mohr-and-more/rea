@@ -4432,7 +4432,8 @@ export async function buildBlueprint(config) {
     "schemas/          JSON-Schemas für Behauptungen, Ledger, Manifest und Flows.",
     "flows/            Aufgenommene Abläufe als JSON (Schritt, Ziel, Beleg).",
     "specs/            UI- und Logik-Spec für den Nachbau.",
-    "audit/            Selbstprüfung: Prüfer, Mutator, Rebuild-Prüfer und Gate-Codes.",
+    "audit/            Selbstprüfung: Prüfer, Mutator, Replay-/Rebuild-Prüfer und Gate-Codes.",
+    "capture/          Aufnahme-Szenario, Rohaufnahme und Provenienz für den Replay.",
     "evidence/         Aufnahmen, Analysen und Werkzeugergebnisse.",
   ];
   if (bp.source_included) {
@@ -4448,6 +4449,15 @@ export async function buildBlueprint(config) {
     "Grenzen dieses Pakets",
     `Evidenz-Decke: ${bp.ceiling?.ceiling ?? "nicht deklariert"}; Abdeckung: ${bp.closure?.covered ?? 0} von ${(bp.closure?.covered ?? 0) + (bp.closure?.gap ?? 0) + (bp.closure?.out_of_scope ?? 0)} Ledger-Einheiten (Ratio ${bp.closure?.ratio ?? 0}; ${openQuestionLabel}; ${gapLabel}).`,
     "Nicht belegte Punkte stehen in BLUEPRINT.md, Abschnitt 9, und in blueprint.json.",
+    "",
+    "Reproduktion — offline aus dem Transkript",
+    "node audit/scripts/replay-verify.mjs .",
+    "Prüft Paketintegrität, Szenario/Rohaufnahme, den mitgelieferten Routen-Sweep und die aus Transkript, DOM und Quellbytes ausführbaren Abnahmekriterien. Braucht weder Netzwerk noch Browser noch Playwright.",
+    "Offline belegbar sind die aufgezeichneten Requests/Antworten, die gespeicherte Oberfläche, die Quellstruktur und die Routenabdeckung des aufgezeichneten Sweeps.",
+    "Nicht offline belegbar sind der heutige Live-Zustand, ein neu gerenderter Rebuild und serverseitige Provider-Aufrufe.",
+    "Nur mit frischer Live-Aufnahme: node audit/scripts/replay-verify.mjs . --live <url> (Playwright + Chromium, kontaktiert das Ziel).",
+    "Nur mit neuem Browser-Rebuild: node audit/scripts/replay-verify.mjs . --rebuild <web-wurzel> --route-sweep <sweep.json> (Playwright + Chromium).",
+    "Details und Receipt-Modi stehen in audit/README.md.",
     ...(bp.open_questions.length === 0
       ? []
       : [

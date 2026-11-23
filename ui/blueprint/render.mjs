@@ -377,12 +377,28 @@ export function renderMarkdown(compiled) {
         (serviceInventory.calls?.length > 0 || serviceInventory.absence)
       ) {
         add("");
-        add("### Dienste und KI-Aufrufe");
+        if (serviceInventory.absence?.confirmed) {
+          add("### Dienste und KI-Aufrufe (begrenzte Homepage-Aussage)");
+        } else {
+          add("### Dienste und KI-Aufrufe");
+        }
         add("");
         if (serviceInventory.absence) {
-          add(
-            `- **KI-Aufrufe:** ${serviceInventory.absence.ai_calls}; Abwesenheit ${serviceInventory.absence.confirmed ? "belegt" : "nicht belegt"} — ${serviceInventory.absence.why}`,
-          );
+          const absence = serviceInventory.absence;
+          if (absence.confirmed) {
+            const target = bp.target?.url || bp.target?.input || "der Homepage";
+            add(
+              `- **KI-Aufrufe:** ${absence.ai_calls}; **begrenzte Negativaussage der Homepage-Aufnahme (${target})**, **kein vollständiger KI-Nachweis**.`,
+            );
+            add(
+              `- **Geltungsbereich:** Nur die Homepage-Aufnahme, ihre beobachteten Requests und die gescannten Quellen; andere Seiten, spätere Navigationen und serverseitige Provider-Aufrufe sind nicht abgedeckt.`,
+            );
+            add(`- **Befund:** ${absence.why}`);
+          } else {
+            add(
+              `- **KI-Aufrufe:** ${absence.ai_calls}; Abwesenheit nicht belegt — ${absence.why}`,
+            );
+          }
         }
         if (serviceInventory.coverage) {
           add(
@@ -1187,7 +1203,13 @@ export function renderMarkdown(compiled) {
       add("| `specs/logic.md` | Logik-Spec von Netzwerk, Routen und Modulen |");
       add("| `schemas/` | JSON-Schemas für Claims, Ledger, Manifest, Flows |");
       add("| `evidence/` | Paketinterne Belege (Aufnahme, Analyse) |");
+      add(
+        "| `capture/` | Szenario, Rohaufnahme und Provenienz für den Replay |",
+      );
       add("| `surface/` | DOM und weitere Oberflächenbelege |");
+      add(
+        "| `audit/` | Selbstprüfer, Replay-Runner, Mutator und Negativbeweise |",
+      );
       add("| `MANIFEST.json` | Jede Datei mit Größe und SHA-256 |");
       add("| `README.txt` | Kurzüberblick über das Paket |");
     });
@@ -1339,6 +1361,8 @@ export function renderPrompt(compiled) {
     `Lies zuerst \`BLUEPRINT.md\` vollständig und danach \`blueprint.json\` für die maschinenlesbaren Details. Das Paket enthält ${counted} und ${compiled.claims.length} typisierte Behauptungen.`,
     "Jede Behauptung nennt in `blueprint.json` Pfad, SHA-256 und Selektor ihres Belegs.",
     "Prüfe das Paket vor dem Bau mit `node audit/scripts/blueprint-verify.mjs .`; die ausführbaren Abnahmeprüfungen stehen in `acceptance.json`.",
+    "Reproduziere den Offline-Stand mit `node audit/scripts/replay-verify.mjs .`: Paket, Szenario/Rohaufnahme, Routen-Sweep und die aus Transkript, DOM und Quellbytes prüfbaren Abnahmekriterien. Das braucht keinen Browser.",
+    "Nur `--live <url>` prüft den heutigen Zielzustand; nur `--rebuild <web-wurzel> --route-sweep <sweep.json>` prüft einen neu gerenderten Rebuild. Beide brauchen Playwright und Chromium.",
     `Arbeite in der Reihenfolge aus Abschnitt 1: ${cliTarget ? "Gerüst, CLI-Einstieg, Funktionen, Datenverträge, Fehlerfälle, Abgleich" : guide.order}.`,
     `Öffne die Dateien unter ${paths}, wenn du eine Aussage prüfen willst.`,
     `Quellcode im Paket: ${bp.source_included ? "ja" : "nein"}.`,
@@ -1383,6 +1407,11 @@ export function renderPrompt(compiled) {
     assumed === 0
       ? "Angenommen (assumed): keine Annahme im Paket; jede neue Annahme ist zu kennzeichnen und zu prüfen."
       : "Angenommen (assumed): jede Annahme nennt Wirkung und Prüfschritt.",
+    ...(bp.internals?.services?.absence?.confirmed
+      ? [
+          "KI-Abwesenheit: nur eine begrenzte Negativaussage der Homepage-Aufnahme; kein vollständiger KI-Nachweis für andere Seiten, spätere Navigationen oder serverseitige Provider-Aufrufe.",
+        ]
+      : []),
     questions.length === 0 && completenessGapCount === 0
       ? "Offene Lücken: keine im Rahmen dieser Erhebung."
       : `Offene Lücken: Abschnitt 9 der Blaupause ist die Arbeitsliste (${questions.length} offene Frage(n), ${completenessGapCount} Lücke(n)).`,

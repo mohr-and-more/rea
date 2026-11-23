@@ -314,7 +314,13 @@ function ownDenominators(ownEntries, targetClass, enumerated) {
       probe: `${targetClass}.${cls}-scan`,
       items: ownEntries.filter((entry) => entry.class === cls).length,
       blind_spots: [
-        `${cls} wird aus der Erhebung abgeleitet; eine unabhängige Zählung am Ziel existiert nicht.`,
+        cls === "service-absence" &&
+        ownEntries.some(
+          (entry) =>
+            entry.class === "service-absence" && entry.status === "covered",
+        )
+          ? "Die service-absence-Aussage ist nur eine begrenzte Negativaussage der Homepage-Aufnahme; kein vollständiger KI-Nachweis. Andere Seiten, spätere Navigationen, ungescannte Skripte und serverseitige Provider-Aufrufe bleiben unobserved."
+          : `${cls} wird aus der Erhebung abgeleitet; eine unabhängige Zählung am Ziel existiert nicht.`,
       ],
     }),
   );

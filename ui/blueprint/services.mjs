@@ -10,9 +10,9 @@
  * - every source hit carries file, line and (when resolvable) function,
  * - models are only recorded when a provider pattern or a `model` assignment
  *   names them; a provider call without a model says so,
- * - "no AI calls" is only confirmed when the capture is complete and at least
- *   one script/source file was scanned. Otherwise the absence is an assumption
- *   with a blocking gap, never a silent omission.
+ * - a confirmed AI absence is only recorded when the capture is complete and
+ *   at least one script/source file was scanned. Otherwise the absence is an
+ *   assumption with a blocking gap, never a silent omission.
  *
  * Host paths never enter the record: source paths are package-relative or a
  * readable folder name, and request URLs are the captured absolute URLs.
@@ -1746,7 +1746,7 @@ export function serviceInventory({
       ? `${aiCalls.length} KI-, Gateway- oder unbekannte Aufrufe wurden beobachtet; eine Abwesenheitsbehauptung wäre falsch.`
       : coverageGaps.length > 0
         ? `Die Nenner sind unvollständig; daraus ist keine Abwesenheit ableitbar: ${coverageGaps.join("; ")}.`
-        : `Die vollständige Aufnahme, ${denominators.routes.observed ?? 0}/${denominators.routes.expected ?? 0} Routen, ${denominators.actions.observed ?? 0}/${denominators.actions.expected ?? 0} Aktionen und ${scriptsScanned} gescannte Skript-/Quelldatei(en) enthalten keinen KI- oder Gateway-Aufruf. Serverseitige Provider-Aufrufe bleiben unobserved.`;
+        : `Begrenzte Negativaussage der Homepage-Aufnahme${targetUrl ? ` (${targetUrl})` : ""}: Die Aufnahme, ${denominators.actions.observed ?? 0}/${denominators.actions.expected ?? 0} Aktionen und ${scriptsScanned} gescannte Skript-/Quelldatei(en) enthalten keinen KI- oder Gateway-Aufruf; der Routen-Sweep prüft nur das Rendern von ${denominators.routes.observed ?? 0}/${denominators.routes.expected ?? 0} Seiten, nicht deren KI-Verkehr; kein vollständiger KI-Nachweis: andere Seiten, spätere Navigationen und serverseitige Provider-Aufrufe bleiben unobserved.`;
 
   return {
     schema: SERVICES_SCHEMA,
@@ -1776,6 +1776,21 @@ export function serviceInventory({
     calls,
     absence: {
       status: absenceStatus,
+      ...(absenceConfirmed
+        ? {
+            scope: {
+              statement:
+                "begrenzte Negativaussage der Homepage-Aufnahme; kein vollständiger KI-Nachweis",
+              target: targetUrl || null,
+              excludes: [
+                "andere Seiten",
+                "spätere Navigationen",
+                "ungescannte Skripte",
+                "serverseitige Provider-Aufrufe",
+              ],
+            },
+          }
+        : {}),
       confirmed: absenceConfirmed,
       ai_calls: aiCalls.length,
       service_calls: calls.length - aiCalls.length,

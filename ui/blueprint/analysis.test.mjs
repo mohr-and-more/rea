@@ -651,6 +651,18 @@ test("proven AI absence derives from the completeness claim", () => {
   );
   assert.equal(claim.kind, "derived");
   assert.match(claim.statement, /observed-absent/);
+  assert.match(
+    claim.statement,
+    /Begrenzte Negativaussage der Homepage-Aufnahme/,
+  );
+  assert.match(claim.statement, /kein vollständiger KI-Nachweis/);
+  assert.ok(
+    claim.limits.some(
+      (limit) =>
+        /Andere Seiten/.test(limit) &&
+        /kein vollständiger KI-Nachweis/.test(limit),
+    ),
+  );
   assert.equal(claim.derivation.rule, "services.absence");
   assert.ok(
     claim.derivation.inputs.some((id) =>
@@ -661,6 +673,13 @@ test("proven AI absence derives from the completeness claim", () => {
     (item) => item.class === "service-absence",
   );
   assert.equal(entry.status, "covered");
+  const denominator = ledgerFromAnalysis(analysis).denominators.find(
+    (item) => item.class === "service-absence",
+  );
+  assert.match(
+    denominator.blind_spots.join(" "),
+    /begrenzte Negativaussage der Homepage-Aufnahme; kein vollständiger KI-Nachweis/,
+  );
 });
 
 test("an unknown absence status stays a blocking gap even if a caller sets confirmed", () => {

@@ -124,6 +124,11 @@ test("absence is only confirmed with a complete capture and a scanned source", (
   });
   assert.equal(confirmed.absence.confirmed, true);
   assert.match(confirmed.absence.why, /1 gescannte/);
+  assert.match(
+    confirmed.absence.why,
+    /Begrenzte Negativaussage der Homepage-Aufnahme/,
+  );
+  assert.match(confirmed.absence.why, /kein vollständiger KI-Nachweis/);
 
   const incomplete = serviceInventory({
     targetUrl: "https://shop.test/",
@@ -510,6 +515,11 @@ test("a fully covered negative case is observed-absent, never plain no AI", () =
   });
   assert.equal(inventory.absence.confirmed, true);
   assert.equal(inventory.absence.status, "observed-absent");
+  assert.equal(
+    inventory.absence.scope.statement,
+    "begrenzte Negativaussage der Homepage-Aufnahme; kein vollständiger KI-Nachweis",
+  );
+  assert.equal(inventory.absence.scope.target, "https://shop.test/");
   assert.equal(inventory.absence.gaps.length, 0);
   assert.ok(
     inventory.absence.unknowns.some(

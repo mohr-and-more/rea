@@ -489,9 +489,18 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
         selector: { type: "pointer", pointer: "/absence" },
       },
     ];
+    const target = built?.target?.url || built?.target?.input || "der Homepage";
+    const scope = `Begrenzte Negativaussage der Homepage-Aufnahme (${target}); kein vollständiger KI-Nachweis.`;
+    const scopedWhy = /begrenzte Negativaussage der Homepage-Aufnahme/i.test(
+      absence.why,
+    )
+      ? absence.why
+      : `${scope} ${absence.why}`;
     const statement = `KI-/LLM-Aufrufe: ${absenceState}. ${
-      absence.confirmed ? "Keine belegt" : "Nicht belegt"
-    }. ${absence.why}`;
+      absence.confirmed
+        ? "Keine in der Homepage-Aufnahme belegt"
+        : "Nicht belegt"
+    }. ${absenceState === "observed-absent" && absence.confirmed ? scopedWhy : absence.why}`;
     if (absenceState === "observed-absent") {
       units.push({
         claim: makeClaim({
@@ -504,8 +513,8 @@ function serviceUnits(targetClass, ceiling, built, inputs) {
           derivation: { rule: "services.absence", inputs: [...inputs] },
           falsifier: `gap:${entryId}`,
           limits: [
-            "Die Abwesenheit gilt für die gescannten Skripte und die vollständige Aufnahme; ein später geladener, nicht erfasster Code ist damit nicht ausgeschlossen.",
-            "Serverseitige Provider-Aufrufe hinter Proxy, Worker oder Backend bleiben unobserved und sind von dieser Negativaussage nicht abgedeckt.",
+            "Begrenzte Negativaussage der Homepage-Aufnahme: Die Abwesenheit gilt nur für die Homepage-Aufnahme, die dabei beobachteten Requests und die gescannten Quellen; kein vollständiger KI-Nachweis. Andere Seiten, spätere Navigationen und ungescannte Skripte sind nicht abgedeckt.",
+            "Der Routen-Sweep prüft das Rendern der Seiten, nicht deren KI-Verkehr. Serverseitige Provider-Aufrufe hinter Proxy, Worker oder Backend bleiben unobserved und sind kein Teil dieser Negativaussage.",
           ],
         }),
         entry: {
