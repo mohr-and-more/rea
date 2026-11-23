@@ -10,15 +10,16 @@ Zielbelege verglichen.
 | Feld                    | Wert                                                                    |
 | ----------------------- | ----------------------------------------------------------------------- |
 | Ziel                    | `https://rea.tools/` — „REA: Reverse Engineering for Your Coding Agent“ |
-| Blueprint-ID            | `bp-1813341f4c20c478`                                                   |
+| Blueprint-ID            | `bp-94e93f72e140935d`                                                   |
 | Paket                   | `rea-tools-blueprint.zip`                                               |
-| Größe                   | 12.839.157 Bytes                                                        |
-| SHA-256                 | `c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2`      |
+| Größe                   | 13.585.480 Bytes                                                        |
+| SHA-256                 | `af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3`      |
 | Gate                    | `ok=true`, Status `complete`, 0 Violations, Coverage 1.0                |
 | Ledger                  | 639 von 639 Einheiten belegt, 0 Gaps                                    |
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |
 | Vollständigkeitsprüfung | 25 von 25 Pflichtprüfungen, Score 100, 0 Gaps                           |
-| Abnahmeprüfungen        | 141 von 141 im externen Fidelity-Lauf                                   |
+| Offline-Replay          | 4 von 4 Checks; 140 von 140 Transkript-/DOM-/Quellkriterien             |
+| Abnahmeprüfungen        | 141 von 141 im Browser-Rebuild                                          |
 | Rebuild                 | 482 von 482 Routen im Browser gerendert; Fidelity 141 von 141           |
 | Reproduzierbarkeit      | Zwei Builds SHA-gleich; SHA-256 wie oben                                |
 
@@ -47,12 +48,14 @@ Zielbelege verglichen.
     `_site/assets/aegis-demo.js:64`.
   - `GET ./notes.json` — same-origin, aus
     `_site/examples/notes-web/export.js:4`.
-- **Kein KI-Aufruf**: Weder die 11 beobachteten Requests noch die 17 gescannten
-  Skripte enthalten einen Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen
-  KI-Textdienst. ChatGPT und Claude erscheinen ausschließlich als
-  Installationsanleitung für Coding-Agenten. Die vollständige Capture und der
-  vollständige Skript-Scan belegen die Abwesenheit; der Claim
-  `service-absence:ai` ist **covered**, nicht mehr assumed.
+- **Begrenzte KI-Abwesenheit (Homepage-Aufnahme)**: Weder die in der
+  Homepage-Aufnahme beobachteten Requests noch die gescannten Skripte enthalten
+  einen Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst.
+  ChatGPT und Claude erscheinen ausschließlich als Installationsanleitung für
+  Coding-Agenten. Das ist eine begrenzte Negativaussage der Homepage-Aufnahme —
+  **kein vollständiger KI-Nachweis** für andere Seiten, spätere Navigationen
+  oder serverseitige Provider-Aufrufe; der Claim `service-absence:ai` ist für
+  diesen Scope **covered**, nicht mehr assumed.
 
 ## Warum der frühere `events`-Gap ein Producer-Fehler war
 
@@ -105,7 +108,7 @@ dem ZIP erzeugt:
 4. Dateien, Routen, DOM, Netzwerk, Speicher, O1/O2-Belege und die
    Fidelity-Lane vergleichen.
 
-Ergebnis:
+Ergebnis des damaligen Paketstands:
 
 | Prüfung                | Ergebnis                                                                                                           |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -139,10 +142,8 @@ und bleiben unverändert getrackt; Herkunft und Zweck stehen in `AGENTS.md`.
 
 Das ausgelieferte ZIP wurde nach dem letzten Quellstand zweimal mit
 `scripts/blueprint-build-target.mjs` gebaut. Beide Builds sind SHA-gleich
-zum Repo-Artefakt: **12.839.157 Bytes, SHA-256 `c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2`**.
-Zusätzlich wurde ein Replay ausschließlich aus den im ZIP entpackten
-Quell- und Evidence-Dateien gebaut; es ergibt dieselbe SHA-256. Die
-gleiche SHA bedeutet hier **Determinismus bei unveränderten ZIP-Inputs**, nicht
+zum Repo-Artefakt: **13.585.480 Bytes, SHA-256 `af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3`**.
+Die gleiche SHA bedeutet hier **Determinismus bei unveränderten ZIP-Inputs**, nicht
 eine neue unabhängige Live-Aufnahme. Die beiden Screenshot-Dateien liegen byte-gleich im ZIP unter
 `surface/screenshot.png` und `surface/rebuild-screenshot.png` und sind dort im
 `MANIFEST.json` geführt; die lokalen Kopien unter
@@ -150,18 +151,21 @@ eine neue unabhängige Live-Aufnahme. Die beiden Screenshot-Dateien liegen byte-
 Capture-/Sweep-/Worker-/Pixel-Belege liegen unter
 `artifacts/captures/rea-tools/`; die Zielquelle und Analyse liegen im ZIP.
 
-Der Agent-Prompt erzeugt Lücken und offene Fragen über einen gemeinsamen Pfad
-und listet sie nur einmal. Bei diesem REA-Lauf gibt es null Lücken; deshalb
-bleibt `AGENT-PROMPT.md` byte-gleich. Die neue ZIP unterscheidet sich nur in
-`audit/ui/blueprint/render.mjs` und der daraus abgeleiteten `MANIFEST.json`.
-Der Corpus-Prompt entfernt die sechs doppelten Lückenzeilen; Dienste (19
-Quellen/17 Skripte/3 Call-Records), Lücken (0), Ledger (639/639) und
-Geschäftslogik (44 Funktionen/155 Aufrufe/37 Events/3 Fehlerpfade) bleiben
-unverändert.
+Der Agent-Prompt und die Paketdokumentation nennen jetzt getrennt den
+Offline-Replay, den Browser-Rebuild und die frische Live-Aufnahme. Der
+Replay-Runner `audit/scripts/replay-verify.mjs` startet standardmäßig offline
+und lädt Playwright nur für `--rebuild` oder `--live`. Dienste (19 Quellen/17
+Skripte/3 Call-Records), Lücken (0), Ledger (639/639) und Geschäftslogik
+(44 Funktionen/155 Aufrufe/37 Events/3 Fehlerpfade) bleiben unverändert.
 
-### Externer Blindlauf aus dem finalen ZIP
+### Externer Blindlauf (früherer Paketstand)
 
-Der abschließende Beweis lief in `/tmp/rea-selfproof-20261122-56` — ohne
+Dieser Abschnitt dokumentiert den Blindlauf des vorherigen Paketstands. Für die
+aktuelle Auslieferung gelten die Prüfzahlen im Abschnitt „Paket prüfen“; der
+Offline-Lauf und der Browser-Rebuild wurden gegen das aktuelle ZIP erneut
+ausgeführt.
+
+Der damalige Beweis lief in `/tmp/rea-selfproof-20261122-56` — ohne
 Repository, ohne Originalquelle und ohne Env-Dateien. Die ZIP-eigenen Skripte
 `audit/scripts/blueprint-verify.mjs`, `snapshot-home.mjs`, `sweep-routes.mjs`
 und `verify-rebuild.mjs` wurden dort aus dem entpackten Paket ausgeführt:
@@ -222,11 +226,12 @@ Auftrag geforderten Inhaltsklassen an ihren Paketstellen geprüft:
    daraus gebaute Web-Wurzel.
 3. **KI-/Dienstkommunikation:** das Service-Inventar enthält drei
    Call-Records zum einzigen Provider GitHub, jeweils mit Quelle, Request,
-   Status und Antwortbeleg. Die vollständige Aufnahme (11 Requests) und der
-   Scan von 17 Skripten (152.963 Bytes) enthalten **keinen** KI-Textaufruf;
-   `service-absence:ai.confirmed=true` und `missing_sections=[]` belegen die
-   Abwesenheit. Same-origin-Aufrufe zu `test-vectors.json` und `notes.json`
-   sind getrennt als solche ausgewiesen.
+   Status und Antwortbeleg. Die Homepage-Aufnahme und der Skript-Scan enthalten
+   **keinen** KI-Textaufruf; `service-absence:ai.confirmed=true` und
+   `missing_sections=[]` belegen nur diese begrenzte Negativaussage, **keinen
+   vollständigen KI-Nachweis** für andere Seiten oder serverseitige Pfade.
+   Same-origin-Aufrufe zu `test-vectors.json` und `notes.json` sind getrennt als
+   solche ausgewiesen.
 
 Alle drei Klassen lösen im Paketverzeichnis auf (35.453/35.453 Referenzen) und
 sind mit den 141 externen Fidelity-Prüfungen bzw. 639/639 Ledger-Einheiten
@@ -246,7 +251,9 @@ es gibt keinen Ledger- oder Report-Eintrag aus einem anderen Capture-Lauf.
 
 `completeness.status = "complete"`, `missing_sections = []`, Ledger
 `639/639`, `service-absence:ai` covered. Damit enthält das Paket keine
-blockierende Lücke mehr. Die einzigen verbleibenden Aussagen sind die
+blockierende Lücke mehr; die KI-Abwesenheit bleibt ausdrücklich eine begrenzte
+Negativaussage der Homepage-Aufnahme und kein vollständiger KI-Nachweis. Die
+einzigen verbleibenden Aussagen sind die
 dokumentierten Grenzen: Der statische Rebuild führt `worker.mjs` nicht erneut
 aus, und ein Static-Server wendet keine Cloudflare-Edge-Konfiguration an.
 
@@ -258,11 +265,43 @@ cd rea-tools-blueprint
 node audit/scripts/blueprint-verify.mjs .
 ```
 
-Erwartet: 1.029 Dateien im Paketverzeichnis, 35.453 von 35.453 Referenzen,
-1.114 Claim-Prüfsummen ohne Abweichung, Gate `pass` mit `ok=true`, Status
-`complete`, Coverage 1.0 und 0 Gaps. Danach `node audit/scripts/verify-rebuild.mjs`
-mit einem im Browser gerenderten `--dom`-Snapshot und optionalem
-`--route-sweep`; die genauen Befehle stehen in `README-REBUILD.md`.
+Erwartet: 1.034 ZIP-Einträge (1.033 Manifest-Dateien), 35.519 von 35.519
+Referenzen, 1.114 Claim-Prüfsummen ohne Abweichung, Gate `pass` mit `ok=true`,
+Status `complete`, Coverage 1.0 und 0 Gaps.
+
+### Offline-Replay (ohne Browser)
+
+```sh
+node audit/scripts/replay-verify.mjs .
+```
+
+Erwartet `mode: offline`, Exit 0 und vier bestandene Checks:
+`package.integrity`, `capture.raw`, `route-sweep.complete` (482/482) und
+`transcript.acceptance` (140/140). Der Lauf braucht kein Netzwerk, keinen
+Browser und kein Playwright. Er prüft die aufgezeichneten Requests/Antworten,
+die gespeicherte Oberfläche, die Quellstruktur und den mitgelieferten
+Routen-Sweep — **nicht** den heutigen Live-Zustand und keinen neu gerenderten
+Rebuild.
+
+### Browser-Rebuild und Live-Aufnahme
+
+Für einen neu gerenderten Rebuild:
+
+```sh
+node audit/scripts/replay-verify.mjs . --rebuild source/web/project/_site --route-sweep evidence/route-sweep.json
+```
+
+Für den heutigen Zielzustand (kontaktiert das Ziel):
+
+```sh
+node audit/scripts/replay-verify.mjs . --live https://rea.tools/
+```
+
+Beide Läufe brauchen `playwright-core` und Chromium. Der Rebuild-Lauf wurde
+gegen dieses ZIP mit 482/482 Routen und 141/141 Kriterien bestanden. Der
+Live-Lauf wurde für diese Auslieferung nicht erneut ausgeführt; ein früherer
+Live-Abgleich liegt in `replay-live-receipt.json` und ist kein Beleg für einen
+späteren Zeitpunkt.
 
 Der Rebuild-Bericht mit allen Einzelprüfungen liegt in
 `REBUILD-REPORT.json`; `REBUILD-FIDELITY.json` ist der vollständige

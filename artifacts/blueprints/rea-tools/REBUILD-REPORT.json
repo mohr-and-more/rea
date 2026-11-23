@@ -209,7 +209,7 @@
         "providers": ["github"],
         "service_calls": 3
       },
-      "note": "Kein Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst. Die vollständige Capture und der vollständige Skript-Scan belegen die Abwesenheit."
+      "note": "Kein Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst in der Homepage-Aufnahme. Der Skript-Scan belegt eine begrenzte Negativaussage; ein vollständiger KI-Nachweis für andere Seiten oder serverseitige Provider-Aufrufe ist das nicht."
     },
     "worker_negotiation": {
       "status": "pass",

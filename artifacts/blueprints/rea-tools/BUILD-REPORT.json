@@ -121,7 +121,7 @@
     "service_calls": 3,
     "ai_calls": 0,
     "absence_confirmed": true,
-    "absence_reason": "Die vollständige Aufnahme und 17 gescannte Skript-/Quelldatei(en) enthalten keinen KI- oder Gateway-Aufruf.",
+    "absence_reason": "Die Homepage-Aufnahme und 17 gescannte Skript-/Quelldatei(en) enthalten keinen KI- oder Gateway-Aufruf; begrenzte Negativaussage, kein vollständiger KI-Nachweis.",
     "root_cause": "PlaywrightScenarioNetwork behandelte das erwartbar leere Request-Body von GET-Anfragen (postDataBuffer() = null, not_exposed) als fehlenden ausgewählten Inhalt. Die Korrektur zählt not_exposed nur in der Response-Phase als Gap; ein Regressionstest hält das fest."
   },
   "worker_negotiation": {
@@ -302,7 +302,7 @@
     ],
     "ai_provider_calls": 0,
     "ai_absence_confirmed": true,
-    "note": "Der Scan der 17 ausführbaren Skripte und die vollständige Aufnahme mit 11 Requests enthalten keinen KI-Anbieter-Aufruf. ChatGPT/Claude erscheinen nur als Installationsdokumentation."
+    "note": "Der Scan der 17 ausführbaren Skripte und die Homepage-Aufnahme mit 11 Requests enthalten keinen KI-Anbieter-Aufruf; die Aussage ist auf diesen Scope begrenzt und kein vollständiger KI-Nachweis. ChatGPT/Claude erscheinen nur als Installationsdokumentation."
   },
   "fidelity": {
     "report": "REBUILD-FIDELITY.json",
