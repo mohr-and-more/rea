@@ -3340,30 +3340,26 @@ async function buildWeb(ctx) {
   // inline DOM scripts and script bodies embedded in the capture. Host paths do
   // not enter the record; `prefix` keeps every path package-relative.
   const serviceSources = [];
-  if (input.web?.scripts && existsSync(input.web.scripts)) {
-    const read = await sourceTexts(input.web.scripts, {
-      prefix: packagePathForSource(input.web.scripts) || "scripts",
-      kind: "script",
-    });
+  const readServiceSources = async (root, { prefix, kind, label }) => {
+    if (!root || !existsSync(root)) return;
+    const read = await sourceTexts(root, { prefix, kind });
     serviceSources.push(...read.items.filter(isServiceSource));
     if (read.files_skipped > 0) {
       ctx.limits.push(
-        `${read.files_skipped} Skriptdatei(en) konnten für das Dienst-Inventar nicht gelesen werden.`,
+        `${read.files_skipped} ${label} konnten für das Dienst-Inventar nicht gelesen werden.`,
       );
     }
-  }
-  if (input.web?.source && existsSync(input.web.source)) {
-    const read = await sourceTexts(input.web.source, {
-      prefix: packageSourcePrefix,
-      kind: "source",
-    });
-    serviceSources.push(...read.items.filter(isServiceSource));
-    if (read.files_skipped > 0) {
-      ctx.limits.push(
-        `${read.files_skipped} Quelldatei(en) konnten für das Dienst-Inventar nicht gelesen werden.`,
-      );
-    }
-  }
+  };
+  await readServiceSources(input.web?.scripts, {
+    prefix: packagePathForSource(input.web?.scripts) || "scripts",
+    kind: "script",
+    label: "Skriptdatei(en)",
+  });
+  await readServiceSources(input.web?.source, {
+    prefix: packageSourcePrefix,
+    kind: "source",
+    label: "Quelldatei(en)",
+  });
   for (const asset of textAssets) {
     serviceSources.push({
       path: asset.url,
@@ -4415,9 +4411,7 @@ export async function buildBlueprint(config) {
   // The file guide must not name a directory the package does not ship, and it
   // must not carry prose about a different archive: both would describe a
   // boundary the download cannot show.
-  const openGaps = Array.isArray(bp.completeness?.gaps)
-    ? bp.completeness.gaps
-    : [];
+  const openGaps = bp.completeness?.gaps ?? [];
   const countLabel = (count, singular, plural) =>
     `${count} ${count === 1 ? singular : plural}`;
   const openQuestionLabel = countLabel(
