@@ -335,32 +335,32 @@
     "skipped": 0,
     "unexecutable": 0,
     "verdict": "pass",
-    "historical": true,
-    "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-    "package_scope": "früherer Paketstand",
-    "note": "141/141 stammt aus dem früheren Browser-Blindlauf c79c…; für das ausgelieferte ZIP f624… nicht erneut ausgeführt."
+    "historical": false,
+    "package_sha256": "f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49",
+    "package_scope": "aktuelles Paket",
+    "note": "141/141 im aktuellen Browser-Rebuild gegen f624…; der historische c79c-Lauf liegt in REBUILD-FIDELITY.c79c.json."
   },
   "rebuild": {
-    "base": "http://127.0.0.1:8932",
+    "base": "http://127.0.0.1:8937",
     "routes": 482,
     "rendered": 482,
     "failed": 0,
     "unexplained_deviations": 0,
-    "historical": true,
-    "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-    "note": "482/482 Routen stammen aus dem früheren Browser-Blindlauf c79c…; für f624… nicht erneut ausgeführt."
+    "historical": false,
+    "package_sha256": "f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49",
+    "note": "482/482 Routen im aktuellen Browser-Rebuild gegen f624…; 0 fehlgeschlagen."
   },
   "tests": {
     "command": "npm run test:blueprint-evidence",
-    "passed": 281,
+    "passed": 283,
     "failed": 0,
-    "test_files": 36,
+    "test_files": 37,
     "focused_capture_tests": {
       "command": "npm run test:local -- src/browser/network/PlaywrightScenarioNetwork.test.ts src/browser/PlaywrightBrowserScenarioProvider.test.ts",
       "passed": 75,
       "failed": 0
     },
-    "check_fast": "grün: Typecheck, Lint, Architektur-Guards, 281/281 Blueprint-Evidence-Tests in 36 Dateien und 14/14 UI-Runtime-Tests",
+    "check_fast": "grün: Typecheck, Lint, Architektur-Guards, 283/283 Blueprint-Evidence-Tests in 37 Dateien und 14/14 UI-Runtime-Tests",
     "corpus_check": {
       "command": "npm run blueprint:check",
       "sha256": "52501a6da42f4f3b7243061b33ed04ba113cf645c4af1a073957cb1d7b079674",
@@ -426,7 +426,7 @@
     "package_scope": "früherer Paketstand",
     "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
     "package_bytes": 12839157,
-    "note": "Der externe Blindlauf wurde gegen den früheren Paketstand c79c… ausgeführt und für das ausgelieferte ZIP f624… nicht erneut im Browser wiederholt. Paketintegrität und Offline-Replay wurden gegen f624… geprüft."
+    "note": "Der externe Blindlauf wurde gegen den früheren Paketstand c79c… ausgeführt. Der aktuelle Browser-/Fidelity-Lauf gegen f624… steht in REBUILD-FIDELITY.json und ist nicht Teil dieses historischen Blocks."
   },
   "required_content_classes": {
     "business_logic": {

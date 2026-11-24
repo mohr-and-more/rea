@@ -193,6 +193,12 @@ jobs:
         run: npm run check:ci:fast
       - if: needs.changes.outputs.code != 'true'
         run: npm run format:check
+      - name: Check shipped blueprint reports and corpus
+        # artifact:check also needs the untracked local capture inputs; it stays
+        # in the local gate. These two checks use only tracked files.
+        run: |
+          npm run blueprint:report:check
+          npm run blueprint:check
       - name: Save validated static task cache
         if: >-
           success() && needs.changes.outputs.code == 'true' &&

@@ -9,26 +9,26 @@
     "files": 1043
   },
   "scope": {
-    "basis": "historischer Browser-Blindlauf, ausschließlich aus dem damals gelieferten Blaupausen-ZIP in /tmp/rea-selfproof-20261122-56 materialisiert: Entpacken des ZIP, source/web/project/_site als Web-Wurzel, keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
-    "historical": true,
-    "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-    "current_package_sha256": "f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49",
+    "basis": "Frischer Browser-Rebuild aus dem ausgelieferten ZIP f624…; Entpacken des ZIP, source/web/project/_site als Web-Wurzel; Chromium 158.0.8127.36, playwright-core 1.55.0, 1280x900 bei DPR 1, de-DE, Europe/Berlin, prefers-reduced-motion: reduce; Snapshot 3500 ms, Routen-Sweep 1500 ms",
+    "historical": false,
+    "package_sha256": "f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49",
+    "historical_package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
     "historical_checks": [
       "file_parity",
       "route_http_parity",
       "translation_parity",
       "homepage_dom",
-      "route_sweep_dom",
       "network",
       "storage",
       "external_communication",
       "worker_negotiation",
-      "pixel_diff",
-      "fidelity_lane"
+      "pixel_diff"
     ],
     "current_checks": [
       "zip_integrity",
       "package_verification",
+      "route_sweep_dom",
+      "fidelity_lane",
       "business_logic",
       "tests"
     ],
@@ -38,23 +38,22 @@
       "O1 wurde als aufgezeichnete Live-Probe gegen das Original belegt; der statische Rebuild führt worker.mjs nicht erneut aus.",
       "Cloudflare-Edge-Header und die Anwendung von _headers sind nicht Teil des Static-Rebuilds; die Datei ist im ZIP und live als 404 belegt.",
       "Verhalten außerhalb der im ZIP dokumentierten Routen, Aufnahme und Quellanalyse.",
-      "O2 ist extern belegt: Der Pixel-Diff nutzt die Referenz 53960daa… (104.917 Bytes), das ausgelieferte ZIP enthält unter surface/screenshot.png aber 5316115b… (104.651 Bytes). Der Pixel-Vergleich ist damit nicht aus dem Paket allein reproduzierbar.",
-      "Der Browser-Blindlauf mit 141/141 Fidelity wurde gegen den früheren Paketstand c79c… ausgeführt und für f624… nicht erneut im Browser wiederholt."
+      "O2 ist extern belegt: Der Pixel-Diff nutzt die Referenz 53960daa… (104.917 Bytes), das ausgelieferte ZIP enthält unter surface/screenshot.png aber 5316115b… (104.651 Bytes). Der Pixel-Vergleich ist damit nicht aus dem Paket allein reproduzierbar."
     ],
-    "note": "Paketintegrität und Offline-Replay wurden gegen das ausgelieferte ZIP f624… geprüft. Die Browser-/Fidelity-Ergebnisse und der externe Blindlauf stammen vom früheren Paketstand c79c… und wurden für f624… nicht erneut ausgeführt."
+    "note": "Paketintegrität, Offline-Replay und der Browser-/Fidelity-Lauf wurden gegen das ausgelieferte ZIP f624… geprüft. Der externe Blindlauf mit 141/141 und 482/482 stammt vom früheren Paketstand c79c…; sein archivierter Bericht ist REBUILD-FIDELITY.c79c.json."
   },
   "method": {
     "unzip": "unzip -q <zip>",
     "web_root": "source/web/project/_site",
-    "serve": "python3 -m http.server 8932 --bind 127.0.0.1",
+    "serve": "python3 -m http.server 8937 --bind 127.0.0.1",
     "browser": "Chromium 158.0.8127.36 via REA capture-browser-scenario",
     "routes": 482,
     "settle_ms": 1500,
     "no_original_repo": true,
     "no_session_knowledge": true,
-    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8932. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt.",
-    "snapshot": "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8932/ <out-dir> --star-count 473945",
-    "sweep": "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8932/ <sweep.json> --package .",
+    "note": "Der Rebuild-Routen-Sweep lief gegen den statischen Server auf Port 8937. Die Fidelity-Lane wurde mit dem Rebuild als Wurzel ausgeführt.",
+    "snapshot": "node audit/scripts/snapshot-home.mjs http://127.0.0.1:8937/ <out-dir> --star-count 473945",
+    "sweep": "node audit/scripts/sweep-routes.mjs http://127.0.0.1:8937/ <sweep.json> --package .",
     "verify": "node audit/scripts/verify-rebuild.mjs . source/web/project/_site --dom <out-dir>/rendered-home.html --route-sweep <sweep.json>",
     "playwright": "playwright-core@1.55.0"
   },
@@ -135,12 +134,20 @@
       "normalized_equal": true,
       "live_stars": ["474,004"],
       "rebuild_stars": ["473,945"],
-      "only_difference": "live GitHub-Sternezähler (474,004 in der Aufnahme, 473,945 im Rebuild)"
+      "only_difference": "live GitHub-Sternezähler (474,004 in der Aufnahme, 473,945 im Rebuild)",
+      "current_render": {
+        "package_bytes": 53571,
+        "rendered_bytes": 53588,
+        "rendered_sha256": "120d088f473cd3f1d93044fa4a064ae3fbf211f0b9e0c10850d5bf9e345c9ae5",
+        "normalized_equal": true,
+        "source": "out/rendered-home.html",
+        "settle_ms": 3500
+      }
     },
     "route_sweep_dom": {
       "status": "pass",
-      "historical": true,
-      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+      "historical": false,
+      "package_sha256": "f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49",
       "routes": 482,
       "matched": 482,
       "failed": 0,
@@ -314,16 +321,16 @@
       "skipped": 0,
       "unexecutable": 0,
       "report": "REBUILD-FIDELITY.json",
-      "historical": true,
-      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-      "note": "141/141 stammt aus dem früheren Browser-Blindlauf c79c…; für das ausgelieferte ZIP f624… nicht erneut ausgeführt."
+      "historical": false,
+      "package_sha256": "f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49",
+      "note": "141/141 im aktuellen Browser-Rebuild gegen f624…; der historische c79c-Lauf liegt in REBUILD-FIDELITY.c79c.json."
     },
     "tests": {
       "status": "pass",
       "command": "npm run test:blueprint-evidence",
-      "passed": 281,
+      "passed": 283,
       "failed": 0,
-      "test_files": 36,
+      "test_files": 37,
       "focused_capture_tests": "75/75",
       "check_fast": "grün",
       "corpus_check": {
@@ -365,15 +372,14 @@
   "limitations": [
     "O1 ist als aufgezeichnete Live-Probe vollständig (8/8); der statische Rebuild führt worker.mjs nicht erneut aus.",
     "Cloudflare-Edge-Header und die Anwendung von _headers sind nicht Teil des Static-Rebuilds; die Datei ist im ZIP und live als 404 belegt.",
-    "O2 ist extern belegt: Der Pixel-Diff nutzt die Referenz 53960daa… (104.917 Bytes), das ausgelieferte ZIP enthält unter surface/screenshot.png aber 5316115b… (104.651 Bytes). Der Pixel-Vergleich ist damit nicht aus dem Paket allein reproduzierbar.",
-    "Der Browser-Blindlauf mit 141/141 Fidelity wurde gegen den früheren Paketstand c79c… ausgeführt und für f624… nicht erneut im Browser wiederholt."
+    "O2 ist extern belegt: Der Pixel-Diff nutzt die Referenz 53960daa… (104.917 Bytes), das ausgelieferte ZIP enthält unter surface/screenshot.png aber 5316115b… (104.651 Bytes). Der Pixel-Vergleich ist damit nicht aus dem Paket allein reproduzierbar."
   ],
   "summary": {
     "status": "pass",
     "checks": 15,
     "unexplained_deviations": 0,
     "explained_deviations": 3,
-    "limitations": 4,
+    "limitations": 3,
     "open_items": 0,
     "gate": "pass",
     "gate_status": "complete",
@@ -410,7 +416,7 @@
     "package_scope": "früherer Paketstand",
     "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
     "package_bytes": 12839157,
-    "note": "Der externe Blindlauf wurde gegen c79c… ausgeführt; die Zahlen sind historisch und nicht gegen f624… neu erhoben."
+    "note": "Der externe Blindlauf wurde gegen c79c… ausgeführt; diese Zahlen bleiben historisch. Der aktuelle f624-Lauf steht in REBUILD-FIDELITY.json."
   },
   "capture": {
     "source": "evidence/web-capture.json",
@@ -467,6 +473,6 @@
     "rebuilt_sha256": "f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49",
     "hash_equality_cause": "Gleiche, unveränderte Capture-/Evidence-Inputs und deterministischer Builder; keine neue unabhängige Capture.",
     "scope": "current_package",
-    "note": "Der Offline-Replay wurde gegen das ausgelieferte ZIP f624… ausgeführt. Der Browser-Blindlauf mit 141/141 Fidelity stammt vom früheren Paketstand c79c… und wurde für f624… nicht erneut ausgeführt."
+    "note": "Der Offline-Replay und der Browser-/Fidelity-Lauf wurden gegen das ausgelieferte ZIP f624… ausgeführt. Der historische c79c-Lauf bleibt separat in REBUILD-FIDELITY.c79c.json archiviert."
   }
 }

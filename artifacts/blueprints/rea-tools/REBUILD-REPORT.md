@@ -1,8 +1,9 @@
 # Rebuild-Bericht: REA (`https://rea.tools/`)
 
-**Status:** `pass` für Paketintegrität und Offline-Replay des ausgelieferten
-ZIPs · **Check:** Gate `complete`, Coverage 1.0 · **Offene Punkte:** 0 ·
-**Unerklärte Abweichungen:** 0 · **Dokumentierte Grenzen:** 4
+**Status:** `pass` für Paketintegrität, Offline-Replay und aktuellen
+Browser-/Fidelity-Rebuild des ausgelieferten ZIPs · **Check:** Gate `complete`,
+Coverage 1.0 · **Offene Punkte:** 0 · **Unerklärte Abweichungen:** 0 ·
+**Dokumentierte Grenzen:** 3
 
 - **Paket:** `rea-tools-blueprint.zip` — 13.620.920 Bytes, SHA-256
   `f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49`
@@ -14,16 +15,18 @@ ZIPs · **Check:** Gate `complete`, Coverage 1.0 · **Offene Punkte:** 0 ·
   (104.911 Bytes)
 
 - **Blueprint-ID:** `bp-94e93f72e140935d`
-- **Rebuild:** Web-Wurzel `source/web/project/_site`; der Browser-Blindlauf mit
-  482/482 Routen und 141/141 Kriterien wurde gegen den früheren Paketstand
-  `c79c…` ausgeführt und für `f624…` nicht erneut im Browser wiederholt.
+- **Rebuild:** Web-Wurzel `source/web/project/_site`; der aktuelle Browserlauf
+  gegen `f624…` rendert 482/482 Routen und besteht 141/141 Kriterien. Der
+  historische `c79c…`-Lauf ist separat in `REBUILD-FIDELITY.c79c.json`
+  archiviert.
 
 ## Prüfergebnis
 
-Die Paketintegrität, die Capture-Metadaten und der Offline-Replay wurden gegen
-das ausgelieferte ZIP `f624…` geprüft. Die Browser-Prüfungen (Dateiparität,
-Routen, DOM, Netzwerk, Pixel und Fidelity) stammen aus dem früheren Blindlauf
-gegen `c79c…`; sie wurden für `f624…` nicht erneut im Browser ausgeführt.
+Die Paketintegrität, die Capture-Metadaten, der Offline-Replay und der
+Browser-/Fidelity-Rebuild wurden gegen das ausgelieferte ZIP `f624…` geprüft.
+Dateiparität, HTTP-Routen, Übersetzungen, Netzwerk, Speicherzustand und der
+externe Pixel-Vergleich stammen weiterhin aus dem früheren Blindlauf gegen
+`c79c…`; sie wurden für `f624…` nicht erneut gegen das Live-Ziel erhoben.
 
 | Prüfung                | Ergebnis                                                                                                                                                                                                                                       |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -33,16 +36,16 @@ gegen `c79c…`; sie wurden für `f624…` nicht erneut im Browser ausgeführt.
 | Dateiparität           | 938/938 live verfügbare Dateien byte-gleich; `_headers` ist Host-Konfiguration (früherer Blindlauf)                                                                                                                                            |
 | HTTP-Routen            | 482/482 Status 200 und SHA-256-gleich (früherer Blindlauf)                                                                                                                                                                                     |
 | Übersetzungen          | 24 Sprachen, 482 HTML-Routen, 460 lokalisierte HTML-Dateien und 305 Markdown-Dateien byte-gleich (früherer Blindlauf)                                                                                                                          |
-| Startseiten-DOM        | 53.571 Bytes im Paket; der frühere Blindlauf verglich 53.606 Bytes und normalisierte den Sternzähler                                                                                                                                           |
-| Routen-Sweep           | 482/482 Routen im Rebuild gerendert, 0 fehlgeschlagen (früherer Blindlauf)                                                                                                                                                                     |
+| Startseiten-DOM        | 53.571 Bytes im Paket; aktueller Browser-Render 53.588 Bytes mit normalisiertem Sternzähler; historischer c79c-Lauf 53.606 Bytes                                                                                                               |
+| Routen-Sweep           | 482/482 Routen im aktuellen Rebuild gerendert, 0 fehlgeschlagen                                                                                                                                                                                |
 | Netzwerk               | 11/11 Requests in Methode, Pfad, Typ und Status gleich (früherer Blindlauf)                                                                                                                                                                    |
 | Speicherzustand        | Cookies, Local Storage und Session Storage gleich (leer; früherer Blindlauf)                                                                                                                                                                   |
 | Geschäftslogik         | 15 JS-Dateien, 34.658 Bytes, 44 Funktionen, 155 Aufrufe, 37 Events, 3 Fehlerpfade; alle Source-Hashes belegt                                                                                                                                   |
 | Dienstkommunikation    | 31 Quellen, 29 Skripte (324.608 Bytes); einziger Provider GitHub mit 3 Call-Records; 0 KI-Aufrufe in der Homepage-Aufnahme, begrenzte Negativaussage — kein vollständiger KI-Nachweis                                                          |
 | O1 Worker              | 8/8 frische Live-Proben; Evidenz im ZIP                                                                                                                                                                                                        |
 | O2 Pixel               | 0 abweichende Pixel außerhalb der 5.136 maskierten Pixel; 301 Pixel innerhalb der live-dynamischen Maske; **Referenz extern `53960d…`**, Rebuild `bf248f…`; Paketbild `5316115b…` ist **nicht** die Referenz; nicht paketintern reproduzierbar |
-| Fidelity-Lane          | 141/141 im früheren Browser-Blindlauf (`c79c…`); für `f624…` nicht erneut ausgeführt                                                                                                                                                           |
-| Tests                  | 281/281 Blueprint-Evidence-Tests in 36 Dateien, 14/14 UI-Runtime-Tests, `check:fast` grün (aktueller Lauf)                                                                                                                                     |
+| Fidelity-Lane          | 141/141 im aktuellen Browser-Rebuild (`f624…`); historischer c79c-Lauf archiviert                                                                                                                                                              |
+| Tests                  | 283/283 Blueprint-Evidence-Tests in 37 Dateien, 14/14 UI-Runtime-Tests, `check:fast` grün (aktueller Lauf)                                                                                                                                     |
 
 ## Erklärte Abweichungen
 
@@ -51,7 +54,7 @@ gegen `c79c…`; sie wurden für `f624…` nicht erneut im Browser ausgeführt.
    abgerufenen GitHub-API; Quelle, Request, Antwortvertrag und Fallback sind im
    ZIP. Der Pixel-Vergleich nutzt 473.945 als Fixture und die aus dem DOM
    gemessene Maske. Das ist externe Live-Dynamik, kein Blaupausen-Defekt.
-2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8932`.
+2. **Origin:** live `https://rea.tools`, Rebuild `http://127.0.0.1:8937`.
    Pfad, Typ und Status aller Requests sind gleich; absolute Links bleiben
    `rea.tools`.
 3. **Cloudflare-Header und `_headers`:** Der Static-Server wendet die
@@ -88,18 +91,15 @@ Diese Pfad-/Hash-Diskrepanz ist ohne Änderung der ZIP-Bytes nicht korrigierbar.
   (104.917 Bytes), das ausgelieferte ZIP enthält unter `surface/screenshot.png`
   aber `5316115b…` (104.651 Bytes). Der Pixel-Vergleich ist damit nicht aus dem
   Paket allein reproduzierbar.
-- Der Browser-Blindlauf mit 141/141 Fidelity wurde gegen den früheren
-  Paketstand `c79c…` ausgeführt und für `f624…` nicht erneut im Browser
-  wiederholt; Paketintegrität und Offline-Replay wurden gegen `f624…` geprüft.
-
-Es gibt **keine offene, blockierende Lücke**: `completeness.status = complete`,
-`missing_sections = []`, Ledger 639/639, `service-absence:ai` covered. O2 ist
-eine dokumentierte Grenze: extern belegt, nicht aus dem ZIP allein
-reproduzierbar.
+  Es gibt **keine offene, blockierende Lücke**: `completeness.status = complete`,
+  `missing_sections = []`, Ledger 639/639, `service-absence:ai` covered. O2 ist
+  eine dokumentierte Grenze: extern belegt, nicht aus dem ZIP allein
+  reproduzierbar.
 
 Der Agent-Prompt listet Lücken und offene Fragen nur einmal; bei null Lücken
 bleibt der Prompt-Text unverändert.
 
 Die maschinenlesbare Fassung mit allen Einzelprüfungen steht in
-`REBUILD-REPORT.json`; der vollständige Kriterienbericht in
-`REBUILD-FIDELITY.json`.
+`REBUILD-REPORT.json`; der vollständige aktuelle Kriterienbericht in
+`REBUILD-FIDELITY.json`, der historische c79c-Lauf in
+`REBUILD-FIDELITY.c79c.json`.

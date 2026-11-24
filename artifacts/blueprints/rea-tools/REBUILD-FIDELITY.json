@@ -1,24 +1,28 @@
 {
   "schema": "rea.blueprint.rebuild-report",
   "schema_version": 2,
+  "run_id": "rea-tools-f624-browser-20261124",
+  "generated_at": "2026-11-24T02:26:42.059Z",
   "package": {
-    "id": "bp-1813341f4c20c478",
+    "id": "bp-94e93f72e140935d",
     "ceiling": "executed",
     "packaged_zip_sha256": "f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49",
     "packaged_zip_bytes": 13620920,
-    "criteria_package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-    "criteria_package_bytes": 12839157,
-    "historical": true,
-    "note": "Kriterienlauf gegen den früheren Paketstand c79c…; packaged_zip_sha256/bytes und reconciliation.packaged_zip bezeichnen das aktuell ausgelieferte ZIP f624…."
+    "files": 1043,
+    "manifest_files": 1042,
+    "historical": false
   },
   "scope": {
-    "basis": "historischer Browser-Blindlauf ausschließlich aus dem damals gelieferten Blaupausen-ZIP in /tmp/rea-selfproof-20261122-56; Web-Wurzel source/web/project/_site; keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
-    "historical": true,
-    "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "basis": "Frischer Browser-Rebuild aus dem ausgelieferten ZIP f624…; Web-Wurzel source/web/project/_site; Chromium 158.0.8127.36, playwright-core 1.55.0, 1280x900 bei DPR 1, de-DE, Europe/Berlin, prefers-reduced-motion: reduce; Snapshot 3500 ms, Routen-Sweep 1500 ms.",
     "original_accessible": false,
-    "proves": "Der Bericht belegt nur, dass der geprüfte Rebuild die aufgeführten Prüfungen besteht; woraus er abgeleitet wurde und ob das Original zugänglich war, ist nicht erklärt.",
-    "does_not_prove": ["Gleichheit mit dem Originalartefakt"],
-    "note": "Die 141 Kriterien wurden im früheren Browser-Blindlauf gegen bp-181…/c79c… ausgeführt. Die Metadaten unten sind mit dem ausgelieferten ZIP abgeglichen; die Kriterien wurden für f624… nicht erneut ausgeführt."
+    "proves": "Der Rebuild aus dem ausgelieferten ZIP erfüllt 141/141 Abnahmekriterien, rendert 482/482 Routen mit HTTP 200 und erzeugt den paketierten Rebuild-Screenshot byte-gleich.",
+    "does_not_prove": [
+      "Gleichheit mit dem Originalartefakt außerhalb der im ZIP belegten Aufnahme.",
+      "O2 ist weiterhin extern belegt: Der Pixel-Diff nutzt die Referenz 53960daa… (104.917 Bytes); das Paket enthält unter surface/screenshot.png die frische Capture 5316115b… (104.651 Bytes).",
+      "Cloudflare-Edge-Header und die Anwendung von _headers sind nicht Teil des Static-Rebuilds.",
+      "Verhalten außerhalb der im ZIP dokumentierten Routen, Aufnahme und Quellanalyse."
+    ],
+    "note": "Dieser Bericht ist der aktuelle Lauf gegen f624…. Der historische c79c-Lauf liegt getrennt in REBUILD-FIDELITY.c79c.json."
   },
   "criteria": [
     {
@@ -1017,44 +1021,35 @@
   },
   "verdict": "pass",
   "capture": {
-    "historical": true,
-    "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "historical": false,
     "source": "evidence/web-capture.json",
-    "source_sha256": "9aa4843657efe15b42b0f8247dad33c1efb56b294bac317ad209dac39d9119ab",
+    "source_sha256": "aa25ba5bb95e201ef48fea254d140dd7771770666995ed1f834082c377af8170",
     "url": "https://rea.tools/",
-    "steps": 2,
-    "events": 56,
+    "steps": 18,
+    "events": 57,
     "events_dropped": 0,
     "requests": 11,
     "response_bodies_captured": 11,
-    "dom_bytes": 53606,
+    "dom_bytes": 53571,
+    "rendered_dom_bytes": 53588,
+    "rendered_dom_sha256": "120d088f473cd3f1d93044fa4a064ae3fbf211f0b9e0c10850d5bf9e345c9ae5",
+    "rendered_dom_normalized_equal": true,
     "completeness": "complete",
     "missing_sections": [],
     "truncated_sections": [],
-    "screenshot_sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
+    "screenshot_sha256": "5316115bfbb9b4cceca1ee8b8478f38193ff9834669a5f355ae666d7d666bbe1",
+    "rebuild_screenshot_sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
     "screenshot_byte_identical_to_rebuild": false,
-    "screenshots": {
-      "reference": {
-        "local_path": "artifacts/captures/rea-tools/screenshot.png",
-        "corpus_path": null,
-        "sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
-        "bytes": 104917,
-        "tracked": false,
-        "packaged": false,
-        "role": "pixel-diff-reference",
-        "note": "Externe Referenz des Pixel-Diffs; nicht die Paketdatei surface/screenshot.png."
-      },
-      "rebuild": {
-        "local_path": "artifacts/captures/rea-tools/rebuild-screenshot.png",
-        "corpus_path": "surface/rebuild-screenshot.png",
-        "sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
-        "bytes": 104911,
-        "tracked": false,
-        "packaged": true,
-        "role": "rebuild"
-      }
-    },
-    "screenshot_role": "pixel-diff-reference des historischen Laufs; nicht die Paketdatei surface/screenshot.png"
+    "snapshot_settle_ms": 3500
+  },
+  "route_sweep": {
+    "status": "pass",
+    "routes": 482,
+    "ok": 482,
+    "failed": 0,
+    "settle_ms": 1500,
+    "concurrency": 4,
+    "source": "out/sweep.json"
   },
   "reconciliation": {
     "blueprint_id": "bp-94e93f72e140935d",

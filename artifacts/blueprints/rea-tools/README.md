@@ -20,8 +20,8 @@ Zielbelege verglichen.
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |
 | Vollständigkeitsprüfung | 25 von 25 Pflichtprüfungen, Score 100, 0 Gaps                           |
 | Offline-Replay          | 4 von 4 Checks; 140 von 140 Transkript-/DOM-/Quellkriterien             |
-| Abnahmeprüfungen        | 141 von 141 im früheren Browser-Blindlauf (nicht für f624… wiederholt)  |
-| Rebuild                 | 482 von 482 Routen im früheren Blindlauf; Fidelity 141 von 141          |
+| Abnahmeprüfungen        | 141 von 141 im aktuellen Browser-Rebuild gegen f624…                    |
+| Rebuild                 | 482 von 482 Routen im aktuellen Browser-Rebuild; Fidelity 141 von 141   |
 | Reproduzierbarkeit      | Zwei Builds SHA-gleich; SHA-256 wie oben                                |
 
 ## Was im Lauf erfasst wurde
@@ -195,8 +195,8 @@ Skripte/3 Call-Records), Lücken (0), Ledger (639/639) und Geschäftslogik
 
 Dieser Abschnitt dokumentiert den Blindlauf des vorherigen Paketstands. Für die
 aktuelle Auslieferung gelten die Paketprüfzahlen im Abschnitt „Paket prüfen“;
-der Offline-Replay wurde gegen das aktuelle ZIP erneut ausgeführt, der
-Browser-Rebuild nicht.
+Offline-Replay, Browser-Rebuild und Fidelity wurden gegen das aktuelle ZIP
+erneut ausgeführt.
 
 Der damalige Beweis lief in `/tmp/rea-selfproof-20261122-56` — ohne
 Repository, ohne Originalquelle und ohne Env-Dateien. Die ZIP-eigenen Skripte
@@ -337,16 +337,17 @@ node audit/scripts/replay-verify.mjs . --live https://rea.tools/
 ```
 
 Beide Läufe brauchen `playwright-core` und Chromium. Der Rebuild-Lauf wurde
-gegen den früheren Paketstand mit 482/482 Routen und 141/141 Kriterien
-bestanden; für das ausgelieferte ZIP `f624…` wurde er nicht erneut im Browser
-ausgeführt. Der Live-Lauf wurde für diese Auslieferung ebenfalls nicht erneut
-ausgeführt; ein früherer Live-Abgleich liegt in `replay-live-receipt.json` und
-ist kein Beleg für einen späteren Zeitpunkt.
+gegen das ausgelieferte ZIP `f624…` mit 482/482 Routen und 141/141 Kriterien
+bestanden; der Rebuild-Screenshot ist byte-gleich `bf248f…`. Der Live-Lauf
+wurde für diese Auslieferung nicht erneut ausgeführt; ein früherer Live-Abgleich
+liegt in `replay-live-receipt.json` und ist kein Beleg für einen späteren
+Zeitpunkt.
 
 Der Rebuild-Bericht mit allen Einzelprüfungen liegt in
-`REBUILD-REPORT.json`; `REBUILD-FIDELITY.json` ist der vollständige
-141-Kriterien-Bericht. `BUILD-REPORT.json` hält Build-, Paket- und
-Reproduzierbarkeitszahlen fest. `capture-scenario.json` ist die für den
+`REBUILD-REPORT.json`; `REBUILD-FIDELITY.json` ist der vollständige aktuelle
+141-Kriterien-Bericht, `REBUILD-FIDELITY.c79c.json` der archivierte historische
+Lauf. `BUILD-REPORT.json` hält Build-, Paket- und Reproduzierbarkeitszahlen
+fest. `capture-scenario.json` ist die für den
 Startseiten-Capture verwendete Browser-Sequenz.
 
 ## Nachbau durch einen externen Coding-Agenten
