@@ -116,7 +116,7 @@ test("a stale working-tree source fails with both paths and hashes", async () =>
   }
 });
 
-test("a missing repository source and an unmapped candidate fail closed", async () => {
+test("a missing repository source fails closed", async () => {
   const tree = await workingTree();
   try {
     await rm(join(tree.root, "ui/blueprint/render.mjs"));
@@ -130,6 +130,28 @@ test("a missing repository source and an unmapped candidate fail closed", async 
     assert.equal(result.missing.length, 1);
     assert.equal(result.missing[0].repository_path, "ui/blueprint/render.mjs");
     assert.deepEqual(result.unmapped, []);
+  } finally {
+    await tree.cleanup();
+  }
+});
+
+test("an archive without embedded repository files fails closed", async () => {
+  const tree = await workingTree();
+  try {
+    const bytes = archive(
+      new Map([["README.txt", Buffer.from("not embedded\n")]]),
+      "rea",
+    );
+    const result = await compareEmbeddedRepoFiles({
+      archive: bytes,
+      root: tree.root,
+      kind: "rea",
+    });
+    assert.equal(result.pass, false);
+    assert.equal(result.compared, 0);
+    assert.deepEqual(result.changed, []);
+    assert.deepEqual(result.missing, []);
+    assert.match(result.problems[0], /Kein eingebetteter Repo-Datei-Kandidat/);
   } finally {
     await tree.cleanup();
   }

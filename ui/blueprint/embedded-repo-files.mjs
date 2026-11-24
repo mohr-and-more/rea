@@ -122,6 +122,9 @@ export async function compareEmbeddedRepoFiles({ archive, root, kind } = {}) {
     else if (!sourceBytes.equals(entry.bytes)) changed.push(row);
   }
   const problems = [
+    ...(compared === 0
+      ? ["Kein eingebetteter Repo-Datei-Kandidat im Archiv gefunden."]
+      : []),
     ...unmapped.map(
       (item) => `Eingebettete Repo-Datei ohne Abbildung: ${item.package_path}`,
     ),

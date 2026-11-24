@@ -102,8 +102,7 @@ try {
     try {
       archiveToCheck = await readFile(committedPath);
     } catch {
-      process.stderr.write(`Fehlt: ${committedPath}\n`);
-      process.exit(1);
+      throw new Error(`Fehlt: ${committedPath}`);
     }
   }
   const embedded = await compareEmbeddedRepoFiles({
@@ -117,8 +116,7 @@ try {
   if (!embedded.pass) {
     for (const problem of embedded.problems)
       process.stderr.write(`${problem}\n`);
-    process.stderr.write("Abweichung: eingebettete Repo-Dateien sind stale.\n");
-    process.exit(1);
+    throw new Error("Abweichung: eingebettete Repo-Dateien sind stale.");
   }
 
   if (flag("--check")) {
