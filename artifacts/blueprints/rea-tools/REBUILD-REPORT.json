@@ -9,7 +9,29 @@
     "files": 1043
   },
   "scope": {
-    "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-selfproof-20261122-56 materialisiert: Entpacken des ZIP, source/web/project/_site als Web-Wurzel, keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
+    "basis": "historischer Browser-Blindlauf, ausschließlich aus dem damals gelieferten Blaupausen-ZIP in /tmp/rea-selfproof-20261122-56 materialisiert: Entpacken des ZIP, source/web/project/_site als Web-Wurzel, keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
+    "historical": true,
+    "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "current_package_sha256": "f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49",
+    "historical_checks": [
+      "file_parity",
+      "route_http_parity",
+      "translation_parity",
+      "homepage_dom",
+      "route_sweep_dom",
+      "network",
+      "storage",
+      "external_communication",
+      "worker_negotiation",
+      "pixel_diff",
+      "fidelity_lane"
+    ],
+    "current_checks": [
+      "zip_integrity",
+      "package_verification",
+      "business_logic",
+      "tests"
+    ],
     "original_accessible": false,
     "proves": "Der materialisierte Rebuild besteht den Fidelity-Lauf und stimmt in Dateien, Routen, gerenderten DOMs, Netzwerkpfaden, Speicherzustand, Worker-Aushandlung und Pixelbild mit den im ZIP aufgezeichneten Zielbelegen überein, soweit die unten genannten Umgebungs- und Live-Daten-Abweichungen reichen. Das Paket hat keine blockierende Lücke.",
     "does_not_prove": [
@@ -57,6 +79,8 @@
     },
     "file_parity": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "package_files": 939,
       "live_compared": 938,
       "live_matched": 938,
@@ -84,6 +108,8 @@
     },
     "route_http_parity": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "compared": 482,
       "matched": 482,
       "failed": 0,
@@ -92,6 +118,8 @@
     },
     "translation_parity": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "locales": 24,
       "html_routes": 482,
       "localized_html_files": 460,
@@ -100,6 +128,8 @@
     },
     "homepage_dom": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "live_bytes": 53606,
       "rebuild_bytes": 53606,
       "normalized_equal": true,
@@ -109,6 +139,8 @@
     },
     "route_sweep_dom": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "routes": 482,
       "matched": 482,
       "failed": 0,
@@ -122,6 +154,8 @@
     },
     "network": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "live_requests": 11,
       "rebuild_requests": 11,
       "matched": 11,
@@ -140,6 +174,8 @@
     },
     "storage": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "live": {
         "fingerprint_version": 2,
         "cookies": [],
@@ -168,6 +204,8 @@
     },
     "external_communication": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "observed_requests": 11,
       "observed_external": [
         {
@@ -217,6 +255,8 @@
     },
     "worker_negotiation": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "complete": true,
       "checks": 8,
       "probes": [
@@ -233,6 +273,8 @@
     },
     "pixel_diff": {
       "status": "pass",
+      "historical": true,
+      "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
       "verdict": "exact",
       "differing": 0,
       "masked": 5136,
@@ -279,11 +321,16 @@
     "tests": {
       "status": "pass",
       "command": "npm run test:blueprint-evidence",
-      "passed": 274,
+      "passed": 281,
       "failed": 0,
-      "test_files": 34,
+      "test_files": 36,
       "focused_capture_tests": "75/75",
-      "check_fast": "grün"
+      "check_fast": "grün",
+      "corpus_check": {
+        "command": "npm run blueprint:check",
+        "sha256": "52501a6da42f4f3b7243061b33ed04ba113cf645c4af1a073957cb1d7b079674",
+        "result": "Identisch"
+      }
     }
   },
   "deviations": [

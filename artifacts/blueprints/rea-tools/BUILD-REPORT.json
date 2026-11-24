@@ -325,7 +325,7 @@
     ],
     "ai_provider_calls": 0,
     "ai_absence_confirmed": true,
-    "note": "Der Scan der 17 ausführbaren Skripte und die Homepage-Aufnahme mit 11 Requests enthalten keinen KI-Anbieter-Aufruf; die Aussage ist auf diesen Scope begrenzt und kein vollständiger KI-Nachweis. ChatGPT/Claude erscheinen nur als Installationsdokumentation."
+    "note": "Der Scan der 29 gescannten Skript-/Quelldateien und die Homepage-Aufnahme mit 11 Requests enthalten keinen KI-Anbieter-Aufruf; die Aussage ist auf diesen Scope begrenzt und kein vollständiger KI-Nachweis. ChatGPT/Claude erscheinen nur als Installationsdokumentation."
   },
   "fidelity": {
     "report": "REBUILD-FIDELITY.json",
@@ -334,29 +334,36 @@
     "failed": 0,
     "skipped": 0,
     "unexecutable": 0,
-    "verdict": "pass"
+    "verdict": "pass",
+    "historical": true,
+    "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "package_scope": "früherer Paketstand",
+    "note": "141/141 stammt aus dem früheren Browser-Blindlauf c79c…; für das ausgelieferte ZIP f624… nicht erneut ausgeführt."
   },
   "rebuild": {
     "base": "http://127.0.0.1:8932",
     "routes": 482,
     "rendered": 482,
     "failed": 0,
-    "unexplained_deviations": 0
+    "unexplained_deviations": 0,
+    "historical": true,
+    "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "note": "482/482 Routen stammen aus dem früheren Browser-Blindlauf c79c…; für f624… nicht erneut ausgeführt."
   },
   "tests": {
     "command": "npm run test:blueprint-evidence",
-    "passed": 274,
+    "passed": 281,
     "failed": 0,
-    "test_files": 34,
+    "test_files": 36,
     "focused_capture_tests": {
       "command": "npm run test:local -- src/browser/network/PlaywrightScenarioNetwork.test.ts src/browser/PlaywrightBrowserScenarioProvider.test.ts",
       "passed": 75,
       "failed": 0
     },
-    "check_fast": "nicht für den Submission-Stand erneut ausgeführt; ausgeführt wurden test:blueprint-evidence, blueprint:check und blueprint:artifact:check",
+    "check_fast": "grün: Typecheck, Lint, Architektur-Guards, 281/281 Blueprint-Evidence-Tests in 36 Dateien und 14/14 UI-Runtime-Tests",
     "corpus_check": {
       "command": "npm run blueprint:check",
-      "sha256": "7a3ae44cca35c5e3d6abbc2b1de69235b248908ff85cd3849c817ff04d8e6cd6",
+      "sha256": "52501a6da42f4f3b7243061b33ed04ba113cf645c4af1a073957cb1d7b079674",
       "result": "Identisch"
     },
     "note": "Der Regressionstest für leere GET-Request-Bodies ist in den fokussierten Capture-Tests enthalten."
