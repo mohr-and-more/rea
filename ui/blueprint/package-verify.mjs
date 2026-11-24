@@ -248,6 +248,8 @@ const FILE_EXTENSION =
 const PACKAGE_ROOTS = new Set([
   "AGENT-PROMPT.md",
   "BLUEPRINT.md",
+  "START-HERE.md",
+  "agent-index.json",
   "GATE-REPORT.json",
   "MANIFEST.json",
   "README.txt",

@@ -1193,6 +1193,10 @@ export function renderMarkdown(compiled) {
     part("Paketbestandteile", () => {
       add("| Datei | Inhalt |");
       add("| --- | --- |");
+      add("| `START-HERE.md` | Kürzester Einstieg für einen Coding-Agenten |");
+      add(
+        "| `agent-index.json` | Kompakter Index mit Pointern, Zählungen und Befehlen |",
+      );
       add("| `BLUEPRINT.md` | Bauplan und Behauptungen (diese Datei) |");
       add("| `blueprint.json` | Dieselben Fakten maschinenlesbar |");
       add("| `AGENT-PROMPT.md` | Fertiger Auftrag für einen Coding-Agenten |");
@@ -1281,7 +1285,7 @@ function agentKindGuide(kind, sourceIncluded = true) {
   if (kind === "web") {
     return {
       paths:
-        "`BLUEPRINT.md`, `blueprint.json`, `surface/`, `source/` und `evidence/`",
+        "`START-HERE.md`, `agent-index.json`, `BLUEPRINT.md`, `blueprint.json`, `surface/`, `source/` und `evidence/`",
       order:
         "Gerüst, Oberfläche, Routen, Verhalten, Daten, Innenleben, Abgleich",
       rules: [
@@ -1296,7 +1300,7 @@ function agentKindGuide(kind, sourceIncluded = true) {
   if (kind === "apk") {
     return {
       paths:
-        "`BLUEPRINT.md`, `blueprint.json`, `surface/AndroidManifest.xml`, `surface/android/`, `source/java/`, `source/smali-app/` und `evidence/`",
+        "`START-HERE.md`, `agent-index.json`, `BLUEPRINT.md`, `blueprint.json`, `surface/AndroidManifest.xml`, `surface/android/`, `source/java/`, `source/smali-app/` und `evidence/`",
       order:
         "Projektgerüst, Manifest und Komponenten, Ressourcen und Layouts, Navigation, Verhalten, Daten, Innenleben, Abgleich",
       rules: [
@@ -1309,7 +1313,7 @@ function agentKindGuide(kind, sourceIncluded = true) {
   if (kind === "native" || kind === "generic") {
     return {
       paths:
-        "`BLUEPRINT.md`, `blueprint.json`, `internals/pseudocode/` und `evidence/`",
+        "`START-HERE.md`, `agent-index.json`, `BLUEPRINT.md`, `blueprint.json`, `internals/pseudocode/` und `evidence/`",
       order: "Gerüst, Schnittstellen, Verhalten, Innenleben, Abgleich",
       rules: [
         "Übernimm Format, Architektur, Exporte und belegte Schnittstellen aus der Analyse.",
@@ -1320,7 +1324,7 @@ function agentKindGuide(kind, sourceIncluded = true) {
   }
   return {
     paths:
-      "`BLUEPRINT.md`, `blueprint.json`, `source/`, `surface/` und `evidence/`",
+      "`START-HERE.md`, `agent-index.json`, `BLUEPRINT.md`, `blueprint.json`, `source/`, `surface/` und `evidence/`",
     order: "Gerüst, Oberfläche, Routen, Verhalten, Daten, Innenleben, Abgleich",
     rules: [
       "Übernimm sichtbare Texte, Rollen, Routen und Speicher-Schlüssel unverändert, sofern die Blaupause sie nennt.",
@@ -1347,7 +1351,7 @@ export function renderPrompt(compiled) {
   const counted = `${bp.evidence.length} Belegdatei${bp.evidence.length === 1 ? "" : "en"}`;
   const paths = bp.source_included
     ? guide.paths
-    : "`BLUEPRINT.md`, `blueprint.json`, `surface/` und `evidence/`";
+    : "`START-HERE.md`, `agent-index.json`, `BLUEPRINT.md`, `blueprint.json`, `surface/` und `evidence/`";
   const cliTarget =
     kind === "javascript" &&
     !(bp.surface?.routes || []).length &&
@@ -1358,7 +1362,7 @@ export function renderPrompt(compiled) {
   return [
     `Du bist ein Coding-Agent und sollst „${bp.target.name}“ anhand einer REA-Blaupause von Anfang bis Ende neu bauen.`,
     "",
-    `Lies zuerst \`BLUEPRINT.md\` vollständig und danach \`blueprint.json\` für die maschinenlesbaren Details. Das Paket enthält ${counted} und ${compiled.claims.length} typisierte Behauptungen.`,
+    `Öffne zuerst \`START-HERE.md\` und \`agent-index.json\`; sie nennen den kürzesten Pfad zu Ziel, Specs, Routen und Abnahme. Lies \`BLUEPRINT.md\` nur gezielt über die dort genannten Abschnitte, nicht vollständig. Das Paket enthält ${counted} und ${compiled.claims.length} typisierte Behauptungen.`,
     "Jede Behauptung nennt in `blueprint.json` Pfad, SHA-256 und Selektor ihres Belegs.",
     "Prüfe das Paket vor dem Bau mit `node audit/scripts/blueprint-verify.mjs .`; die ausführbaren Abnahmeprüfungen stehen in `acceptance.json`.",
     "Reproduziere den Offline-Stand mit `node audit/scripts/replay-verify.mjs .`: Paket, Szenario/Rohaufnahme, Routen-Sweep und die aus Transkript, DOM und Quellbytes prüfbaren Abnahmekriterien. Das braucht keinen Browser.",

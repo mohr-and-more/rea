@@ -2,7 +2,7 @@
 
 **Status:** Entwurf, **nicht gestartet**. Stand: 2026-11-24.
 **Gegenstand:** `artifacts/blueprints/rea-tools/rea-tools-blueprint.zip`
-(13.593.477 Bytes, SHA-256 `b624ffd7151d1a15074c232ab7999583d43c1e1812f466ea4402d604948aa9b7`).
+(13.600.981 Bytes, SHA-256 `e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401`).
 **Ziel:** Messen, ob ein externer Coding-Agent aus dem Paket allein einen
 publizierbaren Web-Baum rekonstruieren kann – und welchen Anteil der
 mitgelieferte Publish-Baum daran hat.
@@ -12,7 +12,7 @@ verändert und kein neues Abnahmekriterium erzeugt. Der reduced Arm ist ein
 Prüfmittel, kein Auslieferungsartefakt.
 
 Das Protokoll ist an den genannten ZIP-Hash gebunden. Ändert sich das Artefakt,
-werden Hash, Bytezahl und die Zählung 939/97 neu erhoben; Design, Schwellen und
+werden Hash, Bytezahl und die Zählung 939/99 neu erhoben; Design, Schwellen und
 Abbruchkriterien bleiben unverändert.
 
 ## Kurzfassung
@@ -20,7 +20,7 @@ Abbruchkriterien bleiben unverändert.
 | Feld              | Festlegung                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------ |
 | Design            | Zwei Arme, gleicher Auftrag, gleiche Umgebung, gleiches Modell; nur der Paketinhalt unterscheidet sich |
-| Arm V             | Unverändertes ZIP `b624…` (Kontrolle und Deckenmessung)                                                |
+| Arm V             | Unverändertes ZIP `e18c…` (Kontrolle und Deckenmessung)                                                |
 | Arm R             | ZIP ohne `source/web/project/_site/**` (939 Dateien); alle übrigen Einträge byte-identisch             |
 | Primärer Endpunkt | Rebuild-Level L0–L4, gemessen von der Versuchsleitung, nicht vom Agenten                               |
 | Entscheidung      | Median-L von Arm R gegen vorregistrierte Schwellen; Arm V qualifiziert das Harness                     |
@@ -30,7 +30,7 @@ Abbruchkriterien bleiben unverändert.
 
 ## 1. Frage und Hypothesen
 
-Das Paket ist stark selbstverifiziert: 639 typisierte Behauptungen, 1.036
+Das Paket ist stark selbstverifiziert: 639 typisierte Behauptungen, 1.038
 Einträge, 141 Abnahmekriterien, ein Offline-Replay mit 140 Kriterien. Es ist
 bisher aber nicht durch einen fremden Agenten erprobt. Zusätzlich gilt eine
 Einschränkung, die im Paket selbst dokumentiert ist:
@@ -57,7 +57,7 @@ Kausalaussage über einzelne Dateien.
 
 ### 2.1 Arm V — vollständig
 
-Das ZIP wird unverändert entpackt. Der Agent erhält exakt `b624…`.
+Das ZIP wird unverändert entpackt. Der Agent erhält exakt `e18c…`.
 
 ### 2.2 Arm R — quellenreduziert
 
@@ -69,7 +69,7 @@ source/web/project/_site/**
 
 Das sind 939 Dateien: 482 HTML-Seiten, 305 Markdown-Alternativen, 122 SVG, 14
 JavaScript, 7 JSON, 2 ZIP, 2 Text, 1 XML, 1 Python, 1 PNG, 1 CSS und `_headers`.
-Von 1.036 ZIP-Einträgen bleiben 97 übrig.
+Von 1.038 ZIP-Einträgen bleiben 99 übrig.
 
 **Nicht zurückgehalten werden** `surface/` (inklusive `dom.html`,
 `screenshot.png`, `rebuild-screenshot.png`, `site-routes.json`), `evidence/`,
@@ -111,7 +111,7 @@ versioniert und nicht ausgeliefert:
 1. Vollständiges ZIP entpacken; jeden Eintrag gegen `MANIFEST.json` hashen.
 2. `source/web/project/_site/` entfernen; sonst nichts ändern.
 3. Neu packen (sortierte Einträge, feste Zeitstempel, feste Kompressionsstufe).
-4. Assertion: Für jeden der 97 verbleibenden Einträge ist der SHA-256 identisch
+4. Assertion: Für jeden der 99 verbleibenden Einträge ist der SHA-256 identisch
    mit dem entsprechenden Eintrag im vollständigen ZIP.
 5. Assertion: Der zurückgehaltene Satz ist exakt `source/web/project/_site/**`
    mit 939 Dateien; keine zusätzliche Datei fehlt.
@@ -314,7 +314,7 @@ deskriptive Differenz berichtet, nie als kausaler Effekt einzelner Dateien.
 
 | Code             | Bedingung                                                                   | Wirkung                              |
 | ---------------- | --------------------------------------------------------------------------- | ------------------------------------ |
-| `STOP-PKG-01`    | Voll-ZIP-Hash weicht von `b624…` ab oder Paketprüfung schlägt fehl          | Lauf nicht starten                   |
+| `STOP-PKG-01`    | Voll-ZIP-Hash weicht von `e18c…` ab oder Paketprüfung schlägt fehl          | Lauf nicht starten                   |
 | `STOP-RED-01`    | Reduktionsassertion verletzt, zusätzliche Datei entfernt oder verändert     | Lauf nicht starten                   |
 | `STOP-BASE-01`   | Ground-Truth-Ausgabe erreicht im Auswerter nicht L4                         | Harness reparieren; kein Agentenlauf |
 | `STOP-ND-01`     | Zwei identische Evaluatorläufe liefern unterschiedliche Ergebnisse          | Lauf stoppen, Ursache beheben        |
@@ -403,7 +403,7 @@ runs/<study-id>/
 Replikate mit Level und Kernmetriken, Delta V−R, Kosten und Autonomie,
 Validitätsereignisse, Grenzen, Pfad zu den Rohartefakten und die Hashes von
 Protokoll und Paketen. Behauptungen werden auf das fixierte Modell, das
-Harness und `b624…` eingegrenzt. Bei N = 3 werden keine Signifikanztests
+Harness und `e18c…` eingegrenzt. Bei N = 3 werden keine Signifikanztests
 berichtet.
 
 **Aufbewahrung.** Rohartefakte und Attestierungen bleiben unverändert erhalten;

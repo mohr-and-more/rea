@@ -11,15 +11,16 @@ Zielbelege verglichen.
 | ----------------------- | ----------------------------------------------------------------------- |
 | Ziel                    | `https://rea.tools/` — „REA: Reverse Engineering for Your Coding Agent“ |
 | Blueprint-ID            | `bp-94e93f72e140935d`                                                   |
+| Einstieg                | `START-HERE.md` + `agent-index.json`; `BLUEPRINT.md` nur gezielt        |
 | Paket                   | `rea-tools-blueprint.zip`                                               |
-| Größe                   | 13.593.477 Bytes                                                        |
-| SHA-256                 | `b624ffd7151d1a15074c232ab7999583d43c1e1812f466ea4402d604948aa9b7`      |
+| Größe                   | 13.600.981 Bytes                                                        |
+| SHA-256                 | `e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401`      |
 | Gate                    | `ok=true`, Status `complete`, 0 Violations, Coverage 1.0                |
 | Ledger                  | 639 von 639 Einheiten belegt, 0 Gaps                                    |
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |
 | Vollständigkeitsprüfung | 25 von 25 Pflichtprüfungen, Score 100, 0 Gaps                           |
 | Offline-Replay          | 4 von 4 Checks; 140 von 140 Transkript-/DOM-/Quellkriterien             |
-| Abnahmeprüfungen        | 141 von 141 im früheren Browser-Blindlauf (nicht für b624… wiederholt)  |
+| Abnahmeprüfungen        | 141 von 141 im früheren Browser-Blindlauf (nicht für e18c… wiederholt)  |
 | Rebuild                 | 482 von 482 Routen im früheren Blindlauf; Fidelity 141 von 141          |
 | Reproduzierbarkeit      | Zwei Builds SHA-gleich; SHA-256 wie oben                                |
 
@@ -173,7 +174,7 @@ und bleiben unverändert getrackt; Herkunft und Zweck stehen in `AGENTS.md`.
 
 Das ausgelieferte ZIP wurde nach dem letzten Quellstand zweimal mit
 `scripts/blueprint-build-target.mjs` gebaut. Beide Builds sind SHA-gleich
-zum Repo-Artefakt: **13.593.477 Bytes, SHA-256 `b624ffd7151d1a15074c232ab7999583d43c1e1812f466ea4402d604948aa9b7`**.
+zum Repo-Artefakt: **13.600.981 Bytes, SHA-256 `e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401`**.
 Die gleiche SHA bedeutet hier **Determinismus bei unveränderten ZIP-Inputs**, nicht
 eine neue unabhängige Live-Aufnahme. Der Rebuild-Screenshot liegt byte-gleich
 im ZIP unter `surface/rebuild-screenshot.png`; `surface/screenshot.png` ist die
@@ -265,7 +266,7 @@ Auftrag geforderten Inhaltsklassen an ihren Paketstellen geprüft:
    Same-origin-Aufrufe zu `test-vectors.json` und `notes.json` sind getrennt als
    solche ausgewiesen.
 
-Alle drei Klassen lösen im Paketverzeichnis auf (35.526/35.526 Referenzen) und
+Alle drei Klassen lösen im Paketverzeichnis auf (35.574/35.574 Referenzen) und
 sind mit den 141 externen Fidelity-Prüfungen bzw. 639/639 Ledger-Einheiten
 abgedeckt. Der externe Prüfer braucht dafür keine Datei außerhalb des ZIPs;
 ausgenommen ist die Pixel-Diff-Referenz `53960d…`, die ausdrücklich extern
@@ -303,7 +304,7 @@ cd rea-tools-blueprint
 node audit/scripts/blueprint-verify.mjs .
 ```
 
-Erwartet: 1.036 ZIP-Einträge (1.035 Manifest-Dateien), 35.526 von 35.526
+Erwartet: 1.038 ZIP-Einträge (1.037 Manifest-Dateien), 35.574 von 35.574
 Referenzen, 1.114 Claim-Prüfsummen ohne Abweichung, Gate `pass` mit `ok=true`,
 Status `complete`, Coverage 1.0 und 0 Gaps.
 
@@ -337,7 +338,7 @@ node audit/scripts/replay-verify.mjs . --live https://rea.tools/
 
 Beide Läufe brauchen `playwright-core` und Chromium. Der Rebuild-Lauf wurde
 gegen den früheren Paketstand mit 482/482 Routen und 141/141 Kriterien
-bestanden; für das ausgelieferte ZIP `b624…` wurde er nicht erneut im Browser
+bestanden; für das ausgelieferte ZIP `e18c…` wurde er nicht erneut im Browser
 ausgeführt. Der Live-Lauf wurde für diese Auslieferung ebenfalls nicht erneut
 ausgeführt; ein früherer Live-Abgleich liegt in `replay-live-receipt.json` und
 ist kein Beleg für einen späteren Zeitpunkt.

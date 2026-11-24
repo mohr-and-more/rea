@@ -32,6 +32,7 @@ import {
 import { packageParts } from "./blueprint/package-parts.mjs";
 import { scopeLines } from "./blueprint/scope.mjs";
 import { auditReadme, proofsDocument } from "./blueprint/proofs.mjs";
+import { buildAgentIndex, renderStartHere } from "./blueprint/start-here.mjs";
 import {
   captureScripts,
   inlineScripts,
@@ -4423,7 +4424,9 @@ export async function buildBlueprint(config) {
   const readmeLines = [
     "REA Studio — Blaupause",
     "",
-    "BLUEPRINT.md      Der vollständige Bauplan (zuerst lesen).",
+    "START-HERE.md     Kürzester Einstieg für Coding-Agenten (zuerst lesen).",
+    "agent-index.json  Kompakter Index: Ziel, Pointer, Zählungen und Befehle.",
+    "BLUEPRINT.md      Der vollständige Bauplan (gezielt nachschlagen, nicht am Stück lesen).",
     "AGENT-PROMPT.md   Fertiger Auftrag zum Kopieren in einen Coding-Agenten.",
     "blueprint.json    Dieselben Fakten maschinenlesbar.",
     "ledger.json       Abschluss-Ledger: Nenner, Einträge, Coverage.",
@@ -4550,6 +4553,24 @@ export async function buildBlueprint(config) {
     ? `${JSON.stringify(gateReport, null, 2)}\n`
     : null;
   if (gateReportText) ctx.bundle.addData("GATE-REPORT.json", gateReportText);
+
+  // Two compact entry points keep an external agent from reading the large
+  // `BLUEPRINT.md` and every packaged source file just to find the next step.
+  // They are generated after every referenced file exists, so entrypoint sizes
+  // and blueprint pointers can be checked against this bundle.
+  const bundleSizes = new Map(
+    ctx.bundle.entries.map((entry) => [entry.name, entry.size]),
+  );
+  const agentIndex = buildAgentIndex({
+    blueprint: bp,
+    compiled,
+    sizes: bundleSizes,
+  });
+  ctx.bundle.addData(
+    "agent-index.json",
+    `${JSON.stringify(agentIndex, null, 2)}\n`,
+  );
+  ctx.bundle.addData("START-HERE.md", renderStartHere({ index: agentIndex }));
 
   const packageFiles = {};
   for (const entry of ctx.bundle.entries) {

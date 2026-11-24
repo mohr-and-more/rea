@@ -358,6 +358,8 @@ test("a package verifies outside the repository", async () => {
   assert.equal(report.claims.missing, 0);
   assert.equal(report.claims.mismatched, 0);
   for (const part of [
+    "START-HERE.md",
+    "agent-index.json",
     "BLUEPRINT.md",
     "blueprint.json",
     "AGENT-PROMPT.md",
