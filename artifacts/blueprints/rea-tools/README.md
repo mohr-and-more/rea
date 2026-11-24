@@ -19,8 +19,8 @@ Zielbelege verglichen.
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |
 | Vollständigkeitsprüfung | 25 von 25 Pflichtprüfungen, Score 100, 0 Gaps                           |
 | Offline-Replay          | 4 von 4 Checks; 140 von 140 Transkript-/DOM-/Quellkriterien             |
-| Abnahmeprüfungen        | 141 von 141 im Browser-Rebuild                                          |
-| Rebuild                 | 482 von 482 Routen im Browser gerendert; Fidelity 141 von 141           |
+| Abnahmeprüfungen        | 141 von 141 im früheren Browser-Blindlauf (nicht für af29… wiederholt)  |
+| Rebuild                 | 482 von 482 Routen im früheren Blindlauf; Fidelity 141 von 141          |
 | Reproduzierbarkeit      | Zwei Builds SHA-gleich; SHA-256 wie oben                                |
 
 ## Was im Lauf erfasst wurde
@@ -32,13 +32,13 @@ Zielbelege verglichen.
 - **Routen und Sprachen**: 482 HTML-Routen in 24 Sprachfassungen. Alle 482
   Routen wurden live und im Rebuild gerendert; jede Route trägt HTTP-Status,
   DOM-Hash und Render-Beleg.
-- **Frische Live-Aufnahme der Startseite**: zwei Schritte, 56 Events (0
-  verworfen), 11 Requests, DOM (53.606 Bytes), Accessibility-Baum, Screenshot,
-  Navigationsverlauf und Speicherzustand. `completeness` ist **complete**;
-  `missing_sections` ist leer.
+- **Frische Live-Aufnahme der Startseite**: 18 Schritte, 57 Events (0
+  verworfen), 11 Requests, DOM (53.571 Bytes), Accessibility-Baum, Screenshot
+  (`5316115b…`, 104.651 Bytes), Navigationsverlauf und Speicherzustand.
+  `completeness` ist **complete**; `missing_sections` ist leer.
 - **Statische JavaScript-Analyse**: 15 Dateien, 34.658 Bytes, 44 Funktionen,
   155 Aufrufstellen, 37 Event-Bindings und 3 Fehler-/Statuspfade.
-- **Dienstkommunikation**: 19 Quellen und 17 ausführbare Skripte (152.963 Bytes)
+- **Dienstkommunikation**: 31 Quellen und 29 ausführbare Skripte (324.608 Bytes)
   wurden gescannt. Drei Fetch-Aufrufstellen stehen im Quellcode; die einzige
   externe Gegenstelle ist GitHub:
   - `GET https://api.github.com/repos/morluto/rea` — live beobachtet (Status 200) und als Quellaufruf in `_site/assets/main.js:145` belegt. Das
@@ -48,9 +48,9 @@ Zielbelege verglichen.
     `_site/assets/aegis-demo.js:64`.
   - `GET ./notes.json` — same-origin, aus
     `_site/examples/notes-web/export.js:4`.
-- **Begrenzte KI-Abwesenheit (Homepage-Aufnahme)**: Weder die in der
-  Homepage-Aufnahme beobachteten Requests noch die gescannten Skripte enthalten
-  einen Aufruf zu OpenAI, Anthropic, Gemini oder einem anderen KI-Textdienst.
+- **Begrenzte KI-Abwesenheit (Homepage-Aufnahme)**: Weder die 57 beobachteten
+  Events noch die 29 gescannten Skripte enthalten einen Aufruf zu OpenAI,
+  Anthropic, Gemini oder einem anderen KI-Textdienst.
   ChatGPT und Claude erscheinen ausschließlich als Installationsanleitung für
   Coding-Agenten. Das ist eine begrenzte Negativaussage der Homepage-Aufnahme —
   **kein vollständiger KI-Nachweis** für andere Seiten, spätere Navigationen
@@ -76,25 +76,54 @@ Die Korrektur sitzt an der erzeugenden Stelle in
 `src/browser/network/PlaywrightScenarioNetwork.ts`: Ein `not_exposed`-Body
 zählt nur noch in der **Response-Phase** als fehlender ausgewählter Inhalt;
 ein leerer Request-Body einer GET-Anfrage ist kein Verlust. Ein Regressionstest
-in `PlaywrightScenarioNetwork.test.ts` hält die Unterscheidung fest. Der frische
-echte Lauf ergibt danach `completeness = complete`, 56/56 Events, 11/11
-Response-Bodies und `service-absence:ai.confirmed = true`.
+in `PlaywrightScenarioNetwork.test.ts` hält die Unterscheidung fest. Der damalige
+frische Lauf ergab danach `completeness = complete`, 56/56 Events, 11/11
+Response-Bodies und `service-absence:ai.confirmed = true`; die aktuelle
+Auslieferung enthält 18 Schritte, 57 Events und 11/11 Response-Bodies.
 
-## Live verifizierte Funktionen (O1/O2)
+## Live verifizierte Funktionen (O1) und Pixel-Evidenz (O2)
 
 - **O1 — Cloudflare-Worker-Markdown-Aushandlung: geschlossen.** Acht frische
   Live-Proben: Markdown `GET`/`HEAD`, HTML `GET`, `text/html;q=0.9`, `*/*`,
   bedingter `304`, `Range` und HTML-Fallback über `/index.html`. Belegt sind
   Status, `Content-Type`, `Vary: Accept`, `Link`-Header, ETag, Body-Hash und
   Bytes; Evidenz: `evidence/worker-negotiation.json`.
-- **O2 — pixelweise visuelle Gleichheit: geschlossen.** Referenz-Screenshot (frische Aufnahme, SHA-256
-  `53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49`) und
-  Rebuild-Screenshot (SHA-256
-  `bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35`) sind
-  **nicht byte-identisch**: Der frische Lauf zeigt live den GitHub-Stand
-  `474.004`, der Rebuild-Snapshot ist auf `473.945` fixiert. Außerhalb der
-  aus dem DOM gemessenen `.nav-github`-Maske (2 px Padding, 5.136 Pixel) gibt
-  es 0 abweichende Pixel; innerhalb der Maske 301 Pixel; Evidenz: `evidence/pixel-diff.json`.
+- **O2 — pixelweise visuelle Gleichheit: extern belegt, nicht aus dem ZIP
+  reproduzierbar.** Der Pixel-Diff vergleicht die **externe** Referenz
+  `artifacts/captures/rea-tools/screenshot.png` (SHA-256
+  `53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49`,
+  104.917 Bytes) mit dem Rebuild-Screenshot (SHA-256
+  `bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35`,
+  104.911 Bytes). Das ausgelieferte ZIP enthält unter `surface/screenshot.png`
+  dagegen die frische Capture
+  `5316115bfbb9b4cceca1ee8b8478f38193ff9834669a5f355ae666d7d666bbe1`
+  (104.651 Bytes). Die beiden Bilder sind **nicht byte-identisch**: Der frische
+  Lauf zeigt live den GitHub-Stand `474.004`, der Rebuild-Snapshot ist auf
+  `473.945` fixiert. Außerhalb der aus dem DOM gemessenen `.nav-github`-Maske
+  (2 px Padding, 5.136 Pixel) gibt es 0 abweichende Pixel; innerhalb der Maske
+  301 Pixel; Evidenz: `evidence/pixel-diff.json`. **Diese 0 Pixel gelten für
+  die externe Referenz, nicht für das Paketbild.** Eine paketinterne
+  O2-Reproduktion würde einen neuen Build mit übereinstimmender Referenz
+  erfordern; die ZIP-Inhalte dieser Auslieferung bleiben unverändert.
+
+### Screenshot-Provenienz
+
+| Datei                                         | SHA-256     |   Bytes | Im ZIP | Rolle                                                        |
+| --------------------------------------------- | ----------- | ------: | ------ | ------------------------------------------------------------ |
+| `surface/screenshot.png`                      | `5316115b…` | 104.651 | ja     | Screenshot der frischen Capture (`capture/raw-capture.json`) |
+| `surface/rebuild-screenshot.png`              | `bf248f…`   | 104.911 | ja     | Rebuild-Screenshot                                           |
+| `artifacts/captures/rea-tools/screenshot.png` | `53960d…`   | 104.917 | nein   | Referenz des Pixel-Diffs                                     |
+
+`blueprint.json` führt beide Rollen getrennt: `surface.screenshot` ist
+`5316115b…`, `internals.visual.pixel_diff.reference` ist `53960d…`. Die
+eingebettete `evidence/pixel-diff.json` ist die Aufzeichnung des externen
+Vergleichs; sie beschreibt nicht das Paketbild. `MANIFEST.json`,
+`capture/raw-capture.json`, `evidence/web-capture.json` und `BLUEPRINT.md`
+führen konsistent `5316115b…` (104.651 Bytes). Die Pfadangabe
+`internals.visual.pixel_diff.reference.path` im ZIP lautet
+`surface/screenshot.png`; der zugehörige SHA-256 `53960d…` gehört aber zur
+externen Referenz, während die Paketdatei unter diesem Pfad `5316115b…` ist.
+Diese Pfad-/Hash-Diskrepanz ist ohne Änderung der ZIP-Bytes nicht korrigierbar.
 
 ## Rebuild-Beweis
 
@@ -110,31 +139,33 @@ dem ZIP erzeugt:
 
 Ergebnis des damaligen Paketstands:
 
-| Prüfung                | Ergebnis                                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| Archiv und Manifest    | 1.029 ZIP-Einträge, 1.028 Manifest-Dateien, 980 Source-Dateien, 8 Evidence-Dateien                                 |
-| Blueprint-Verifikation | 35.453 / 35.453 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, Status `complete`, Coverage 1.0       |
-| Dateiparität über HTTP | 938 / 938 live gehashte Dateien byte-gleich; `_headers` ist Host-Konfiguration                                     |
-| HTML-Routen über HTTP  | 482 / 482 Status 200 und SHA-256-gleich                                                                            |
-| Gerenderte Routen      | 482 / 482 im Rebuild gerendert, 0 fehlgeschlagen                                                                   |
-| Startseiten-DOM        | 53.606 Bytes, nach Normalisierung des live abgerufenen GitHub-Sternezählers exakt gleich                           |
-| Netzwerk               | 11 / 11 Requests in Methode, Pfad, Typ und Status gleich                                                           |
-| Speicherzustand        | Cookies, Local Storage und Session Storage gleich (leer)                                                           |
-| O1                     | 8 / 8 Live-Proben bestanden                                                                                        |
-| O2                     | 0 abweichende Pixel außerhalb der Maske, 301 innerhalb der live-dynamischen Maske; Screenshot nicht byte-identisch |
-| Fidelity-Lane          | 141 / 141 bestanden, 0 fehlgeschlagen, 0 skipped, 0 unexecutable                                                   |
-| Tests                  | `npm run test:blueprint-evidence`: 245 / 245 in 29 Dateien; fokussierte Capture-Tests 75 / 75                      |
-| Schnelle Abnahme       | `npm run check:fast`: grün (Typecheck, Lint, Architektur-Guards, Evidence- und UI-Runtime-Tests)                   |
+| Prüfung                | Ergebnis                                                                                                                                       |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Archiv und Manifest    | 1.029 ZIP-Einträge, 1.028 Manifest-Dateien, 980 Source-Dateien, 8 Evidence-Dateien                                                             |
+| Blueprint-Verifikation | 35.453 / 35.453 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, Status `complete`, Coverage 1.0                                   |
+| Dateiparität über HTTP | 938 / 938 live gehashte Dateien byte-gleich; `_headers` ist Host-Konfiguration                                                                 |
+| HTML-Routen über HTTP  | 482 / 482 Status 200 und SHA-256-gleich                                                                                                        |
+| Gerenderte Routen      | 482 / 482 im Rebuild gerendert, 0 fehlgeschlagen                                                                                               |
+| Startseiten-DOM        | 53.606 Bytes, nach Normalisierung des live abgerufenen GitHub-Sternezählers exakt gleich                                                       |
+| Netzwerk               | 11 / 11 Requests in Methode, Pfad, Typ und Status gleich                                                                                       |
+| Speicherzustand        | Cookies, Local Storage und Session Storage gleich (leer)                                                                                       |
+| O1                     | 8 / 8 Live-Proben bestanden                                                                                                                    |
+| O2 (historisch)        | 0 abweichende Pixel außerhalb der Maske, 301 innerhalb der live-dynamischen Maske; externe Referenz `53960d…`; Screenshot nicht byte-identisch |
+| Fidelity-Lane          | 141 / 141 bestanden, 0 fehlgeschlagen, 0 skipped, 0 unexecutable                                                                               |
+| Tests                  | `npm run test:blueprint-evidence`: 245 / 245 in 29 Dateien; fokussierte Capture-Tests 75 / 75                                                  |
+| Schnelle Abnahme       | `npm run check:fast`: grün (Typecheck, Lint, Architektur-Guards, Evidence- und UI-Runtime-Tests)                                               |
 
 ### Binärer Geltungsbereich
 
-Die beiden losen Capture-PNGs sind absichtlich nicht in Git getrackt. Ihre
-byte-gleichen Kopien liegen im ausgelieferten Blueprint-ZIP als
-`surface/screenshot.png` und `surface/rebuild-screenshot.png` und sind dort im
-`MANIFEST.json` mit Pfad, Größe und SHA-256 geführt. Die lokalen Kopien unter
-`artifacts/captures/rea-tools/` bleiben für die Reproduktion erhalten. Die
-versionierten Textberichte und Szenarien referenzieren die Screenshots weiterhin
-mit Pfad und SHA-256. Die fünf bestehenden Upstream-Medien unter `assets/`,
+Die beiden losen Capture-PNGs sind absichtlich nicht in Git getrackt. Der
+Rebuild-Screenshot liegt byte-gleich im ausgelieferten Blueprint-ZIP als
+`surface/rebuild-screenshot.png`; das ZIP enthält außerdem die frische
+Capture-Aufnahme als `surface/screenshot.png` (`5316115b…`, 104.651 Bytes).
+Beide sind im `MANIFEST.json` mit Pfad, Größe und SHA-256 geführt. Die
+Pixel-Diff-Referenz `53960d…` (104.917 Bytes) bleibt als lokale Kopie unter
+`artifacts/captures/rea-tools/screenshot.png` außerhalb des ZIPs; sie ist
+**nicht** die Paketdatei `surface/screenshot.png`. Die versionierten
+Textberichte und Szenarien nennen beide Rollen getrennt. Die fünf bestehenden Upstream-Medien unter `assets/`,
 `docs/assets/` und `website/` liegen außerhalb dieses Blueprint-Geltungsbereichs
 und bleiben unverändert getrackt; Herkunft und Zweck stehen in `AGENTS.md`.
 
@@ -144,26 +175,27 @@ Das ausgelieferte ZIP wurde nach dem letzten Quellstand zweimal mit
 `scripts/blueprint-build-target.mjs` gebaut. Beide Builds sind SHA-gleich
 zum Repo-Artefakt: **13.585.480 Bytes, SHA-256 `af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3`**.
 Die gleiche SHA bedeutet hier **Determinismus bei unveränderten ZIP-Inputs**, nicht
-eine neue unabhängige Live-Aufnahme. Die beiden Screenshot-Dateien liegen byte-gleich im ZIP unter
-`surface/screenshot.png` und `surface/rebuild-screenshot.png` und sind dort im
-`MANIFEST.json` geführt; die lokalen Kopien unter
-`artifacts/captures/rea-tools/` sind ungetrackt. Die übrigen
+eine neue unabhängige Live-Aufnahme. Der Rebuild-Screenshot liegt byte-gleich
+im ZIP unter `surface/rebuild-screenshot.png`; `surface/screenshot.png` ist die
+frische Capture `5316115b…` (104.651 Bytes). Beide sind im `MANIFEST.json`
+geführt. Die Pixel-Diff-Referenz `53960d…` bleibt unter
+`artifacts/captures/rea-tools/screenshot.png` ungetrackt und außerhalb des ZIPs. Die übrigen
 Capture-/Sweep-/Worker-/Pixel-Belege liegen unter
 `artifacts/captures/rea-tools/`; die Zielquelle und Analyse liegen im ZIP.
 
 Der Agent-Prompt und die Paketdokumentation nennen jetzt getrennt den
 Offline-Replay, den Browser-Rebuild und die frische Live-Aufnahme. Der
 Replay-Runner `audit/scripts/replay-verify.mjs` startet standardmäßig offline
-und lädt Playwright nur für `--rebuild` oder `--live`. Dienste (19 Quellen/17
+und lädt Playwright nur für `--rebuild` oder `--live`. Dienste (31 Quellen/29
 Skripte/3 Call-Records), Lücken (0), Ledger (639/639) und Geschäftslogik
 (44 Funktionen/155 Aufrufe/37 Events/3 Fehlerpfade) bleiben unverändert.
 
 ### Externer Blindlauf (früherer Paketstand)
 
 Dieser Abschnitt dokumentiert den Blindlauf des vorherigen Paketstands. Für die
-aktuelle Auslieferung gelten die Prüfzahlen im Abschnitt „Paket prüfen“; der
-Offline-Lauf und der Browser-Rebuild wurden gegen das aktuelle ZIP erneut
-ausgeführt.
+aktuelle Auslieferung gelten die Paketprüfzahlen im Abschnitt „Paket prüfen“;
+der Offline-Replay wurde gegen das aktuelle ZIP erneut ausgeführt, der
+Browser-Rebuild nicht.
 
 Der damalige Beweis lief in `/tmp/rea-selfproof-20261122-56` — ohne
 Repository, ohne Originalquelle und ohne Env-Dateien. Die ZIP-eigenen Skripte
@@ -185,7 +217,7 @@ und `verify-rebuild.mjs` wurden dort aus dem entpackten Paket ausgeführt:
 - **Screenshot:** 0 abweichende Pixel außerhalb der gemessenen Maske, 301 innerhalb der Maske. Die
   SHA-256-Werte unterscheiden sich, weil die frische Aufnahme live `474.004`
   Sterne zeigt und der Rebuild-Snapshot auf `473.945` fixiert ist
-  (`surface/screenshot.png` `53960d…`, `surface/rebuild-screenshot.png`
+  (damaliges `surface/screenshot.png` `53960d…`, `surface/rebuild-screenshot.png`
   `bf248f…`); kein Pixel außerhalb der Referenz.
 - **Abhängigkeit:** `playwright-core@1.55.0` und `/snap/bin/chromium` sind
   Prüfwerkzeuge; sie sind in `README-REBUILD.md` deklariert. Die statische
@@ -233,9 +265,11 @@ Auftrag geforderten Inhaltsklassen an ihren Paketstellen geprüft:
    Same-origin-Aufrufe zu `test-vectors.json` und `notes.json` sind getrennt als
    solche ausgewiesen.
 
-Alle drei Klassen lösen im Paketverzeichnis auf (35.453/35.453 Referenzen) und
+Alle drei Klassen lösen im Paketverzeichnis auf (35.519/35.519 Referenzen) und
 sind mit den 141 externen Fidelity-Prüfungen bzw. 639/639 Ledger-Einheiten
-abgedeckt. Der externe Prüfer braucht dafür keine Datei außerhalb des ZIPs.
+abgedeckt. Der externe Prüfer braucht dafür keine Datei außerhalb des ZIPs;
+ausgenommen ist die Pixel-Diff-Referenz `53960d…`, die ausdrücklich extern
+liegt und nicht das Paketbild ist.
 
 ## Ledger-Abgleich
 
@@ -244,8 +278,9 @@ Der Ledger ist aus derselben Capture abgeleitet wie die Berichte. Der Eintrag
 `evidence/web-capture.json#/normalized_result/completeness`; der Eintrag
 `service-absence:ai` zeigt auf
 `evidence/service-inventory.json#/absence` und ist mit `covered` geschlossen.
-Die Aufnahme enthält 56 Events, 11 Requests und 11/11 erfasste Response-Bodies;
-es gibt keinen Ledger- oder Report-Eintrag aus einem anderen Capture-Lauf.
+Die Aufnahme enthält 18 Schritte, 57 Events, 11 Requests und 11/11 erfasste
+Response-Bodies; es gibt keinen Ledger- oder Report-Eintrag aus einem anderen
+Capture-Lauf.
 
 ## Keine offenen Gaps
 
@@ -255,7 +290,10 @@ blockierende Lücke mehr; die KI-Abwesenheit bleibt ausdrücklich eine begrenzte
 Negativaussage der Homepage-Aufnahme und kein vollständiger KI-Nachweis. Die
 einzigen verbleibenden Aussagen sind die
 dokumentierten Grenzen: Der statische Rebuild führt `worker.mjs` nicht erneut
-aus, und ein Static-Server wendet keine Cloudflare-Edge-Konfiguration an.
+aus, ein Static-Server wendet keine Cloudflare-Edge-Konfiguration an, und der
+Pixel-Diff belegt die externe Referenz `53960d…`, nicht das Paketbild
+`5316115b…`. O2 ist daher extern belegt, aber nicht aus dem ZIP allein
+reproduzierbar.
 
 ## Paket prüfen
 
@@ -298,10 +336,11 @@ node audit/scripts/replay-verify.mjs . --live https://rea.tools/
 ```
 
 Beide Läufe brauchen `playwright-core` und Chromium. Der Rebuild-Lauf wurde
-gegen dieses ZIP mit 482/482 Routen und 141/141 Kriterien bestanden. Der
-Live-Lauf wurde für diese Auslieferung nicht erneut ausgeführt; ein früherer
-Live-Abgleich liegt in `replay-live-receipt.json` und ist kein Beleg für einen
-späteren Zeitpunkt.
+gegen den früheren Paketstand mit 482/482 Routen und 141/141 Kriterien
+bestanden; für das ausgelieferte ZIP `af29…` wurde er nicht erneut im Browser
+ausgeführt. Der Live-Lauf wurde für diese Auslieferung ebenfalls nicht erneut
+ausgeführt; ein früherer Live-Abgleich liegt in `replay-live-receipt.json` und
+ist kein Beleg für einen späteren Zeitpunkt.
 
 Der Rebuild-Bericht mit allen Einzelprüfungen liegt in
 `REBUILD-REPORT.json`; `REBUILD-FIDELITY.json` ist der vollständige

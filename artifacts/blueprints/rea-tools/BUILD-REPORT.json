@@ -11,29 +11,29 @@
     "sha256": null,
     "platform": "web"
   },
-  "produced_at": "2026-11-22T23:55:00.000Z",
-  "blueprint_id": "bp-1813341f4c20c478",
+  "produced_at": "2026-11-22T19:00:00.000Z",
+  "blueprint_id": "bp-94e93f72e140935d",
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "bytes": 12839157,
-    "sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-    "files": 1029,
-    "manifest_files": 1028,
+    "bytes": 13585480,
+    "sha256": "af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3",
+    "files": 1034,
+    "manifest_files": 1033,
     "source_files": 980,
     "evidence_files": 8,
-    "note": "Das ZIP enthält 1029 Einträge: 1028 im MANIFEST.json geführte Dateien plus MANIFEST.json selbst.",
-    "audit_files": 20
+    "note": "Das ZIP enthält 1.034 Einträge: 1.033 im MANIFEST.json geführte Dateien plus MANIFEST.json selbst.",
+    "audit_files": 22
   },
   "capture": {
     "scenario": "capture-scenario.json",
     "url": "https://rea.tools/",
-    "steps": 2,
-    "events": 56,
+    "steps": 18,
+    "events": 57,
     "events_dropped": 0,
     "requests": 11,
     "response_bodies": 11,
     "response_bodies_captured": 11,
-    "dom_bytes": 53606,
+    "dom_bytes": 53571,
     "completeness_status": "complete",
     "missing_sections": [],
     "truncated_sections": [],
@@ -45,24 +45,38 @@
       "version": "158.0.8127.36"
     },
     "source": "evidence/web-capture.json",
-    "source_sha256": "9aa4843657efe15b42b0f8247dad33c1efb56b294bac317ad209dac39d9119ab",
-    "screenshot_sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
+    "source_sha256": "aa25ba5bb95e201ef48fea254d140dd7771770666995ed1f834082c377af8170",
+    "screenshot_sha256": "5316115bfbb9b4cceca1ee8b8478f38193ff9834669a5f355ae666d7d666bbe1",
     "screenshot_byte_identical_to_rebuild": false,
     "completeness": "complete",
     "screenshots": {
+      "packaged": {
+        "source": "evidence/web-capture.json#/normalized_result/steps/17/artifacts/screenshot",
+        "corpus_path": "surface/screenshot.png",
+        "sha256": "5316115bfbb9b4cceca1ee8b8478f38193ff9834669a5f355ae666d7d666bbe1",
+        "bytes": 104651,
+        "tracked": false,
+        "packaged": true,
+        "role": "capture"
+      },
       "reference": {
         "local_path": "artifacts/captures/rea-tools/screenshot.png",
-        "corpus_path": "surface/screenshot.png",
+        "corpus_path": null,
         "sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
         "bytes": 104917,
-        "tracked": false
+        "tracked": false,
+        "packaged": false,
+        "role": "pixel-diff-reference",
+        "note": "Externe Referenz des Pixel-Diffs; nicht die Paketdatei surface/screenshot.png."
       },
       "rebuild": {
         "local_path": "artifacts/captures/rea-tools/rebuild-screenshot.png",
         "corpus_path": "surface/rebuild-screenshot.png",
         "sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
         "bytes": 104911,
-        "tracked": false
+        "tracked": false,
+        "packaged": true,
+        "role": "rebuild"
       }
     }
   },
@@ -102,9 +116,9 @@
   "services": {
     "evidence": "evidence/service-inventory.json",
     "coverage": {
-      "sources_scanned": 19,
-      "scripts_scanned": 17,
-      "bytes_scanned": 152963
+      "sources_scanned": 31,
+      "scripts_scanned": 29,
+      "bytes_scanned": 324608
     },
     "providers": [
       {
@@ -121,7 +135,7 @@
     "service_calls": 3,
     "ai_calls": 0,
     "absence_confirmed": true,
-    "absence_reason": "Die Homepage-Aufnahme und 17 gescannte Skript-/Quelldatei(en) enthalten keinen KI- oder Gateway-Aufruf; begrenzte Negativaussage, kein vollständiger KI-Nachweis.",
+    "absence_reason": "Die Homepage-Aufnahme (57 Events, 17/17 Aktionen) und 29 gescannte Skript-/Quelldateien enthalten keinen KI- oder Gateway-Aufruf; begrenzte Negativaussage, kein vollständiger KI-Nachweis.",
     "root_cause": "PlaywrightScenarioNetwork behandelte das erwartbar leere Request-Body von GET-Anfragen (postDataBuffer() = null, not_exposed) als fehlenden ausgewählten Inhalt. Die Korrektur zählt not_exposed nur in der Response-Phase als Gap; ein Regressionstest hält das fest."
   },
   "worker_negotiation": {
@@ -153,7 +167,16 @@
     "differing": 0,
     "masked": 5136,
     "bbox": null,
-    "exact": true
+    "exact": true,
+    "scope": "external_reference",
+    "reference_bytes": 104917,
+    "packaged_screenshot_sha256": "5316115bfbb9b4cceca1ee8b8478f38193ff9834669a5f355ae666d7d666bbe1",
+    "packaged_screenshot_bytes": 104651,
+    "applicable_to_packaged_screenshot": false,
+    "applicability_reason": "Der Pixel-Diff wurde gegen die externe Referenz 53960daa… (104.917 Bytes) gerechnet. Das ausgelieferte ZIP enthält unter surface/screenshot.png die frische Capture 5316115b… (104.651 Bytes). Ohne Änderung der deterministischen ZIP-Inhalte ist der Pixel-Diff nicht aus dem Paket allein reproduzierbar.",
+    "path_label_mismatch": true,
+    "path_label_note": "Der ZIP-interne Pixel-Diff labelt die externe Referenz als surface/screenshot.png; die Paketdatei unter diesem Pfad ist 5316115b… (104.651 Bytes), nicht die Referenz 53960d… (104.917 Bytes).",
+    "path_label_in_zip": "surface/screenshot.png"
   },
   "gate": {
     "ok": true,
@@ -254,21 +277,21 @@
   "verification": {
     "command": "node audit/scripts/blueprint-verify.mjs .",
     "exit": 0,
-    "files": 1029,
-    "references": "35453/35453",
+    "files": 1034,
+    "references": "35519/35519",
     "claim_sha256_checked": 1114,
     "claim_sha256_mismatches": 0,
     "gate": "pass",
     "gate_status": "complete",
     "coverage": 1,
     "open_points": 0,
-    "note": "Gegen das entpackte finale ZIP ausgeführt; 1029 Einträge und alle 35453 Referenzen geprüft."
+    "note": "Gegen das entpackte finale ZIP ausgeführt; 1.034 Einträge und alle 35.519 Referenzen geprüft."
   },
   "reproducibility": {
     "builds": 2,
     "byte_identical": true,
-    "zip_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-    "zip_bytes": 12839157,
+    "zip_sha256": "af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3",
+    "zip_bytes": 13585480,
     "workspace": ".freebuff/worktrees/8a32b859/a183692902a284289f016c9cd71e7f05ca9eae122d0875b2"
   },
   "external_communication": {
@@ -391,7 +414,12 @@
         "scripts_scanned": 17,
         "ledger": "covered"
       }
-    }
+    },
+    "historical": true,
+    "package_scope": "früherer Paketstand",
+    "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "package_bytes": 12839157,
+    "note": "Der externe Blindlauf wurde gegen den früheren Paketstand c79c… ausgeführt und für das ausgelieferte ZIP af29… nicht erneut im Browser wiederholt. Paketintegrität und Offline-Replay wurden gegen af29… geprüft."
   },
   "required_content_classes": {
     "business_logic": {
@@ -422,14 +450,14 @@
   },
   "build_replay": {
     "status": "pass",
-    "repo_zip_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-    "repo_zip_bytes": 12839157,
+    "repo_zip_sha256": "af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3",
+    "repo_zip_bytes": 13585480,
     "fresh_builds": 2,
-    "fresh_build_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-    "fresh_build_bytes": 12839157,
+    "fresh_build_sha256": "af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3",
+    "fresh_build_bytes": 13585480,
     "byte_identical": true,
     "from_committed_package_inputs": true,
-    "package_input_build_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
+    "package_input_build_sha256": "af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3",
     "note": "Zwei frische Builds mit identischen Eingaben sind SHA-gleich; ein Replay ausschließlich aus den im finalen ZIP entpackten Quell- und Evidence-Dateien ergibt dieselbe SHA-256.",
     "inputs": "ausschließlich die im ausgelieferten ZIP entpackten evidence-/surface-/source-Dateien",
     "hash_equality_cause": "Die Capture- und übrigen Evidence-Dateien sind unverändert; der Builder ist deterministisch und produced_at ist gepinnt. Die gleiche SHA ist daher Reproduzierbarkeit desselben Laufs, keine neue unabhängige Live-Aufnahme.",
