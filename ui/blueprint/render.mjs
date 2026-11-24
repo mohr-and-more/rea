@@ -1363,6 +1363,7 @@ export function renderPrompt(compiled) {
     "Prüfe das Paket vor dem Bau mit `node audit/scripts/blueprint-verify.mjs .`; die ausführbaren Abnahmeprüfungen stehen in `acceptance.json`.",
     "Reproduziere den Offline-Stand mit `node audit/scripts/replay-verify.mjs .`: Paket, Szenario/Rohaufnahme, Routen-Sweep und die aus Transkript, DOM und Quellbytes prüfbaren Abnahmekriterien. Das braucht keinen Browser.",
     "Nur `--live <url>` prüft den heutigen Zielzustand; nur `--rebuild <web-wurzel> --route-sweep <sweep.json>` prüft einen neu gerenderten Rebuild. Beide brauchen Playwright und Chromium.",
+    "Arbeite acceptance-first: `node audit/scripts/acceptance-loop.mjs . <rebuild>` listet alle offenen Kriterien mit Belegzeiger und nächstem Schritt; ein leerer Rebuild startet bei allen Fehlern.",
     `Arbeite in der Reihenfolge aus Abschnitt 1: ${cliTarget ? "Gerüst, CLI-Einstieg, Funktionen, Datenverträge, Fehlerfälle, Abgleich" : guide.order}.`,
     `Öffne die Dateien unter ${paths}, wenn du eine Aussage prüfen willst.`,
     `Quellcode im Paket: ${bp.source_included ? "ja" : "nein"}.`,

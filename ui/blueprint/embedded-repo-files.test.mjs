@@ -182,3 +182,35 @@ test("invalid caller input is a failed report, not a thrown check", async () => 
   assert.equal(result.pass, false);
   assert.equal(result.problems.length, 1);
 });
+
+test("every individually missing embedded source is reported exactly once", async () => {
+  const tree = await workingTree();
+  try {
+    const bytes = archive(tree.files, "rea");
+    const mapped = [...tree.files.keys()].filter(
+      (path) => !path.startsWith("ui/blueprint/corpus/"),
+    );
+    assert.equal(mapped.length, 5);
+    for (const path of mapped) {
+      await rm(join(tree.root, path));
+      const result = await compareEmbeddedRepoFiles({
+        archive: bytes,
+        root: tree.root,
+        kind: "rea",
+      });
+      assert.equal(result.pass, false, path);
+      assert.equal(result.compared, 5, path);
+      assert.deepEqual(result.changed, [], path);
+      assert.deepEqual(result.unmapped, [], path);
+      assert.deepEqual(
+        result.missing.map((item) => item.repository_path),
+        [path],
+        path,
+      );
+      assert.match(result.problems[0], /fehlt im Arbeitsbaum/, path);
+      await writeFile(join(tree.root, path), tree.files.get(path));
+    }
+  } finally {
+    await tree.cleanup();
+  }
+});

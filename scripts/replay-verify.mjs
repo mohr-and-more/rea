@@ -801,7 +801,7 @@ if (args.length === 0 || args.includes("--help") || args.includes("-h")) {
   process.stdout.write(
     "Usage: node audit/scripts/replay-verify.mjs <package> [--rebuild <built-site>] [--route-sweep <json>] [--live <url>] [--receipt <json>]\n" +
       "Ohne Flags: Offline-Lauf aus capture/scenario.json, capture/raw-capture.json, evidence/route-sweep.json und den Paketbelegen; kein Browser und kein Playwright.\n" +
-      "--rebuild rendert die gebaute Web-Wurzel in Chromium und braucht --route-sweep. --live öffnet das Szenario gegen die angegebene URL.\n",
+      "--rebuild rendert die gebaute Web-Wurzel in Chromium; den Routen-Sweep liest es aus --route-sweep <json> oder evidence/route-sweep.json. --live öffnet das Szenario gegen die angegebene URL.\n",
   );
   process.exit(args.length === 0 ? 2 : 0);
 }
@@ -870,6 +870,17 @@ if (rebuild && !sweepPath) {
 }
 
 let liveDetail = null;
+if (liveUrl && !storedInventory) {
+  checks.push({
+    id: "live.comparison",
+    pass: false,
+    detail: {
+      problems: [
+        "--live braucht ein lesbares evidence/service-inventory.json im Paket; ohne Dienst-Inventar ist der Live-Vergleich nicht belegbar.",
+      ],
+    },
+  });
+}
 if (liveUrl && storedInventory) {
   try {
     const scenario = JSON.parse(

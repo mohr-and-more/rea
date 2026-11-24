@@ -39,4 +39,5 @@ for new work, roadmap granularity and producer-owned contracts.
 - [Blueprint claim compiler](blueprint/claim-compiler/spec.md) ([plan](blueprint/claim-compiler/plan.md), [tasks](blueprint/claim-compiler/tasks.md))
 - [Blueprint capture contract](blueprint/capture-contract/spec.md)
 - [Blueprint evidence selector verification](blueprint/evidence-selector-verification/spec.md) ([plan](blueprint/evidence-selector-verification/plan.md), [tasks](blueprint/evidence-selector-verification/tasks.md))
+- [Blueprint external rebuild protocol](blueprint/external-rebuild-protocol/spec.md)
 - [Authenticated browser session handoff](web/authenticated-session-capture/spec.md) ([ADR](../adr/web/authenticated-session-handoff.md), [plan](web/authenticated-session-capture/plan.md), [tasks](web/authenticated-session-capture/tasks.md))

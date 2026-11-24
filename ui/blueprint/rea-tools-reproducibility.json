@@ -3,8 +3,8 @@
   "schema_version": 1,
   "package": {
     "path": "artifacts/blueprints/rea-tools/rea-tools-blueprint.zip",
-    "bytes": 13585480,
-    "sha256": "af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3"
+    "bytes": 13593477,
+    "sha256": "b624ffd7151d1a15074c232ab7999583d43c1e1812f466ea4402d604948aa9b7"
   },
   "build": {
     "target": "https://rea.tools/",

@@ -4457,6 +4457,7 @@ export async function buildBlueprint(config) {
     "Nicht offline belegbar sind der heutige Live-Zustand, ein neu gerenderter Rebuild und serverseitige Provider-Aufrufe.",
     "Nur mit frischer Live-Aufnahme: node audit/scripts/replay-verify.mjs . --live <url> (Playwright + Chromium, kontaktiert das Ziel).",
     "Nur mit neuem Browser-Rebuild: node audit/scripts/replay-verify.mjs . --rebuild <web-wurzel> --route-sweep <sweep.json> (Playwright + Chromium).",
+    "Acceptance-first: node audit/scripts/acceptance-loop.mjs . <rebuild> schreibt acceptance-status.json und ACCEPTANCE-STATUS.md; ein leerer Rebuild listet alle Kriterien mit Belegzeiger und nächstem Schritt.",
     "Details und Receipt-Modi stehen in audit/README.md.",
     ...(bp.open_questions.length === 0
       ? []

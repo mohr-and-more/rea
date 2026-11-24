@@ -44,6 +44,11 @@ const ENTRIES = [
     cli: resolve(PROJECT, "scripts/replay-verify.mjs"),
     name: "audit/scripts/replay-verify.mjs",
   },
+  {
+    entry: resolve(PROJECT, "scripts/acceptance-loop.mjs"),
+    cli: resolve(PROJECT, "scripts/acceptance-loop.mjs"),
+    name: "audit/scripts/acceptance-loop.mjs",
+  },
 ];
 // The fidelity reproducer only makes sense with its packaged report and rebuild.
 const FIDELITY = {

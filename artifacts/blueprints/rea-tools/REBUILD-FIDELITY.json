@@ -4,8 +4,8 @@
   "package": {
     "id": "bp-1813341f4c20c478",
     "ceiling": "executed",
-    "packaged_zip_sha256": "af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3",
-    "packaged_zip_bytes": 13585480,
+    "packaged_zip_sha256": "b624ffd7151d1a15074c232ab7999583d43c1e1812f466ea4402d604948aa9b7",
+    "packaged_zip_bytes": 13593477,
     "historical": true,
     "note": "Kriterienlauf gegen den früheren Paketstand c79c…; die Metadaten des ausgelieferten ZIPs stehen in reconciliation.packaged_zip."
   },
@@ -14,7 +14,7 @@
     "original_accessible": false,
     "proves": "Der Bericht belegt nur, dass der geprüfte Rebuild die aufgeführten Prüfungen besteht; woraus er abgeleitet wurde und ob das Original zugänglich war, ist nicht erklärt.",
     "does_not_prove": ["Gleichheit mit dem Originalartefakt"],
-    "note": "Die 141 Kriterien wurden im früheren Browser-Blindlauf gegen bp-181…/c79c… ausgeführt. Die Metadaten unten sind mit dem ausgelieferten ZIP abgeglichen; die Kriterien wurden für af29… nicht erneut ausgeführt."
+    "note": "Die 141 Kriterien wurden im früheren Browser-Blindlauf gegen bp-181…/c79c… ausgeführt. Die Metadaten unten sind mit dem ausgelieferten ZIP abgeglichen; die Kriterien wurden für b624… nicht erneut ausgeführt."
   },
   "criteria": [
     {
@@ -1063,8 +1063,8 @@
   },
   "reconciliation": {
     "packaged_zip": {
-      "sha256": "af29bbc2c5357e25b1f78ac04541522677feae7f5e4de94012070b807ab22dd3",
-      "bytes": 13585480
+      "sha256": "b624ffd7151d1a15074c232ab7999583d43c1e1812f466ea4402d604948aa9b7",
+      "bytes": 13593477
     },
     "packaged_screenshot": {
       "path": "surface/screenshot.png",
