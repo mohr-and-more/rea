@@ -659,6 +659,43 @@ function serviceSummary(inventory) {
   };
 }
 
+/**
+ * Reads the inventory the live comparison is scored against. A file that
+ * exists but is not a service inventory must fail closed here: otherwise an
+ * empty or malformed object produces an empty expectation and the comparison
+ * can pass without checking any service call.
+ */
+async function readServiceInventory(root) {
+  const path = join(root, "evidence/service-inventory.json");
+  let text;
+  try {
+    text = await readFile(path, "utf8");
+  } catch (error) {
+    throw new Error(
+      `--live braucht ein lesbares evidence/service-inventory.json im Paket; ${path} ist nicht lesbar: ${error?.message ?? String(error)}`,
+    );
+  }
+  let inventory;
+  try {
+    inventory = JSON.parse(text);
+  } catch (error) {
+    throw new Error(
+      `--live braucht ein lesbares evidence/service-inventory.json im Paket; ${path} ist kein gültiges JSON: ${error?.message ?? String(error)}`,
+    );
+  }
+  if (
+    !inventory ||
+    typeof inventory !== "object" ||
+    Array.isArray(inventory) ||
+    !Array.isArray(inventory.calls)
+  ) {
+    throw new Error(
+      `--live braucht ein lesbares evidence/service-inventory.json im Paket; ${path} enthält kein calls[]-Inventar.`,
+    );
+  }
+  return inventory;
+}
+
 async function checkLive(root, scenario, storedInventory, liveUrl) {
   const problems = [];
   const capture = await liveCapture({
@@ -819,23 +856,6 @@ const receiptPath = resolve(
 
 const checks = [];
 
-let storedInventory = null;
-try {
-  const inventoryInfo = await stat(
-    join(packageRoot, "evidence/service-inventory.json"),
-  ).catch(() => null);
-  if (inventoryInfo) {
-    storedInventory = JSON.parse(
-      await readFile(
-        join(packageRoot, "evidence/service-inventory.json"),
-        "utf8",
-      ),
-    );
-  }
-} catch {
-  storedInventory = null;
-}
-
 checks.push(
   await safeCheck("package.integrity", () => checkPackage(packageRoot)),
 );
@@ -869,43 +889,31 @@ if (rebuild && !sweepPath) {
   });
 }
 
-let liveDetail = null;
-if (liveUrl && !storedInventory) {
-  checks.push({
+if (liveUrl) {
+  checks.push(
+    await safeCheck("live.comparison", async () => {
+      const storedInventory = await readServiceInventory(packageRoot);
+      const scenario = JSON.parse(
+        await readFile(join(packageRoot, "capture/scenario.json"), "utf8"),
+      );
+      return checkLive(packageRoot, scenario, storedInventory, liveUrl);
+    }),
+  );
+}
+
+const mode = liveUrl ? "live" : rebuild ? "rebuild" : "offline";
+let liveCheck = checks.find((check) => check.id === "live.comparison");
+if (mode === "live" && !liveCheck) {
+  liveCheck = {
     id: "live.comparison",
     pass: false,
     detail: {
       problems: [
-        "--live braucht ein lesbares evidence/service-inventory.json im Paket; ohne Dienst-Inventar ist der Live-Vergleich nicht belegbar.",
+        "--live hat keinen live.comparison-Check erzeugt; der Lauf ist ohne diesen Nachweis nicht bestanden.",
       ],
     },
-  });
-}
-if (liveUrl && storedInventory) {
-  try {
-    const scenario = JSON.parse(
-      await readFile(join(packageRoot, "capture/scenario.json"), "utf8"),
-    );
-    const live = await checkLive(
-      packageRoot,
-      scenario,
-      storedInventory,
-      liveUrl,
-    );
-    checks.push(live);
-    liveDetail = live.detail;
-  } catch (error) {
-    checks.push({
-      id: "live.comparison",
-      pass: false,
-      detail: {
-        problems: [error?.message ?? String(error)],
-        ...(error?.stack
-          ? { stack: String(error.stack).split("\n").slice(0, 8) }
-          : {}),
-      },
-    });
-  }
+  };
+  checks.push(liveCheck);
 }
 
 const pass = checks.length > 0 && checks.every((check) => check.pass);
@@ -914,12 +922,12 @@ const receipt = {
   schema_version: SCHEMA_VERSION,
   package: packageRoot,
   target_url: liveUrl || null,
-  mode: liveUrl ? "live" : rebuild ? "rebuild" : "offline",
+  mode,
   generated_at: new Date().toISOString(),
   exit_code: pass ? 0 : 1,
   pass,
   checks,
-  live: liveDetail,
+  live: liveCheck?.detail ?? null,
 };
 await mkdir(dirname(receiptPath), { recursive: true });
 await writeFile(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, "utf8");

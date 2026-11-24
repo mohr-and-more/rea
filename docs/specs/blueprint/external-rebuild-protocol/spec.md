@@ -2,7 +2,7 @@
 
 **Status:** Entwurf, **nicht gestartet**. Stand: 2026-11-24.
 **Gegenstand:** `artifacts/blueprints/rea-tools/rea-tools-blueprint.zip`
-(13.620.718 Bytes, SHA-256 `ab48500957e55e30cfb313c81c8d34677811460f3370db74c7f3fbf4851be40b`).
+(13.620.920 Bytes, SHA-256 `f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49`).
 **Ziel:** Messen, ob ein externer Coding-Agent aus dem Paket allein einen
 publizierbaren Web-Baum rekonstruieren kann – und welchen Anteil der
 mitgelieferte Publish-Baum daran hat.
@@ -20,7 +20,7 @@ Abbruchkriterien bleiben unverändert.
 | Feld              | Festlegung                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------ |
 | Design            | Zwei Arme, gleicher Auftrag, gleiche Umgebung, gleiches Modell; nur der Paketinhalt unterscheidet sich |
-| Arm V             | Unverändertes ZIP `ab48…` (Kontrolle und Deckenmessung)                                                |
+| Arm V             | Unverändertes ZIP `f624…` (Kontrolle und Deckenmessung)                                                |
 | Arm R             | ZIP ohne `source/web/project/_site/**` (939 Dateien); alle übrigen Einträge byte-identisch             |
 | Primärer Endpunkt | Rebuild-Level L0–L4, gemessen von der Versuchsleitung, nicht vom Agenten                               |
 | Entscheidung      | Median-L von Arm R gegen vorregistrierte Schwellen; Arm V qualifiziert das Harness                     |
@@ -57,7 +57,7 @@ Kausalaussage über einzelne Dateien.
 
 ### 2.1 Arm V — vollständig
 
-Das ZIP wird unverändert entpackt. Der Agent erhält exakt `ab48…`.
+Das ZIP wird unverändert entpackt. Der Agent erhält exakt `f624…`.
 
 ### 2.2 Arm R — quellenreduziert
 
@@ -314,7 +314,7 @@ deskriptive Differenz berichtet, nie als kausaler Effekt einzelner Dateien.
 
 | Code             | Bedingung                                                                   | Wirkung                              |
 | ---------------- | --------------------------------------------------------------------------- | ------------------------------------ |
-| `STOP-PKG-01`    | Voll-ZIP-Hash weicht von `ab48…` ab oder Paketprüfung schlägt fehl          | Lauf nicht starten                   |
+| `STOP-PKG-01`    | Voll-ZIP-Hash weicht von `f624…` ab oder Paketprüfung schlägt fehl          | Lauf nicht starten                   |
 | `STOP-RED-01`    | Reduktionsassertion verletzt, zusätzliche Datei entfernt oder verändert     | Lauf nicht starten                   |
 | `STOP-BASE-01`   | Ground-Truth-Ausgabe erreicht im Auswerter nicht L4                         | Harness reparieren; kein Agentenlauf |
 | `STOP-ND-01`     | Zwei identische Evaluatorläufe liefern unterschiedliche Ergebnisse          | Lauf stoppen, Ursache beheben        |
@@ -403,7 +403,7 @@ runs/<study-id>/
 Replikate mit Level und Kernmetriken, Delta V−R, Kosten und Autonomie,
 Validitätsereignisse, Grenzen, Pfad zu den Rohartefakten und die Hashes von
 Protokoll und Paketen. Behauptungen werden auf das fixierte Modell, das
-Harness und `ab48…` eingegrenzt. Bei N = 3 werden keine Signifikanztests
+Harness und `f624…` eingegrenzt. Bei N = 3 werden keine Signifikanztests
 berichtet.
 
 **Aufbewahrung.** Rohartefakte und Attestierungen bleiben unverändert erhalten;

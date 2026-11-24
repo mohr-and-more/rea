@@ -13,14 +13,14 @@ Zielbelege verglichen.
 | Blueprint-ID            | `bp-94e93f72e140935d`                                                   |
 | Einstieg                | `START-HERE.md` + `agent-index.json`; `BLUEPRINT.md` nur gezielt        |
 | Paket                   | `rea-tools-blueprint.zip`                                               |
-| Größe                   | 13.620.718 Bytes                                                        |
-| SHA-256                 | `ab48500957e55e30cfb313c81c8d34677811460f3370db74c7f3fbf4851be40b`      |
+| Größe                   | 13.620.920 Bytes                                                        |
+| SHA-256                 | `f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49`      |
 | Gate                    | `ok=true`, Status `complete`, 0 Violations, Coverage 1.0                |
 | Ledger                  | 639 von 639 Einheiten belegt, 0 Gaps                                    |
 | Behauptungen            | 639 gesamt — 630 observed, 9 derived, 0 assumed                         |
 | Vollständigkeitsprüfung | 25 von 25 Pflichtprüfungen, Score 100, 0 Gaps                           |
 | Offline-Replay          | 4 von 4 Checks; 140 von 140 Transkript-/DOM-/Quellkriterien             |
-| Abnahmeprüfungen        | 141 von 141 im früheren Browser-Blindlauf (nicht für ab48… wiederholt)  |
+| Abnahmeprüfungen        | 141 von 141 im früheren Browser-Blindlauf (nicht für f624… wiederholt)  |
 | Rebuild                 | 482 von 482 Routen im früheren Blindlauf; Fidelity 141 von 141          |
 | Reproduzierbarkeit      | Zwei Builds SHA-gleich; SHA-256 wie oben                                |
 
@@ -174,7 +174,7 @@ und bleiben unverändert getrackt; Herkunft und Zweck stehen in `AGENTS.md`.
 
 Das ausgelieferte ZIP wurde nach dem letzten Quellstand zweimal mit
 `scripts/blueprint-build-target.mjs` gebaut. Beide Builds sind SHA-gleich
-zum Repo-Artefakt: **13.620.718 Bytes, SHA-256 `ab48500957e55e30cfb313c81c8d34677811460f3370db74c7f3fbf4851be40b`**.
+zum Repo-Artefakt: **13.620.920 Bytes, SHA-256 `f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49`**.
 Die gleiche SHA bedeutet hier **Determinismus bei unveränderten ZIP-Inputs**, nicht
 eine neue unabhängige Live-Aufnahme. Der Rebuild-Screenshot liegt byte-gleich
 im ZIP unter `surface/rebuild-screenshot.png`; `surface/screenshot.png` ist die
@@ -338,7 +338,7 @@ node audit/scripts/replay-verify.mjs . --live https://rea.tools/
 
 Beide Läufe brauchen `playwright-core` und Chromium. Der Rebuild-Lauf wurde
 gegen den früheren Paketstand mit 482/482 Routen und 141/141 Kriterien
-bestanden; für das ausgelieferte ZIP `ab48…` wurde er nicht erneut im Browser
+bestanden; für das ausgelieferte ZIP `f624…` wurde er nicht erneut im Browser
 ausgeführt. Der Live-Lauf wurde für diese Auslieferung ebenfalls nicht erneut
 ausgeführt; ein früherer Live-Abgleich liegt in `replay-live-receipt.json` und
 ist kein Beleg für einen späteren Zeitpunkt.

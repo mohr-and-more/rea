@@ -4,8 +4,8 @@
 ZIPs · **Check:** Gate `complete`, Coverage 1.0 · **Offene Punkte:** 0 ·
 **Unerklärte Abweichungen:** 0 · **Dokumentierte Grenzen:** 4
 
-- **Paket:** `rea-tools-blueprint.zip` — 13.620.718 Bytes, SHA-256
-  `ab48500957e55e30cfb313c81c8d34677811460f3370db74c7f3fbf4851be40b`
+- **Paket:** `rea-tools-blueprint.zip` — 13.620.920 Bytes, SHA-256
+  `f6240fe3858a05a6731d23d5221a2a09b00bbd0c8e7cdb7ae1d6a94b32893a49`
 - **Capture:** 18 Schritte · 57 Events · 11 Requests · 11/11 Response-Bodies ·
   `complete` · `missing_sections=[]` · DOM 53.571 Bytes
 - **Screenshot im ZIP:** `surface/screenshot.png` `5316115b…` (104.651 Bytes);
@@ -16,19 +16,19 @@ ZIPs · **Check:** Gate `complete`, Coverage 1.0 · **Offene Punkte:** 0 ·
 - **Blueprint-ID:** `bp-94e93f72e140935d`
 - **Rebuild:** Web-Wurzel `source/web/project/_site`; der Browser-Blindlauf mit
   482/482 Routen und 141/141 Kriterien wurde gegen den früheren Paketstand
-  `c79c…` ausgeführt und für `ab48…` nicht erneut im Browser wiederholt.
+  `c79c…` ausgeführt und für `f624…` nicht erneut im Browser wiederholt.
 
 ## Prüfergebnis
 
 Die Paketintegrität, die Capture-Metadaten und der Offline-Replay wurden gegen
-das ausgelieferte ZIP `ab48…` geprüft. Die Browser-Prüfungen (Dateiparität,
+das ausgelieferte ZIP `f624…` geprüft. Die Browser-Prüfungen (Dateiparität,
 Routen, DOM, Netzwerk, Pixel und Fidelity) stammen aus dem früheren Blindlauf
-gegen `c79c…`; sie wurden für `ab48…` nicht erneut im Browser ausgeführt.
+gegen `c79c…`; sie wurden für `f624…` nicht erneut im Browser ausgeführt.
 
 | Prüfung                | Ergebnis                                                                                                                                                                                                                                       |
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Capture                | 18 Schritte · 57 Events · 11 Requests · 11/11 Response-Bodies · `complete` · `missing_sections=[]` · DOM 53.571 Bytes; Paket-Screenshot `5316115b…` (104.651 Bytes)                                                                            |
-| ZIP-Integrität         | 13.620.718 Bytes; SHA `ab48…`; 1.043 Einträge                                                                                                                                                                                                  |
+| ZIP-Integrität         | 13.620.920 Bytes; SHA `f624…`; 1.043 Einträge                                                                                                                                                                                                  |
 | Blueprint-Verifikation | 1.043 Dateien, 35.645/35.645 Referenzen, 1.114 Claim-Hashes, 0 Abweichungen, Gate `pass`, `complete`, Coverage 1.0                                                                                                                             |
 | Dateiparität           | 938/938 live verfügbare Dateien byte-gleich; `_headers` ist Host-Konfiguration (früherer Blindlauf)                                                                                                                                            |
 | HTTP-Routen            | 482/482 Status 200 und SHA-256-gleich (früherer Blindlauf)                                                                                                                                                                                     |
@@ -41,7 +41,7 @@ gegen `c79c…`; sie wurden für `ab48…` nicht erneut im Browser ausgeführt.
 | Dienstkommunikation    | 31 Quellen, 29 Skripte (324.608 Bytes); einziger Provider GitHub mit 3 Call-Records; 0 KI-Aufrufe in der Homepage-Aufnahme, begrenzte Negativaussage — kein vollständiger KI-Nachweis                                                          |
 | O1 Worker              | 8/8 frische Live-Proben; Evidenz im ZIP                                                                                                                                                                                                        |
 | O2 Pixel               | 0 abweichende Pixel außerhalb der 5.136 maskierten Pixel; 301 Pixel innerhalb der live-dynamischen Maske; **Referenz extern `53960d…`**, Rebuild `bf248f…`; Paketbild `5316115b…` ist **nicht** die Referenz; nicht paketintern reproduzierbar |
-| Fidelity-Lane          | 141/141 im früheren Browser-Blindlauf (`c79c…`); für `ab48…` nicht erneut ausgeführt                                                                                                                                                           |
+| Fidelity-Lane          | 141/141 im früheren Browser-Blindlauf (`c79c…`); für `f624…` nicht erneut ausgeführt                                                                                                                                                           |
 | Tests                  | 243/243 Evidence-Tests, 75/75 fokussierte Capture-Tests, `check:fast` grün (früherer Lauf)                                                                                                                                                     |
 
 ## Erklärte Abweichungen
@@ -89,8 +89,8 @@ Diese Pfad-/Hash-Diskrepanz ist ohne Änderung der ZIP-Bytes nicht korrigierbar.
   aber `5316115b…` (104.651 Bytes). Der Pixel-Vergleich ist damit nicht aus dem
   Paket allein reproduzierbar.
 - Der Browser-Blindlauf mit 141/141 Fidelity wurde gegen den früheren
-  Paketstand `c79c…` ausgeführt und für `ab48…` nicht erneut im Browser
-  wiederholt; Paketintegrität und Offline-Replay wurden gegen `ab48…` geprüft.
+  Paketstand `c79c…` ausgeführt und für `f624…` nicht erneut im Browser
+  wiederholt; Paketintegrität und Offline-Replay wurden gegen `f624…` geprüft.
 
 Es gibt **keine offene, blockierende Lücke**: `completeness.status = complete`,
 `missing_sections = []`, Ledger 639/639, `service-absence:ai` covered. O2 ist
