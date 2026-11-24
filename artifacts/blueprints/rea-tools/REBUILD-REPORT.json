@@ -3,10 +3,10 @@
   "schema_version": 1,
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
-    "bytes": 13600981,
+    "sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
+    "bytes": 13612740,
     "blueprint_id": "bp-94e93f72e140935d",
-    "files": 1038
+    "files": 1041
   },
   "scope": {
     "basis": "ausschließlich aus dem gelieferten Blaupausen-ZIP in /tmp/rea-selfproof-20261122-56 materialisiert: Entpacken des ZIP, source/web/project/_site als Web-Wurzel, keine Repository-Dateien, keine Originalquelle, keine Env-Dateien",
@@ -17,9 +17,9 @@
       "Cloudflare-Edge-Header und die Anwendung von _headers sind nicht Teil des Static-Rebuilds; die Datei ist im ZIP und live als 404 belegt.",
       "Verhalten außerhalb der im ZIP dokumentierten Routen, Aufnahme und Quellanalyse.",
       "O2 ist extern belegt: Der Pixel-Diff nutzt die Referenz 53960daa… (104.917 Bytes), das ausgelieferte ZIP enthält unter surface/screenshot.png aber 5316115b… (104.651 Bytes). Der Pixel-Vergleich ist damit nicht aus dem Paket allein reproduzierbar.",
-      "Der Browser-Blindlauf mit 141/141 Fidelity wurde gegen den früheren Paketstand c79c… ausgeführt und für e18c… nicht erneut im Browser wiederholt."
+      "Der Browser-Blindlauf mit 141/141 Fidelity wurde gegen den früheren Paketstand c79c… ausgeführt und für d6a7… nicht erneut im Browser wiederholt."
     ],
-    "note": "Paketintegrität und Offline-Replay wurden gegen das ausgelieferte ZIP e18c… geprüft. Die Browser-/Fidelity-Ergebnisse und der externe Blindlauf stammen vom früheren Paketstand c79c… und wurden für e18c… nicht erneut ausgeführt."
+    "note": "Paketintegrität und Offline-Replay wurden gegen das ausgelieferte ZIP d6a7… geprüft. Die Browser-/Fidelity-Ergebnisse und der externe Blindlauf stammen vom früheren Paketstand c79c… und wurden für d6a7… nicht erneut ausgeführt."
   },
   "method": {
     "unzip": "unzip -q <zip>",
@@ -39,21 +39,21 @@
   "checks": {
     "zip_integrity": {
       "status": "pass",
-      "zip_bytes": 13600981,
-      "sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
-      "package_files": 1038
+      "zip_bytes": 13612740,
+      "sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
+      "package_files": 1041
     },
     "package_verification": {
       "status": "pass",
-      "files": 1038,
-      "references": "35574/35574",
+      "files": 1041,
+      "references": "35596/35596",
       "claim_sha256_checked": 1114,
       "claim_sha256_mismatches": 0,
       "gate": "pass",
       "gate_status": "complete",
       "coverage": 1,
       "open_points": 0,
-      "note": "Gegen das entpackte finale ZIP ausgeführt; 1.038 Einträge und alle 35.574 Referenzen geprüft."
+      "note": "Gegen das entpackte finale ZIP ausgeführt; 1.041 Einträge und alle 35.596 Referenzen geprüft."
     },
     "file_parity": {
       "status": "pass",
@@ -274,14 +274,14 @@
       "report": "REBUILD-FIDELITY.json",
       "historical": true,
       "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
-      "note": "141/141 stammt aus dem früheren Browser-Blindlauf c79c…; für das ausgelieferte ZIP e18c… nicht erneut ausgeführt."
+      "note": "141/141 stammt aus dem früheren Browser-Blindlauf c79c…; für das ausgelieferte ZIP d6a7… nicht erneut ausgeführt."
     },
     "tests": {
       "status": "pass",
       "command": "npm run test:blueprint-evidence",
-      "passed": 271,
+      "passed": 274,
       "failed": 0,
-      "test_files": 33,
+      "test_files": 34,
       "focused_capture_tests": "75/75",
       "check_fast": "grün"
     }
@@ -319,7 +319,7 @@
     "O1 ist als aufgezeichnete Live-Probe vollständig (8/8); der statische Rebuild führt worker.mjs nicht erneut aus.",
     "Cloudflare-Edge-Header und die Anwendung von _headers sind nicht Teil des Static-Rebuilds; die Datei ist im ZIP und live als 404 belegt.",
     "O2 ist extern belegt: Der Pixel-Diff nutzt die Referenz 53960daa… (104.917 Bytes), das ausgelieferte ZIP enthält unter surface/screenshot.png aber 5316115b… (104.651 Bytes). Der Pixel-Vergleich ist damit nicht aus dem Paket allein reproduzierbar.",
-    "Der Browser-Blindlauf mit 141/141 Fidelity wurde gegen den früheren Paketstand c79c… ausgeführt und für e18c… nicht erneut im Browser wiederholt."
+    "Der Browser-Blindlauf mit 141/141 Fidelity wurde gegen den früheren Paketstand c79c… ausgeführt und für d6a7… nicht erneut im Browser wiederholt."
   ],
   "summary": {
     "status": "pass",
@@ -363,7 +363,7 @@
     "package_scope": "früherer Paketstand",
     "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
     "package_bytes": 12839157,
-    "note": "Der externe Blindlauf wurde gegen c79c… ausgeführt; die Zahlen sind historisch und nicht gegen e18c… neu erhoben."
+    "note": "Der externe Blindlauf wurde gegen c79c… ausgeführt; die Zahlen sind historisch und nicht gegen d6a7… neu erhoben."
   },
   "capture": {
     "source": "evidence/web-capture.json",
@@ -416,10 +416,10 @@
     "status": "pass",
     "builds": 2,
     "input": "ZIP-entpackte evidence-/surface-/source-Dateien",
-    "delivered_sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
-    "rebuilt_sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
+    "delivered_sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
+    "rebuilt_sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
     "hash_equality_cause": "Gleiche, unveränderte Capture-/Evidence-Inputs und deterministischer Builder; keine neue unabhängige Capture.",
     "scope": "current_package",
-    "note": "Der Offline-Replay wurde gegen das ausgelieferte ZIP e18c… ausgeführt. Der Browser-Blindlauf mit 141/141 Fidelity stammt vom früheren Paketstand c79c… und wurde für e18c… nicht erneut ausgeführt."
+    "note": "Der Offline-Replay wurde gegen das ausgelieferte ZIP d6a7… ausgeführt. Der Browser-Blindlauf mit 141/141 Fidelity stammt vom früheren Paketstand c79c… und wurde für d6a7… nicht erneut ausgeführt."
   }
 }

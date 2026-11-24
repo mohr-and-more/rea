@@ -15,14 +15,14 @@
   "blueprint_id": "bp-94e93f72e140935d",
   "package": {
     "zip": "rea-tools-blueprint.zip",
-    "bytes": 13600981,
-    "sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
-    "files": 1038,
-    "manifest_files": 1035,
+    "bytes": 13612740,
+    "sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
+    "files": 1041,
+    "manifest_files": 1040,
     "source_files": 980,
     "evidence_files": 8,
-    "note": "Das ZIP enthält 1.038 Einträge: 1.037 im MANIFEST.json geführte Dateien plus MANIFEST.json selbst.",
-    "audit_files": 24
+    "note": "Das ZIP enthält 1.041 Einträge: 1.040 im MANIFEST.json geführte Dateien plus MANIFEST.json selbst.",
+    "audit_files": 26
   },
   "capture": {
     "scenario": "capture-scenario.json",
@@ -277,21 +277,21 @@
   "verification": {
     "command": "node audit/scripts/blueprint-verify.mjs .",
     "exit": 0,
-    "files": 1038,
-    "references": "35574/35574",
+    "files": 1041,
+    "references": "35596/35596",
     "claim_sha256_checked": 1114,
     "claim_sha256_mismatches": 0,
     "gate": "pass",
     "gate_status": "complete",
     "coverage": 1,
     "open_points": 0,
-    "note": "Gegen das entpackte finale ZIP ausgeführt; 1.038 Einträge und alle 35.574 Referenzen geprüft."
+    "note": "Gegen das entpackte finale ZIP ausgeführt; 1.041 Einträge und alle 35.596 Referenzen geprüft."
   },
   "reproducibility": {
     "builds": 2,
     "byte_identical": true,
-    "zip_sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
-    "zip_bytes": 13600981,
+    "zip_sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
+    "zip_bytes": 13612740,
     "workspace": ".freebuff/worktrees/8a32b859/a183692902a284289f016c9cd71e7f05ca9eae122d0875b2"
   },
   "external_communication": {
@@ -345,18 +345,18 @@
   },
   "tests": {
     "command": "npm run test:blueprint-evidence",
-    "passed": 271,
+    "passed": 274,
     "failed": 0,
-    "test_files": 33,
+    "test_files": 34,
     "focused_capture_tests": {
       "command": "npm run test:local -- src/browser/network/PlaywrightScenarioNetwork.test.ts src/browser/PlaywrightBrowserScenarioProvider.test.ts",
       "passed": 75,
       "failed": 0
     },
-    "check_fast": "grün (Typecheck, Lint, Architektur-Guards, test:blueprint-evidence, test:ui-runtime)",
+    "check_fast": "nicht für den Submission-Stand erneut ausgeführt; ausgeführt wurden test:blueprint-evidence, blueprint:check und blueprint:artifact:check",
     "corpus_check": {
       "command": "npm run blueprint:check",
-      "sha256": "069c0572c0f72655cd3f652c696de6e23d7a1d0fba38f8ff549f11978a3fd842",
+      "sha256": "7a3ae44cca35c5e3d6abbc2b1de69235b248908ff85cd3849c817ff04d8e6cd6",
       "result": "Identisch"
     },
     "note": "Der Regressionstest für leere GET-Request-Bodies ist in den fokussierten Capture-Tests enthalten."
@@ -419,7 +419,7 @@
     "package_scope": "früherer Paketstand",
     "package_sha256": "c79c484beb322659d560f8d84077c2ec955b391979ef44dc11b62767d4d1b2f2",
     "package_bytes": 12839157,
-    "note": "Der externe Blindlauf wurde gegen den früheren Paketstand c79c… ausgeführt und für das ausgelieferte ZIP e18c… nicht erneut im Browser wiederholt. Paketintegrität und Offline-Replay wurden gegen e18c… geprüft."
+    "note": "Der externe Blindlauf wurde gegen den früheren Paketstand c79c… ausgeführt und für das ausgelieferte ZIP d6a7… nicht erneut im Browser wiederholt. Paketintegrität und Offline-Replay wurden gegen d6a7… geprüft."
   },
   "required_content_classes": {
     "business_logic": {
@@ -450,14 +450,14 @@
   },
   "build_replay": {
     "status": "pass",
-    "repo_zip_sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
-    "repo_zip_bytes": 13600981,
+    "repo_zip_sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
+    "repo_zip_bytes": 13612740,
     "fresh_builds": 2,
-    "fresh_build_sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
-    "fresh_build_bytes": 13600981,
+    "fresh_build_sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
+    "fresh_build_bytes": 13612740,
     "byte_identical": true,
     "from_committed_package_inputs": true,
-    "package_input_build_sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
+    "package_input_build_sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
     "note": "Zwei frische Builds mit identischen Eingaben sind SHA-gleich; ein Replay ausschließlich aus den im finalen ZIP entpackten Quell- und Evidence-Dateien ergibt dieselbe SHA-256.",
     "inputs": "ausschließlich die im ausgelieferten ZIP entpackten evidence-/surface-/source-Dateien",
     "hash_equality_cause": "Die Capture- und übrigen Evidence-Dateien sind unverändert; der Builder ist deterministisch und produced_at ist gepinnt. Die gleiche SHA ist daher Reproduzierbarkeit desselben Laufs, keine neue unabhängige Live-Aufnahme.",

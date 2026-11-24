@@ -125,6 +125,11 @@ export function buildAgentIndex({
     fileEntry(entries, "surface/history.json", "Navigationsverlauf"),
     fileEntry(entries, "acceptance.json", "Ausführbare Abnahmekriterien"),
     fileEntry(entries, "AGENT-PROMPT.md", "Kopierfertiger Bauauftrag"),
+    fileEntry(
+      entries,
+      "schemas/agent-report.schema.json",
+      "Vertrag für die Proof-carrying Submission",
+    ),
     fileEntry(entries, "README.txt", "Dateiführer und Grenzen"),
     fileEntry(
       entries,
@@ -221,6 +226,11 @@ export function buildAgentIndex({
       path: "acceptance.json",
       pointer: "#/checks",
       group_by: "kind",
+    },
+    submission: {
+      path: "schemas/agent-report.schema.json",
+      purpose:
+        "Claims, Annahmen, Evidenz und Routen-Sweep für eine externe Einreichung",
     },
     claims: {
       path: "blueprint.json",
@@ -375,6 +385,8 @@ export function buildAgentIndex({
     commands: {
       verify: "node audit/scripts/blueprint-verify.mjs .",
       acceptance: "node audit/scripts/acceptance-loop.mjs . ../rebuild",
+      submission:
+        "node audit/scripts/verify-submission.mjs . ../rebuild ../submission/agent-report.json",
       replay: "node audit/scripts/replay-verify.mjs .",
       details: "audit/README.md",
     },
@@ -507,6 +519,9 @@ export function renderStartHere({ index = null } = {}) {
   lines.push(
     "| Beweise | `agent-index.json#/evidence`, `MANIFEST.json` | SHA-256 und Größe stehen im Index; nur bei Bedarf die Belegdatei öffnen. |",
   );
+  lines.push(
+    "| Einreichung | `schemas/agent-report.schema.json`, `audit/scripts/verify-submission.mjs` | Claims, Annahmen und Evidenz per SHA-256; der Verifier prüft Rebuild, Kriterien und Routen-Sweep. |",
+  );
   lines.push("");
 
   lines.push("## 4. Acceptance-first arbeiten", "");
@@ -523,7 +538,26 @@ export function renderStartHere({ index = null } = {}) {
     "Startseite oder einen Routen-Sweep die Optionen `--dom` und",
     "`--route-sweep` aus `audit/README.md` verwenden.",
     "",
-    "## 5. Offline prüfen",
+    "## 5. Proof-carrying Submission",
+    "",
+    "Eine externe Einreichung ist mehr als ein Rebuild: `agent-report.json`",
+    "nennt Claims, Annahmen und die Dateien, die jeden Claim belegen. Der",
+    "Report folgt `schemas/agent-report.schema.json`; jede Evidenz hat einen",
+    "Ursprung (`package`, `rebuild`, `submission`), einen relativen Pfad und",
+    "einen SHA-256. Ein Claim darf Abnahmekriterien nennen, muss aber",
+    "mindestens eine Evidenz-ID haben.",
+    "",
+    "```sh",
+    "node audit/scripts/verify-submission.mjs . ../rebuild ../submission/agent-report.json",
+    "```",
+    "",
+    "Der Befehl prüft das Paket, führt den Rebuild-Harness aus, löst jede",
+    "Evidenz auf, vergleicht jeden Hash und verlangt für genannte Kriterien",
+    "`passed`. Bei einem Routen-Inventar muss der Report zusätzlich einen",
+    "Sweep mit Status 200 und DOM-Hash für jede Route nennen; das Receipt",
+    "landet neben dem Report. Exit 0 nur bei vollständigem Pass.",
+    "",
+    "## 6. Offline prüfen",
     "",
     "```sh",
     "node audit/scripts/replay-verify.mjs .",
@@ -533,7 +567,7 @@ export function renderStartHere({ index = null } = {}) {
     "belegbaren Kriterien. Ein Live-Vergleich oder ein neuer Browser-Rebuild",
     "ist ein separater Lauf und wird hier nicht behauptet.",
     "",
-    "## 6. Grenzen und Lesebudget",
+    "## 7. Grenzen und Lesebudget",
     "",
     `- Evidenz-Decke: **${pkg.ceiling ?? "nicht deklariert"}**; Abdeckung: ` +
       `${coverage.covered ?? 0}/${coverage.total ?? 0} Ledger-Einheiten` +

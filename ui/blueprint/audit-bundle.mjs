@@ -49,6 +49,11 @@ const ENTRIES = [
     cli: resolve(PROJECT, "scripts/acceptance-loop.mjs"),
     name: "audit/scripts/acceptance-loop.mjs",
   },
+  {
+    entry: fileURLToPath(new URL("./submission.mjs", import.meta.url)),
+    cli: resolve(PROJECT, "scripts/verify-submission.mjs"),
+    name: "audit/scripts/verify-submission.mjs",
+  },
 ];
 // The fidelity reproducer only makes sense with its packaged report and rebuild.
 const FIDELITY = {

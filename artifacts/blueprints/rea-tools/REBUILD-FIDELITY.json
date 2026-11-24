@@ -14,7 +14,7 @@
     "original_accessible": false,
     "proves": "Der Bericht belegt nur, dass der geprüfte Rebuild die aufgeführten Prüfungen besteht; woraus er abgeleitet wurde und ob das Original zugänglich war, ist nicht erklärt.",
     "does_not_prove": ["Gleichheit mit dem Originalartefakt"],
-    "note": "Die 141 Kriterien wurden im früheren Browser-Blindlauf gegen bp-181…/c79c… ausgeführt. Die Metadaten unten sind mit dem ausgelieferten ZIP abgeglichen; die Kriterien wurden für e18c… nicht erneut ausgeführt."
+    "note": "Die 141 Kriterien wurden im früheren Browser-Blindlauf gegen bp-181…/c79c… ausgeführt. Die Metadaten unten sind mit dem ausgelieferten ZIP abgeglichen; die Kriterien wurden für d6a7… nicht erneut ausgeführt."
   },
   "criteria": [
     {
@@ -1063,8 +1063,8 @@
   },
   "reconciliation": {
     "packaged_zip": {
-      "sha256": "e18cb1e8e9a60096a75a82c7980d6864f5ab899a9f14956302b69ed3e4fa3401",
-      "bytes": 13600981
+      "sha256": "d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f",
+      "bytes": 13612740
     },
     "packaged_screenshot": {
       "path": "surface/screenshot.png",

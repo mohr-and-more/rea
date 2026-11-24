@@ -8,7 +8,7 @@ import { CEILING_ORDER } from "./ceiling.mjs";
 import { buildManifest } from "./manifest.mjs";
 
 const DRAFT_2020_12 = "https://json-schema.org/draft/2020-12/schema";
-const SCHEMA_NAMES = ["claims", "ledger", "manifest"];
+const SCHEMA_NAMES = ["agent-report", "claims", "ledger", "manifest"];
 
 const load = (name) =>
   JSON.parse(

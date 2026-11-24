@@ -4432,10 +4432,10 @@ export async function buildBlueprint(config) {
     "ledger.json       Abschluss-Ledger: Nenner, Einträge, Coverage.",
     "acceptance.json   Ausführbare Abnahmeprüfungen (http, dom, structure, …).",
     "MANIFEST.json     Jede Datei mit Größe und SHA-256.",
-    "schemas/          JSON-Schemas für Behauptungen, Ledger, Manifest und Flows.",
+    "schemas/          JSON-Schemas für Behauptungen, Ledger, Manifest, Flows und Agent-Reports.",
     "flows/            Aufgenommene Abläufe als JSON (Schritt, Ziel, Beleg).",
     "specs/            UI- und Logik-Spec für den Nachbau.",
-    "audit/            Selbstprüfung: Prüfer, Mutator, Replay-/Rebuild-Prüfer und Gate-Codes.",
+    "audit/            Selbstprüfung: Prüfer, Mutator, Replay-/Rebuild-Prüfer, Submission-Verifier und Gate-Codes.",
     "capture/          Aufnahme-Szenario, Rohaufnahme und Provenienz für den Replay.",
     "evidence/         Aufnahmen, Analysen und Werkzeugergebnisse.",
   ];
@@ -4461,6 +4461,7 @@ export async function buildBlueprint(config) {
     "Nur mit frischer Live-Aufnahme: node audit/scripts/replay-verify.mjs . --live <url> (Playwright + Chromium, kontaktiert das Ziel).",
     "Nur mit neuem Browser-Rebuild: node audit/scripts/replay-verify.mjs . --rebuild <web-wurzel> --route-sweep <sweep.json> (Playwright + Chromium).",
     "Acceptance-first: node audit/scripts/acceptance-loop.mjs . <rebuild> schreibt acceptance-status.json und ACCEPTANCE-STATUS.md; ein leerer Rebuild listet alle Kriterien mit Belegzeiger und nächstem Schritt.",
+    "Proof-carrying Submission: agent-report.json nach schemas/agent-report.schema.json; node audit/scripts/verify-submission.mjs . <rebuild> <submission>/agent-report.json prüft Claims, Annahmen, Evidenz, Kriterien und Routen-Sweep.",
     "Details und Receipt-Modi stehen in audit/README.md.",
     ...(bp.open_questions.length === 0
       ? []
@@ -4497,7 +4498,13 @@ export async function buildBlueprint(config) {
   }
   ctx.bundle.addData("README.txt", readmeLines.join("\n"));
 
-  for (const schema of ["claims", "ledger", "manifest", "flows"]) {
+  for (const schema of [
+    "agent-report",
+    "claims",
+    "ledger",
+    "manifest",
+    "flows",
+  ]) {
     ctx.bundle.addData(
       `schemas/${schema}.schema.json`,
       await readFile(
