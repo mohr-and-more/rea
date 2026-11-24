@@ -32,5 +32,30 @@
       "path": "artifacts/captures/rea-tools/pixel-diff.json",
       "package_path": "evidence/pixel-diff.json"
     }
-  ]
+  ],
+  "screenshot_evidence": {
+    "packaged": {
+      "path": "surface/screenshot.png",
+      "sha256": "5316115bfbb9b4cceca1ee8b8478f38193ff9834669a5f355ae666d7d666bbe1",
+      "bytes": 104651,
+      "source": "evidence/web-capture.json#/normalized_result/steps/17/artifacts/screenshot"
+    },
+    "pixel_diff_reference": {
+      "path": "artifacts/captures/rea-tools/screenshot.png",
+      "sha256": "53960daaa1ddfb1f21e1d24652f6ed7e7775ff29c69d66b3e780ae1410fd3c49",
+      "bytes": 104917,
+      "packaged": false
+    },
+    "rebuild": {
+      "path": "surface/rebuild-screenshot.png",
+      "sha256": "bf248f0dc94f01a613b850cc8e836ee8f46d779fa5e3a12dd7fa2588b2c0bc35",
+      "bytes": 104911
+    },
+    "pixel_diff_applicable_to_packaged_screenshot": false,
+    "reason": "Der Pixel-Diff wurde gegen die externe Referenz 53960daa… (104.917 Bytes) gerechnet. Das ausgelieferte ZIP enthält unter surface/screenshot.png die frische Capture 5316115b… (104.651 Bytes). Ohne Änderung der deterministischen ZIP-Inhalte ist der Pixel-Diff nicht aus dem Paket allein reproduzierbar.",
+    "zip_contents_unchanged": true,
+    "path_label_mismatch": true,
+    "path_label_note": "Der ZIP-interne Pixel-Diff labelt die externe Referenz als surface/screenshot.png; die Paketdatei unter diesem Pfad ist 5316115b… (104.651 Bytes), nicht die Referenz 53960d… (104.917 Bytes).",
+    "path_label_in_zip": "surface/screenshot.png"
+  }
 }
