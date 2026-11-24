@@ -23,6 +23,7 @@ import {
 } from "./package-verify.mjs";
 import { mutatePackage, PROOFS } from "./proofs.mjs";
 import { renderMarkdown, renderPrompt } from "./render.mjs";
+import { TARGET_DATA_RULE } from "./trust-boundary.mjs";
 
 const FIXTURE = fileURLToPath(
   new URL("./corpus/web-fixture/", import.meta.url),
@@ -196,6 +197,21 @@ test("a document that claims a different ceiling fails", async () => {
   );
 });
 
+test("a package that drops the data-not-instructions rule fails", async () => {
+  const root = await withDocEdit("AGENT-PROMPT.md", (text) =>
+    text.replace(TARGET_DATA_RULE, ""),
+  );
+  const report = await verifyPackageDir(root);
+  assert.equal(report.ok, false);
+  assert.equal(
+    report.violations.some(
+      (item) => item.code === "docs.trust_boundary.rule_missing",
+    ),
+    true,
+    JSON.stringify(report.violations),
+  );
+});
+
 test("a missing claim-kind section fails", async () => {
   const root = await withDocEdit("BLUEPRINT.md", (text) =>
     text.replace("## 7. Angenommen (assumed)", "## 7. Sonstiges"),
@@ -359,6 +375,7 @@ test("a package verifies outside the repository", async () => {
   assert.equal(report.claims.mismatched, 0);
   for (const part of [
     "START-HERE.md",
+    "TRUST-BOUNDARY.md",
     "agent-index.json",
     "BLUEPRINT.md",
     "blueprint.json",
@@ -375,6 +392,7 @@ test("a package verifies outside the repository", async () => {
     "audit/scripts/verify-submission.mjs",
     "audit/ui/blueprint/package-verify.mjs",
     "audit/ui/blueprint/submission.mjs",
+    "audit/ui/blueprint/trust-boundary.mjs",
     "schemas/agent-report.schema.json",
     "schemas/claims.schema.json",
     "schemas/ledger.schema.json",

@@ -2,7 +2,7 @@
 
 **Status:** Entwurf, **nicht gestartet**. Stand: 2026-11-24.
 **Gegenstand:** `artifacts/blueprints/rea-tools/rea-tools-blueprint.zip`
-(13.612.740 Bytes, SHA-256 `d6a7f8510b4cbbaeec95c7f5ed4dbcb19207d54e10b328400ab2b0917b73081f`).
+(13.620.718 Bytes, SHA-256 `ab48500957e55e30cfb313c81c8d34677811460f3370db74c7f3fbf4851be40b`).
 **Ziel:** Messen, ob ein externer Coding-Agent aus dem Paket allein einen
 publizierbaren Web-Baum rekonstruieren kann – und welchen Anteil der
 mitgelieferte Publish-Baum daran hat.
@@ -20,7 +20,7 @@ Abbruchkriterien bleiben unverändert.
 | Feld              | Festlegung                                                                                             |
 | ----------------- | ------------------------------------------------------------------------------------------------------ |
 | Design            | Zwei Arme, gleicher Auftrag, gleiche Umgebung, gleiches Modell; nur der Paketinhalt unterscheidet sich |
-| Arm V             | Unverändertes ZIP `d6a7…` (Kontrolle und Deckenmessung)                                                |
+| Arm V             | Unverändertes ZIP `ab48…` (Kontrolle und Deckenmessung)                                                |
 | Arm R             | ZIP ohne `source/web/project/_site/**` (939 Dateien); alle übrigen Einträge byte-identisch             |
 | Primärer Endpunkt | Rebuild-Level L0–L4, gemessen von der Versuchsleitung, nicht vom Agenten                               |
 | Entscheidung      | Median-L von Arm R gegen vorregistrierte Schwellen; Arm V qualifiziert das Harness                     |
@@ -30,7 +30,7 @@ Abbruchkriterien bleiben unverändert.
 
 ## 1. Frage und Hypothesen
 
-Das Paket ist stark selbstverifiziert: 639 typisierte Behauptungen, 1.041
+Das Paket ist stark selbstverifiziert: 639 typisierte Behauptungen, 1.043
 Einträge, 141 Abnahmekriterien, ein Offline-Replay mit 140 Kriterien. Es ist
 bisher aber nicht durch einen fremden Agenten erprobt. Zusätzlich gilt eine
 Einschränkung, die im Paket selbst dokumentiert ist:
@@ -57,7 +57,7 @@ Kausalaussage über einzelne Dateien.
 
 ### 2.1 Arm V — vollständig
 
-Das ZIP wird unverändert entpackt. Der Agent erhält exakt `d6a7…`.
+Das ZIP wird unverändert entpackt. Der Agent erhält exakt `ab48…`.
 
 ### 2.2 Arm R — quellenreduziert
 
@@ -69,7 +69,7 @@ source/web/project/_site/**
 
 Das sind 939 Dateien: 482 HTML-Seiten, 305 Markdown-Alternativen, 122 SVG, 14
 JavaScript, 7 JSON, 2 ZIP, 2 Text, 1 XML, 1 Python, 1 PNG, 1 CSS und `_headers`.
-Von 1.041 ZIP-Einträgen bleiben 102 übrig.
+Von 1.043 ZIP-Einträgen bleiben 104 übrig.
 
 **Nicht zurückgehalten werden** `surface/` (inklusive `dom.html`,
 `screenshot.png`, `rebuild-screenshot.png`, `site-routes.json`), `evidence/`,
@@ -314,7 +314,7 @@ deskriptive Differenz berichtet, nie als kausaler Effekt einzelner Dateien.
 
 | Code             | Bedingung                                                                   | Wirkung                              |
 | ---------------- | --------------------------------------------------------------------------- | ------------------------------------ |
-| `STOP-PKG-01`    | Voll-ZIP-Hash weicht von `d6a7…` ab oder Paketprüfung schlägt fehl          | Lauf nicht starten                   |
+| `STOP-PKG-01`    | Voll-ZIP-Hash weicht von `ab48…` ab oder Paketprüfung schlägt fehl          | Lauf nicht starten                   |
 | `STOP-RED-01`    | Reduktionsassertion verletzt, zusätzliche Datei entfernt oder verändert     | Lauf nicht starten                   |
 | `STOP-BASE-01`   | Ground-Truth-Ausgabe erreicht im Auswerter nicht L4                         | Harness reparieren; kein Agentenlauf |
 | `STOP-ND-01`     | Zwei identische Evaluatorläufe liefern unterschiedliche Ergebnisse          | Lauf stoppen, Ursache beheben        |
@@ -403,7 +403,7 @@ runs/<study-id>/
 Replikate mit Level und Kernmetriken, Delta V−R, Kosten und Autonomie,
 Validitätsereignisse, Grenzen, Pfad zu den Rohartefakten und die Hashes von
 Protokoll und Paketen. Behauptungen werden auf das fixierte Modell, das
-Harness und `d6a7…` eingegrenzt. Bei N = 3 werden keine Signifikanztests
+Harness und `ab48…` eingegrenzt. Bei N = 3 werden keine Signifikanztests
 berichtet.
 
 **Aufbewahrung.** Rohartefakte und Attestierungen bleiben unverändert erhalten;

@@ -20,13 +20,39 @@ import { resolveEvidence } from "./evidence.mjs";
 import { gate } from "./gate.mjs";
 import { verifyManifest } from "./manifest.mjs";
 import { renderMarkdown } from "./render.mjs";
+import { readTargetDataBlocks, TARGET_DATA_RULE } from "./trust-boundary.mjs";
 
-const DOCUMENTS = ["BLUEPRINT.md", "blueprint.json", "AGENT-PROMPT.md"];
+const DOCUMENTS = [
+  "TRUST-BOUNDARY.md",
+  "BLUEPRINT.md",
+  "blueprint.json",
+  "AGENT-PROMPT.md",
+];
 const MANIFEST = "MANIFEST.json";
 const CAPTURE_PARTS = [
   "capture/scenario.json",
   "capture/raw-capture.json",
   "capture/provenance.json",
+];
+
+/** Documents that state the rule; the specs repeat it for their own readers. */
+const TRUST_BOUNDARY_RULE_DOCUMENTS = [
+  "TRUST-BOUNDARY.md",
+  "BLUEPRINT.md",
+  "AGENT-PROMPT.md",
+  "START-HERE.md",
+  "README.txt",
+  "specs/ui.md",
+  "specs/logic.md",
+];
+
+/** Documents that quote target values and therefore carry a data block. */
+const TRUST_BOUNDARY_BLOCK_DOCUMENTS = [
+  "BLUEPRINT.md",
+  "AGENT-PROMPT.md",
+  "START-HERE.md",
+  "specs/ui.md",
+  "specs/logic.md",
 ];
 
 const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
@@ -192,6 +218,52 @@ export function checkDeclarations({ manifest, blueprint, contents, add }) {
         `${name}#assumed`,
         "die Kategorie assumed ist leer, wird aber nicht ausdrücklich als leer ausgewiesen",
       );
+    }
+  }
+}
+
+/**
+ * The package must state the data-not-instructions rule and carry at least one
+ * verifiable delimiter block in every document that quotes target facts. The
+ * check is structural: a missing rule or block fails, and every present block
+ * must carry the digest of its own body.
+ */
+export function checkTrustBoundary({ contents, add }) {
+  for (const name of TRUST_BOUNDARY_RULE_DOCUMENTS) {
+    const text = contents.get(name)?.toString("utf8");
+    if (!text) {
+      add("docs.trust_boundary.missing", name, "das Dokument fehlt im Paket");
+      continue;
+    }
+    if (!text.includes(TARGET_DATA_RULE)) {
+      add(
+        "docs.trust_boundary.rule_missing",
+        name,
+        "die Daten-nicht-Instruktionen-Regel fehlt",
+      );
+    }
+  }
+
+  for (const name of TRUST_BOUNDARY_BLOCK_DOCUMENTS) {
+    const text = contents.get(name)?.toString("utf8");
+    if (!text) continue;
+    const blocks = readTargetDataBlocks(text);
+    if (blocks.length === 0) {
+      add(
+        "docs.trust_boundary.block_missing",
+        name,
+        "kein gültiger, delimitergebundener Zielblock",
+      );
+      continue;
+    }
+    for (const block of blocks) {
+      if (!block.ok) {
+        add(
+          "docs.trust_boundary.block_invalid",
+          `${name}#${block.field}`,
+          block.error ?? "SHA-256 des Zielblocks stimmt nicht",
+        );
+      }
     }
   }
 }
@@ -551,6 +623,7 @@ export async function verifyPackageDir(root) {
   // reason and the claim count per kind must match the manifest and blueprint,
   // and each claim kind keeps its own readable section even when it is empty.
   checkDeclarations({ manifest, blueprint, contents, add });
+  checkTrustBoundary({ contents, add });
 
   // Every document the package ships is scanned, not just the two main ones: a
   // spec that points at a missing file is exactly the dangling reference this

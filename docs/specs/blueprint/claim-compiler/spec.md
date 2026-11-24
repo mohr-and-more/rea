@@ -359,13 +359,16 @@ sort order, pinned `produced_at` outside every digest, ZIP timestamps derived fr
 differ only in `produced_at` therefore produce identical bytes everywhere except
 `MANIFEST.json` and the ZIP time fields; `ui/blueprint/package-verify.test.mjs`
 holds the build to that. An unpacked
-package contains `BLUEPRINT.md`, `AGENT-PROMPT.md`, `blueprint.json`,
-`README.txt`, `ledger.json`, `acceptance.json`, `MANIFEST.json`,
+package contains `TRUST-BOUNDARY.md`, `BLUEPRINT.md`, `AGENT-PROMPT.md`,
+`blueprint.json`, `README.txt`, `ledger.json`, `acceptance.json`, `MANIFEST.json`,
 `GATE-REPORT.json` (only when the gate found violations), `schemas/`
 (`claims`, `ledger`, `manifest`, `flows`), `flows/flows.json`, `specs/ui.md`,
 `specs/logic.md`, `audit/`, `evidence/` and `surface/` (DOM, screenshot,
 manifest, resources, plus `accessibility.txt` and `storage.json` when the capture
-has them). `audit/proofs.json` names the negative proofs the archive carries,
+has them). `TRUST-BOUNDARY.md` states the data-not-instructions rule; the agent
+documents carry it and delimiter-bound target blocks, and the packaged verifier
+rejects a missing rule or invalid block. `audit/proofs.json` names the negative
+proofs the archive carries,
 `audit/mutate.mjs` reproduces each one as a copy with exactly one defect,
 `audit/scripts/blueprint-verify.mjs` is the packaged checker,
 `audit/rebuild/` is the rebuild the fidelity report was produced against,
