@@ -165,7 +165,7 @@
     "test": "npm run test:with-build",
     "test:with-build": "npm run test:prepare && vitest run",
     "test:run": "vitest run",
-    "test:blueprint-evidence": "vitest run --project ui-evidence",
+    "test:blueprint-evidence": "vitest run --project ui-evidence --reporter=default --reporter=json --outputFile.json=.cache/blueprint-evidence.json",
     "test:ui-runtime": "vitest run --project ui-runtime",
     "test:python": "python3 scripts/run-python-tests.py",
     "eval:mcp-catalog": "node scripts/run-exclusive.mjs artifacts python3 tests/support/analysis-efficiency/catalog-eval.py",

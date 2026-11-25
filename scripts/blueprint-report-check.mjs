@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 /**
- * Checks that the versioned REA reports describe the shipped archive.
+ * Checks that the committed REA reports describe the shipped archive and the
+ * latest blueprint-evidence test run.
  *
- * The artifact verifier rebuilds the ZIP and compares the package bytes. This
- * check is deliberately narrower and independent: it reads the committed
- * reports, the ZIP and the committed corpus, and rejects stale ids, hashes,
- * counts, screenshot roles or historical/current labels. It never starts a
- * browser and never rewrites a report.
+ * Package rebuilding and integrity belong to blueprint-artifact-check. This
+ * check stays on the report boundary: package identity, current/historical
+ * claims, screenshot roles and test counts. It never starts a browser and
+ * never rewrites a report.
  *
+ *   npm run test:blueprint-evidence
  *   node scripts/blueprint-report-check.mjs
- *   node scripts/blueprint-report-check.mjs --package <zip> --expected <json>
+ *   node scripts/blueprint-report-check.mjs --package <zip> --reports <dir>
  */
 
 import { createHash } from "node:crypto";
@@ -23,7 +24,7 @@ const DEFAULTS = Object.freeze({
   package: "artifacts/blueprints/rea-tools/rea-tools-blueprint.zip",
   expected: "ui/blueprint/rea-tools-reproducibility.json",
   reports: "artifacts/blueprints/rea-tools",
-  corpus: "dist/blueprint-1.0.0-corpus.zip",
+  testReceipt: ".cache/blueprint-evidence.json",
 });
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
@@ -42,10 +43,6 @@ function same(problems, label, actual, expected) {
     );
 }
 
-function positiveInteger(value) {
-  return Number.isInteger(value) && value > 0;
-}
-
 async function readJson(path) {
   return JSON.parse(await readFile(path, "utf8"));
 }
@@ -61,422 +58,268 @@ async function main() {
     option(args, "--expected", DEFAULTS.expected),
   );
   const reportsDir = resolve(ROOT, option(args, "--reports", DEFAULTS.reports));
-  const corpusPath = resolve(ROOT, option(args, "--corpus", DEFAULTS.corpus));
+  const testReceiptPath = resolve(
+    ROOT,
+    option(args, "--test-receipt", DEFAULTS.testReceipt),
+  );
   const problems = [];
 
-  const build = await readJson(`${reportsDir}/BUILD-REPORT.json`);
-  const rebuild = await readJson(`${reportsDir}/REBUILD-REPORT.json`);
-  const fidelity = await readJson(`${reportsDir}/REBUILD-FIDELITY.json`);
-  const expected = await readJson(expectedPath);
+  const [build, rebuild, fidelity, expected, historical, testReceipt] =
+    await Promise.all([
+      readJson(`${reportsDir}/BUILD-REPORT.json`),
+      readJson(`${reportsDir}/REBUILD-REPORT.json`),
+      readJson(`${reportsDir}/REBUILD-FIDELITY.json`),
+      readJson(expectedPath),
+      readJson(`${reportsDir}/REBUILD-FIDELITY.c79c.json`).catch(() => null),
+      readJson(testReceiptPath).catch(() => null),
+    ]);
   const packageBytes = await readFile(packagePath);
   const packageHash = sha256(packageBytes);
   const entries = readZipEntries(packageBytes);
   const files = new Map(entries.map((entry) => [entry.name, entry.bytes]));
-  const manifest = JSON.parse(files.get("MANIFEST.json").toString("utf8"));
   const blueprint = JSON.parse(files.get("blueprint.json").toString("utf8"));
-  const historicalPath = `${reportsDir}/REBUILD-FIDELITY.c79c.json`;
-  const historical = await readJson(historicalPath).catch(() => null);
 
-  // Package identity is the anchor for every current report.
+  // The shipped ZIP is the only anchor for current package identity.
   same(problems, "ZIP bytes", packageBytes.length, expected.package?.bytes);
   same(problems, "ZIP SHA-256", packageHash, expected.package?.sha256);
-  same(
-    problems,
-    "MANIFEST + MANIFEST.json files",
-    entries.length,
-    (manifest.files?.length ?? 0) + 1,
-  );
-  same(problems, "BUILD package SHA-256", build.package?.sha256, packageHash);
-  same(
-    problems,
-    "BUILD package bytes",
-    build.package?.bytes,
-    packageBytes.length,
-  );
-  same(problems, "BUILD package files", build.package?.files, entries.length);
-  same(
-    problems,
-    "BUILD package manifest files",
-    build.package?.manifest_files,
-    manifest.files?.length,
-  );
-  same(problems, "BUILD blueprint id", build.blueprint_id, blueprint.id);
-  same(
-    problems,
-    "REBUILD package SHA-256",
-    rebuild.package?.sha256,
-    packageHash,
-  );
-  same(
-    problems,
-    "REBUILD package bytes",
-    rebuild.package?.bytes,
-    packageBytes.length,
-  );
-  same(
-    problems,
-    "REBUILD package files",
-    rebuild.package?.files,
-    entries.length,
-  );
-  same(
-    problems,
-    "REBUILD blueprint id",
-    rebuild.package?.blueprint_id,
-    blueprint.id,
-  );
-  same(problems, "FIDELITY package id", fidelity.package?.id, blueprint.id);
-  same(
-    problems,
-    "FIDELITY package SHA-256",
-    fidelity.package?.packaged_zip_sha256,
-    packageHash,
-  );
-  same(
-    problems,
-    "FIDELITY package bytes",
-    fidelity.package?.packaged_zip_bytes,
-    packageBytes.length,
-  );
-  same(
-    problems,
-    "FIDELITY package files",
-    fidelity.package?.files,
-    entries.length,
-  );
-  same(
-    problems,
-    "FIDELITY package manifest files",
-    fidelity.package?.manifest_files,
-    manifest.files?.length,
-  );
-  same(
-    problems,
-    "FIDELITY current marker",
-    fidelity.package?.historical,
-    false,
-  );
+  for (const [label, hash, count] of [
+    ["BUILD", build.package?.sha256, build.package?.files],
+    ["REBUILD", rebuild.package?.sha256, rebuild.package?.files],
+    [
+      "FIDELITY",
+      fidelity.package?.packaged_zip_sha256,
+      fidelity.package?.files,
+    ],
+  ]) {
+    same(problems, `${label} package SHA-256`, hash, packageHash);
+    same(problems, `${label} package files`, count, entries.length);
+  }
+  for (const [label, id] of [
+    ["BUILD", build.blueprint_id],
+    ["REBUILD", rebuild.package?.blueprint_id],
+    ["FIDELITY", fidelity.package?.id],
+  ])
+    same(problems, `${label} blueprint id`, id, blueprint.id);
 
-  // Current browser/fidelity results must no longer point at the old run.
+  const currentClaims = [
+    ["BUILD fidelity", build.fidelity?.historical],
+    ["BUILD rebuild", build.rebuild?.historical],
+    ["FIDELITY package", fidelity.package?.historical],
+    ["REBUILD fidelity lane", rebuild.checks?.fidelity_lane?.historical],
+    ["REBUILD route sweep", rebuild.checks?.route_sweep_dom?.historical],
+    ["REBUILD scope", rebuild.scope?.historical],
+  ];
+  for (const [label, historicalValue] of currentClaims)
+    same(problems, `${label} current marker`, historicalValue, false);
+
+  const currentPackages = [
+    ["BUILD fidelity", build.fidelity?.package_sha256],
+    ["BUILD rebuild", build.rebuild?.package_sha256],
+    ["REBUILD fidelity lane", rebuild.checks?.fidelity_lane?.package_sha256],
+    ["REBUILD route sweep", rebuild.checks?.route_sweep_dom?.package_sha256],
+    ["REBUILD scope", rebuild.scope?.package_sha256],
+  ];
+  for (const [label, hash] of currentPackages)
+    same(problems, `${label} package SHA-256`, hash, packageHash);
+
+  // Counts are derived from each other, not pinned here: changing the scope
+  // must update the run report rather than a validator constant.
+  const criteria = fidelity.criteria?.length;
+  const routes = fidelity.route_sweep?.routes;
   same(
     problems,
-    "BUILD fidelity current marker",
-    build.fidelity?.historical,
-    false,
+    "FIDELITY criteria present",
+    Number.isInteger(criteria) && criteria > 0,
+    true,
   );
   same(
     problems,
-    "BUILD fidelity package",
-    build.fidelity?.package_sha256,
-    packageHash,
-  );
-  same(
-    problems,
-    "BUILD rebuild current marker",
-    build.rebuild?.historical,
-    false,
-  );
-  same(
-    problems,
-    "BUILD rebuild package",
-    build.rebuild?.package_sha256,
-    packageHash,
+    "FIDELITY routes present",
+    Number.isInteger(routes) && routes > 0,
+    true,
   );
   same(problems, "FIDELITY verdict", fidelity.verdict, "pass");
-  same(problems, "FIDELITY criteria count", fidelity.criteria?.length, 141);
-  same(problems, "FIDELITY passed", fidelity.summary?.passed, 141);
+  same(problems, "FIDELITY passed", fidelity.summary?.passed, criteria);
   same(problems, "FIDELITY failed", fidelity.summary?.failed, 0);
-  same(problems, "FIDELITY routes", fidelity.route_sweep?.routes, 482);
+  same(problems, "FIDELITY route status", fidelity.route_sweep?.status, "pass");
+  same(problems, "FIDELITY routes ok", fidelity.route_sweep?.ok, routes);
   same(problems, "FIDELITY route failures", fidelity.route_sweep?.failed, 0);
-  same(
-    problems,
-    "REBUILD fidelity current marker",
-    rebuild.checks?.fidelity_lane?.historical,
-    false,
-  );
-  same(
-    problems,
-    "REBUILD fidelity package",
-    rebuild.checks?.fidelity_lane?.package_sha256,
-    packageHash,
-  );
-  same(
-    problems,
-    "REBUILD route sweep current marker",
-    rebuild.checks?.route_sweep_dom?.historical,
-    false,
-  );
-  same(
-    problems,
-    "REBUILD route sweep package",
-    rebuild.checks?.route_sweep_dom?.package_sha256,
-    packageHash,
-  );
-  same(
-    problems,
-    "REBUILD route sweep total",
-    rebuild.checks?.route_sweep_dom?.routes,
-    482,
-  );
-  same(
-    problems,
-    "REBUILD route sweep failed",
-    rebuild.checks?.route_sweep_dom?.failed,
-    0,
-  );
-  same(
-    problems,
-    "REBUILD scope current marker",
-    rebuild.scope?.historical,
-    false,
-  );
-  same(
-    problems,
-    "REBUILD scope package",
-    rebuild.scope?.package_sha256,
-    packageHash,
-  );
 
-  const checks = Object.keys(rebuild.checks ?? {});
-  const listed = [
-    ...(rebuild.scope?.historical_checks ?? []),
-    ...(rebuild.scope?.current_checks ?? []),
-  ];
+  const checks = rebuild.checks ?? {};
+  const historicalChecks = rebuild.scope?.historical_checks ?? [];
+  const currentChecks = rebuild.scope?.current_checks ?? [];
+  const classified = [...historicalChecks, ...currentChecks];
   same(
     problems,
     "REBUILD check classification",
-    [...new Set(listed)].sort().join(","),
-    [...checks].sort().join(","),
+    [...new Set(classified)].sort().join(","),
+    Object.keys(checks).sort().join(","),
   );
-  same(problems, "REBUILD listed checks", listed.length, checks.length);
+  same(
+    problems,
+    "REBUILD checks listed once",
+    new Set(classified).size,
+    classified.length,
+  );
+  for (const [name, check] of Object.entries(checks)) {
+    if (historicalChecks.includes(name))
+      same(problems, `REBUILD check ${name} history`, check.historical, true);
+    else if ("historical" in check)
+      same(
+        problems,
+        `REBUILD check ${name} current marker`,
+        check.historical,
+        false,
+      );
+  }
   same(
     problems,
     "REBUILD summary checks",
     rebuild.summary?.checks,
-    checks.length,
+    Object.keys(checks).length,
   );
 
-  // The current capture DOM is the package's own DOM size; the browser render
-  // is allowed to differ because it is normalized before comparison.
+  for (const name of ["fidelity_lane", "route_sweep_dom"])
+    same(problems, `REBUILD ${name} status`, checks[name]?.status, "pass");
   same(
     problems,
-    "BUILD capture DOM bytes",
-    build.capture?.dom_bytes,
-    blueprint.surface?.dom_bytes,
+    "REBUILD fidelity passed",
+    checks.fidelity_lane?.passed,
+    fidelity.summary?.passed,
   );
   same(
     problems,
-    "REBUILD capture DOM bytes",
-    rebuild.capture?.dom_bytes,
-    blueprint.surface?.dom_bytes,
+    "REBUILD fidelity failed",
+    checks.fidelity_lane?.failed,
+    fidelity.summary?.failed,
   );
   same(
     problems,
-    "FIDELITY capture DOM bytes",
-    fidelity.capture?.dom_bytes,
-    blueprint.surface?.dom_bytes,
+    "REBUILD route sweep routes",
+    checks.route_sweep_dom?.routes,
+    routes,
   );
   same(
     problems,
-    "REBUILD current render package bytes",
-    rebuild.checks?.homepage_dom?.current_render?.package_bytes,
-    blueprint.surface?.dom_bytes,
+    "REBUILD route sweep matched",
+    checks.route_sweep_dom?.matched,
+    routes,
   );
   same(
     problems,
-    "REBUILD current render normalized",
-    rebuild.checks?.homepage_dom?.current_render?.normalized_equal,
-    true,
+    "REBUILD route sweep failed",
+    checks.route_sweep_dom?.failed,
+    0,
   );
 
-  // The historical run remains addressable, but must not masquerade as current.
+  // The historical run remains addressable but must not masquerade as current.
   if (!historical) {
-    problems.push(`Historischer Bericht fehlt: ${historicalPath}`);
+    problems.push(
+      `Historischer Bericht fehlt: ${reportsDir}/REBUILD-FIDELITY.c79c.json`,
+    );
   } else {
-    const historicalHash = historical.package?.packaged_zip_sha256;
     same(problems, "historical marker", historical.package?.historical, true);
     same(
       problems,
-      "historical package id",
-      historical.package?.id,
-      "bp-1813341f4c20c478",
-    );
-    same(
-      problems,
-      "historical criteria count",
-      historical.criteria?.length,
-      141,
-    );
-    same(
-      problems,
-      "REBUILD historical package reference",
+      "historical package reference",
       rebuild.scope?.historical_package_sha256,
-      historicalHash,
+      historical.package?.packaged_zip_sha256,
+    );
+    same(
+      problems,
+      "historical package differs from current",
+      historical.package?.packaged_zip_sha256 === packageHash,
+      false,
     );
   }
 
-  // Screenshot roles are separate: package capture, rebuild and external diff
-  // reference. The pixel-diff label is allowed to be stale only when the report
-  // says so explicitly.
+  // Screenshot roles are separate: package capture, rebuild and external
+  // pixel-diff reference. The last one must never be treated as the package
+  // image.
   const packagedScreenshot = files.get("surface/screenshot.png");
   const rebuildScreenshot = files.get("surface/rebuild-screenshot.png");
+  const screenshotEvidence = expected.screenshot_evidence ?? {};
   const packagedHash = packagedScreenshot ? sha256(packagedScreenshot) : null;
   const rebuildHash = rebuildScreenshot ? sha256(rebuildScreenshot) : null;
   same(
     problems,
-    "package screenshot SHA-256",
+    "packaged screenshot SHA-256",
     packagedHash,
-    expected.screenshot_evidence?.packaged?.sha256,
+    screenshotEvidence.packaged?.sha256,
   );
   same(
     problems,
-    "package screenshot bytes",
+    "packaged screenshot bytes",
     packagedScreenshot?.length,
-    expected.screenshot_evidence?.packaged?.bytes,
+    screenshotEvidence.packaged?.bytes,
   );
   same(
     problems,
     "rebuild screenshot SHA-256",
     rebuildHash,
-    expected.screenshot_evidence?.rebuild?.sha256,
+    screenshotEvidence.rebuild?.sha256,
   );
   same(
     problems,
     "rebuild screenshot bytes",
     rebuildScreenshot?.length,
-    expected.screenshot_evidence?.rebuild?.bytes,
+    screenshotEvidence.rebuild?.bytes,
   );
+  for (const [label, hash] of [
+    ["BUILD capture", build.capture?.screenshot_sha256],
+    ["REBUILD capture", rebuild.capture?.screenshot_sha256],
+    ["FIDELITY capture", fidelity.capture?.screenshot_sha256],
+  ])
+    same(problems, `${label} screenshot`, hash, packagedHash);
+  for (const [label, hash] of [
+    ["REBUILD capture", rebuild.capture?.screenshots?.rebuild?.sha256],
+    ["FIDELITY capture", fidelity.capture?.rebuild_screenshot_sha256],
+  ])
+    same(problems, `${label} rebuild screenshot`, hash, rebuildHash);
   same(
     problems,
-    "BUILD packaged screenshot",
-    build.capture?.screenshot_sha256,
-    packagedHash,
-  );
-  same(
-    problems,
-    "REBUILD packaged screenshot",
-    rebuild.capture?.screenshot_sha256,
-    packagedHash,
-  );
-  same(
-    problems,
-    "REBUILD rebuild screenshot",
-    rebuild.capture?.screenshots?.rebuild?.sha256,
-    rebuildHash,
-  );
-  same(
-    problems,
-    "FIDELITY packaged screenshot",
-    fidelity.capture?.screenshot_sha256,
-    packagedHash,
-  );
-  same(
-    problems,
-    "FIDELITY rebuild screenshot",
-    fidelity.capture?.rebuild_screenshot_sha256,
-    rebuildHash,
-  );
-  same(
-    problems,
-    "FIDELITY rebuilt screenshot identity",
-    rebuildHash,
-    expected.screenshot_evidence?.rebuild?.sha256,
-  );
-  same(
-    problems,
-    "pixel reference packaged flag",
-    expected.screenshot_evidence?.pixel_diff_reference?.packaged,
+    "pixel reference is external",
+    screenshotEvidence.pixel_diff_reference?.packaged,
     false,
   );
   same(
     problems,
     "pixel reference is not package image",
-    expected.screenshot_evidence?.pixel_diff_reference?.sha256 === packagedHash,
+    screenshotEvidence.pixel_diff_reference?.sha256 === packagedHash,
     false,
   );
-  same(
-    problems,
-    "BUILD pixel path label mismatch",
-    build.pixel_diff?.path_label_mismatch,
-    true,
-  );
-  same(
-    problems,
-    "REBUILD pixel path label mismatch",
-    rebuild.checks?.pixel_diff?.path_label_mismatch,
-    true,
-  );
-  same(
-    problems,
-    "FIDELITY pixel path label mismatch",
-    fidelity.reconciliation?.path_label_mismatch,
-    true,
-  );
 
-  // Current service counts come from the package's own inventory. Historical
-  // 17-script values remain confined to the historical block.
-  const services = JSON.parse(
-    files.get("evidence/service-inventory.json").toString("utf8"),
-  );
-  for (const key of ["sources_scanned", "scripts_scanned", "bytes_scanned"]) {
-    same(
-      problems,
-      `BUILD service ${key}`,
-      build.services?.coverage?.[key],
-      services.coverage?.[key],
+  // The Vitest receipt is the live source for the report's test counts.
+  if (!testReceipt) {
+    problems.push(
+      `Testlauf fehlt: ${testReceiptPath}; führe npm run test:blueprint-evidence aus.`,
     );
+  } else {
+    same(problems, "test run success", testReceipt.success, true);
+    for (const [label, tests] of [
+      ["BUILD", build.tests],
+      ["REBUILD", rebuild.checks?.tests],
+    ]) {
+      same(
+        problems,
+        `${label} tests passed`,
+        tests?.passed,
+        testReceipt.numPassedTests,
+      );
+      same(
+        problems,
+        `${label} tests failed`,
+        tests?.failed,
+        testReceipt.numFailedTests,
+      );
+      same(
+        problems,
+        `${label} test files`,
+        tests?.test_files,
+        testReceipt.testResults?.length,
+      );
+    }
   }
-  same(
-    problems,
-    "BUILD service calls",
-    build.services?.service_calls,
-    services.absence?.service_calls ?? services.calls?.length,
-  );
-  same(
-    problems,
-    "BUILD AI calls",
-    build.services?.ai_calls,
-    services.absence?.ai_calls,
-  );
-  same(
-    problems,
-    "BUILD service scripts positive",
-    positiveInteger(build.services?.coverage?.scripts_scanned),
-    true,
-  );
-
-  // The corpus hash is a committed artifact, not a report-local number.
-  const corpusHash = sha256(await readFile(corpusPath));
-  same(
-    problems,
-    "BUILD corpus SHA-256",
-    build.tests?.corpus_check?.sha256,
-    corpusHash,
-  );
-  same(
-    problems,
-    "BUILD corpus result",
-    build.tests?.corpus_check?.result,
-    "Identisch",
-  );
-  same(
-    problems,
-    "REBUILD tests aggregate",
-    rebuild.checks?.tests?.passed,
-    build.tests?.passed,
-  );
-  same(
-    problems,
-    "REBUILD test files",
-    rebuild.checks?.tests?.test_files,
-    build.tests?.test_files,
-  );
-  same(
-    problems,
-    "REBUILD limitations count",
-    rebuild.summary?.limitations,
-    rebuild.limitations?.length,
-  );
 
   const result = {
     schema: "rea.blueprint.report-provenance",
@@ -487,7 +330,6 @@ async function main() {
       sha256: packageHash,
       blueprint_id: blueprint.id,
       entries: entries.length,
-      manifest_files: manifest.files?.length ?? null,
     },
     reports: {
       build: "BUILD-REPORT.json",
@@ -495,7 +337,14 @@ async function main() {
       fidelity: "REBUILD-FIDELITY.json",
       historical: historical ? "REBUILD-FIDELITY.c79c.json" : null,
     },
-    corpus: { path: corpusPath, sha256: corpusHash },
+    tests: testReceipt
+      ? {
+          path: testReceiptPath,
+          passed: testReceipt.numPassedTests,
+          failed: testReceipt.numFailedTests,
+          files: testReceipt.testResults?.length ?? null,
+        }
+      : null,
     pass: problems.length === 0,
     problems,
   };

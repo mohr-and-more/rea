@@ -328,7 +328,7 @@
     "tests": {
       "status": "pass",
       "command": "npm run test:blueprint-evidence",
-      "passed": 283,
+      "passed": 284,
       "failed": 0,
       "test_files": 37,
       "focused_capture_tests": "75/75",

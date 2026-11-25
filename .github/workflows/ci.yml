@@ -195,8 +195,10 @@ jobs:
         run: npm run format:check
       - name: Check shipped blueprint reports and corpus
         # artifact:check also needs the untracked local capture inputs; it stays
-        # in the local gate. These two checks use only tracked files.
+        # in the local gate. The test run writes the receipt consumed by the
+        # report check, so all three steps use only tracked files.
         run: |
+          npm run test:blueprint-evidence
           npm run blueprint:report:check
           npm run blueprint:check
       - name: Save validated static task cache

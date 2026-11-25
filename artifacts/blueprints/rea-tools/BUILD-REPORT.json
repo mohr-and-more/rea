@@ -352,7 +352,7 @@
   },
   "tests": {
     "command": "npm run test:blueprint-evidence",
-    "passed": 283,
+    "passed": 284,
     "failed": 0,
     "test_files": 37,
     "focused_capture_tests": {
@@ -360,7 +360,7 @@
       "passed": 75,
       "failed": 0
     },
-    "check_fast": "grün: Typecheck, Lint, Architektur-Guards, 283/283 Blueprint-Evidence-Tests in 37 Dateien und 14/14 UI-Runtime-Tests",
+    "check_fast": "grün: Typecheck, Lint, Architektur-Guards, 284/284 Blueprint-Evidence-Tests in 37 Dateien und 14/14 UI-Runtime-Tests",
     "corpus_check": {
       "command": "npm run blueprint:check",
       "sha256": "52501a6da42f4f3b7243061b33ed04ba113cf645c4af1a073957cb1d7b079674",

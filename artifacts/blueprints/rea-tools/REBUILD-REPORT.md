@@ -45,7 +45,7 @@ externe Pixel-Vergleich stammen weiterhin aus dem früheren Blindlauf gegen
 | O1 Worker              | 8/8 frische Live-Proben; Evidenz im ZIP                                                                                                                                                                                                        |
 | O2 Pixel               | 0 abweichende Pixel außerhalb der 5.136 maskierten Pixel; 301 Pixel innerhalb der live-dynamischen Maske; **Referenz extern `53960d…`**, Rebuild `bf248f…`; Paketbild `5316115b…` ist **nicht** die Referenz; nicht paketintern reproduzierbar |
 | Fidelity-Lane          | 141/141 im aktuellen Browser-Rebuild (`f624…`); historischer c79c-Lauf archiviert                                                                                                                                                              |
-| Tests                  | 283/283 Blueprint-Evidence-Tests in 37 Dateien, 14/14 UI-Runtime-Tests, `check:fast` grün (aktueller Lauf)                                                                                                                                     |
+| Tests                  | 284/284 Blueprint-Evidence-Tests in 37 Dateien, 14/14 UI-Runtime-Tests, `check:fast` grün (aktueller Lauf)                                                                                                                                     |
 
 ## Erklärte Abweichungen
 
