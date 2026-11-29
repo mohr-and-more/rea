@@ -4,7 +4,17 @@ import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
 import { z } from "zod";
 
+import { projectForTest } from "../lib/test-projects.mjs";
 import { parseTestSelection } from "./test-selection.mjs";
+
+const isProjectTest = (path) => {
+  try {
+    projectForTest(path);
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 const root = process.cwd();
 const historyDirectory = join(root, ".cache/ci-test-history");
@@ -72,12 +82,19 @@ const expected = !verifyInventory
   ? []
   : selected
     ? selection.files
-    : execFileSync("git", ["ls-files", "-z", "--", "src", "tests"], {
-        encoding: "utf8",
-        maxBuffer: 8 * 1024 * 1024,
-      })
+    : execFileSync(
+        "git",
+        ["ls-files", "-z", "--", "src", "tests", "ui", "scripts"],
+        { encoding: "utf8", maxBuffer: 8 * 1024 * 1024 },
+      )
         .split("\0")
-        .filter((path) => path.endsWith(".test.ts"));
+        // The full suite runs every Vitest project, and the UI projects own
+        // `.test.mjs` files outside src/ and tests/.
+        .filter(
+          (path) =>
+            path.endsWith(".test.ts") ||
+            (path.endsWith(".test.mjs") && isProjectTest(path)),
+        );
 if (passed && verifyInventory) {
   const actual = files.map(({ name }) => name);
   if (actual.length === 0)
