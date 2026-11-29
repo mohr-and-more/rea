@@ -53,9 +53,21 @@ function numberArg(value, name) {
   return parsed;
 }
 
+const SYSTEM_BROWSERS = [
+  "/snap/bin/chromium",
+  "/usr/bin/google-chrome",
+  "/usr/bin/google-chrome-stable",
+  "/usr/bin/chromium",
+  "/usr/bin/chromium-browser",
+];
+
 function defaultBrowserPath() {
   if (process.env.CHROMIUM_PATH) return process.env.CHROMIUM_PATH;
-  return existsSync("/snap/bin/chromium") ? "/snap/bin/chromium" : undefined;
+  // CI runners ship Chrome instead of a Playwright-managed browser.
+  if (process.env.REA_BROWSER_EXECUTABLE) {
+    return process.env.REA_BROWSER_EXECUTABLE;
+  }
+  return SYSTEM_BROWSERS.find((candidate) => existsSync(candidate));
 }
 
 /**

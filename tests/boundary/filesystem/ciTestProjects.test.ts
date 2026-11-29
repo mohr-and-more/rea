@@ -250,13 +250,24 @@ describe("test module isolation", () => {
     async ({ processes }) => {
       const root = await createTestTempDirectory("rea-vitest-mock-probe-");
       const config = await writeRepositoryOxlintConfiguration(root);
-      const files = execFileSync("git", ["ls-files", "*.test.ts"], {
-        cwd: repository,
-        encoding: "utf8",
-      })
+      // The UI projects own `.test.mjs` files only, so probe both extensions
+      // and ignore tracked files that no project owns.
+      const files = execFileSync(
+        "git",
+        ["ls-files", "*.test.ts", "*.test.mjs"],
+        { cwd: repository, encoding: "utf8" },
+      )
         .trim()
         .split("\n")
-        .filter(Boolean);
+        .filter(Boolean)
+        .filter((file) => {
+          try {
+            projectForTest(file);
+            return true;
+          } catch {
+            return false;
+          }
+        });
       const probes = [...SOURCE_TEST_PROJECTS, ...BUILT_TEST_PROJECTS].map(
         (project) => {
           const path = files.find(
