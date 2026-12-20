@@ -36,11 +36,19 @@ const CHECK_LABELS = {
   node: "Node.js",
   npm: "npm",
   host: "System",
+  hopper: "Hopper",
+  "hopper-demo-runtime": "Hopper-Demo",
+  "hopper-python": "Hopper (Python)",
+  ghidra: "Ghidra",
+  "ida-registration": "IDA",
   jadx: "JADX",
+  "kuna-installation": "Kuna",
   apktool: "apktool",
   adb: "ADB",
   java: "Java",
   python: "Python",
+  "skill:identity": "REA-Skill",
+  "doctor-resource-cleanup": "Ressourcen-Aufräumen",
 };
 
 function escapeHtml(value) {
@@ -433,7 +441,7 @@ const RESULT_HELP = [
   ],
   [
     /^APK-Werkzeuge prüfen/,
-    "„healthy: false“ heißt hier nur: Mindestens ein optionaler Prüfpunkt ist nicht aktiv. Die Tabelle „scope_checks“ zeigt den Status je Punkt. Überblick, Signatur und Härtung funktionieren unabhängig davon.",
+    "„healthy: false“ heißt hier nur: Mindestens ein optionaler Prüfpunkt ist nicht aktiv. Die Tabelle „checks“ zeigt den Status je Punkt. Überblick, Signatur und Härtung funktionieren unabhängig davon.",
   ],
   [
     /^Manifest/,

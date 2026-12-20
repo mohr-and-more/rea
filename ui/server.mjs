@@ -398,20 +398,17 @@ async function getStatus(force = false) {
     doctorError = error instanceof Error ? error.message : String(error);
   }
 
-  const checks = Array.isArray(doctor?.scope_checks)
-    ? doctor.scope_checks
-        .filter(
-          (check) => !String(check.name || "").startsWith("registration:"),
-        )
-        .slice(0, 14)
-        .map((check) => ({
-          name: String(check.name || "check"),
-          ok: Boolean(check.ok),
-          classification: check.classification ?? null,
-          detail: check.detail ?? null,
-          remediation: check.remediation ?? null,
-        }))
-    : [];
+  const doctorChecks = Array.isArray(doctor?.checks) ? doctor.checks : [];
+  const checks = doctorChecks
+    .filter((check) => !String(check.name || "").startsWith("registration:"))
+    .slice(0, 14)
+    .map((check) => ({
+      name: String(check.name || "check"),
+      ok: Boolean(check.ok),
+      classification: check.classification ?? null,
+      detail: check.detail ?? null,
+      remediation: check.remediation ?? null,
+    }));
 
   statusCache = {
     version:

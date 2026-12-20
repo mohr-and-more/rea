@@ -495,6 +495,18 @@ describePosix("Studio server browser and artifact lists", () => {
     }
   });
 
+  test("reports the unscoped doctor checks in the status payload", async () => {
+    const status = await getJson("/api/status?refresh=1");
+    assert.equal(status.doctorError, null);
+    const node = status.checks.find((check) => check.name === "node");
+    assert.equal(node?.ok, true);
+    assert.equal(node?.detail, process.versions.node);
+    assert.equal(
+      status.checks.some((check) => check.name.startsWith("registration:")),
+      false,
+    );
+  });
+
   test("finds the newest managed browser and the configured library roots", async () => {
     const payload = await getJson("/api/web/preflight");
     assert.equal(payload.browser.ok, true);
