@@ -344,6 +344,45 @@ async function prepareBlueprintPackageFixtures() {
   };
 }
 
+async function prepareSharedToolchainFixture() {
+  const shared = join(home, ".local", "share", "rea");
+  const jdk = join(shared, "toolchain", "jdk");
+  const ghidra = join(shared, "toolchain", "ghidra");
+  const jadxJar = join(shared, "android", "jadx-headless-mcp-0.8.0-all.jar");
+  const apktool = join(shared, "toolchain", "apktool", "apktool");
+  await writeExecutable(join(jdk, "bin", "java"), "openjdk 25");
+  await writeExecutable(join(ghidra, "support", "analyzeHeadless"), "12.2");
+  await mkdir(dirname(jadxJar), { recursive: true });
+  await writeFile(jadxJar, "jadx jar");
+  await writeExecutable(apktool, "3.0.3");
+  return { jdk, ghidra, jadxJar, apktool };
+}
+
+async function writeEnvironmentDoctorFixture(name) {
+  const fakeRea = join(home, "bin", name);
+  await writeFile(
+    fakeRea,
+    `#!/bin/sh
+if [ "$1" = "--version" ]; then
+  printf '%s\\n' '7.2.0'
+  exit 0
+fi
+if [ "$1" = "doctor" ]; then
+  printf '{"healthy":true,"environment_healthy":true,"checks":[{"name":"env","ok":true,"classification":"informational","detail":"%s|%s|%s|%s|%s"}]}\\n' "$JAVA_HOME" "$GHIDRA_INSTALL_DIR" "$REA_JADX_MCP_JAR" "$REA_APKTOOL_COMMAND" "$PATH"
+  exit 0
+fi
+if [ "$1" = "inspect-apktool-client" ]; then
+  printf '%s\\n' '{"client":{"apktool_version":"3.0.3"}}'
+  exit 0
+fi
+printf '%s\\n' '{}'
+`,
+    { mode: 0o755 },
+  );
+  await chmod(fakeRea, 0o755);
+  return fakeRea;
+}
+
 async function prepareFixtures() {
   home = await mkdtemp(join(tmpdir(), "rea-studio-"));
   await mkdir(join(home, "bin"), { recursive: true });
@@ -500,7 +539,8 @@ describePosix("Studio server browser and artifact lists", () => {
     // A fixture launcher keeps this contract test independent of the compiled
     // REA runtime: doctor emits audit-wide `checks` only, exits 1 when a
     // check is unhealthy while still printing valid JSON, and adds
-    // registration rows that the Studio status must filter out.
+    // registration rows plus Ghidra detail rows that the Studio status must
+    // filter out.
     const doctorReport = {
       healthy: false,
       environment_healthy: false,
@@ -519,10 +559,22 @@ describePosix("Studio server browser and artifact lists", () => {
           remediation: "Installiere Ghidra.",
         },
         {
+          name: "ghidra-version",
+          ok: true,
+          classification: "optional",
+          detail: "12.2",
+        },
+        {
           name: "registration:opencode",
           ok: false,
           classification: "optional",
           detail: "stale",
+        },
+        {
+          name: "registration_environment:opencode",
+          ok: true,
+          classification: "informational",
+          detail: "environment differs",
         },
       ],
     };
@@ -572,6 +624,146 @@ printf '%s\\n' '{}'
           remediation: "Installiere Ghidra.",
         },
       ]);
+    } finally {
+      await stopStudio(local);
+    }
+  });
+
+  test("folds a failing Ghidra detail check into the Ghidra status row", async () => {
+    // Doctor can report the top-level Ghidra check as configured while a
+    // detail check such as ghidra-java fails. The Studio must not show a
+    // green Ghidra row in that case.
+    const doctorReport = {
+      healthy: false,
+      environment_healthy: false,
+      checks: [
+        {
+          name: "ghidra",
+          ok: true,
+          classification: "healthy",
+          detail: "/opt/ghidra",
+        },
+        {
+          name: "ghidra-version",
+          ok: true,
+          classification: "healthy",
+          detail: "12.2",
+        },
+        {
+          name: "ghidra-java",
+          ok: false,
+          classification: "missing_analysis_engine",
+          detail: "Java 25 or newer is required.",
+          remediation: "Install a 64-bit JDK 25 or newer.",
+        },
+      ],
+    };
+    const fakeRea = join(home, "bin", "rea-ghidra-fixture");
+    await writeFile(
+      fakeRea,
+      `#!/bin/sh
+if [ "$1" = "--version" ]; then
+  printf '%s\\n' '7.2.0'
+  exit 0
+fi
+if [ "$1" = "doctor" ]; then
+  printf '%s\\n' '${JSON.stringify(doctorReport)}'
+  exit 1
+fi
+printf '%s\\n' '{}'
+`,
+      { mode: 0o755 },
+    );
+    await chmod(fakeRea, 0o755);
+    const local = await startStudio(await freePort(), {
+      REA_UI_LOCAL: "",
+      REA_BIN: fakeRea,
+    });
+    try {
+      const response = await fetch(`${local.baseUrl}/api/status?refresh=1`);
+      const text = await response.text();
+      assert.equal(response.status, 200, text);
+      const status = JSON.parse(text);
+      assert.equal(status.doctorError, null);
+      assert.deepEqual(status.checks, [
+        {
+          name: "ghidra",
+          ok: false,
+          classification: "missing_analysis_engine",
+          detail: "Java 25 or newer is required.",
+          remediation: "Install a 64-bit JDK 25 or newer.",
+        },
+      ]);
+    } finally {
+      await stopStudio(local);
+    }
+  });
+
+  test("discovers shared tools in ~/.local/share/rea without repo toolchain links", async () => {
+    // The shared per-user directory is the normal home of the tools. A fresh
+    // checkout must find them there without links in `artifacts/toolchain`.
+    const tools = await prepareSharedToolchainFixture();
+    const fakeRea = await writeEnvironmentDoctorFixture(
+      "rea-toolchain-fixture",
+    );
+    const local = await startStudio(await freePort(), {
+      REA_UI_LOCAL: "",
+      REA_BIN: fakeRea,
+      JAVA_HOME: "",
+      GHIDRA_INSTALL_DIR: "",
+      REA_JADX_MCP_JAR: "",
+      REA_APKTOOL_COMMAND: "",
+    });
+    try {
+      const response = await fetch(`${local.baseUrl}/api/status?refresh=1`);
+      const status = await response.json();
+      const detail = status.checks.find(
+        (check) => check.name === "env",
+      )?.detail;
+      assert.equal(typeof detail, "string");
+      const [javaHome, ghidra, jadxJar, apktool, path] = detail.split("|");
+      assert.equal(javaHome, tools.jdk);
+      assert.equal(ghidra, tools.ghidra);
+      assert.equal(jadxJar, tools.jadxJar);
+      assert.equal(apktool, tools.apktool);
+      assert.equal(path.split(":").includes(join(tools.jdk, "bin")), true);
+
+      const preflightResponse = await fetch(
+        `${local.baseUrl}/api/preflight?refresh=1`,
+      );
+      const preflight = await preflightResponse.json();
+      assert.equal(preflightResponse.status, 200);
+      assert.equal(preflight.apktool.ok, true);
+      assert.equal(preflight.apktool.detail, "apktool 3.0.3");
+    } finally {
+      await stopStudio(local);
+    }
+  });
+
+  test("keeps explicit tool paths over discovered shared tools", async () => {
+    await prepareSharedToolchainFixture();
+    const fakeRea = await writeEnvironmentDoctorFixture("rea-env-fixture");
+    const explicit = {
+      JAVA_HOME: join(home, "custom", "jdk"),
+      GHIDRA_INSTALL_DIR: join(home, "custom", "ghidra"),
+      REA_JADX_MCP_JAR: join(home, "custom", "jadx.jar"),
+      REA_APKTOOL_COMMAND: join(home, "custom", "apktool"),
+    };
+    const local = await startStudio(await freePort(), {
+      REA_UI_LOCAL: "",
+      REA_BIN: fakeRea,
+      ...explicit,
+    });
+    try {
+      const response = await fetch(`${local.baseUrl}/api/status?refresh=1`);
+      const status = await response.json();
+      const detail =
+        status.checks.find((check) => check.name === "env")?.detail ?? "";
+      const [javaHome, ghidra, jadxJar, apktool] = detail.split("|");
+      assert.equal(javaHome, explicit.JAVA_HOME);
+      assert.equal(ghidra, explicit.GHIDRA_INSTALL_DIR);
+      assert.equal(jadxJar, explicit.REA_JADX_MCP_JAR);
+      assert.equal(apktool, explicit.REA_APKTOOL_COMMAND);
     } finally {
       await stopStudio(local);
     }

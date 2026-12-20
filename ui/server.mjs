@@ -26,7 +26,7 @@ import {
 } from "node:path";
 import { pipeline } from "node:stream/promises";
 import { Transform } from "node:stream";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import { buildBlueprint } from "./blueprint.mjs";
 import {
@@ -40,30 +40,71 @@ const UI_DIR = HERE;
 const REA_SCRIPT = join(ROOT, "scripts", "rea.mjs");
 const BROWSER_SETUP_SCRIPT = join(ROOT, "scripts", "rea-browser-setup.mjs");
 const REA_RUNTIME = join(ROOT, "dist", "cli-runtime", "cli.js");
-const LOCAL_TOOLCHAIN = join(ROOT, "artifacts", "toolchain");
-const LOCAL_JAVA_HOME = join(LOCAL_TOOLCHAIN, "jdk");
-const LOCAL_TOOL_BIN = join(LOCAL_TOOLCHAIN, "bin");
-const LOCAL_JADX_JAR = join(
-  LOCAL_TOOLCHAIN,
-  "jadx-mcp",
-  "jadx-headless-mcp-0.7.1-all.jar",
+const SHARED_REA_ROOT = join(homedir(), ".local", "share", "rea");
+// Shared per-user tools work in every checkout. A repository-local
+// `artifacts/toolchain` directory remains supported as a fallback.
+const TOOLCHAIN_ROOTS = [
+  join(SHARED_REA_ROOT, "toolchain"),
+  join(ROOT, "artifacts", "toolchain"),
+];
+const findExisting = (candidates) =>
+  candidates.find((candidate) => existsSync(candidate)) ?? null;
+
+async function pinnedJadxJarName() {
+  try {
+    const release = await import(
+      pathToFileURL(join(ROOT, "dist", "android", "JadxRelease.js")).href
+    );
+    const version = release.JADX_RELEASE?.version;
+    if (typeof version === "string" && /^\d+\.\d+\.\d+$/.test(version)) {
+      return `jadx-headless-mcp-${version}-all.jar`;
+    }
+  } catch {
+    // A source checkout without a built runtime uses the last pinned name.
+  }
+  return "jadx-headless-mcp-0.8.0-all.jar";
+}
+
+const JADX_JAR_NAME = await pinnedJadxJarName();
+const DISCOVERED_JAVA_HOME =
+  TOOLCHAIN_ROOTS.map((root) => join(root, "jdk")).find((candidate) =>
+    existsSync(join(candidate, "bin", "java")),
+  ) ?? null;
+const DISCOVERED_GHIDRA =
+  TOOLCHAIN_ROOTS.map((root) => join(root, "ghidra")).find((candidate) =>
+    existsSync(join(candidate, "support", "analyzeHeadless")),
+  ) ?? null;
+const DISCOVERED_JADX_JAR = findExisting([
+  join(SHARED_REA_ROOT, "android", JADX_JAR_NAME),
+  ...TOOLCHAIN_ROOTS.map((root) => join(root, "jadx-mcp", JADX_JAR_NAME)),
+]);
+const DISCOVERED_APKTOOL = findExisting(
+  TOOLCHAIN_ROOTS.flatMap((root) => [
+    join(root, "apktool", "apktool"),
+    join(root, "bin", "apktool"),
+  ]),
 );
-const LOCAL_GHIDRA = join(LOCAL_TOOLCHAIN, "ghidra");
 const pathParts = () => String(process.env.PATH || "").split(delimiter);
 const addToPath = (directory) => {
   if (!existsSync(directory) || pathParts().includes(directory)) return;
   process.env.PATH = `${directory}${delimiter}${process.env.PATH || ""}`;
 };
-if (existsSync(join(LOCAL_JAVA_HOME, "bin", "java"))) {
-  process.env.JAVA_HOME = LOCAL_JAVA_HOME;
-  addToPath(join(LOCAL_JAVA_HOME, "bin"));
+const javaHome = process.env.JAVA_HOME || DISCOVERED_JAVA_HOME;
+if (javaHome) {
+  process.env.JAVA_HOME = javaHome;
+  if (existsSync(join(javaHome, "bin", "java"))) {
+    addToPath(join(javaHome, "bin"));
+  }
 }
-addToPath(LOCAL_TOOL_BIN);
-if (existsSync(LOCAL_JADX_JAR) && !process.env.REA_JADX_MCP_JAR) {
-  process.env.REA_JADX_MCP_JAR = LOCAL_JADX_JAR;
+for (const root of TOOLCHAIN_ROOTS) addToPath(join(root, "bin"));
+if (DISCOVERED_GHIDRA && !process.env.GHIDRA_INSTALL_DIR) {
+  process.env.GHIDRA_INSTALL_DIR = DISCOVERED_GHIDRA;
 }
-if (existsSync(join(LOCAL_GHIDRA, "support", "analyzeHeadless"))) {
-  process.env.GHIDRA_INSTALL_DIR = LOCAL_GHIDRA;
+if (DISCOVERED_JADX_JAR && !process.env.REA_JADX_MCP_JAR) {
+  process.env.REA_JADX_MCP_JAR = DISCOVERED_JADX_JAR;
+}
+if (DISCOVERED_APKTOOL && !process.env.REA_APKTOOL_COMMAND) {
+  process.env.REA_APKTOOL_COMMAND = DISCOVERED_APKTOOL;
 }
 // The managed browser runtime carries its own shared libraries and fonts;
 // deriving both here keeps captures working without manual environment setup.
@@ -399,8 +440,33 @@ async function getStatus(force = false) {
   }
 
   const doctorChecks = Array.isArray(doctor?.checks) ? doctor.checks : [];
+  const failingGhidraDetail = doctorChecks.find(
+    (check) => String(check.name || "").startsWith("ghidra-") && !check.ok,
+  );
   const checks = doctorChecks
-    .filter((check) => !String(check.name || "").startsWith("registration:"))
+    .filter((check) => {
+      const name = String(check.name || "");
+      // Registration rows, registration-environment notes and Ghidra's
+      // per-aspect detail rows stay out of the plain status list. A failing
+      // Ghidra detail row folds its verdict into the single `ghidra` row.
+      return (
+        !name.startsWith("registration:") &&
+        !name.startsWith("registration_environment:") &&
+        !name.startsWith("ghidra-")
+      );
+    })
+    .map((check) =>
+      check.name === "ghidra" && failingGhidraDetail
+        ? {
+            ...check,
+            ok: false,
+            classification:
+              failingGhidraDetail.classification ?? check.classification,
+            detail: failingGhidraDetail.detail ?? check.detail,
+            remediation: failingGhidraDetail.remediation ?? check.remediation,
+          }
+        : check,
+    )
     .slice(0, 14)
     .map((check) => ({
       name: String(check.name || "check"),
