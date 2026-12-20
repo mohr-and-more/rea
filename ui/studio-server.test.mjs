@@ -374,7 +374,7 @@ function collectChildOutput(child) {
   };
 }
 
-async function startStudio(port) {
+async function startStudio(port, envOverrides = {}) {
   const child = spawn(process.execPath, [SERVER, "--no-open"], {
     cwd: ROOT,
     env: {
@@ -390,6 +390,7 @@ async function startStudio(port) {
       TERMUX_PREFIX: "",
       TERMUX_VERSION: "",
       PATH: join(home, "bin"),
+      ...envOverrides,
     },
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -415,9 +416,9 @@ async function startStudio(port) {
   );
 }
 
-async function stopStudio() {
-  if (!studio) return;
-  const { child } = studio;
+async function stopStudio(instance = studio) {
+  if (!instance) return;
+  const { child } = instance;
   if (child.exitCode === null && child.signalCode === null) {
     const exited = once(child, "exit");
     child.kill("SIGTERM");
@@ -427,7 +428,7 @@ async function stopStudio() {
       await Promise.race([once(child, "exit"), delay(1_000)]);
     }
   }
-  studio = null;
+  if (instance === studio) studio = null;
 }
 
 async function getJson(pathname) {
@@ -496,15 +497,58 @@ describePosix("Studio server browser and artifact lists", () => {
   });
 
   test("reports the unscoped doctor checks in the status payload", async () => {
-    const status = await getJson("/api/status?refresh=1");
-    assert.equal(status.doctorError, null);
-    const node = status.checks.find((check) => check.name === "node");
-    assert.equal(node?.ok, true);
-    assert.equal(node?.detail, process.versions.node);
-    assert.equal(
-      status.checks.some((check) => check.name.startsWith("registration:")),
-      false,
+    // A fixture launcher keeps this contract test independent of the compiled
+    // REA runtime: doctor emits audit-wide `checks` only, plus registration
+    // rows that the Studio status must filter out.
+    const fakeRea = join(home, "bin", "rea-status-fixture");
+    await writeFile(
+      fakeRea,
+      `#!/bin/sh
+if [ "$1" = "--version" ]; then
+  printf '%s\\n' '7.2.0'
+  exit 0
+fi
+if [ "$1" = "doctor" ]; then
+  printf '%s\\n' '{"healthy":true,"environment_healthy":false,"checks":[{"name":"node","ok":true,"classification":"required","detail":"22.0.0"},{"name":"ghidra","ok":false,"classification":"optional","detail":"Ghidra fehlt","remediation":"Installiere Ghidra."},{"name":"registration:opencode","ok":false,"classification":"optional","detail":"stale"}]}'
+  exit 0
+fi
+printf '%s\\n' '{}'
+`,
+      { mode: 0o755 },
     );
+    await chmod(fakeRea, 0o755);
+    const local = await startStudio(await freePort(), {
+      REA_UI_LOCAL: "",
+      REA_BIN: fakeRea,
+    });
+    try {
+      const response = await fetch(`${local.baseUrl}/api/status?refresh=1`);
+      const text = await response.text();
+      assert.equal(response.status, 200, text);
+      const status = JSON.parse(text);
+      assert.equal(status.version, "7.2.0");
+      assert.equal(status.doctorError, null);
+      assert.equal(status.healthy, true);
+      assert.equal(status.environmentHealthy, false);
+      assert.deepEqual(status.checks, [
+        {
+          name: "node",
+          ok: true,
+          classification: "required",
+          detail: "22.0.0",
+          remediation: null,
+        },
+        {
+          name: "ghidra",
+          ok: false,
+          classification: "optional",
+          detail: "Ghidra fehlt",
+          remediation: "Installiere Ghidra.",
+        },
+      ]);
+    } finally {
+      await stopStudio(local);
+    }
   });
 
   test("finds the newest managed browser and the configured library roots", async () => {
