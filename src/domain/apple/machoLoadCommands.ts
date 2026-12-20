@@ -1,4 +1,4 @@
-import { BinaryReader } from "../binaryContainer.js";
+import { BinaryReader, bufferView } from "../binaryContainer.js";
 import { LC } from "./machoLoadCommandCodes.js";
 import { err, ok, type Result } from "../result.js";
 import {
@@ -6,22 +6,17 @@ import {
   readMachoHeaderPrefixFacts,
 } from "./machoContainer.js";
 
+export const MACHO_COMMON_HEADER_BYTES = 28;
+
+export const MAX_LOAD_COMMAND_BYTES = 16 * 1024 * 1024;
+
 const MACHO_LOAD_COMMAND_HEADER_BYTES = 8;
 
-/** Read numeric fields from exactly the supplied Mach-O view. */
 export const machoWordReader = (
   bytes: Uint8Array,
   littleEndian: boolean,
-): BinaryReader =>
-  new BinaryReader(
-    Buffer.isBuffer(bytes)
-      ? bytes
-      : Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength),
-    littleEndian,
-    "macho",
-  );
+): BinaryReader => new BinaryReader(bufferView(bytes), littleEndian, "macho");
 
-/** Header commitments needed to walk commands without retaining their payloads. */
 export interface MachoLoadCommandTableHeader {
   readonly headerSize: 28 | 32;
   readonly wide: boolean;
@@ -30,7 +25,6 @@ export interface MachoLoadCommandTableHeader {
   readonly commandBytes: number;
 }
 
-/** Byte offset of `mach_header.flags`, shared by the 32- and 64-bit headers. */
 export const MACHO_HEADER_FLAGS_OFFSET = 24;
 
 export interface MachoHeaderDeclarations extends MachoLoadCommandTableHeader {
@@ -39,7 +33,9 @@ export interface MachoHeaderDeclarations extends MachoLoadCommandTableHeader {
   readonly identity: { readonly cpuType: number; readonly cpuSubtype: number };
 }
 
-/** Decode the common 28-byte header without requiring the 64-bit reserved word. */
+const truncatedHeader = (wide: boolean, headerSize: number, fileSize: number) =>
+  `truncated Mach-O header: a ${wide ? 64 : 32}-bit header needs ${headerSize} bytes; the file has ${fileSize}`;
+
 export const readMachoHeaderDeclarations = (
   bytes: Uint8Array,
   fileSize: number,
@@ -47,10 +43,8 @@ export const readMachoHeaderDeclarations = (
   const prefix = readMachoHeaderPrefixFacts(bytes);
   if (prefix.format === null) return ok(null);
   const { wide, headerSize, littleEndian } = prefix.format;
-  if (bytes.byteLength < 28 || prefix.identity === null)
-    return err(
-      `truncated Mach-O header: a ${wide ? 64 : 32}-bit header needs ${headerSize} bytes; the file has ${fileSize}`,
-    );
+  if (bytes.byteLength < MACHO_COMMON_HEADER_BYTES || prefix.identity === null)
+    return err(truncatedHeader(wide, headerSize, fileSize));
   const reader = machoWordReader(bytes, littleEndian);
   const commandBytes = reader.u32(20);
   return ok({
@@ -65,7 +59,6 @@ export const readMachoHeaderDeclarations = (
   });
 };
 
-/** Require the full declared 28/32-byte thin header, without admitting its command table. */
 export const readMachoLoadCommandDeclarations = (
   bytes: Uint8Array,
   fileSize: number,
@@ -74,13 +67,10 @@ export const readMachoLoadCommandDeclarations = (
   if (!parsed.ok || parsed.value === null) return parsed;
   const { wide, headerSize } = parsed.value;
   if (bytes.byteLength < headerSize)
-    return err(
-      `truncated Mach-O header: a ${wide ? 64 : 32}-bit header needs ${headerSize} bytes; the file has ${fileSize}`,
-    );
+    return err(truncatedHeader(wide, headerSize, fileSize));
   return parsed;
 };
 
-/** The file span and minimum count framing must fit before payloads are read. */
 export const machoCommandTableIssue = (
   {
     commandBytes,
@@ -105,7 +95,6 @@ export const machoCommandTableIssue = (
   return null;
 };
 
-/** Admit the declared command table within the complete file's extent. */
 export const readMachoLoadCommandTableHeader = (
   bytes: Uint8Array,
   fileSize: number,
@@ -116,7 +105,65 @@ export const readMachoLoadCommandTableHeader = (
   return issue === null ? parsed : err(issue.message);
 };
 
-/** One owner's count, alignment and extent proof for a sequential command walk. */
+export type MachoBoundedCommandTableFailure =
+  | { readonly kind: "malformed"; readonly message: string }
+  | { readonly kind: "limit"; readonly message: string };
+
+export const readBoundedMachoLoadCommandTableHeader = (
+  bytes: Uint8Array,
+  fileSize: number,
+  maxCommandBytes = MAX_LOAD_COMMAND_BYTES,
+): Result<MachoHeaderDeclarations | null, MachoBoundedCommandTableFailure> => {
+  const parsed = readMachoLoadCommandTableHeader(bytes, fileSize);
+  if (!parsed.ok) return err({ kind: "malformed", message: parsed.error });
+  if (parsed.value === null) return ok(null);
+  if (parsed.value.commandBytes > maxCommandBytes)
+    return err({
+      kind: "limit",
+      message: `load commands occupy ${String(parsed.value.commandBytes)} bytes, above the ${String(maxCommandBytes)}-byte limit`,
+    });
+  return ok(parsed.value);
+};
+
+export const validateMachoLoadCommandFraming = async (
+  table: MachoLoadCommandTableHeader,
+  input: {
+    readonly prefix: Uint8Array;
+    readonly fileSize: number;
+    readonly readWindow: (
+      offset: number,
+      length: number,
+    ) => Promise<Uint8Array>;
+  },
+): Promise<Result<null, string>> => {
+  const commands = new MachoLoadCommandCursor(table);
+  let window = input.prefix;
+  let windowOffset = 0;
+  while (commands.nextOffset !== null) {
+    const offset = table.headerSize + commands.nextOffset;
+    if (
+      offset + MACHO_LOAD_COMMAND_HEADER_BYTES <= input.fileSize &&
+      (offset < windowOffset ||
+        offset + MACHO_LOAD_COMMAND_HEADER_BYTES >
+          windowOffset + window.byteLength)
+    ) {
+      windowOffset = offset;
+      window = await input.readWindow(
+        offset,
+        Math.min(4096, input.fileSize - offset),
+      );
+    }
+    const relative = offset - windowOffset;
+    const frame = commands.read(
+      relative >= 0
+        ? window.subarray(relative, relative + MACHO_LOAD_COMMAND_HEADER_BYTES)
+        : new Uint8Array(0),
+    );
+    if (!frame.ok) return frame;
+  }
+  return commands.finish();
+};
+
 export class MachoLoadCommandCursor {
   #index = 0;
   #offset = 0;
@@ -128,12 +175,10 @@ export class MachoLoadCommandCursor {
     >,
   ) {}
 
-  /** Offset relative to the command table; null when every declared row was read. */
   get nextOffset(): number | null {
     return this.#index < this.table.commandCount ? this.#offset : null;
   }
 
-  /** Consume exactly one command's eight-byte header, leaving its payload to callers. */
   read(bytes: Uint8Array): Result<
     {
       readonly index: number;
@@ -170,7 +215,6 @@ export class MachoLoadCommandCursor {
     return ok(frame);
   }
 
-  /** A successful walk must exhaust both ncmds and sizeofcmds. */
   finish(): Result<null, string> {
     return this.#index === this.table.commandCount &&
       this.#offset === this.table.commandBytes
@@ -181,8 +225,6 @@ export class MachoLoadCommandCursor {
   }
 }
 
-// Fields with fixed uint32 layouts in mach-o/loader.h. This table is the single
-// owner of those layouts; consumers read decoded fields rather than offsets.
 const DYLD_INFO_WORD_FIELDS = [
   "rebase_off",
   "rebase_size",
@@ -196,11 +238,13 @@ const DYLD_INFO_WORD_FIELDS = [
   "export_size",
 ] as const;
 
+const SYMTAB_WORD_FIELDS = ["symoff", "nsyms", "stroff", "strsize"] as const;
+
 const FIXED_WORD_FIELDS: ReadonlyMap<number, readonly string[]> = new Map<
   number,
   readonly string[]
 >([
-  [LC.SYMTAB, ["symoff", "nsyms", "stroff", "strsize"]],
+  [LC.SYMTAB, SYMTAB_WORD_FIELDS],
   [LC.SYMSEG, ["offset", "size"]],
   [
     LC.DYSYMTAB,
@@ -245,15 +289,10 @@ const FIXED_WORD_FIELDS: ReadonlyMap<number, readonly string[]> = new Map<
   [LC.LAZY_LOAD_DYLIB_INFO, ["dataoff", "datasize"]],
 ]);
 
-/** Names of a command's fixed uint32 fields, or undefined for other layouts. */
 export const machoFixedWordFieldNames = (
   command: number,
 ): readonly string[] | undefined => FIXED_WORD_FIELDS.get(command);
 
-/**
- * Decode a command's fixed uint32 fields from the bytes after its 8-byte
- * header. Undefined for commands without a fixed layout; null when truncated.
- */
 export const decodeMachoFixedWordFields = (
   command: number,
   fieldBytes: Uint8Array,
@@ -277,43 +316,22 @@ const decodeMachoWordFields = <Field extends string>(
   ) as Readonly<Record<Field, number>>;
 };
 
-/** Typed `dyld_info_command` facts from a framed command, including its header. */
 export const readMachoDyldInfoCommand = (
   body: Uint8Array,
   littleEndian: boolean,
 ) =>
   decodeMachoWordFields(DYLD_INFO_WORD_FIELDS, body.subarray(8), littleEndian);
 
-interface MachoSymtabDeclaration {
-  readonly symoff: number;
-  readonly nsyms: number;
-  readonly stroff: number;
-  readonly strsize: number;
-}
+type MachoSymtabDeclaration = Readonly<
+  Record<(typeof SYMTAB_WORD_FIELDS)[number], number>
+>;
 
-/** `symtab_command` fields from an admitted command body. Null when truncated. */
 export const readMachoSymtabCommand = (
   body: Uint8Array,
   littleEndian: boolean,
-): MachoSymtabDeclaration | null => {
-  const fields = decodeMachoFixedWordFields(
-    LC.SYMTAB,
-    body.subarray(8),
-    littleEndian,
-  );
-  if (fields === null || fields === undefined) return null;
-  const { symoff, nsyms, stroff, strsize } = fields;
-  if (
-    symoff === undefined ||
-    nsyms === undefined ||
-    stroff === undefined ||
-    strsize === undefined
-  )
-    return null;
-  return { symoff, nsyms, stroff, strsize };
-};
+): MachoSymtabDeclaration | null =>
+  decodeMachoWordFields(SYMTAB_WORD_FIELDS, body.subarray(8), littleEndian);
 
-/** Admit slice-relative LC_SYMTAB ranges before applying a consumer's scan allowance. */
 export const admitMachoSymtabRanges = (
   { symoff, nsyms, stroff, strsize }: MachoSymtabDeclaration,
   wide: boolean,
@@ -331,10 +349,6 @@ export const admitMachoSymtabRanges = (
     : null;
 };
 
-/**
- * `linkedit_data_command` fields from an admitted command body. Null when
- * truncated or when `command` does not use the linkedit_data_command layout.
- */
 export const readMachoLinkeditDataCommand = (
   command: number,
   body: Uint8Array,
@@ -362,7 +376,6 @@ export type MachoCommandStringFailure =
       readonly offset: number;
     };
 
-/** Locate an lc_str payload within one admitted command; callers own text interpretation. */
 export const readMachoCommandStringBytes = (
   body: Uint8Array,
   minimumOffset: number,

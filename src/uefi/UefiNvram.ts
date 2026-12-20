@@ -1,3 +1,4 @@
+import { isPrintableAsciiByte } from "../domain/printableAscii.js";
 import { Budget } from "../domain/budget.js";
 import { BinaryReader } from "../domain/binaryContainer.js";
 import { formatGuidLittleEndian, GUID_LENGTH } from "./UefiGuid.js";
@@ -35,9 +36,6 @@ const NVAR_ATTRIBUTES = {
 } as const;
 /** ASCII search needle for locating candidate chains. */
 const NVAR_BYTES = Buffer.from("NVAR", "ascii");
-
-const isPrintableAscii = (byte: number): boolean =>
-  byte >= 0x20 && byte <= 0x7e;
 
 /** One parsed entry, before nesting metadata is attached. */
 interface ParsedNvramEntry {
@@ -78,6 +76,8 @@ export interface AmiNvramScan {
   readonly stores: readonly AmiNvramStore[];
   readonly coverage: "complete" | "partial";
   readonly limitations: readonly string[];
+  /** True when the image was fully searched and no AMI NVAR store was found. */
+  readonly absent: boolean;
 }
 
 /** Locate a nonempty, terminated name within the framed record body. */
@@ -99,7 +99,7 @@ const readNvarName = (
     }
     if (
       ascii
-        ? !isPrintableAscii(unit)
+        ? !isPrintableAsciiByte(unit)
         : unit < 0x20 || (unit >= 0xd800 && unit <= 0xdfff)
     )
       return null;
@@ -283,12 +283,36 @@ function collectChain(
   return { endOffset: cursor, nextSearchOffset: cursor };
 }
 
+const ERASED_PADDING_CHUNK = Buffer.alloc(65_536, 0xff);
+
+/** Check erased bytes in bounded blocks and stop at the first different byte. */
+function erasedPaddingEnd(
+  image: Buffer,
+  start: number,
+  checkpoint: () => void,
+): number {
+  let cursor = start;
+  while (image[cursor] === 0xff) {
+    checkpoint();
+    const end = Math.min(image.length, cursor + ERASED_PADDING_CHUNK.length);
+    if (
+      image.compare(ERASED_PADDING_CHUNK, 0, end - cursor, cursor, end) !== 0
+    ) {
+      while (cursor < end && image[cursor] === 0xff) cursor += 1;
+      break;
+    }
+    cursor = end;
+  }
+  return cursor;
+}
+
 /** Scan a raw image for chained AMI NVRAM variable stores. */
 export const scanAmiNvramStores = (
   image: Buffer,
   maxStores: number,
   maxDepth: number,
   checkpoint: () => void = () => {},
+  records: Budget = new Budget(UEFI_FIRMWARE_LIMITS.scanRecords),
 ): AmiNvramScan => {
   const stores: AmiNvramStore[] = [];
   const limitations: string[] = [];
@@ -296,9 +320,9 @@ export const scanAmiNvramStores = (
   let partial = false;
   const noteOmission = (detail: string): void => {
     partial = true;
-    if (limitations.length < 512) limitations.push(detail);
+    if (limitations.length < UEFI_FIRMWARE_LIMITS.limitationLines)
+      limitations.push(detail);
   };
-  const records = new Budget(UEFI_FIRMWARE_LIMITS.scanRecords);
   const limit: { offset: number | null } = { offset: null };
   const reserve: ReserveNvarRecord = (offset) => {
     checkpoint();
@@ -308,7 +332,8 @@ export const scanAmiNvramStores = (
   };
   const context = { reader, reserve, maxDepth, noteOmission };
   let searchFrom = 0;
-  while (searchFrom + NVAR_MIN_ENTRY_BYTES <= image.length) {
+  const lastSearchStart = image.length - NVAR_MIN_ENTRY_BYTES;
+  while (searchFrom <= lastSearchStart) {
     checkpoint();
     const firstOffset = image.indexOf(NVAR_BYTES, searchFrom);
     if (firstOffset < 0) break;
@@ -322,7 +347,7 @@ export const scanAmiNvramStores = (
       limitations.push(
         `Stopped after ${maxStores} AMI NVRAM stores; additional stores exist.`,
       );
-      return { stores, coverage: "partial", limitations };
+      return { stores, coverage: "partial", limitations, absent: false };
     }
     const variables: AmiNvramVariable[] = [];
     const { endOffset, nextSearchOffset } = collectChain(
@@ -331,38 +356,34 @@ export const scanAmiNvramStores = (
       { depth: 0, parentOffset: null },
       variables,
     );
-    let padding = 0;
-    while (
-      limit.offset === null &&
-      endOffset + padding < image.length &&
-      image[endOffset + padding] === 0xff
-    ) {
-      if (padding % 65536 === 0) checkpoint();
-      padding += 1;
-    }
+    const paddingEnd =
+      limit.offset === null
+        ? erasedPaddingEnd(image, endOffset, checkpoint)
+        : endOffset;
     if (variables.length > 0)
       stores.push({
         offset: firstOffset,
         name: first.entry.name,
         variables,
-        trailingPadding: padding > 0 ? padding : null,
+        trailingPadding: paddingEnd > endOffset ? paddingEnd - endOffset : null,
       });
-    searchFrom = nextSearchOffset;
+    // Leave the final discovery eligible to charge even a short signature.
+    searchFrom = Math.max(
+      nextSearchOffset,
+      Math.min(paddingEnd, lastSearchStart),
+    );
     if (limit.offset !== null) break;
   }
   if (limit.offset !== null) {
     limitations.push(
       `Structural record limit ${UEFI_FIRMWARE_LIMITS.scanRecords} reached at NVAR candidate 0x${limit.offset.toString(16)}.`,
     );
-    return { stores, coverage: "partial", limitations };
+    return { stores, coverage: "partial", limitations, absent: false };
   }
-  if (stores.length === 0)
-    limitations.push(
-      "No AMI NVRAM variable stores (NVAR chains) were found in the image.",
-    );
   return {
     stores,
     coverage: partial ? "partial" : "complete",
     limitations,
+    absent: stores.length === 0,
   };
 };

@@ -3,7 +3,6 @@ import { decodeQlogCapture } from "./QlogCapture.js";
 import { decodeCaptureText } from "./CaptureJson.js";
 import { CaptureFormatError } from "./CaptureFormatError.js";
 
-// Synthetic format inputs exercise distinct parser semantics, not producer provenance.
 const event = (frames: unknown[], name = "transport:packet_sent") => ({
   name,
   time: 1791819895000.25,
@@ -56,6 +55,10 @@ it("derives interval unions per trace/direction while retaining event source ord
     enumerable: true,
     value: { ordinary: true },
   });
+  Object.defineProperty(original.traces[0].events[0].data, "__proto__", {
+    enumerable: true,
+    value: { eventExtension: "kept" },
+  });
   original.extra = "https://example.test/path?token=ordinary";
   const { decoded, traces } = facts(JSON.stringify(original));
   expect(traces[0]?.streams[0]).toMatchObject({
@@ -87,6 +90,11 @@ it("derives interval unions per trace/direction while retaining event source ord
   expect(decoded.container.reported).toMatchObject({
     extra: original.extra,
     ["__proto__"]: { ordinary: true },
+  });
+  const container = decoded.container.reported;
+  expect(Object.hasOwn(Object(container), "__proto__")).toBe(true);
+  expect(decoded.records[0]?.reported).toMatchObject({
+    data: { ["__proto__"]: { eventExtension: "kept" } },
   });
   expect(Reflect.get(Object.prototype, "ordinary")).toBeUndefined();
 });
@@ -426,7 +434,6 @@ it.each([
 );
 
 it("retains an extension at the last admitted qlog container level", () => {
-  // The root, traces array and trace object consume the first three levels.
   const nested = "[".repeat(61) + '"last-level"' + "]".repeat(61);
   const text = `{"qlog_format":"JSON","qlog_version":"0.3","traces":[{"events":[],"ext":${nested}}]}`;
   const bytes = Buffer.from("\ufeff" + text);

@@ -1,13 +1,12 @@
 import type { Logger } from "pino";
 import type { CliInstance } from "./types.js";
 import { COMPARE_SOURCE_TO_BUNDLE_TOOL_CONTRACT } from "../contracts/sourceToBundleToolContract.js";
-import { registerContractDocumentCommand } from "./contractCommand.js";
+import { registerContractDocumentCommand } from "./contractDocumentCommand.js";
 import {
   evidenceBundleOption,
   runEvidenceInputCommand,
 } from "./evidenceInputCommand.js";
 
-/** The reference file path exactly as the caller spelled it, if any. */
 const spelledReferencePath = (document: unknown): string | undefined => {
   if (typeof document !== "object" || document === null) return undefined;
   const reference = (document as { readonly reference?: unknown }).reference;
@@ -16,7 +15,6 @@ const spelledReferencePath = (document: unknown): string | undefined => {
   return typeof path === "string" ? path : undefined;
 };
 
-/** CLI file transport delegates graph authentication and comparison to the same owners as MCP. */
 export const registerSourceToBundleCommand = (
   cli: CliInstance,
   logger: Logger,

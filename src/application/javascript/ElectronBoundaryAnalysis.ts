@@ -1,3 +1,4 @@
+import { appendToMapList } from "../../domain/appendToMapList.js";
 import { isPossibleCachedDataCompilation } from "../../domain/javascript/electronDynamicCodeFacts.js";
 import type { JavaScriptJsonDocuments } from "./JavaScriptJsonDocuments.js";
 import { compareUnicodeCodePoints } from "../../domain/unicodeCodePointOrder.js";
@@ -13,29 +14,24 @@ import {
   type ResolveArtifactPathInput,
 } from "./JavaScriptArtifactPathResolution.js";
 
-/** One IPC fact retaining its exact owning artifact for graph projection. */
 export interface ElectronIpcRecord {
   readonly key: string;
   readonly file: JavaScriptArtifactFile;
   readonly finding: ElectronIpcFinding;
 }
 
-/** An unambiguous literal renderer-to-main static pairing. */
 export interface ElectronIpcPairing {
   readonly transmission: ElectronIpcRecord;
   readonly handler: ElectronIpcRecord;
 }
 
-/** Pairing state for one renderer transmission without overclaiming ambiguity. */
 export interface ElectronIpcPairingState {
   readonly transmission: ElectronIpcRecord;
   readonly candidates: readonly ElectronIpcRecord[];
   readonly status: "paired" | "ambiguous" | "unpaired";
-  /** An observed match that may have unseen competitors when coverage is incomplete. */
   readonly coverageLimitedCandidate: ElectronIpcRecord | null;
 }
 
-/** Flatten all per-file IPC facts into deterministic application records. */
 export const collectElectronIpcRecords = (
   analysis: JavaScriptArtifactAnalysis,
 ): readonly ElectronIpcRecord[] =>
@@ -49,7 +45,6 @@ export const collectElectronIpcRecords = (
     )
     .sort((left, right) => compareUnicodeCodePoints(left.key, right.key));
 
-/** One interpretation shared by summary and every graph pairing consumer. */
 export interface ElectronIpcContext {
   readonly records: readonly ElectronIpcRecord[];
   readonly owners: ReadonlyMap<string, string | null>;
@@ -57,7 +52,6 @@ export interface ElectronIpcContext {
   readonly pairings: readonly ElectronIpcPairing[];
 }
 
-/** Equal channel text only establishes a pairing within one proven application owner. */
 export const createElectronIpcContext = (
   analysis: JavaScriptArtifactAnalysis,
   applicationOwner: (file: JavaScriptArtifactFile) => string | null,
@@ -73,19 +67,22 @@ export const createElectronIpcContext = (
     .map((transmission) => {
       const owner = owners.get(transmission.key);
       const matching = matchingMainHandlers(handlerIndex, transmission.finding);
-      const candidates = matching.filter(
-        (handler) => owners.get(handler.key) === owner,
-      );
-      // Unknown ownership can conceal competing dispatch contexts. Different owners
-      // do not prove runtime isolation, so retain ambiguity rather than absence.
+      const candidates: ElectronIpcRecord[] = [];
+      let hasCandidateAuthority = false;
+      let hasUnknownOwner = false;
+      for (const handler of matching) {
+        const handlerOwner = owners.get(handler.key);
+        if (handlerOwner === owner) candidates.push(handler);
+        if (handler.finding.loader_authority === "candidate")
+          hasCandidateAuthority = true;
+        if (handlerOwner == null) hasUnknownOwner = true;
+      }
       const uncertain =
         !coverageComplete ||
         owner == null ||
         transmission.finding.loader_authority === "candidate" ||
-        matching.some(
-          ({ finding }) => finding.loader_authority === "candidate",
-        ) ||
-        matching.some((handler) => owners.get(handler.key) == null);
+        hasCandidateAuthority ||
+        hasUnknownOwner;
       return {
         transmission,
         candidates,
@@ -96,7 +93,7 @@ export const createElectronIpcContext = (
           candidates.length === 1 &&
           candidates[0]?.finding.loader_authority !== "candidate" &&
           isExactIpcHandler(candidates[0]) &&
-          !matching.some((handler) => owners.get(handler.key) == null)
+          !hasUnknownOwner
             ? (candidates[0] ?? null)
             : null,
         status:
@@ -124,23 +121,6 @@ interface MainHandlerIndex {
   readonly wildcardDynamic: readonly ElectronIpcRecord[];
 }
 
-const pushRecordBucket = (
-  map: Map<string, ElectronIpcRecord[]>,
-  key: string,
-  record: ElectronIpcRecord,
-): void => {
-  const bucket = map.get(key);
-  if (bucket === undefined) map.set(key, [record]);
-  else bucket.push(record);
-};
-
-/**
- * Index main handlers by literal channel, guarded literal invocation channels,
- * or wildcard dynamic receivers. An unresolved channel may receive any literal
- * channel, so it competes without ever pairing; a wrapper site whose
- * invocations all supplied literal channels is represented by their findings,
- * except guarded invocations, which still compete for their own channels.
- */
 const indexMainHandlers = (
   records: readonly ElectronIpcRecord[],
 ): MainHandlerIndex => {
@@ -151,7 +131,7 @@ const indexMainHandlers = (
     if (!isMainHandler(record)) continue;
     const { finding } = record;
     if (finding.channel !== null) {
-      pushRecordBucket(exactByChannel, finding.channel, record);
+      appendToMapList(exactByChannel, finding.channel, record);
       continue;
     }
     if (
@@ -159,7 +139,7 @@ const indexMainHandlers = (
       finding.invocation_channels === "literal"
     ) {
       for (const channel of new Set(finding.guarded_invocation_channels ?? []))
-        pushRecordBucket(guardedByChannel, channel, record);
+        appendToMapList(guardedByChannel, channel, record);
       continue;
     }
     wildcardDynamic.push(record);
@@ -188,7 +168,6 @@ const matchingMainHandlers = (
     }
     if (addedFromList) buckets += 1;
   }
-  // Each individual bucket preserves `records` order; sort only when merging multiple buckets.
   if (buckets > 1)
     matching.sort((left, right) =>
       compareUnicodeCodePoints(left.key, right.key),
@@ -196,30 +175,24 @@ const matchingMainHandlers = (
   return matching;
 };
 
-/**
- * Whether one analyzed source loads an Electron module.
- *
- * `analysis_coverage.applicability.electron` is the domain owner of this
- * question: it already excludes a `type-import`, a `require.resolve` that only
- * locates the module, a `worker` URL path, and a specifier that is a recovered
- * bundle module key. Reading the owned fact here keeps the boundary summary and
- * the published coverage view from disagreeing.
- */
 const electronModuleReferencedBy = ({
   javascript,
 }: AnalyzedJavaScriptArtifactFile): boolean =>
   javascript?.analysis_coverage.applicability.electron === "observed";
 
-/** Whether any analyzed source loads an Electron module. */
 const electronModuleReferenced = (
   analysis: JavaScriptArtifactAnalysis,
 ): boolean => analysis.files.some(electronModuleReferencedBy);
 
-/**
- * Every Electron boundary fact family the graph reports. A rejected
- * application projection keeps its static facts on the file node only, so
- * those facts are not part of the reported boundary surface.
- */
+const countWhere = <T>(
+  items: readonly T[],
+  predicate: (item: T) => boolean,
+): number => {
+  let count = 0;
+  for (const item of items) if (predicate(item)) count++;
+  return count;
+};
+
 export const electronBoundaryFactCount = (
   analysis: JavaScriptArtifactAnalysis,
 ): number =>
@@ -228,22 +201,32 @@ export const electronBoundaryFactCount = (
       count +
       (javascript === null || application_projection_failure !== undefined
         ? 0
-        : javascript.electron.browser_windows.filter(provenElectronFinding)
-            .length +
-          javascript.electron.context_bridge_apis.filter(provenElectronFinding)
-            .length +
-          javascript.electron.ipc.filter(provenElectronFinding).length +
-          javascript.electron.sender_validations.filter(provenElectronFinding)
-            .length +
-          javascript.electron.utility_processes.filter(provenElectronFinding)
-            .length +
-          javascript.electron.native_addon_bindings.filter(
+        : countWhere(
+            javascript.electron.browser_windows,
             provenElectronFinding,
-          ).length +
-          javascript.electron.protocols.filter(provenElectronFinding).length +
-          (javascript.electron.dynamic_code ?? []).filter(
+          ) +
+          countWhere(
+            javascript.electron.context_bridge_apis,
+            provenElectronFinding,
+          ) +
+          countWhere(javascript.electron.ipc, provenElectronFinding) +
+          countWhere(
+            javascript.electron.sender_validations,
+            provenElectronFinding,
+          ) +
+          countWhere(
+            javascript.electron.utility_processes,
+            provenElectronFinding,
+          ) +
+          countWhere(
+            javascript.electron.native_addon_bindings,
+            provenElectronFinding,
+          ) +
+          countWhere(javascript.electron.protocols, provenElectronFinding) +
+          countWhere(
+            javascript.electron.dynamic_code ?? [],
             isPossibleCachedDataCompilation,
-          ).length),
+          )),
     0,
   );
 
@@ -251,7 +234,6 @@ const provenElectronFinding = (finding: {
   readonly loader_authority?: "candidate" | undefined;
 }): boolean => finding.loader_authority !== "candidate";
 
-/** Candidate findings remain in the graph, but are not proven summary counts. */
 export const hasCandidateElectronFindings = (
   analysis: JavaScriptArtifactAnalysis,
 ): boolean =>
@@ -273,10 +255,6 @@ export const hasCandidateElectronFindings = (
       ),
   );
 
-/**
- * A completed static pass can still stop early, for example at the Electron
- * wrapper expansion budget. Syntax recovery and examination facts jointly own that verdict.
- */
 const electronExaminationLimited = ({
   javascript,
 }: AnalyzedJavaScriptArtifactFile): boolean => {
@@ -289,12 +267,6 @@ const electronExaminationLimited = ({
   );
 };
 
-/**
- * Electron-loading sources whose boundary facts may be missing from the
- * report: their analysis was interrupted or not started, their application
- * projection was rejected for the result budget, or their static examination
- * stopped at a resource limit or retained only partial syntax/semantics.
- */
 export const electronIncompleteSourceCount = (
   analysis: JavaScriptArtifactAnalysis,
 ): number =>
@@ -306,14 +278,6 @@ export const electronIncompleteSourceCount = (
       electronModuleReferencedBy(file),
   ).length;
 
-/**
- * Whether the Electron boundary summary came back empty or incomplete.
- * `undefined` means no analyzed source names Electron, which is unknown rather
- * than absent: unread sources and dynamic module names can hide its use.
- * `partial` means some facts were reported while other Electron-loading
- * sources were not fully examined or reported, so missing windows, preloads,
- * bridges, or IPC operations from those sources are unknown.
- */
 export const electronSemanticsState = (
   analysis: JavaScriptArtifactAnalysis,
 ): "recovered" | "partial" | "empty" | undefined =>
@@ -325,17 +289,10 @@ export const electronSemanticsState = (
         ? "partial"
         : "recovered";
 
-/** Summarize static Electron findings without treating gaps as absence. */
 export const summarizeElectronBoundaries = (
   analysis: JavaScriptArtifactAnalysis,
   ipcContext: ElectronIpcContext,
   directoryPaths?: ReadonlySet<string>,
-  /**
-   * Analysis view used only to describe coverage. A rejected application
-   * projection replaces a file with a placeholder in `analysis`, which would
-   * hide a retained Electron reference, so the caller passes the raw analysis
-   * and both outputs then share one coverage result.
-   */
   coverageAnalysis: JavaScriptArtifactAnalysis = analysis,
 ): ElectronBoundarySummary => {
   const files = new Map<string, JavaScriptArtifactFile>();
@@ -446,8 +403,6 @@ export const summarizeElectronBoundaries = (
       unpairedLiteralRendererTransmissions += 1;
   }
 
-  // The coverage state is read from the retained analysis so that a rejected
-  // projection cannot hide an Electron reference the graph still reports.
   const semantics = electronSemanticsState(coverageAnalysis);
   return {
     ...(semantics === undefined ? {} : { electron_semantics: semantics }),
@@ -495,7 +450,6 @@ const isRendererTransmission = ({ finding }: ElectronIpcRecord): boolean =>
 const isPairableRendererTransmission = (record: ElectronIpcRecord): boolean =>
   isRendererTransmission(record) && record.finding.operation !== "send-to-host";
 
-/** Only an ipcMain registration on the same literal channel can be paired. */
 const isExactIpcHandler = (handler: ElectronIpcRecord | undefined): boolean =>
   handler !== undefined &&
   handler.finding.receiver === undefined &&

@@ -4,6 +4,7 @@ import { performance } from "node:perf_hooks";
 import { Client, SdkError, SdkErrorCode } from "@modelcontextprotocol/client";
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { mcpPhaseBudgetRecovery } from "../../dist/config/mcpStartupBudgets.js";
+import { completeEvidenceClient } from "./complete-evidence.mjs";
 
 const RSS_SAMPLE_INTERVAL_MS = 10;
 const MAXIMUM_PROFILE_BUFFER_BYTES = 2 * 1_024 * 1_024;
@@ -25,14 +26,16 @@ export async function measureMcpStartup({
     stderr: "pipe",
   });
   let stderr = "";
-  transport.stderr?.on("data", (chunk) => {
-    stderr = boundedAppend(stderr, chunk.toString());
+  transport.stderr?.setEncoding("utf8").on("data", (text) => {
+    stderr = boundedAppend(stderr, text);
   });
   const rss = createLinuxRssSampler(() => transport.pid);
-  const client = new Client({
-    name: "package-startup-probe",
-    version: "1.0.0",
-  });
+  const client = completeEvidenceClient(
+    new Client({
+      name: "package-startup-probe",
+      version: "1.0.0",
+    }),
+  );
   const startedAt = performance.now();
   // One deadline for both phases. Each request also uses the time still left,
   // so a shorter first-catalog budget stops a pending initialize or tools/list
@@ -95,11 +98,15 @@ export async function profileMcpModuleLoading({
     env: { ...environment, NODE_DEBUG: "esm" },
     stderr: "pipe",
   });
-  transport.stderr?.on("data", (chunk) => profile.append(chunk.toString()));
-  const client = new Client({
-    name: "package-module-profile",
-    version: "1.0.0",
-  });
+  transport.stderr
+    ?.setEncoding("utf8")
+    .on("data", (chunk) => profile.append(chunk));
+  const client = completeEvidenceClient(
+    new Client({
+      name: "package-module-profile",
+      version: "1.0.0",
+    }),
+  );
   try {
     await withPhaseBudget(policy.doctor, () =>
       client.connect(transport, {
@@ -131,11 +138,14 @@ export const parseLinuxVmRssBytes = (status) => {
 export const createEsmModuleProfileCollector = (packageName = "rea-agents") => {
   const modules = new Set();
   let buffer = "";
+  let skipping = false;
+  let bufferedBytes = 0;
   let debugLines = 0;
   let truncated = false;
   const consume = (line) => {
     if (line.startsWith("ESM ")) debugLines += 1;
     for (const match of line.matchAll(/file:\/\/\/[^\s'",}\])]+/gu)) {
+      if (modules.has(match[0])) continue;
       if (modules.size >= MAXIMUM_PROFILE_MODULES) {
         truncated = true;
         break;
@@ -145,17 +155,33 @@ export const createEsmModuleProfileCollector = (packageName = "rea-agents") => {
   };
   return {
     append(chunk) {
-      buffer += chunk;
-      if (Buffer.byteLength(buffer) > MAXIMUM_PROFILE_BUFFER_BYTES) {
-        buffer = buffer.slice(-MAXIMUM_PROFILE_BUFFER_BYTES);
-        truncated = true;
+      // Bound one unfinished diagnostic line, independent of transport chunking.
+      let start = 0;
+      while (start < chunk.length) {
+        const end = chunk.indexOf("\n", start);
+        if (!skipping) {
+          const part = chunk.slice(start, end < 0 ? chunk.length : end);
+          bufferedBytes += Buffer.byteLength(part);
+          if (bufferedBytes > MAXIMUM_PROFILE_BUFFER_BYTES) {
+            truncated = true;
+            skipping = true;
+            buffer = "";
+          } else buffer += part;
+        }
+        if (end < 0) break;
+        if (!skipping) consume(buffer);
+        buffer = "";
+        skipping = false;
+        bufferedBytes = 0;
+        start = end + 1;
       }
-      const lines = buffer.split("\n");
-      buffer = lines.pop() ?? "";
-      for (const line of lines) consume(line);
     },
     result() {
-      if (buffer.length > 0) consume(buffer);
+      if (buffer.length > 0) {
+        consume(buffer);
+        bufferedBytes = 0;
+        buffer = "";
+      }
       const values = [...modules];
       const packageSegment = `/node_modules/${packageName}/`;
       return {

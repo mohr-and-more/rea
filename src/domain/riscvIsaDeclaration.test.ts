@@ -1,3 +1,4 @@
+import { vendorAttributeSection } from "../../tests/fixtures/elfVendorAttributes.js";
 import { describe, expect, it } from "vitest";
 import {
   parseRiscvAttributes,
@@ -6,40 +7,8 @@ import {
   riscvIsaDeclaration,
 } from "./riscvIsaDeclaration.js";
 
-const u32 = (value: number, little: boolean): number[] => {
-  const bytes = Buffer.alloc(4);
-  if (little) bytes.writeUInt32LE(value);
-  else bytes.writeUInt32BE(value);
-  return [...bytes];
-};
 const text = (value: string): number[] => [...Buffer.from(value, "latin1"), 0];
-
-/** One vendor subsection holding one scoped list, as toolchains emit it. */
-const section = (
-  attributes: readonly number[],
-  {
-    little = true,
-    vendor = "riscv",
-    scope = 1,
-  }: {
-    readonly little?: boolean;
-    readonly vendor?: string;
-    readonly scope?: number;
-  } = {},
-): Buffer => {
-  const scoped = [
-    scope,
-    ...u32(1 + 4 + attributes.length, little),
-    ...attributes,
-  ];
-  const name = text(vendor);
-  return Buffer.from([
-    0x41,
-    ...u32(4 + name.length + scoped.length, little),
-    ...name,
-    ...scoped,
-  ]);
-};
+const section = vendorAttributeSection("riscv");
 
 // Byte-for-byte the `.riscv.attributes` section LLVM 21 writes for
 // `-march=rv32imc -mabi=ilp32`: stack_align 16, then the ISA string.
@@ -263,5 +232,21 @@ describe("RISC-V Tag_RISCV_arch", () => {
     expect(declaration).toMatchObject({ status: "unavailable", arch });
     if (declaration.status !== "unavailable") return;
     expect(declaration.reason).toContain(reason);
+  });
+});
+
+it("preserves vendor extension order and detects a late versioned duplicate", () => {
+  const names = Array.from(
+    { length: 4096 },
+    (_, i) => "xvendor" + String(i) + "a",
+  );
+  const arch = "rv64i_" + names.join("_");
+  expect(riscvIsaDeclaration(arch)).toMatchObject({
+    status: "declared",
+    extensions: names,
+  });
+  expect(riscvIsaDeclaration(arch + "_xvendor0a2p1")).toMatchObject({
+    status: "unavailable",
+    reason: "Tag_RISCV_arch declares extension xvendor0a twice",
   });
 });

@@ -1,12 +1,4 @@
-import {
-  access,
-  mkdir,
-  readdir,
-  readFile,
-  symlink,
-  unlink,
-  writeFile,
-} from "node:fs/promises";
+import { mkdir, readdir, readFile, symlink, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -33,6 +25,7 @@ import {
   readers,
   retained,
   writeCaptureFolder,
+  exists,
 } from "./desktopCapture.fixture.js";
 
 const SETTINGS = ".config/notes/settings.ini";
@@ -49,13 +42,6 @@ const CONSENT = {
   ],
 };
 
-const exists = (path: string) =>
-  access(path).then(
-    () => true,
-    () => false,
-  );
-
-/** Export the notes capture, or `recorded` with its extra content, with `options`, into a fresh folder beside a folder for the withheld copies. */
 const exportWithheld = async (
   options: Record<string, unknown>,
   tasks: readonly unknown[] = [],
@@ -100,7 +86,6 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-/** The notes capture with its settings file at the baseline replaced by `text`. */
 const withSettings = (text: string): DesktopApplicationCapture => {
   const base = capture();
   const [first, ...rest] = base.state.checkpoints;
@@ -124,7 +109,6 @@ const withSettings = (text: string): DesktopApplicationCapture => {
   };
 };
 
-/** The notes capture with Documents owned and, at the baseline, a made-up database and a backup of it holding `backup`. */
 const withBackup = (
   database: string,
   backup: string,
@@ -229,22 +213,27 @@ it("retains the bundle cleanup owner when a later withheld copy fails", async ()
   expect(result.partialObservation).toMatchObject({
     normalized_result: { directory },
   });
-  expect(result.cleanupPrimary).toBeInstanceOf(Error);
+  expect(result.cleanupPrimary).toMatchObject({
+    _tag: "AnalysisInputError",
+    userMessage: "Output directory is not empty",
+    issues: [
+      expect.objectContaining({
+        path: ["withheld_copy"],
+        message: "Output directory is not empty",
+      }),
+    ],
+  });
   expect(result.secondaryFailures).toEqual([
     expect.objectContaining({ cleanupIncomplete: true }),
   ]);
-  expect(failures.length).toBeGreaterThan(0);
   const bundle = failures.find(({ owner }) => owner.resource === directory);
   const copy = failures.find(({ owner }) => owner.resource === occupied);
   expect(bundle).toBeDefined();
-  expect(copy).toBeDefined();
-  await bundle?.lease.release();
-  expect(result.cleanupIncomplete).toBe(true);
-  await expect(copy?.lease.release()).rejects.toThrow();
+  expect(copy).toBeUndefined();
   expect(await readFile(join(occupied, "keep"), "utf8")).toBe("existing");
-  await unlink(join(occupied, "keep"));
-  await copy?.lease.release();
+  await bundle?.lease.release();
   expect(result.cleanupIncomplete).toBe(false);
+  expect(await readFile(join(occupied, "keep"), "utf8")).toBe("existing");
   expect(projectAnalysisError(result)).toMatchObject({
     details: { partial_observation: { normalized_result: { directory } } },
   });
@@ -570,7 +559,15 @@ describe("exportDesktopApplication of withheld sign-in state", () => {
 
     const { root } = refused;
     const consent = join(root, "consent.json");
-    await writeFile(consent, JSON.stringify(CONSENT));
+    const consents = {
+      consents: Array.from({ length: 8_192 }, (_, index) => ({
+        ...CONSENT.consents[0]!,
+        subject: `record ${String(index)}`,
+      })),
+    };
+    const bytes = JSON.stringify(consents);
+    expect(Buffer.byteLength(bytes)).toBeGreaterThan(1024 * 1024);
+    await writeFile(consent, bytes);
     const { result, directory } = await exportWithheld({
       withhold: { paths: [SETTINGS] },
       seedWithheld: true,
@@ -583,7 +580,7 @@ describe("exportDesktopApplication of withheld sign-in state", () => {
     });
     expect(
       JSON.parse(await readFile(join(directory, "consent.json"), "utf8")),
-    ).toEqual(CONSENT);
+    ).toEqual(consents);
     expect(
       await readFile(join(directory, "envs/notes/env.toml"), "utf8"),
     ).not.toContain("[settings]");
@@ -644,7 +641,6 @@ describe("exportDesktopApplication of withheld sign-in state", () => {
 describe("exportDesktopApplication of dconf keys a sign-in changed", () => {
   it("refuses dconf keys the sign-in window changed and the seed holds, unless seeded with consent", async () => {
     const database = `${HOME}/.config/dconf/user`;
-    // Made-up dconf databases by their bytes, and the keys each dumps.
     const dumps: Readonly<Record<string, string>> = {
       "GVariant signed out": "[org/notes]\nwrap=true\n",
       "GVariant signed in": "[org/notes]\nwrap=true\nsession='e-made-up'\n",
@@ -657,7 +653,6 @@ describe("exportDesktopApplication of dconf keys a sign-in changed", () => {
         text: dumps[await readFile(path, "utf8")] ?? "",
       }),
     };
-    /** The notes capture signing in between its window's checkpoints, with the database at `seeded` by the seed. */
     const signedIn = (seeded: string) => {
       const base = capture();
       const [first, edited] = base.state.checkpoints;
@@ -716,7 +711,6 @@ describe("exportDesktopApplication of dconf keys a sign-in changed", () => {
     expect(message).not.toContain("e-made-up");
     expect(await exists(refused.directory)).toBe(false);
 
-    // Signed out again before the seed, the keys ship as they were before the sign-in.
     const reset = await exportWithheld(
       options,
       [],
@@ -775,7 +769,6 @@ describe("exportDesktopApplication of withheld paths and copies", () => {
   });
 
   it("refuses a withheld file too large for its setting, with no copy asked for", async () => {
-    // A made-up settings file past the 48 KiB a setting takes back.
     const large = `[ui]\nnote=${"x".repeat(50 * 1024)}\n`;
     const { result, directory } = await exportWithheld(
       { withhold: { paths: [SETTINGS] }, withheldCopy: undefined },
@@ -871,7 +864,6 @@ describe("exportDesktopApplication withheld copy destinations", () => {
   });
 
   it("refuses a seed file holding a withheld file's bytes under another name, naming both, and seeds a backup that differs", async () => {
-    // Made-up database bytes, never a real vault.
     const database = "e-made-up-kdbx-bytes-0001";
     const copied = await exportWithheld(
       { withhold: { paths: ["Documents/e-test.kdbx"] } },

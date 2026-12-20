@@ -1,4 +1,6 @@
+import { isPrintableAsciiByte } from "../domain/printableAscii.js";
 import { sha256Hex } from "../kernel/sha256Hex.js";
+import { hasDosMzMagic } from "../domain/dosMz.js";
 import type { ArtifactResourceScope } from "../resources/index.js";
 import { AnalysisArtifactChangedError } from "../domain/analysisErrorCore.js";
 import type { AnalysisError } from "../domain/analysisErrorBase.js";
@@ -87,8 +89,6 @@ const comLoaderSelection = (): GhidraComImportSelection => ({
   executableFormat: GHIDRA_COM_EXECUTABLE_FORMAT,
 });
 
-const isPrintable = (value: number): boolean => value >= 0x20 && value <= 0x7e;
-
 /**
  * Count `$`-terminated printable runs the way ComLoader.countDollarStrings does.
  *
@@ -104,12 +104,12 @@ const countDollarStrings = (data: Uint8Array): number => {
   const limit = data.length - minLength;
   let index = 0;
   while (index < limit && count < 3) {
-    if (!isPrintable(data[index]!)) {
+    if (!isPrintableAsciiByte(data[index]!)) {
       index += 1;
       continue;
     }
     let end = index + 1;
-    while (end < data.length && isPrintable(data[end]!)) end += 1;
+    while (end < data.length && isPrintableAsciiByte(data[end]!)) end += 1;
     let start = index;
     while (start < limit && start < end && count < 3) {
       let dollar = start + minLength;
@@ -163,8 +163,7 @@ export const selectGhidraComImport = (
 ): GhidraComImportSelection => {
   if (!filename.toLowerCase().endsWith(".com"))
     return binaryFallback("filename_extension");
-  if (bytes.length > 1 && bytes[0] === 0x4d && bytes[1] === 0x5a)
-    return binaryFallback("mz_signature");
+  if (hasDosMzMagic(bytes)) return binaryFallback("mz_signature");
   if (ghidraComRecognitionScore(bytes) < COM_SCORE_THRESHOLD)
     return binaryFallback("recognition_score");
   return comLoaderSelection();

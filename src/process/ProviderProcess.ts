@@ -1,3 +1,4 @@
+import { ProcessEventWaiters } from "./ProcessEventWaiters.js";
 import { err, ok, type Result } from "../domain/result.js";
 import { AnalysisCleanupRelease } from "../domain/analysisCleanupRelease.js";
 import type { AnalysisCleanupReleaseClaim } from "../domain/analysisErrorBase.js";
@@ -108,7 +109,9 @@ export interface ProviderProcessHandle extends Pick<
   readonly stderr: Readable | null;
   readonly exitCode: number | null;
   readonly signalCode: NodeJS.Signals | null;
-  /** True once an enforced process memory limit reported an allocation failure. */
+  /** True once an enforced process memory limit reported an allocation failure.
+   * A live owner emits `memory-limit` on the first transition to true.
+   */
   readonly memoryLimitReached?: boolean;
   /** True if a Windows backpressured stream was destroyed before output drained. */
   readonly outputIncomplete?: boolean;
@@ -258,6 +261,8 @@ export interface ProviderProcessSupervisorOptions {
    */
   readonly diagnosticRetention?: "head" | "tail";
   readonly onDiagnostic?: (event: ProviderProcessDiagnostic) => void;
+  /** Wake a waiter when a live process owner first observes a memory refusal. */
+  readonly onMemoryLimit?: () => void;
 }
 
 /** One output token located before retention applies, so it survives an exhausted budget. */
@@ -457,8 +462,8 @@ export class ProviderProcessSupervisor {
     ProviderProcessOutputTokenOptions;
   readonly #stdout = new ProcessOutputCapture();
   readonly #stderr = new ProcessOutputCapture();
-  readonly #exit = deferred<ProviderProcessExitObservation>();
-  readonly #outputClose = deferred<void>();
+  readonly #exit = new ProcessEventWaiters();
+  readonly #outputClose = new ProcessEventWaiters();
   #outputClosed = false;
   #outputIncomplete = false;
   #stdoutObservedBytes = 0;
@@ -503,7 +508,10 @@ export class ProviderProcessSupervisor {
         diagnosticEventWithLazySnapshot({ type: "output-close" }, raw),
       );
     }
-    this.#outputClose.resolve(undefined);
+    this.#outputClose.notify();
+  };
+  readonly #onMemoryLimit = (): void => {
+    this.#options.onMemoryLimit?.();
   };
   readonly #onError = (cause: Error): void => {
     this.#options.onDiagnostic?.({
@@ -551,6 +559,8 @@ export class ProviderProcessSupervisor {
     launch.process.once("exit", this.#onExit);
     launch.process.once("close", this.#onClose);
     launch.process.on("error", this.#onError);
+    if (this.#options.onMemoryLimit !== undefined)
+      launch.process.once("memory-limit", this.#onMemoryLimit);
     if (launch.process.exitCode !== null || launch.process.signalCode !== null)
       this.#recordExit(launch.process.exitCode, launch.process.signalCode);
   }
@@ -758,11 +768,7 @@ export class ProviderProcessSupervisor {
 
   /** Wait for process exit up to a caller-owned bounded interval. */
   async waitForExit(timeoutMs: number): Promise<boolean> {
-    return waitForProcessEvent(
-      this.#exitObservation !== undefined,
-      this.#exit.promise,
-      timeoutMs,
-    );
+    return this.#exit.wait(this.#exitObservation !== undefined, timeoutMs);
   }
 
   /** Wait until output streams close; omit the timeout to await physical completion.
@@ -772,12 +778,7 @@ export class ProviderProcessSupervisor {
     timeoutMs?: number,
     signal?: AbortSignal,
   ): Promise<boolean> {
-    return waitForProcessEvent(
-      this.#outputClosed,
-      this.#outputClose.promise,
-      timeoutMs,
-      signal,
-    );
+    return this.#outputClose.wait(this.#outputClosed, timeoutMs, signal);
   }
 
   /** Bound additional retained bytes while still draining all later output. */
@@ -887,11 +888,16 @@ export class ProviderProcessSupervisor {
   ): Promise<ProviderProcessStopResult> {
     if (this.launch.ownsProcessLifetime && this.#exitObservation === undefined)
       this.#stopRequested = true;
-    this.#stopPromise ??= this.#stop(options).then((result) => {
-      if (result.status === "incomplete") this.#stopPromise = undefined;
-      else if (result.status !== "not-owned") this.#release.confirm();
-      return result;
-    });
+    this.#stopPromise ??= this.#stop(options)
+      .then((result) => {
+        if (result.status === "incomplete") this.#stopPromise = undefined;
+        else if (result.status !== "not-owned") this.#release.confirm();
+        return result;
+      })
+      .catch((cause: unknown) => {
+        this.#stopPromise = undefined;
+        throw cause;
+      });
     return this.#stopPromise;
   }
 
@@ -910,6 +916,7 @@ export class ProviderProcessSupervisor {
     this.launch.process.off("exit", this.#onExit);
     this.launch.process.off("close", this.#onClose);
     this.launch.process.off("error", this.#onError);
+    this.launch.process.off("memory-limit", this.#onMemoryLimit);
   }
 
   /** Release event-loop references so incomplete cleanup does not prevent host exit. */
@@ -1131,7 +1138,7 @@ export class ProviderProcessSupervisor {
   #recordExit(code: number | null, signal: NodeJS.Signals | null): void {
     if (this.#exitObservation !== undefined) return;
     this.#exitObservation = { code, signal };
-    this.#exit.resolve(this.#exitObservation);
+    this.#exit.notify();
     const onDiagnostic = this.#options.onDiagnostic;
     if (onDiagnostic === undefined) return;
     const raw = this.#captureSnapshotRaw();
@@ -1221,6 +1228,7 @@ const diagnosticEventWithLazySnapshot = <
 };
 
 const EMPTY_CHUNKS: readonly Buffer[] = [];
+const DISCARDED_CHUNK = Buffer.alloc(0);
 const EMPTY_OUTPUT_BUFFER = Buffer.alloc(0);
 
 const materializeCapturedOutput = (
@@ -1254,6 +1262,8 @@ const snapshotOutputBuffer = (
 
 class ProcessOutputCapture {
   #chunks: Buffer[] = [];
+  #head = 0;
+  #headOffset = 0;
   // Copy-on-write: shared with pending lazy snapshots until the next mutation or reset.
   #sharedChunks = false;
   // not-an-allowance: retained length of a tail buffer that drops its front past the limit instead of refusing input.
@@ -1263,6 +1273,14 @@ class ProcessOutputCapture {
 
   get bytes(): number {
     return this.#bytes;
+  }
+
+  #activeChunks(): Buffer[] {
+    if (this.#head === 0 && this.#headOffset === 0) return this.#chunks;
+    const active = this.#chunks.slice(this.#head);
+    if (active.length > 0 && this.#headOffset > 0)
+      active[0] = active[0]!.subarray(this.#headOffset);
+    return active;
   }
 
   #mutableChunks(): Buffer[] {
@@ -1280,6 +1298,8 @@ class ProcessOutputCapture {
     } else {
       this.#chunks.length = 0;
     }
+    this.#head = 0;
+    this.#headOffset = 0;
     this.#bytes = 0;
     this.#start = 0;
   }
@@ -1306,32 +1326,53 @@ class ProcessOutputCapture {
   /** Drop the first `count` retained bytes and, after a cut, the rest of a character it split. */
   #dropFront(count: number, cut: boolean): void {
     let remaining = Math.max(0, count);
-    for (
-      let first = this.#chunks[0];
-      first !== undefined;
-      first = this.#chunks[0]
-    ) {
-      let drop = Math.min(remaining, first.byteLength);
+    while (this.#head < this.#chunks.length) {
+      const first = this.#chunks[this.#head]!;
+      const available = first.byteLength - this.#headOffset;
+      let drop = Math.min(remaining, available);
       // UTF-8 continuation bytes are 0b10xxxxxx.
       while (
         cut &&
-        drop < first.byteLength &&
-        ((first[drop] ?? 0) & 0xc0) === 0x80
+        drop < available &&
+        ((first[this.#headOffset + drop] ?? 0) & 0xc0) === 0x80
       )
         drop += 1;
-      if (drop === first.byteLength) this.#mutableChunks().shift();
-      else if (drop > 0)
-        this.#mutableChunks()[0] = Buffer.from(first.subarray(drop));
       this.#bytes -= drop;
       this.#start += drop;
       remaining -= Math.min(remaining, drop);
-      if (drop < first.byteLength) return;
+      if (drop === available) {
+        this.#chunks[this.#head] = DISCARDED_CHUNK;
+        this.#head += 1;
+        this.#headOffset = 0;
+      } else {
+        if (drop > 0) this.#headOffset += drop;
+        break;
+      }
+    }
+    if (this.#head === this.#chunks.length) {
+      if (this.#sharedChunks) {
+        this.#chunks = [];
+        this.#sharedChunks = false;
+      } else {
+        this.#chunks.length = 0;
+      }
+      this.#head = 0;
+      this.#headOffset = 0;
+    } else if (this.#head >= 64 && this.#head * 2 >= this.#chunks.length) {
+      this.#chunks = this.#chunks.slice(this.#head);
+      this.#head = 0;
+      this.#sharedChunks = false;
     }
   }
 
   snapshotRaw(observedBytes: number): RawOutputCapture {
-    if (this.#chunks.length === 0)
+    if (this.#head >= this.#chunks.length)
       return { chunks: EMPTY_CHUNKS, bytes: 0, observedBytes };
+    if (this.#head > 0 || this.#headOffset > 0) {
+      this.#chunks = this.#activeChunks();
+      this.#head = 0;
+      this.#headOffset = 0;
+    }
     this.#sharedChunks = true;
     return {
       chunks: this.#chunks,
@@ -1341,7 +1382,11 @@ class ProcessOutputCapture {
   }
 
   snapshot(observedBytes: number): ProviderProcessSnapshot["stdout"] {
-    return materializeCapturedOutput(this.#chunks, this.#bytes, observedBytes);
+    return materializeCapturedOutput(
+      this.#activeChunks(),
+      this.#bytes,
+      observedBytes,
+    );
   }
 
   snapshotRange(
@@ -1354,7 +1399,12 @@ class ProcessOutputCapture {
     const availableStart = Math.min(Math.max(start, this.#start), availableEnd);
     const chunks: Buffer[] = [];
     let offset = this.#start;
-    for (const chunk of this.#chunks) {
+    for (let index = this.#head; index < this.#chunks.length; index += 1) {
+      const raw = this.#chunks[index]!;
+      const chunk =
+        index === this.#head && this.#headOffset > 0
+          ? raw.subarray(this.#headOffset)
+          : raw;
       const chunkEnd = offset + chunk.byteLength;
       const from = Math.max(availableStart, offset);
       const to = Math.min(availableEnd, chunkEnd);
@@ -1372,24 +1422,6 @@ class ProcessOutputCapture {
   }
 }
 
-interface Deferred<Value> {
-  readonly promise: Promise<Value>;
-  readonly resolve: (value: Value) => void;
-}
-
-const deferred = <Value>(): Deferred<Value> => {
-  let resolver: ((value: Value) => void) | undefined;
-  const promise = new Promise<Value>((resolve) => {
-    resolver = resolve;
-  });
-  return {
-    promise,
-    resolve: (value) => {
-      resolver?.(value);
-    },
-  };
-};
-
 const waitForSpawn = (child: ChildProcess): Promise<void> =>
   new Promise((resolve, reject) => {
     const onSpawn = (): void => {
@@ -1403,31 +1435,3 @@ const waitForSpawn = (child: ChildProcess): Promise<void> =>
     child.once("spawn", onSpawn);
     child.once("error", onError);
   });
-
-const waitForProcessEvent = async (
-  observed: boolean,
-  event: Promise<unknown>,
-  timeoutMs: number | undefined,
-  signal?: AbortSignal,
-): Promise<boolean> => {
-  if (observed) return true;
-  if (signal?.aborted === true) return false;
-  let timer: NodeJS.Timeout | undefined;
-  let onAbort: (() => void) | undefined;
-  try {
-    return await Promise.race([
-      event.then(() => true),
-      new Promise<boolean>((resolve) => {
-        if (timeoutMs !== undefined)
-          timer = setTimeout(() => resolve(false), Math.max(0, timeoutMs));
-        if (signal !== undefined) {
-          onAbort = () => resolve(false);
-          signal.addEventListener("abort", onAbort, { once: true });
-        }
-      }),
-    ]);
-  } finally {
-    if (timer !== undefined) clearTimeout(timer);
-    if (onAbort !== undefined) signal?.removeEventListener("abort", onAbort);
-  }
-};

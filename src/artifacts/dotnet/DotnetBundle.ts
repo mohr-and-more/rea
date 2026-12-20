@@ -10,13 +10,14 @@ import {
   ArtifactPathRegistry,
   normalizeArtifactPath,
   ArtifactReaderFailure,
+  malformedArtifact,
+  truncatedArtifact,
   artifactFixedLimitFailure,
   artifactReaderLimitFailure,
   abortIfNeeded,
 } from "../../resources/index.js";
-import { strictUtf8Decoder } from "../../domain/strictUtf8.js";
+import { decodeStrictUtf8 } from "../../domain/strictUtf8.js";
 
-/** SHA-256 marker embedded by Microsoft's apphost; the preceding UInt64 is the header offset. */
 export const DOTNET_BUNDLE_SIGNATURE = Buffer.from(
   "8b1202b96a612038727b930214d7a03213f5b9e6efae3318ee3b2dce24b36aae",
   "hex",
@@ -35,10 +36,10 @@ export interface DotnetBundle {
   readonly majorVersion: number;
   readonly minorVersion: number;
   readonly headerOffset: number;
+  readonly manifestEnd: number;
   readonly files: readonly DotnetBundleFile[];
 }
 
-/** Scan [0, markerSearchEnd) for the first marker; header offsets use whole-file coordinates. */
 export const findDotnetBundleHeader = async (
   handle: FileHandle,
   size: number,
@@ -46,39 +47,69 @@ export const findDotnetBundleHeader = async (
   markerSearchEnd = size,
 ): Promise<number | undefined> => {
   abortIfNeeded(signal);
-  let tail = Buffer.alloc(0);
   if (markerSearchEnd === 0) return undefined;
-  for await (const value of readArtifactFileChunks(handle, {
-    end: markerSearchEnd - 1,
-    signal,
-  })) {
-    abortIfNeeded(signal);
-    const chunk: Buffer = value;
-    const bytes = Buffer.concat([tail, chunk]);
+  const SEAM_CARRY = 39;
+  const seam = Buffer.allocUnsafe(SEAM_CARRY * 2);
+  const seamReader = new BinaryReader(seam, true, "dotnet-bundle");
+  let tailLen = 0;
+  const checkMatches = (
+    bytes: Buffer,
+    reader: BinaryReader | undefined,
+  ): number | null | undefined => {
     for (
       let index = bytes.indexOf(DOTNET_BUNDLE_SIGNATURE);
       index >= 0;
       index = bytes.indexOf(DOTNET_BUNDLE_SIGNATURE, index + 1)
     ) {
       if (index < 8) continue;
-      const offset = new BinaryReader(bytes, true, "dotnet-bundle").word(
-        index - 8,
-        64,
-      );
-      // HostWriter.IsBundle uses the first apphost marker. Later markers may
-      // belong to embedded native apphosts, whose coordinates are not this host's.
-      if (offset === 0n) return undefined;
-      if (offset > BigInt(size - 12))
-        fail(".NET bundle header is outside the host file");
+      const offset = (
+        reader ?? new BinaryReader(bytes, true, "dotnet-bundle")
+      ).word(index - 8, 64);
+      if (offset === 0n || size < 12 || offset > BigInt(size - 12)) return null;
       return Number(offset);
     }
+    return undefined;
+  };
+  for await (const value of readArtifactFileChunks(handle, {
+    end: markerSearchEnd - 1,
+    signal,
+  })) {
+    abortIfNeeded(signal);
+    const chunk: Buffer = value;
+    if (chunk.length === 0) continue;
+    if (tailLen > 0) {
+      const headLen = Math.min(SEAM_CARRY, chunk.length);
+      chunk.copy(seam, tailLen, 0, headLen);
+      const seamResult = checkMatches(
+        seam.subarray(0, tailLen + headLen),
+        seamReader,
+      );
+      if (seamResult !== undefined)
+        return seamResult === null ? undefined : seamResult;
+    }
+    const chunkResult = checkMatches(chunk, undefined);
+    if (chunkResult !== undefined)
+      return chunkResult === null ? undefined : chunkResult;
     // A complete marker already examined must not be examined again.
-    tail = bytes.subarray(Math.max(0, bytes.length - 39));
+    if (chunk.length >= SEAM_CARRY) {
+      chunk.copy(seam, 0, chunk.length - SEAM_CARRY, chunk.length);
+      tailLen = SEAM_CARRY;
+    } else {
+      const total = tailLen + chunk.length;
+      if (total <= SEAM_CARRY) {
+        chunk.copy(seam, tailLen);
+        tailLen = total;
+      } else {
+        const drop = total - SEAM_CARRY;
+        seam.copyWithin(0, drop, tailLen);
+        chunk.copy(seam, tailLen - drop);
+        tailLen = SEAM_CARRY;
+      }
+    }
   }
   return undefined;
 };
 
-/** Read Microsoft's v1/v2/v6 manifest without loading an assembly or executing the host. */
 export const readDotnetBundle = async (
   handle: FileHandle,
   size: number,
@@ -87,17 +118,15 @@ export const readDotnetBundle = async (
   limits: DotnetBundleReaderLimits = DEFAULT_DOTNET_BUNDLE_READER_LIMITS,
 ): Promise<DotnetBundle> => {
   const cursor = new BundleCursor(handle, size, headerOffset, limits, signal);
-  const majorVersion = await cursor.u32();
-  const minorVersion = await cursor.u32();
+  const majorVersion = await cursor.readNumber("u32");
+  const minorVersion = await cursor.readNumber("u32");
   if (![1, 2, 6].includes(majorVersion) || minorVersion !== 0)
     throw new ArtifactReaderFailure(
       "unavailable",
       `Unsupported .NET bundle header ${majorVersion}.${minorVersion}; supported versions are 1.0, 2.0 and 6.0`,
     );
-  const count = await cursor.i32();
+  const count = await cursor.readNumber("i32");
   if (count < 0) fail(".NET bundle entry count is negative");
-  // Include the bundle ID length prefix and, starting at v2, the two
-  // configuration ranges and flags. Each row has a type and a path prefix.
   const minimumEntry = majorVersion === 6 ? 26 : 18;
   const afterBundleId = (majorVersion >= 2 ? 40 : 0) + count * minimumEntry;
   if (1 + afterBundleId > cursor.remainingBytes)
@@ -131,15 +160,9 @@ export const readDotnetBundle = async (
   }
   const files: DotnetBundleFile[] = [];
   const paths = new ArtifactPathRegistry({
+    group: "dotnet_bundle",
     maxParts: limits.path_parts,
     maxNodes: limits.path_nodes,
-    limitFailure: (field, maximum, required) =>
-      artifactReaderLimitFailure(
-        `artifact_limits.dotnet_bundle.${field}`,
-        maximum,
-        "count",
-        required,
-      ),
   });
   let expandedBytes = 0n;
   for (let index = 0; index < count; index++) {
@@ -153,7 +176,7 @@ export const readDotnetBundle = async (
       fail(
         `.NET bundle entry crosses the manifest or file boundary (entry ${index + 1}, offset ${declaredOffset}, stored size ${declaredStoredSize})`,
       );
-    const fileType = await cursor.u8();
+    const fileType = await cursor.readNumber("u8");
     const path = await cursor.string((count - index - 1) * minimumEntry);
     const offset = Number(declaredOffset);
     const storedSize = Number(declaredStoredSize);
@@ -207,10 +230,15 @@ export const readDotnetBundle = async (
     )
       fail(".NET bundle configuration location disagrees with its file table");
   }
-  return { majorVersion, minorVersion, headerOffset, files };
+  return {
+    majorVersion,
+    minorVersion,
+    headerOffset,
+    manifestEnd: cursor.position,
+    files,
+  };
 };
 
-/** Cached positional reads bound allocation and correctly handle short reads. */
 class BundleCursor {
   #position: number;
   #cache = new BinaryReader(Buffer.alloc(0), true, "dotnet-bundle");
@@ -226,13 +254,26 @@ class BundleCursor {
     this.#position = start;
   }
 
+  get position(): number {
+    return this.#position;
+  }
+
   get remainingBytes(): number {
     return this.size - this.#position;
   }
 
   #requireRemaining(length: number): number {
     const remaining = this.remainingBytes;
-    if (length > remaining) fail("Truncated .NET bundle manifest");
+    if (length > remaining)
+      throw truncatedArtifact(
+        "dotnet-bundle",
+        "Truncated .NET bundle manifest",
+        {
+          offset: this.#position,
+          availableBytes: remaining,
+          requiredBytes: length,
+        },
+      );
     return remaining;
   }
 
@@ -267,7 +308,12 @@ class BundleCursor {
           cacheOffset + read,
         );
         abortIfNeeded(this.signal);
-        if (reply.bytesRead === 0) fail("Truncated .NET bundle manifest");
+        if (reply.bytesRead === 0)
+          throw new ArtifactReaderFailure(
+            "integrity",
+            ".NET bundle manifest ended before the measured file size",
+            { integrityCheck: "read-coverage" },
+          );
         read += reply.bytesRead;
       }
       this.#cache = new BinaryReader(bytes, true, "dotnet-bundle");
@@ -278,19 +324,9 @@ class BundleCursor {
     return at;
   }
 
-  async u8(): Promise<number> {
-    const at = await this.#advance(1);
-    return this.#cache.u8(at);
-  }
-
-  async u32(): Promise<number> {
-    const at = await this.#advance(4);
-    return this.#cache.u32(at);
-  }
-
-  async i32(): Promise<number> {
-    const at = await this.#advance(4);
-    return this.#cache.i32(at);
+  async readNumber(kind: "u8" | "u32" | "i32"): Promise<number> {
+    const at = await this.#advance(kind === "u8" ? 1 : 4);
+    return this.#cache[kind](at);
   }
 
   async nonnegativeI64(): Promise<bigint> {
@@ -308,8 +344,7 @@ class BundleCursor {
   async string(minimumTailBytes: number): Promise<string> {
     let length = 0;
     for (let shift = 0; shift <= 28; shift += 7) {
-      const byte = await this.u8();
-      // BinaryReader.ReadString uses a nonnegative signed Int32 length.
+      const byte = await this.readNumber("u8");
       if (shift === 28 && byte > 7) fail("Invalid .NET bundle string length");
       length += (byte & 127) * 2 ** shift;
       if ((byte & 128) !== 0) continue;
@@ -321,17 +356,15 @@ class BundleCursor {
           "bytes",
           length,
         );
-      // Source failures are not encoding failures. Acquire bytes outside the
-      // decoder boundary so I/O and cancellation retain their original cause.
       const at = await this.#advance(length);
       const bytes = this.#cache.range(at, length, "manifest string");
       try {
-        return strictUtf8Decoder("preserve").decode(bytes);
+        return decodeStrictUtf8(bytes, "preserve");
       } catch (cause) {
-        throw new ArtifactReaderFailure(
-          "format",
+        throw malformedArtifact(
+          "dotnet-bundle",
           "Invalid UTF-8 in .NET bundle manifest",
-          { cause },
+          { cause, offset: this.#cacheOffset + at, field: "manifest-string" },
         );
       }
     }
@@ -360,5 +393,5 @@ const exactManifestInteger = (value: bigint): number => {
 };
 
 const fail = (message: string): never => {
-  throw new ArtifactReaderFailure("format", message);
+  throw malformedArtifact("dotnet-bundle", message);
 };

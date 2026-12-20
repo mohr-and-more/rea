@@ -16,6 +16,8 @@ import {
 import { createHarValidator } from "./HarSchema.js";
 import { HAR_CAPTURE_PROVIDER_IDENTITY } from "./CaptureProviderIdentities.js";
 import { sha256Hex } from "../../kernel/sha256Hex.js";
+import { trimTrailing } from "../../kernel/trimEdges.js";
+import { setJsonProperty } from "../../kernel/setJsonProperty.js";
 
 type DecodedCapture = Omit<
   WebNetworkCapture,
@@ -29,7 +31,6 @@ type Projection = Pick<
 const validateHarDocument = (raw: unknown) =>
   createHarValidator()(projectHar(raw, [], "validation").reported);
 
-/** Decode a retained HAR, validating a disposable projection of source facts. */
 export const decodeHarCapture = (
   text: string,
   sensitiveValues: readonly string[],
@@ -70,7 +71,6 @@ export const decodeHarCapture = (
     "container",
   );
   const records = entries.map((entry, ordinal): WebNetworkCaptureRecord => {
-    // Validate each original record even when a structural ancestor excludes it.
     const projected = projectRecordedHarEntry(entry, sensitiveValues);
     const projection: Projection = recordsExcluded
       ? {
@@ -120,19 +120,71 @@ export const decodeHarCapture = (
   };
 };
 
-/** Project producer-owned HAR entry facts without pretending another format is a HAR document. */
 export const projectRecordedHarEntry = (
   value: unknown,
   sensitiveValues: readonly string[],
 ): Projection => projectHar(value, sensitiveValues, "entry");
 
-/** Relative HTTP paths belong only to entries, never similarly named container extensions. */
 const projectHar = (
   value: unknown,
   sensitiveValues: readonly string[],
   scope: "validation" | "container" | "entry",
 ): Projection => {
-  const redact = scope !== "validation";
+  const maxDepth = captureBudgets().depth;
+  if (scope === "validation") {
+    const path: string[] = [];
+    const buildPointer = (): string => {
+      let ptr = "";
+      for (let i = 0; i < path.length; i += 1)
+        ptr = capturePointer(ptr, path[i]!);
+      return ptr;
+    };
+    const visitValidation = (item: unknown, depth: number): JsonValue => {
+      if (depth > maxDepth)
+        throw new CaptureFormatError(
+          { name: "nesting-depth", maximum: maxDepth },
+          `HAR exceeds max_nesting_depth (${String(maxDepth)} levels).`,
+          buildPointer(),
+        );
+      if (item instanceof LosslessNumber) return validationNumber(item.value);
+      if (
+        typeof item === "string" ||
+        item === null ||
+        typeof item === "boolean"
+      )
+        return item;
+      if (Array.isArray(item)) {
+        const out = new Array<JsonValue>(item.length);
+        for (let index = 0; index < item.length; index += 1) {
+          path.push(String(index));
+          out[index] = visitValidation(item[index], depth + 1);
+          path.pop();
+        }
+        return out;
+      }
+      if (captureObject(item)) {
+        const out: Record<string, JsonValue> = {};
+        for (const [key, child] of Object.entries(item)) {
+          path.push(key);
+          const projected = visitValidation(child, depth + 1);
+          path.pop();
+          setJsonProperty(out, key, projected);
+        }
+        return out;
+      }
+      throw new CaptureFormatError(
+        "malformed",
+        "HAR parser returned a non-JSON value.",
+        buildPointer(),
+      );
+    };
+    return {
+      reported: visitValidation(value, 0),
+      numeric_literals: [],
+      binary_fields: [],
+      redactions: [],
+    };
+  }
   const redactor = new CaptureRedaction(
     sensitiveValues,
     scope === "entry" ? value : undefined,
@@ -140,9 +192,7 @@ const projectHar = (
   const numeric_literals: Projection["numeric_literals"] = [];
   const binary_fields: Projection["binary_fields"] = [];
   const projectNumber = (item: LosslessNumber, pointer: string): JsonValue => {
-    // Evidence publishes an unsafe number as null; the schema must still judge it as a number.
-    if (!redact) return validationNumber(item.value);
-    const number = redactor.number(item, pointer, redact);
+    const number = redactor.number(item, pointer);
     if (number === null) return null;
     numeric_literals.push({
       pointer,
@@ -157,10 +207,10 @@ const projectHar = (
     depth: number,
     parent?: Readonly<Record<string, unknown>>,
   ): JsonValue => {
-    if (depth > captureBudgets().depth)
+    if (depth > maxDepth)
       throw new CaptureFormatError(
-        { name: "nesting-depth", maximum: captureBudgets().depth },
-        `HAR exceeds max_nesting_depth (${String(captureBudgets().depth)} levels).`,
+        { name: "nesting-depth", maximum: maxDepth },
+        `HAR exceeds max_nesting_depth (${String(maxDepth)} levels).`,
         pointer,
       );
     if (
@@ -176,8 +226,7 @@ const projectHar = (
         pointer === "/response/content/text" &&
         parent?.encoding === "base64"
       ) {
-        const bytes = decodeHarBase64(item, pointer);
-        const contentBase64 = bytes.toString("base64");
+        const { bytes, contentBase64 } = decodeHarBase64(item, pointer);
         const sha256 = sha256Hex(bytes);
         const hidden =
           redactor.sensitiveBytes(bytes) ||
@@ -215,47 +264,51 @@ const projectHar = (
           return null;
         }
       }
-      return redact
-        ? redactor.text(
-            item,
-            pointer,
-            scope === "entry"
-              ? redactor.harTransportUrl(pointer, parent)
-              : undefined,
-          )
-        : item;
+      return redactor.text(
+        item,
+        pointer,
+        scope === "entry"
+          ? redactor.harTransportUrl(pointer, parent)
+          : undefined,
+      );
     }
     if (item === null || typeof item === "boolean") return item;
     if (Array.isArray(item))
       return item.map((child, index) =>
         visit(child, capturePointer(pointer, String(index)), depth + 1),
       );
-    if (captureObject(item))
-      return Object.fromEntries(
-        Object.entries(item).flatMap(([key, child]) => {
-          if (
-            redact &&
-            sensitiveValues.some((literal) => key.includes(literal))
-          ) {
-            const beforeNumbers = numeric_literals.length;
-            const beforeBinaries = binary_fields.length;
-            const beforeRedactions = redactor.redactions.length;
-            visit(child, capturePointer(pointer, key), depth + 1, item);
-            numeric_literals.splice(beforeNumbers);
-            binary_fields.splice(beforeBinaries);
-            redactor.redactions.splice(beforeRedactions);
-            redactor.redactions.push({
-              pointer,
-              reason: "explicit-sensitive-value",
-              scope: "property-name",
-            });
-            return [];
-          }
-          return [
-            [key, visit(child, capturePointer(pointer, key), depth + 1, item)],
-          ];
-        }),
-      );
+    if (captureObject(item)) {
+      const checkSensitive = sensitiveValues.length > 0;
+      const out: Record<string, JsonValue> = {};
+      for (const [key, child] of Object.entries(item)) {
+        if (
+          checkSensitive &&
+          sensitiveValues.some((literal) => key.includes(literal))
+        ) {
+          const beforeNumbers = numeric_literals.length;
+          const beforeBinaries = binary_fields.length;
+          const beforeRedactions = redactor.redactions.length;
+          visit(child, capturePointer(pointer, key), depth + 1, item);
+          numeric_literals.splice(beforeNumbers);
+          binary_fields.splice(beforeBinaries);
+          redactor.redactions.splice(beforeRedactions);
+          redactor.redactions.push({
+            pointer,
+            reason: "explicit-sensitive-value",
+            scope: "property-name",
+          });
+          continue;
+        }
+        const value = visit(
+          child,
+          capturePointer(pointer, key),
+          depth + 1,
+          item,
+        );
+        setJsonProperty(out, key, value);
+      }
+      return out;
+    }
     throw new CaptureFormatError(
       "malformed",
       "HAR parser returned a non-JSON value.",
@@ -270,10 +323,6 @@ const projectHar = (
   };
 };
 
-/**
- * A JSON number lexeme as the validation copy carries it: its nearest double, unless rounding or
- * overflow erased a fractional part, so the schema's `integer` checks the lexeme, not the double.
- */
 const validationNumber = (literal: string): number => {
   const nearest = Number(literal);
   if (integerLexeme(literal)) return nearest;
@@ -281,19 +330,18 @@ const validationNumber = (literal: string): number => {
   return literal.startsWith("-") ? -0.5 : 0.5;
 };
 
-/** Whether a JSON number lexeme denotes an integer, decided from its digits and exponent. */
 const integerLexeme = (literal: string): boolean => {
   const match = /^-?(\d+)(?:\.(\d+))?(?:[eE]([+-]?\d+))?$/.exec(literal);
   if (match === null) return false;
   const [, whole = "", fraction = "", exponent = "0"] = match;
   const digits = `${whole}${fraction}`;
-  const significant = digits.replace(/0+$/, "");
-  if (/^0*$/.test(significant)) return true;
+  const significant = trimTrailing(digits, (character) => character === "0");
+  if (significant.length === 0) return true;
   const trailingZeros = digits.length - significant.length;
   return Number(exponent) - fraction.length + trailingZeros >= 0;
 };
 
-const decodeHarBase64 = (value: string, pointer: string): Buffer => {
+const decodeHarBase64 = (value: string, pointer: string) => {
   const compact = value.replace(/[\t\n\r ]/g, "");
   if (!isCanonicalBase64(compact))
     throw new CaptureFormatError(
@@ -301,5 +349,5 @@ const decodeHarBase64 = (value: string, pointer: string): Buffer => {
       "HAR content declares base64 but its text is not valid canonical base64 (ASCII whitespace is allowed).",
       pointer,
     );
-  return Buffer.from(compact, "base64");
+  return { bytes: Buffer.from(compact, "base64"), contentBase64: compact };
 };

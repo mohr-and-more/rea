@@ -1,6 +1,7 @@
 import { createRequire } from "node:module";
 import { valid } from "semver";
 import { z } from "zod";
+import { pinnedSkillText } from "./cursor-plugin-bundle.mjs";
 import {
   githubReleaseReference,
   plainReleaseNumbers,
@@ -70,21 +71,23 @@ export async function requireCompleteReleaseHistory(run) {
     );
 }
 
+export async function resolveReleaseCommit(run, ref) {
+  return sha.parse(
+    (
+      await run("git", [
+        "rev-parse",
+        "--verify",
+        "--end-of-options",
+        `${ref}^{commit}`,
+      ])
+    ).trim(),
+  );
+}
+
 export async function readReleaseHistory(run, base, target) {
   await requireCompleteReleaseHistory(run);
-  const resolve = async (ref) =>
-    sha.parse(
-      (
-        await run("git", [
-          "rev-parse",
-          "--verify",
-          "--end-of-options",
-          `${ref}^{commit}`,
-        ])
-      ).trim(),
-    );
-  const baseSha = await resolve(base);
-  const targetSha = await resolve(target);
+  const baseSha = await resolveReleaseCommit(run, base);
+  const targetSha = await resolveReleaseCommit(run, target);
   await run("git", ["merge-base", "--is-ancestor", baseSha, targetSha]);
   const text = await run("git", [
     "log",
@@ -263,18 +266,14 @@ function requiredCredits(inventory, { references, links, prose }) {
 }
 
 function verifyEditorialCredits(inventory, bullets) {
-  const known = new Set(inventory.pullRequests.map((pr) => pr.number));
-  const issues = new Set(
-    inventory.pullRequests.flatMap((pr) =>
-      pr.issues
-        .filter(
-          (item) =>
-            item.repository.nameWithOwner.toLowerCase() ===
-            inventory.repository.toLowerCase(),
-        )
-        .map((item) => item.number),
-    ),
-  );
+  const referencesInRelease = new Set();
+  const repository = inventory.repository.toLowerCase();
+  for (const pr of inventory.pullRequests) {
+    referencesInRelease.add(pr.number);
+    for (const issue of pr.issues)
+      if (issue.repository.nameWithOwner.toLowerCase() === repository)
+        referencesInRelease.add(issue.number);
+  }
   const eligible = new Set(
     unique([
       ...inventory.pullRequests.flatMap((pr) => prCredits(inventory, pr)),
@@ -290,7 +289,7 @@ function verifyEditorialCredits(inventory, bullets) {
     const bullet = bulletCredits(parts, inventory.repository);
     const { references, thanked } = bullet;
     for (const number of references)
-      if (!known.has(number) && !issues.has(number))
+      if (!referencesInRelease.has(number))
         errors.push(`Unknown release reference #${number}`);
     for (const { handle, context } of requiredCredits(inventory, bullet)) {
       const required = requiredByContext.get(context) ?? new Set();
@@ -312,16 +311,14 @@ function verifyEditorialCredits(inventory, bullets) {
 }
 
 function editorialReleaseBlocks(notes, blocks, inventory) {
-  const record = contributionRecord(inventory).trim();
   const summary = contributionSummary(inventory).trim();
-  const summaryOffset = notes.length - summary.length;
-  const expected = notes.endsWith(summary) ? summary : record;
-  const contributionStart =
-    expected === summary
-      ? blocks.find(({ offset }) => offset === summaryOffset)
-      : blocks.find(
-          ({ heading }) => heading === "### Complete contribution record",
-        );
+  const compact = notes.endsWith(summary);
+  const expected = compact ? summary : contributionRecord(inventory).trim();
+  const contributionStart = compact
+    ? blocks.find(({ offset }) => offset === notes.length - summary.length)
+    : blocks.find(
+        ({ heading }) => heading === "### Complete contribution record",
+      );
   const start = contributionStart?.offset;
   if (start === undefined || notes.slice(start).trim() !== expected)
     throw new Error(
@@ -381,6 +378,11 @@ export function verifyReleaseNotes(raw, text, body) {
   };
 }
 
+const GITHUB_ACTIONS_EXAMPLE = "examples/github-actions/rea-analysis.yml";
+const CURSOR_SKILL = ".cursor-plugin/skills/reverse-engineer-anything/SKILL.md";
+const GITHUB_ACTIONS_EXAMPLE_PIN =
+  /(?<=--save-exact rea-agents@)\S+(?= # x-release-please-version$)/mu;
+
 const VERSION_ONLY_PLUGIN_METADATA = new Set([
   ".claude-plugin/plugin.json",
   ".codex-plugin/plugin.json",
@@ -420,22 +422,44 @@ function pluginMetadataWithoutVersions(path, text) {
   return JSON.stringify(manifest);
 }
 
-/**
- * Plugin metadata also carries behavior, so a release may change only
- * its version, pinned server launch, and exact REA marketplace version. Any other difference, an unreadable
- * side, or a manifest added by the release counts as a product change.
- */
-async function changesOnlyPluginVersions(run, path, from, to) {
+/** Check the release-owned version fields in files that also specify behavior. */
+async function changesOnlyReleaseVersions(run, path, from, to, version) {
   try {
+    const before = await run("git", ["show", `${from}:${path}`]);
+    const after = await run("git", ["show", `${to}:${path}`]);
+    if (path === CURSOR_SKILL) {
+      const basePackage = z
+        .object({
+          name: z.literal("rea-agents"),
+          version: releaseInventorySchema.shape.version,
+        })
+        .parse(JSON.parse(await run("git", ["show", `${from}:package.json`])));
+      const authored = await run("git", [
+        "show",
+        `${from}:.agents/skills/reverse-engineer-anything/SKILL.md`,
+      ]);
+      // Match the generator's LF comparison without allowing edits to either copy.
+      const normalized = authored.replaceAll("\r\n", "\n");
+      return (
+        basePackage.version !== version &&
+        before.replaceAll("\r\n", "\n") ===
+          pinnedSkillText(normalized, basePackage.name, basePackage.version) &&
+        after.replaceAll("\r\n", "\n") ===
+          pinnedSkillText(normalized, basePackage.name, version)
+      );
+    }
+    if (path === GITHUB_ACTIONS_EXAMPLE) {
+      const pin = GITHUB_ACTIONS_EXAMPLE_PIN.exec(before)?.[0];
+      return (
+        pin !== undefined &&
+        valid(pin) === pin &&
+        pin !== version &&
+        after === before.replace(GITHUB_ACTIONS_EXAMPLE_PIN, version)
+      );
+    }
     return (
-      pluginMetadataWithoutVersions(
-        path,
-        await run("git", ["show", `${from}:${path}`]),
-      ) ===
-      pluginMetadataWithoutVersions(
-        path,
-        await run("git", ["show", `${to}:${path}`]),
-      )
+      pluginMetadataWithoutVersions(path, before) ===
+      pluginMetadataWithoutVersions(path, after)
     );
   } catch {
     return false;
@@ -467,16 +491,7 @@ export async function verifyInventoryHistory(run, raw, source) {
       if (!numbers.has(number))
         throw new Error(`Commit refers to missing PR #${number}`);
   if (source !== undefined) {
-    const resolved = sha.parse(
-      (
-        await run("git", [
-          "rev-parse",
-          "--verify",
-          "--end-of-options",
-          `${source}^{commit}`,
-        ])
-      ).trim(),
-    );
+    const resolved = await resolveReleaseCommit(run, source);
     const parent = (await run("git", ["rev-parse", `${resolved}^1`])).trim();
     if (parent !== inventory.target)
       throw new Error(
@@ -515,8 +530,16 @@ export async function verifyInventoryHistory(run, raw, source) {
     for (const path of paths) {
       if (allowed.has(path)) continue;
       if (
-        VERSION_ONLY_PLUGIN_METADATA.has(path) &&
-        (await changesOnlyPluginVersions(run, path, inventory.target, resolved))
+        (VERSION_ONLY_PLUGIN_METADATA.has(path) ||
+          path === GITHUB_ACTIONS_EXAMPLE ||
+          path === CURSOR_SKILL) &&
+        (await changesOnlyReleaseVersions(
+          run,
+          path,
+          inventory.target,
+          resolved,
+          inventory.version,
+        ))
       )
         continue;
       product.push(path);

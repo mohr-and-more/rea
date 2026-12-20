@@ -25,6 +25,7 @@ env/
 *~
 
 # Local agent tooling
+.claude/
 .codex/
 .devin/
 .factory/
@@ -58,7 +59,7 @@ Thumbs.db
 /website/public/examples/notes-example.zip
 /website/public/deployment.json
 /website/public/sitemap.xml
-/website/public/assets/social-card.png
+/website/public/assets/rea-social-card.png
 /website/.venv/
 
 # Local Cloudflare development state
@@ -103,3 +104,8 @@ website/.i18n-*/
 /REA-CURL-INVESTIGATION.md
 /REA-IMPLEMENTATION-PLAN.md
 /REA-SETUP-TODO.md
+
+# Local design tool files (Impeccable).
+.impeccable/
+PRODUCT.md
+DESIGN.md

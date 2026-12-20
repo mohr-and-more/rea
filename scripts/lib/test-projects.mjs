@@ -1,49 +1,45 @@
 import { matchesGlob } from "node:path";
 
+const groupedProjects = (group, projects) =>
+  projects.map(({ name, ...settings }) => ({ name, group, ...settings }));
+
 /** Canonical file ownership shared by Vitest and development-test planning. */
-export const SOURCE_TEST_PROJECTS = [
+export const SOURCE_TEST_PROJECTS = groupedProjects("source", [
   {
     name: "domain",
-    group: "source",
     isolate: false,
     include: ["src/{contracts,domain,kernel,ports}/**/*.test.ts"],
   },
   {
     name: "services",
-    group: "source",
     isolate: false,
     include: ["src/application/**/*.test.ts"],
   },
   {
     name: "adapters",
-    group: "source",
     include: [
       "src/*.test.ts",
-      "src/{android,apkSignature,apktool,jeb,adb,artifacts,browser,compression,config,cutter,desktop,dotnet,electron,erlang,evm,firmware,flutter,frida,pcap,ghidra,go,gpu,hopper,hopperPaths,ida,inspector,java,javascript,kuna,main,native,nuget,process,providers,python,reference,resources,rust,server,sqlite,uefi,v8,wasm,windows}/**/*.test.ts",
+      "src/{android,apkSignature,apktool,jeb,adb,artifacts,browser,captures,compression,config,cutter,deb,desktop,dotnet,electron,erlang,evm,firmware,flutter,frida,pcap,ghidra,go,gpu,hopper,hopperPaths,ida,inspector,java,javascript,kuna,labview,main,native,nuget,oci,process,providers,python,reference,resources,rizin,rust,server,sqlite,uefi,v8,vsix,wasm,windows,yara}/**/*.test.ts",
     ],
   },
   {
     name: "composition",
-    group: "source",
     isolate: false,
     include: ["tests/composition/**/*.test.ts"],
   },
   {
     name: "conformance",
-    group: "source",
     isolate: false,
     include: ["tests/conformance/**/*.test.ts"],
     exclude: ["tests/conformance/providers/hopper/realHopperSearch.test.ts"],
   },
   {
     name: "evaluation",
-    group: "source",
     isolate: false,
     include: ["tests/evaluation/**/*.test.ts"],
   },
   {
     name: "ui-evidence",
-    group: "source",
     isolate: false,
     include: [
       "ui/blueprint/**/*.test.mjs",
@@ -53,17 +49,15 @@ export const SOURCE_TEST_PROJECTS = [
   },
   {
     name: "ui-runtime",
-    group: "source",
     // UI setup and Studio server tests start their own processes and own
     // temporary homes and loopback ports.
     include: ["ui/browser-setup.test.mjs", "ui/studio-server.test.mjs"],
   },
-];
+]);
 
-export const BUILT_TEST_PROJECTS = [
+export const BUILT_TEST_PROJECTS = groupedProjects("built", [
   {
     name: "boundary",
-    group: "built",
     include: [
       "tests/boundary/**/*.test.ts",
       "tests/conformance/providers/hopper/realHopperSearch.test.ts",
@@ -76,32 +70,27 @@ export const BUILT_TEST_PROJECTS = [
   },
   {
     name: "cli-boundary",
-    group: "built",
     isolate: false,
     include: ["tests/boundary/cli/**/*.test.ts"],
   },
   {
     name: "process-boundary",
-    group: "built",
     include: ["tests/boundary/process/**/*.test.ts"],
   },
   {
     name: "mcp-boundary",
-    group: "built",
     isolate: false,
     include: ["tests/boundary/mcp/**/*.test.ts"],
   },
   {
     name: "acceptance",
-    group: "built",
     include: ["tests/acceptance/**/*.test.ts"],
   },
   {
     name: "process-global",
-    group: "built",
     include: ["tests/process-global/**/*.test.ts"],
   },
-];
+]);
 
 const ALL_TEST_PROJECTS = [...SOURCE_TEST_PROJECTS, ...BUILT_TEST_PROJECTS];
 

@@ -118,12 +118,21 @@ export const jsonRpcErrorResponse = (
   status: number,
   code: number,
   message: string,
+  headers: Readonly<Record<string, string>> = {},
 ): Response =>
   Response.json(
     { jsonrpc: "2.0", error: { code, message }, id: null },
-    { status },
+    { status, headers },
   );
 const jsonError = jsonRpcErrorResponse;
+
+/**
+ * Seconds a client should wait before retrying a refused dispatch. The permit
+ * clears when the pending dispatch finishes, which is bounded by the caller's
+ * own upload rather than by a server timer, so one second keeps a retrying
+ * client well inside that window without adding a second bound to enforce.
+ */
+const CAPACITY_RETRY_AFTER_SECONDS = 1;
 
 const protocolOf = (instance: McpServer | Server): Server =>
   "server" in instance ? instance.server : instance;
@@ -309,6 +318,8 @@ const closeAsOwner = (session: LiveSession): Promise<void> => {
 export class McpSessionSlot {
   #live: LiveSession | undefined;
   #arming: Promise<LiveSession> | undefined;
+  /** Initialize replacements run one at a time. The next starts after the previous response exists. */
+  #handover: Promise<void> = Promise.resolve();
   #closed = false;
   #hookRan = false;
   #draining = false;
@@ -351,6 +362,10 @@ export class McpSessionSlot {
 
   async #handle(request: Request): Promise<Response> {
     if (this.#closed) return SHUTTING_DOWN();
+    // A presented session id is never a new client. Arming here would accept a
+    // stale id as initialize, because the SDK does not validate that header
+    // on an initialization request.
+    if (request.headers.has("mcp-session-id")) return this.#presented(request);
     const initialization = await classifyInitializePost(request);
     if (initialization === "batch")
       return jsonError(
@@ -358,12 +373,36 @@ export class McpSessionSlot {
         -32600,
         "Initialize must be a single JSON-RPC object, not a batch",
       );
+    if (initialization === "initialize")
+      return this.#enqueueInitialize(request);
+    return this.#useCurrent(request);
+  }
+
+  /**
+   * Claim the initialize queue before awaiting. Two new clients then cannot
+   * both close one session and share the transport that replaces it.
+   */
+  #enqueueInitialize(request: Request): Promise<Response> {
+    const previous = this.#handover;
+    let release = (): void => undefined;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const settled = previous.then(
+      () => undefined,
+      () => undefined,
+    );
+    this.#handover = settled.then(() => gate);
+    return settled.then(() => this.#openInitialize(request)).finally(release);
+  }
+
+  async #openInitialize(request: Request): Promise<Response> {
+    if (this.#closed) return SHUTTING_DOWN();
     if (this.#draining) await this.#live?.transport.close();
     if (this.#closed) return SHUTTING_DOWN();
     const open = this.#live;
     if (
       open?.transport.sessionId !== undefined &&
-      initialization === "initialize" &&
       // A client that left while its initialize was probed would evict the session for nobody.
       !request.signal.aborted
     ) {
@@ -371,6 +410,11 @@ export class McpSessionSlot {
       this.logger?.info("MCP HTTP session replaced by a new client");
       await closeAsOwner(open);
     }
+    return this.#useCurrent(request);
+  }
+
+  async #useCurrent(request: Request): Promise<Response> {
+    if (this.#draining) await this.#live?.transport.close();
     if (this.#closed) return SHUTTING_DOWN();
     const session = await this.#current();
     // Shutdown may have closed the slot while this request was arming it.
@@ -378,9 +422,30 @@ export class McpSessionSlot {
     return session.handle(request);
   }
 
+  /** Answer one request that already named a session. Never arms a transport. */
+  async #presented(request: Request): Promise<Response> {
+    const presented = request.headers.get("mcp-session-id");
+    const matches = (
+      session: LiveSession | undefined,
+    ): session is LiveSession =>
+      presented !== null &&
+      session !== undefined &&
+      session.transport.sessionId !== undefined &&
+      session.transport.sessionId === presented;
+    // An unmatched id must not join the drain. A timeout there would answer 503.
+    if (!matches(this.#live)) return SESSION_NOT_FOUND();
+    if (this.#draining) await this.#live?.transport.close();
+    if (this.#closed) return SHUTTING_DOWN();
+    const current = this.#live;
+    if (!matches(current)) return SESSION_NOT_FOUND();
+    return current.handle(request);
+  }
+
   /** Cancel and drain MCP work before any shared provider shutdown hook can run. */
   async prepareShutdown(): Promise<void> {
     this.#closed = true;
+    // A queued initialize must observe the closed slot before it can arm.
+    await this.#handover.catch(() => undefined);
     await this.#arming?.catch(() => undefined);
     const open = this.#live;
     // The session stays owned until its shutdown succeeds, so a retry can finish it.
@@ -530,13 +595,23 @@ export const serveStreamableHttp = async (
       serve: (request, response, context) =>
         serveNodeRequest(target, request, response, context),
       refuse: (reason) =>
-        jsonError(
-          503,
-          -32000,
-          reason === "capacity"
-            ? "HTTP request capacity is full; retry after pending dispatches finish"
-            : "HTTP response cleanup failed; this server is not accepting new requests",
-        ),
+        // Capacity is transient and clears when a pending dispatch finishes, so
+        // it is answered with 429 and Retry-After. A cleanup failure is terminal
+        // for this listener and stays 503 with no Retry-After. A client that
+        // retries any non-2xx response still retries the terminal case; the two
+        // are distinguishable only by status or Retry-After.
+        reason === "capacity"
+          ? jsonError(
+              429,
+              -32000,
+              "HTTP request capacity is full; retry after pending dispatches finish",
+              { "retry-after": String(CAPACITY_RETRY_AFTER_SECONDS) },
+            )
+          : jsonError(
+              503,
+              -32000,
+              "HTTP response cleanup failed; this server is not accepting new requests",
+            ),
     },
   );
   const prepareTransportShutdown = stagedClose([
@@ -563,18 +638,12 @@ export const serveStreamableHttp = async (
     if (bound === null || typeof bound === "string")
       throw new TypeError("MCP HTTP listener has no TCP address");
     const endpoint = new URL(endpointUrl(bound));
+    // Configuration supplies canonical names; the listener does not reinterpret them.
+    const declaredHosts = options.allowedHosts ?? [];
     const loopbackHosts = hostHeaderAllowlist(host, bound.address);
-    if (loopbackHosts !== undefined) {
-      allowedHosts = loopbackHosts;
-    } else {
-      // Configuration supplies canonical names; the listener does not reinterpret them.
-      if (
-        options.allowedHosts === undefined ||
-        options.allowedHosts.length === 0
-      )
-        throw new StreamableHttpHostAllowlistError(bound.address);
-      allowedHosts = [...options.allowedHosts];
-    }
+    if (loopbackHosts === undefined && declaredHosts.length === 0)
+      throw new StreamableHttpHostAllowlistError(bound.address);
+    allowedHosts = [...new Set([...(loopbackHosts ?? []), ...declaredHosts])];
     const announcedHost = allowedHosts.includes(endpoint.hostname)
       ? endpoint.hostname
       : allowedHosts[0];

@@ -2,14 +2,13 @@ import type { Logger } from "pino";
 import type { Evidence } from "../domain/evidence.js";
 import type { CliInstance } from "./types.js";
 import { COMPARE_STATIC_AND_OBSERVED_ENDPOINTS_TOOL_CONTRACT } from "../contracts/staticObservedEndpointsToolContract.js";
-import { registerContractDocumentCommand } from "./contractCommand.js";
+import { registerContractDocumentCommand } from "./contractDocumentCommand.js";
 import {
   evidenceBundleOption,
   runEvidenceInputCommand,
 } from "./evidenceInputCommand.js";
 import { publishCliAnalysisEvidence } from "./analysisEvidenceDelivery.js";
 
-/** Reuse standard CLI publication so summaries keep their complete source closure on disk. */
 export const registerStaticObservedEndpointsCommand = (
   cli: CliInstance,
   logger: Logger,
@@ -50,9 +49,7 @@ export const registerStaticObservedEndpointsCommand = (
       return publishCliAnalysisEvidence(result, {
         operation,
         signal,
-        detail: delivery.detail,
-        evidenceOutput: delivery.evidenceOutput,
-        ...(delivery.view === undefined ? {} : { view: delivery.view }),
+        ...delivery,
         sourceEvidence: sources,
       });
     },

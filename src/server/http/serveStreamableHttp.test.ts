@@ -181,6 +181,44 @@ const initializeRequest = (): Request =>
     }),
   });
 
+/** A post that already names a session, so it must not open one. */
+const sessionPost = (sessionId: string, body: unknown): Request =>
+  new Request("http://127.0.0.1/mcp", {
+    method: "POST",
+    headers: {
+      accept: "application/json, text/event-stream",
+      "content-type": "application/json",
+      "mcp-session-id": sessionId,
+    },
+    body: JSON.stringify(body),
+  });
+
+const echoCall = {
+  jsonrpc: "2.0",
+  id: 2,
+  method: "tools/call",
+  params: { name: "echo", arguments: { text: "kept" } },
+};
+
+/** The one JSON-RPC result in a completed initialize response. */
+const initializationResult = async (response: Response): Promise<unknown> => {
+  const body = await response.text();
+  const results = body.split(/\r?\n/u).flatMap((line) => {
+    if (!line.startsWith("data: ")) return [];
+    const payload = line.slice("data: ".length);
+    if (payload.length === 0) return [];
+    const message = JSON.parse(payload) as { result?: unknown };
+    return message.result === undefined ? [] : [message.result];
+  });
+  expect(results).toHaveLength(1);
+  return results[0];
+};
+
+const completedInitialization = {
+  protocolVersion: "2025-11-25",
+  serverInfo: { name: "echo-fixture", version: "1" },
+};
+
 it("closes a bound listener without announcing it when startup aborts during factory creation", async () => {
   const controller = new AbortController();
   const reason = new Error("startup cancelled");
@@ -223,7 +261,9 @@ it("announces the bound URL and serves one session at a time on one live instanc
   const second = await connect(served.url);
   expect(second.transport.sessionId).toEqual(expect.any(String));
   expect(second.transport.sessionId).not.toBe(sessionId);
-  await expect(echo(first.client, "stale")).rejects.toThrow();
+  await expect(echo(first.client, "stale")).rejects.toThrow(
+    "Session not found",
+  );
   await expect(echo(second.client, "live")).resolves.toEqual([
     { type: "text", text: "live" },
   ]);
@@ -258,18 +298,131 @@ it("keeps the instance's shutdown hook when two initialize requests race to repl
   );
   const opened = await slot.handle(initializeRequest());
   expect(opened.status).toBe(200);
-  // Both requests see the same open session and end it in lockstep.
+  await expect(initializationResult(opened)).resolves.toMatchObject(
+    completedInitialization,
+  );
+  // The second initialize waits until the first replacement has answered, then replaces that session.
   const raced = await Promise.all([
     slot.handle(initializeRequest()),
     slot.handle(initializeRequest()),
   ]);
-  expect(raced.map((response) => response.status).sort()).toEqual([200, 400]);
-  const winner = raced.find((response) => response.status === 200);
-  expect(winner?.headers.get("mcp-session-id")).toEqual(expect.any(String));
+  expect(raced.map((response) => response.status)).toEqual([200, 200]);
+  const ids = raced.map((response) => response.headers.get("mcp-session-id"));
+  expect(ids[0]).toEqual(expect.any(String));
+  expect(ids[1]).toEqual(expect.any(String));
+  expect(ids[0]).not.toBe(ids[1]);
+  for (const response of raced) {
+    await expect(initializationResult(response)).resolves.toMatchObject(
+      completedInitialization,
+    );
+  }
   expect(shutdownHooks).toBe(0);
   // Only the slot's own close is the shutdown the instance's hook waits for.
   await slot.close();
   expect(shutdownHooks).toBe(1);
+});
+
+it("refuses a session id that is not live and does not arm a transport", async () => {
+  let connections = 0;
+  const server = createEchoServer(() => undefined);
+  const connectServer = server.connect.bind(server);
+  const admitted = phaseGate();
+  server.connect = async (transport) => {
+    connections += 1;
+    await admitted.hold();
+    await connectServer(transport);
+  };
+  const slot = new McpSessionSlot(server, undefined);
+  let arming: Promise<Response> | undefined;
+  try {
+    const absent = await slot.handle(sessionPost("missing-session", echoCall));
+    expect(absent.status).toBe(404);
+    await expect(absent.json()).resolves.toMatchObject({
+      error: { message: "Session not found" },
+    });
+    expect(connections).toBe(0);
+
+    arming = slot.handle(initializeRequest());
+    await admitted.reached(arming, "transport connect");
+    const during = await slot.handle(sessionPost("missing-session", echoCall));
+    expect(during.status).toBe(404);
+    await expect(during.json()).resolves.toMatchObject({
+      error: { message: "Session not found" },
+    });
+    expect(connections).toBe(1);
+    admitted.release();
+    const opened = await arming;
+    expect(opened.status).toBe(200);
+    const sessionId = opened.headers.get("mcp-session-id");
+    expect(sessionId).toEqual(expect.any(String));
+
+    const wrong = await slot.handle(sessionPost("other-session", echoCall));
+    expect(wrong.status).toBe(404);
+    expect(connections).toBe(1);
+
+    const live = await slot.handle(sessionPost(sessionId ?? "", echoCall));
+    expect(live.status).toBe(200);
+    expect(await live.text()).toContain('"text":"kept"');
+    expect(connections).toBe(1);
+  } finally {
+    admitted.release();
+    await arming?.catch(() => undefined);
+    await slot.close();
+  }
+});
+
+it("refuses an unknown session id without waiting for a session drain", async () => {
+  const drainHold = phaseGate();
+  const server = createEchoServer(() => undefined);
+  const drain = server.drainRequests.bind(server);
+  server.drainRequests = async (timeoutMs) => {
+    await drainHold.hold();
+    return drain(timeoutMs);
+  };
+  const slot = new McpSessionSlot(server, undefined);
+  let replacement: Promise<Response> | undefined;
+  let matching: Promise<Response> | undefined;
+  try {
+    const opened = await slot.handle(initializeRequest());
+    const sessionId = opened.headers.get("mcp-session-id");
+    expect(sessionId).toEqual(expect.any(String));
+    await expect(initializationResult(opened)).resolves.toMatchObject(
+      completedInitialization,
+    );
+    let replaced = false;
+    replacement = slot.handle(initializeRequest()).then((response) => {
+      replaced = true;
+      return response;
+    });
+    await drainHold.reached(replacement, "session drain");
+    const stale = await slot.handle(sessionPost("missing-session", echoCall));
+    expect(stale.status).toBe(404);
+    await expect(stale.json()).resolves.toMatchObject({
+      error: { message: "Session not found" },
+    });
+    expect(replaced).toBe(false);
+    let matched = false;
+    matching = slot
+      .handle(sessionPost(sessionId ?? "", echoCall))
+      .then((response) => {
+        matched = true;
+        return response;
+      });
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    expect(matched).toBe(false);
+    drainHold.release();
+    expect((await matching).status).toBe(404);
+    const replacedResponse = await replacement;
+    expect(replacedResponse.status).toBe(200);
+    await expect(initializationResult(replacedResponse)).resolves.toMatchObject(
+      completedInitialization,
+    );
+    expect(replaced).toBe(true);
+  } finally {
+    drainHold.release();
+    await Promise.allSettled([replacement, matching]);
+    await slot.close();
+  }
 });
 
 it("serves plain routes beside the MCP endpoint and answers unknown paths with 404", async () => {
@@ -400,6 +553,33 @@ it("serves every declared repeated host while refusing undeclared hosts and orig
       })
     ).status,
   ).toBe(403);
+});
+
+it("admits declared hosts on a loopback bind alongside the loopback names", async () => {
+  const { served } = await start({
+    host: "127.0.0.1",
+    allowedHosts: mcpAllowedHostsTextSchema.parse("rea.lan"),
+    routes: [
+      {
+        method: "GET",
+        path: "/probe",
+        handle: () => Response.json({ allowed: true }),
+      },
+    ],
+  });
+  const url = new URL(served.url);
+  expect(url.hostname).toBe("127.0.0.1");
+  url.pathname = "/probe";
+  for (const host of ["rea.lan", "127.0.0.1", "localhost"]) {
+    const response = await rawHttpRequest(url, {
+      headers: {
+        host: `${host}:${url.port}`,
+        origin: `http://${host}:${url.port}`,
+      },
+    });
+    expect(response.status, host).toBe(200);
+  }
+  await expectForeignHostRefused(url);
 });
 
 it("announces an admitted non-loopback URL and gates it on the operator allowlist", async () => {
@@ -1228,7 +1408,9 @@ it.each(["chunk", "headers"])(
       await waitFor(() => {
         expect(cancelled).toBe(1);
       });
-      expect((await fetch(new URL("/health", served.url))).status).toBe(503);
+      // A busy dispatch is transient, so it is answered 429 with Retry-After
+      // rather than the 503 this listener uses for a terminal cleanup failure.
+      expect((await fetch(new URL("/health", served.url))).status).toBe(429);
       let closed = false;
       closing = served.prepareShutdown().then(() => {
         closed = true;
@@ -1311,7 +1493,11 @@ it("retains failed response cleanup and blocks provider teardown and further adm
   try {
     await response.body?.cancel();
     await waitFor(async () => {
-      expect((await fetch(new URL("/health", served.url))).status).toBe(503);
+      const refused = await fetch(new URL("/health", served.url));
+      expect(refused.status).toBe(503);
+      // Terminal, unlike the transient 429: no retry hint may be sent, or the
+      // documented distinction between the two refusals is not observable.
+      expect(refused.headers.get("retry-after")).toBeNull();
     });
     await expect(served.prepareShutdown()).rejects.toMatchObject({
       _tag: "ProviderAdapterError",
@@ -1358,14 +1544,17 @@ it("retains plain-response admission until asynchronous cancellation settles", a
   });
   const response = await fetch(new URL("/stream", served.url));
   try {
-    expect((await fetch(new URL("/health", served.url))).status).toBe(503);
+    // The held permit is a transient capacity refusal, not a terminal failure.
+    expect((await fetch(new URL("/health", served.url))).status).toBe(429);
     await response.body?.cancel();
     // The client-side cancel has already settled; only the deadline bounds this wait.
     await streamCancel.reached(
       new Promise(() => {}),
       "server stream cancellation",
     );
-    expect((await fetch(new URL("/health", served.url))).status).toBe(503);
+    // Still transient after the cancel: the permit returns once the stream's
+    // cancellation settles, so this stays a retryable 429 rather than 503.
+    expect((await fetch(new URL("/health", served.url))).status).toBe(429);
     expect(health).not.toHaveBeenCalled();
     streamCancel.release();
     await waitFor(async () => {
@@ -1566,7 +1755,8 @@ it("retains admission for an unread upload attached to a long response", async (
     await waitFor(() => {
       expect(received).toBe(true);
     });
-    expect((await fetch(new URL("/health", served.url))).status).toBe(503);
+    // The unread upload holds the only permit, so this is a transient refusal.
+    expect((await fetch(new URL("/health", served.url))).status).toBe(429);
     upload.destroy();
     await waitFor(async () => {
       expect((await fetch(new URL("/health", served.url))).status).toBe(200);
@@ -1614,7 +1804,7 @@ it("bounds HTTP input dispatch globally and releases admission when an upload le
     // A plain route observes the same budget while both sessionless MCP probes
     // wait for the rest of their bodies. Idle SSE connections consume no permit.
     await waitFor(async () => {
-      expect((await fetch(new URL("/health", served.url))).status).toBe(503);
+      expect((await fetch(new URL("/health", served.url))).status).toBe(429);
     });
     const refused = await rawHttpRequest(new URL(served.url), {
       method: "POST",
@@ -1624,7 +1814,10 @@ it("bounds HTTP input dispatch globally and releases admission when an upload le
         "content-length": String(4 * 1024 * 1024),
       },
     });
-    expect(refused.status).toBe(503);
+    // Capacity is transient, so the refusal is retryable and says so. The
+    // terminal cleanup failure below keeps 503 and sends no Retry-After.
+    expect(refused.status).toBe(429);
+    expect(refused.headers["retry-after"]).toBe("1");
     expect(refused.headers.connection).toBe("close");
     uploads[0]?.destroy();
     await pending[0];
