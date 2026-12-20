@@ -26,16 +26,34 @@ const repository = process.cwd();
 const oxlint = join(repository, "node_modules/oxlint/bin/oxlint");
 
 function readTrackedTests() {
-  const files = execFileSync("git", ["ls-files", "-z", "--", "*.test.ts"], {
-    cwd: repository,
-    encoding: "utf8",
-  })
+  const files: string[] = [];
+  const candidates = execFileSync(
+    "git",
+    ["ls-files", "-z", "--", "*.test.ts", "*.test.mjs"],
+    { cwd: repository, encoding: "utf8" },
+  )
     .split("\0")
     .filter(Boolean);
   const groupCounts = new Map<string, number>();
   const firstByProject = new Map<string, string>();
-  for (const file of files) {
-    const { group, name } = projectForTest(file);
+  for (const file of candidates) {
+    let project;
+    try {
+      project = projectForTest(file);
+    } catch (error) {
+      // Standalone node:test files under scripts/ and website/ have their own
+      // runners; an unowned TypeScript test or a multiply owned file still
+      // fails this policy.
+      if (
+        file.endsWith(".test.mjs") &&
+        error instanceof Error &&
+        error.message.startsWith("No test project owns ")
+      )
+        continue;
+      throw error;
+    }
+    files.push(file);
+    const { group, name } = project;
     groupCounts.set(group, (groupCounts.get(group) ?? 0) + 1);
     if (!firstByProject.has(name)) firstByProject.set(name, file);
   }
