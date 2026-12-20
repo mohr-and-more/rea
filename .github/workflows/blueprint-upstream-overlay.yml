@@ -9,19 +9,6 @@ on:
         description: Upstream tag, branch, or commit from morluto/rea (defaults to the latest stable rea-agents release tag).
         required: false
         type: string
-  pull_request:
-    paths:
-      - ".github/workflows/blueprint-upstream-overlay.yml"
-      - ".nvmrc"
-      - "artifacts/blueprints/rea-tools/**"
-      - "docs/specs/blueprint/**"
-      - "package.json"
-      - "package-lock.json"
-      - "scripts/blueprint-*"
-      - "scripts/lib/test-projects.mjs"
-      - "scripts/run-vitest.mjs"
-      - "turbo.json"
-      - "ui/**"
 
 permissions:
   contents: read
@@ -45,7 +32,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Merge the latest upstream release into the overlay
-        id: upstream
         env:
           UPSTREAM_REPOSITORY: morluto/rea
           UPSTREAM_REF: ${{ inputs.upstream_ref }}
@@ -75,8 +61,6 @@ jobs:
           git fetch --no-tags "$upstream_url" "$requested_ref"
           upstream_commit="$(git rev-parse FETCH_HEAD)"
           upstream_label="${requested_ref#refs/tags/}"
-          echo "label=${upstream_label}" >> "$GITHUB_OUTPUT"
-          echo "commit=${upstream_commit}" >> "$GITHUB_OUTPUT"
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" merge --no-edit --no-ff "$upstream_commit"
           {
             echo "### Blueprint overlay upstream check"
@@ -99,3 +83,5 @@ jobs:
         run: |
           npm run check:fast
           npm run blueprint:check
+          npm run docs:check
+          node scripts/run-exact-tests.mjs run tests/boundary/filesystem/ciTestProjects.test.ts tests/boundary/filesystem/workflowActionPinning.test.ts
