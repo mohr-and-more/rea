@@ -34,21 +34,27 @@ const state = {
 
 const CHECK_LABELS = {
   node: "Node.js",
-  npm: "npm",
   host: "System",
   hopper: "Hopper",
-  "hopper-demo-runtime": "Hopper-Demo",
-  "hopper-python": "Hopper (Python)",
   ghidra: "Ghidra",
   "ida-registration": "IDA",
   jadx: "JADX",
   "kuna-installation": "Kuna",
-  apktool: "apktool",
-  adb: "ADB",
-  java: "Java",
-  python: "Python",
   "skill:identity": "REA-Skill",
-  "doctor-resource-cleanup": "Ressourcen-Aufräumen",
+};
+
+const CHECK_NOTES = {
+  hopper:
+    "Nicht eingerichtet. Optional für die Analyse nativer Programme unter macOS und Linux.",
+  ghidra:
+    "Nicht eingerichtet. Optional für native Programme; braucht Java und eine Ghidra-Installation.",
+  "ida-registration":
+    "Nicht eingerichtet. Optional für native Programme mit IDA.",
+  jadx: "Nicht eingerichtet. Optional für Manifest, Klassen und Methoden in Android-Apps; braucht Java.",
+  "kuna-installation":
+    "Nicht eingerichtet. Optional als Decompiler für native Programme.",
+  "skill:identity":
+    "Die installierte REA-Anleitung ist veraltet. Dein Agent kann sie mit „rea setup --skill-client shared --skill“ reparieren.",
 };
 
 function escapeHtml(value) {
@@ -241,13 +247,18 @@ function renderStatus(data) {
   const lines = checks
     .map((check) => {
       const label = CHECK_LABELS[check.name] || check.name;
-      const detail = check.detail ? String(check.detail) : "";
-      const remediation = check.remediation ? String(check.remediation) : "";
+      const note = !check.ok ? CHECK_NOTES[check.name] || "" : "";
+      const detail = !note && check.detail ? String(check.detail) : "";
+      const remediation =
+        !note && !check.ok && check.remediation
+          ? String(check.remediation)
+          : "";
       return `<div class="status-line ${check.ok ? "ok" : "bad"}">
         <span class="mark">${check.ok ? "✓" : "!"}</span>
         <div><strong>${escapeHtml(label)}</strong>
           ${detail ? `<span> ${escapeHtml(detail.length > 150 ? `${detail.slice(0, 150)}…` : detail)}</span>` : ""}
-          ${!check.ok && remediation ? `<small>${escapeHtml(remediation.length > 190 ? `${remediation.slice(0, 190)}…` : remediation)}</small>` : ""}
+          ${note ? `<small>${escapeHtml(note)}</small>` : ""}
+          ${remediation ? `<small>${escapeHtml(remediation.length > 190 ? `${remediation.slice(0, 190)}…` : remediation)}</small>` : ""}
         </div>
       </div>`;
     })
@@ -441,7 +452,7 @@ const RESULT_HELP = [
   ],
   [
     /^APK-Werkzeuge prüfen/,
-    "„healthy: false“ heißt hier nur: Mindestens ein optionaler Prüfpunkt ist nicht aktiv. Die Tabelle „checks“ zeigt den Status je Punkt. Überblick, Signatur und Härtung funktionieren unabhängig davon.",
+    "„healthy: false“ heißt hier nur: Mindestens ein optionaler Prüfpunkt ist nicht aktiv. Die Liste zeigt den Status je Punkt. Überblick, Signatur und Härtung funktionieren unabhängig davon.",
   ],
   [
     /^Manifest/,

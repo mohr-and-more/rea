@@ -498,8 +498,34 @@ describePosix("Studio server browser and artifact lists", () => {
 
   test("reports the unscoped doctor checks in the status payload", async () => {
     // A fixture launcher keeps this contract test independent of the compiled
-    // REA runtime: doctor emits audit-wide `checks` only, plus registration
-    // rows that the Studio status must filter out.
+    // REA runtime: doctor emits audit-wide `checks` only, exits 1 when a
+    // check is unhealthy while still printing valid JSON, and adds
+    // registration rows that the Studio status must filter out.
+    const doctorReport = {
+      healthy: false,
+      environment_healthy: false,
+      checks: [
+        {
+          name: "node",
+          ok: true,
+          classification: "required",
+          detail: "22.0.0",
+        },
+        {
+          name: "ghidra",
+          ok: false,
+          classification: "optional",
+          detail: "Ghidra fehlt",
+          remediation: "Installiere Ghidra.",
+        },
+        {
+          name: "registration:opencode",
+          ok: false,
+          classification: "optional",
+          detail: "stale",
+        },
+      ],
+    };
     const fakeRea = join(home, "bin", "rea-status-fixture");
     await writeFile(
       fakeRea,
@@ -509,8 +535,8 @@ if [ "$1" = "--version" ]; then
   exit 0
 fi
 if [ "$1" = "doctor" ]; then
-  printf '%s\\n' '{"healthy":true,"environment_healthy":false,"checks":[{"name":"node","ok":true,"classification":"required","detail":"22.0.0"},{"name":"ghidra","ok":false,"classification":"optional","detail":"Ghidra fehlt","remediation":"Installiere Ghidra."},{"name":"registration:opencode","ok":false,"classification":"optional","detail":"stale"}]}'
-  exit 0
+  printf '%s\\n' '${JSON.stringify(doctorReport)}'
+  exit 1
 fi
 printf '%s\\n' '{}'
 `,
@@ -528,7 +554,7 @@ printf '%s\\n' '{}'
       const status = JSON.parse(text);
       assert.equal(status.version, "7.2.0");
       assert.equal(status.doctorError, null);
-      assert.equal(status.healthy, true);
+      assert.equal(status.healthy, false);
       assert.equal(status.environmentHealthy, false);
       assert.deepEqual(status.checks, [
         {
