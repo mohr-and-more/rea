@@ -1,0 +1,101 @@
+name: Blueprint overlay upstream check
+
+on:
+  schedule:
+    - cron: "43 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      upstream_ref:
+        description: Upstream tag, branch, or commit from morluto/rea (defaults to the latest stable rea-agents release tag).
+        required: false
+        type: string
+  pull_request:
+    paths:
+      - ".github/workflows/blueprint-upstream-overlay.yml"
+      - ".nvmrc"
+      - "artifacts/blueprints/rea-tools/**"
+      - "docs/specs/blueprint/**"
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/blueprint-*"
+      - "scripts/lib/test-projects.mjs"
+      - "scripts/run-vitest.mjs"
+      - "turbo.json"
+      - "ui/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blueprint-upstream-overlay-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HUSKY: "0"
+
+jobs:
+  overlay:
+    name: Test blueprint overlay against upstream release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the overlay branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Merge the latest upstream release into the overlay
+        id: upstream
+        env:
+          UPSTREAM_REPOSITORY: morluto/rea
+          UPSTREAM_REF: ${{ inputs.upstream_ref }}
+        run: |
+          upstream_url="https://github.com/${UPSTREAM_REPOSITORY}.git"
+          requested_ref="${UPSTREAM_REF}"
+          if [ -z "$requested_ref" ]; then
+            tag="$(
+              git ls-remote --tags --refs "$upstream_url" 'refs/tags/rea-agents-*' |
+                awk '{print $2}' |
+                sed 's#^refs/tags/##' |
+                grep -E '^rea-agents-[0-9]+\.[0-9]+\.[0-9]+$' |
+                sort -V |
+                tail -n 1
+            )"
+            if [ -z "$tag" ]; then
+              echo "::error::No stable rea-agents release tag found in ${UPSTREAM_REPOSITORY}."
+              exit 1
+            fi
+            requested_ref="refs/tags/${tag}"
+          else
+            case "$requested_ref" in
+              refs/*) ;;
+              rea-agents-*) requested_ref="refs/tags/${requested_ref}" ;;
+            esac
+          fi
+          git fetch --no-tags "$upstream_url" "$requested_ref"
+          upstream_commit="$(git rev-parse FETCH_HEAD)"
+          upstream_label="${requested_ref#refs/tags/}"
+          echo "label=${upstream_label}" >> "$GITHUB_OUTPUT"
+          echo "commit=${upstream_commit}" >> "$GITHUB_OUTPUT"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" merge --no-edit --no-ff "$upstream_commit"
+          {
+            echo "### Blueprint overlay upstream check"
+            echo ""
+            echo "- Upstream: \`${UPSTREAM_REPOSITORY}@${upstream_label}\` (\`${upstream_commit}\`)"
+            echo "- Overlay commit: \`${GITHUB_SHA}\`"
+            echo "- Branch: \`${GITHUB_REF_NAME}\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          package-manager-cache: false
+          node-version-file: .nvmrc
+      - name: Cache npm package downloads
+        uses: ./.github/actions/npm-cache
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify the blueprint overlay against the upstream release
+        # artifact:check needs local capture inputs that are not committed.
+        run: |
+          npm run check:fast
+          npm run blueprint:check
