@@ -80,6 +80,9 @@ jobs:
         run: npm ci
       - name: Verify the blueprint overlay against the upstream release
         # artifact:check needs local capture inputs that are not committed.
+        env:
+          # The hosted runner ships Chrome; no Playwright browser download needed.
+          CHROMIUM_PATH: /usr/bin/google-chrome
         run: |
           npm run check:fast
           npm run blueprint:check
